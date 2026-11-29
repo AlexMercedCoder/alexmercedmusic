@@ -13,19 +13,14 @@ export const lyricalThemes: AlbumTheme[] = [
     albums: ['Side B Is For You', 'Love, Player Two', 'More Alive In Difference', 'Permission To Be Perculiar', 'Blessedly Strange', 'A Frequency Of One', 'When The World Catches Up', 'Weird In The Wild', 'Strange Is Good', 'Of Course I’m Fabulous', 'Yes. I Am Weird.'],
   },
   {
-    slug: 'alexs-introspection', title: 'Alex’s Introspection',
-    description: 'Inner conflicts, hidden needs, self-judgment and the work of understanding yourself.',
-    albums: ['The People V. Me', 'Who is Alex Merced?', 'The Smile I Keep', 'The Quiet Contradiction', 'Friendly Force of Havoc', 'What’s Fits In My Hands', 'Overdrawn In Good Faith', 'The Waiting Pattern', 'The Void I Call Home', 'The Search For The Missing Link', 'The Mirror Has A Pulse', 'The Crushing Weight of Dissapointing', 'The Search For Affirmation', 'The Heart Shaped Hole', 'Me, My Angels And My Demons', 'Me, My Angels And My Demons (Alternate Version)', 'Feelings, Hopes And Trauma Wrapped In Songs', 'Roller Coaster Of Mixed Emotions', 'Metaphors And Meta-Conflicts', 'Strength In Weakness, Weakness In Strength', 'The Seams Inside That Burst', 'Am I Good?', 'Deep Thoughts', 'A Fun Journey In My Mind', 'Sad Songs Of Catharsis', 'The Battle Best Fought Inside', 'The Damned Man Of Masks', 'Unsustainably Fragmented', 'Happiness Or Goodness', 'Lofi Thoughts', 'Stress and Calm'],
-  },
-  {
     slug: 'complexities-of-love', title: 'The Complexities of Love',
     description: 'The joy of connection, the limits of what we can give and the ache of letting go.',
-    albums: ['Not Enough of Me for Everyone', 'The Rush and The Rest', 'Teleport', 'The Great Responsibility Of Loving', 'Blast Radius of a Gentle Heart', 'I Kept Yours Warm', 'Nobody Owns The Downbeat', 'What’s Left of Me to Give', 'Love In The Minutes Left', 'When The Old Names Fade', 'One-Way Alibi', 'masakit bittersüß adios', 'My Screamo Album, cause I’m A Millennial', 'Never Enough Love', 'Cliche Love Songs, Why Not?', 'A Division Of Hearts', 'Scarred Heart Chronicles'],
+    albums: ['Not Enough of Me for Everyone', 'The Rush and The Rest', 'Teleport', 'The Great Responsibility Of Loving', 'The Dark Road of Hate', 'I Kept Yours Warm', 'What’s Left of Me to Give', 'Love In The Minutes Left', 'When The Old Names Fade', 'masakit bittersüß adios', 'My Screamo Album, cause I’m A Millennial', 'Never Enough Love', 'Cliche Love Songs, Why Not?', 'A Division Of Hearts', 'Scarred Heart Chronicles'],
   },
   {
     slug: 'world-of-kindness', title: 'A World of Kindness and Love',
     description: 'Empathy, forgiveness and the small choices that make room for other people.',
-    albums: ['Love The Hate Away', 'The First Kind Thing', 'The Time We Have', 'Decay In Hate, Reborn In Love', 'One Act At A Time', 'Love Heals', 'Everyone Deserves Love', 'If No One Else, I Will', 'Warm.Happy.Loved', 'Chill, Beautiful And Positive', 'Manifesto of Love and Liberty', 'Make A Better World', 'You Are Good Enough', 'Songs For Love Over Hate', 'Forgivness, Empathy And Kindness', 'A Kinder World', 'Less Debate, More Understanding', 'Everyone Is Worth It', 'Songs Of Positivity'],
+    albums: ['Love The Hate Away', 'The First Kind Thing', 'The Time We Have', 'Decay In Hate, Reborn In Love', 'One Act At A Time', 'Love Heals', 'Everyone Deserves Love', 'If No One Else, I Will', 'Warm.Happy.Loved', 'Chill, Beautiful And Positive', 'Manifesto of Love and Liberty', 'Make A Better World', 'You Are Good Enough', 'Songs For Love Over Hate', 'Forgivness, Empathy And Kindness', 'A Kinder World', 'Everyone Is Worth It', 'Songs Of Positivity'],
   },
   {
     slug: 'paths-change-acceptance', title: 'Paths, Change and Acceptance',
@@ -40,7 +35,7 @@ export const lyricalThemes: AlbumTheme[] = [
   {
     slug: 'society-power-peace', title: 'Society, Power and Peace',
     description: 'Songs about political division, economics, hatred and the human cost of war.',
-    albums: ['The Dark Road of Hate', 'Divided by Politics, United by Humanity', 'Economics In One Playlist', 'The Cost Of War In Peace, Life and Treasure'],
+    albums: ['Divided by Politics, United by Humanity', 'Economics In One Playlist', 'The Cost Of War In Peace, Life and Treasure', 'Less Debate, More Understanding'],
   },
   {
     slug: 'joy-wonder-everyday-life', title: 'Joy, Wonder and Everyday Life',
@@ -50,7 +45,12 @@ export const lyricalThemes: AlbumTheme[] = [
   {
     slug: 'stories-metaphors', title: 'Stories and Metaphors',
     description: 'Characters, imagined journeys and familiar feelings seen through unfamiliar images.',
-    albums: ['What Feeds The Garden', 'What The Floorboards Know', 'Where The Embers Land', 'The Last Local Signal', 'Unmaking Of Xibalba', 'Metaphor and Effect', 'Metaphor All Seasons', "Metaphor What It's Worth", 'Metaphor Than Meets the Eye', 'Metaphor Better Or Worse', 'Halums Adventure'],
+    albums: ['What Feeds The Garden', 'What The Floorboards Know', 'Where The Embers Land', 'The Last Local Signal', 'Nobody Owns The Downbeat', 'Unmaking Of Xibalba', 'Metaphor and Effect', 'Metaphor All Seasons', "Metaphor What It's Worth", 'Metaphor Than Meets the Eye', 'Metaphor Better Or Worse', 'Halums Adventure'],
+  },
+  {
+    slug: 'alexs-introspection', title: 'Alex’s Introspection',
+    description: 'Inner conflicts, hidden needs, self-judgment and the work of understanding yourself.',
+    albums: ['The People V. Me', 'Who is Alex Merced?', 'The Smile I Keep', 'The Quiet Contradiction', 'Friendly Force of Havoc', 'What’s Fits In My Hands', 'Overdrawn In Good Faith', 'The Waiting Pattern', 'The Void I Call Home', 'The Search For The Missing Link', 'The Mirror Has A Pulse', 'The Crushing Weight of Dissapointing', 'The Search For Affirmation', 'The Heart Shaped Hole', 'Me, My Angels And My Demons', 'Me, My Angels And My Demons (Alternate Version)', 'Feelings, Hopes And Trauma Wrapped In Songs', 'Roller Coaster Of Mixed Emotions', 'Metaphors And Meta-Conflicts', 'Strength In Weakness, Weakness In Strength', 'The Seams Inside That Burst', 'Am I Good?', 'Deep Thoughts', 'A Fun Journey In My Mind', 'Sad Songs Of Catharsis', 'The Battle Best Fought Inside', 'The Damned Man Of Masks', 'Unsustainably Fragmented', 'Happiness Or Goodness', 'Lofi Thoughts', 'Stress and Calm', 'One-Way Alibi', 'Blast Radius of a Gentle Heart'],
   },
 ];
 

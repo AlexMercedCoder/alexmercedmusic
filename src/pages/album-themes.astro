@@ -20,8 +20,11 @@ const resolve = (groups: typeof lyricalThemes) => groups.map((group) => ({
 }));
 const themes = resolve(lyricalThemes);
 const otherRoutes = resolve(otherAlbumRoutes);
+const introspection = themes.find((group) => group.slug === 'alexs-introspection');
+if (!introspection) throw new Error('The introspection album route is missing.');
+const openingThemes = themes.filter((group) => group !== introspection);
 const newArrivals = sunoAlbums.filter((album) => !assigned.has(album.id));
-const allRoutes = [...themes, ...otherRoutes];
+const allRoutes = [...openingThemes, ...otherRoutes, introspection];
 const jsonLd = [{
   '@type': 'CollectionPage',
   '@id': `${SITE}/album-themes/#page`,
@@ -69,7 +72,7 @@ const jsonLd = [{
     </div>
   </nav>
 
-  {themes.map((group) => <section class="section theme-section" id={group.slug} aria-labelledby={`${group.slug}-title`} data-era="ai">
+  {openingThemes.map((group) => <section class="section theme-section" id={group.slug} aria-labelledby={`${group.slug}-title`} data-era="ai">
     <div class="shell">
       <div class="section__head">
         <p class="eyebrow">{group.albums.length} albums</p>
@@ -120,6 +123,22 @@ const jsonLd = [{
       </div>
     </div>
   </section>}
+  <section class="section theme-section" id={introspection.slug} aria-labelledby={`${introspection.slug}-title`} data-era="ai">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">{introspection.albums.length} albums</p>
+        <h2 id={`${introspection.slug}-title`}>{introspection.title}</h2>
+        <p>{introspection.description}</p>
+      </div>
+      <div class="theme-albums">
+        {introspection.albums.map((album) => <a class="theme-album" href={album.pageUrl}>
+          {album.imageUrl && <CoverImage src={album.imageUrl} widths={[112, 160, 224]} sizes="(max-width: 34rem) 42vw, (max-width: 64rem) 27vw, 224px" alt={`Cover art for ${album.name}`} />}
+          <span class="theme-album__title">{album.name}</span>
+          <span class="theme-album__count">{album.songCount} songs</span>
+        </a>)}
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
