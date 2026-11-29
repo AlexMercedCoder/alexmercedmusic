@@ -394,6 +394,14 @@
       "uploadedAt": "2026-10-19T21:56:31.726Z"
     },
     {
+      "sourcePath": "Alex Merced - If I Had Another Life.mp3",
+      "sha256": "65de4c1944a1c69a3df12e52a7b43c99230bf4d9b5807d171912a99226c0d85b",
+      "sizeBytes": 6087122,
+      "objectKey": "tracks/alex-merced-if-i-had-another-life-65de4c1944a1c69a.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-if-i-had-another-life-65de4c1944a1c69a.mp3",
+      "uploadedAt": "2026-11-29T00:08:04.379Z"
+    },
+    {
       "sourcePath": "Alex Merced - If No One Else I Will.mp3",
       "sha256": "06754d72a14e055c9b4105445b2dcfc5d795b08b517e0f30b881f490c3e081ed",
       "sizeBytes": 4345379,
@@ -424,6 +432,14 @@
       "objectKey": "tracks/alex-merced-paper-planets-cb909315a4ef1dfa.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-paper-planets-cb909315a4ef1dfa.mp3",
       "uploadedAt": "2026-10-19T21:56:33.107Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Sanity Road.mp3",
+      "sha256": "5e115df20297e8d04dfc397a78d44bdaef1c61b3f2e837177e1c5b7e956fe79e",
+      "sizeBytes": 5440974,
+      "objectKey": "tracks/alex-merced-sanity-road-5e115df20297e8d0.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-sanity-road-5e115df20297e8d0.mp3",
+      "uploadedAt": "2026-11-29T00:08:04.353Z"
     },
     {
       "sourcePath": "Alex Merced - Scar and Stitches.mp3",
@@ -464,6 +480,14 @@
       "objectKey": "tracks/alex-merced-the-one-who-can-t-be-loved-d1a75050e37972e9.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-the-one-who-can-t-be-loved-d1a75050e37972e9.mp3",
       "uploadedAt": "2026-10-19T21:56:37.003Z"
+    },
+    {
+      "sourcePath": "Alex Merced - There in a Heartbeat.mp3",
+      "sha256": "cc9724e2439ae3486b9b165e013dfe354992078b5cd4f6528756306f4a351cfc",
+      "sizeBytes": 4596724,
+      "objectKey": "tracks/alex-merced-there-in-a-heartbeat-cc9724e2439ae348.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-there-in-a-heartbeat-cc9724e2439ae348.mp3",
+      "uploadedAt": "2026-11-29T00:08:04.730Z"
     },
     {
       "sourcePath": "Alex Merced - Through The Darkness [IqcWdaAdV-c].mp3",
@@ -2620,5 +2644,5 @@
   ],
   "bucket": "alexmercedmusic-mp3",
   "baseUrl": "https://mp3.alexmercedcloud.com",
-  "updatedAt": "2026-11-26T15:58:59.113Z"
+  "updatedAt": "2026-11-29T00:08:04.730Z"
 }

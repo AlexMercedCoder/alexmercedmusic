@@ -1,5 +1,817 @@
 [
   {
+    "id": "10ab94c9-2a00-43ff-bc72-bb0591d87d4e",
+    "name": "Gold In The Cracks",
+    "resourceType": "album",
+    "url": "https://suno.com/album/10ab94c9-2a00-43ff-bc72-bb0591d87d4e",
+    "imageUrl": "https://cdn2.suno.ai/image_9ee899cb-9f7c-4c43-8225-b9b1c57b7263.jpeg",
+    "songCount": 10,
+    "durationSeconds": 2218.96,
+    "description": "On Gold in the Cracks, Alex Merced explores what can grow after loss, from seeds that open in fire to the little worlds revealed when the tide goes out. Melodic prog rock, chopped IDM samples, and heavy guitars give these songs about patience, practice, and repair a sound that carries both the weight of the break and the joy of putting the pieces back together.",
+    "trackIds": [
+      "5683da15-3330-4ad8-9d35-67e473c23fa9",
+      "17c12222-6c06-43fd-9cbd-6bfe0b65dcb9",
+      "9c34feef-d56b-4d84-955e-b581d071d13a",
+      "69a330d6-009f-4a40-9c89-c4fe5a0508c0",
+      "ca77d789-03f2-4bd6-9451-dddea67ff32a",
+      "42c63e0a-9331-47bf-915b-7720c9ab30b2",
+      "ea64ba15-e214-4876-bb7e-86f9db916e81",
+      "749774f9-d0ff-4c0b-b784-fc0aad8908ee",
+      "938968d2-abc2-4066-8bc4-bc213ad2458e",
+      "949e3c31-8f0c-40e4-babe-66378ffa7ca9"
+    ],
+    "tracks": [
+      {
+        "id": "5683da15-3330-4ad8-9d35-67e473c23fa9",
+        "title": "Starlight Needs The Dark",
+        "url": "https://suno.com/song/5683da15-3330-4ad8-9d35-67e473c23fa9",
+        "createdAt": "2026-11-28T15:08:47.254Z",
+        "durationSeconds": 224,
+        "imageUrl": "https://cdn2.suno.ai/image_9ee899cb-9f7c-4c43-8225-b9b1c57b7263.jpeg"
+      },
+      {
+        "id": "17c12222-6c06-43fd-9cbd-6bfe0b65dcb9",
+        "title": "Seeds Of The Fire",
+        "url": "https://suno.com/song/17c12222-6c06-43fd-9cbd-6bfe0b65dcb9",
+        "createdAt": "2026-11-28T15:08:55.059Z",
+        "durationSeconds": 224.8,
+        "imageUrl": "https://cdn2.suno.ai/image_9ee899cb-9f7c-4c43-8225-b9b1c57b7263.jpeg"
+      },
+      {
+        "id": "9c34feef-d56b-4d84-955e-b581d071d13a",
+        "title": "Pressure Makes Diamonds",
+        "url": "https://suno.com/song/9c34feef-d56b-4d84-955e-b581d071d13a",
+        "createdAt": "2026-11-28T15:09:02.591Z",
+        "durationSeconds": 219.96,
+        "imageUrl": "https://cdn2.suno.ai/image_9ee899cb-9f7c-4c43-8225-b9b1c57b7263.jpeg"
+      },
+      {
+        "id": "69a330d6-009f-4a40-9c89-c4fe5a0508c0",
+        "title": "Calluses",
+        "url": "https://suno.com/song/69a330d6-009f-4a40-9c89-c4fe5a0508c0",
+        "createdAt": "2026-11-28T15:09:10.104Z",
+        "durationSeconds": 185.2,
+        "imageUrl": "https://cdn2.suno.ai/image_9ee899cb-9f7c-4c43-8225-b9b1c57b7263.jpeg"
+      },
+      {
+        "id": "ca77d789-03f2-4bd6-9451-dddea67ff32a",
+        "title": "Grain Of Sand",
+        "url": "https://suno.com/song/ca77d789-03f2-4bd6-9451-dddea67ff32a",
+        "createdAt": "2026-11-28T15:09:17.323Z",
+        "durationSeconds": 233.96,
+        "imageUrl": "https://cdn2.suno.ai/image_9ee899cb-9f7c-4c43-8225-b9b1c57b7263.jpeg"
+      },
+      {
+        "id": "42c63e0a-9331-47bf-915b-7720c9ab30b2",
+        "title": "Tempered",
+        "url": "https://suno.com/song/42c63e0a-9331-47bf-915b-7720c9ab30b2",
+        "createdAt": "2026-11-28T15:09:24.822Z",
+        "durationSeconds": 213.56,
+        "imageUrl": "https://cdn2.suno.ai/image_9ee899cb-9f7c-4c43-8225-b9b1c57b7263.jpeg"
+      },
+      {
+        "id": "ea64ba15-e214-4876-bb7e-86f9db916e81",
+        "title": "Fallow Ground",
+        "url": "https://suno.com/song/ea64ba15-e214-4876-bb7e-86f9db916e81",
+        "createdAt": "2026-11-28T15:09:31.668Z",
+        "durationSeconds": 253.96,
+        "imageUrl": "https://cdn2.suno.ai/image_9ee899cb-9f7c-4c43-8225-b9b1c57b7263.jpeg"
+      },
+      {
+        "id": "749774f9-d0ff-4c0b-b784-fc0aad8908ee",
+        "title": "Low Tide",
+        "url": "https://suno.com/song/749774f9-d0ff-4c0b-b784-fc0aad8908ee",
+        "createdAt": "2026-11-28T15:09:39.131Z",
+        "durationSeconds": 224.36,
+        "imageUrl": "https://cdn2.suno.ai/image_9ee899cb-9f7c-4c43-8225-b9b1c57b7263.jpeg"
+      },
+      {
+        "id": "938968d2-abc2-4066-8bc4-bc213ad2458e",
+        "title": "Stronger At The Break",
+        "url": "https://suno.com/song/938968d2-abc2-4066-8bc4-bc213ad2458e",
+        "createdAt": "2026-11-28T15:09:47.166Z",
+        "durationSeconds": 184.8,
+        "imageUrl": "https://cdn2.suno.ai/image_9ee899cb-9f7c-4c43-8225-b9b1c57b7263.jpeg"
+      },
+      {
+        "id": "949e3c31-8f0c-40e4-babe-66378ffa7ca9",
+        "title": "Gold In The Cracks",
+        "url": "https://suno.com/song/949e3c31-8f0c-40e4-babe-66378ffa7ca9",
+        "createdAt": "2026-11-28T15:09:54.781Z",
+        "durationSeconds": 254.36,
+        "imageUrl": "https://cdn2.suno.ai/image_9ee899cb-9f7c-4c43-8225-b9b1c57b7263.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "328ba963-913c-4b47-a091-47b211f700c6",
+    "name": "Teleport",
+    "resourceType": "album",
+    "url": "https://suno.com/album/328ba963-913c-4b47-a091-47b211f700c6",
+    "imageUrl": "https://cdn2.suno.ai/image_983d0c36-a984-43ae-9a0e-63d8b7376fa5.jpeg",
+    "songCount": 12,
+    "durationSeconds": 1994,
+    "description": "An album about being far away from people you care about.",
+    "trackIds": [
+      "4891e5f8-4c6e-4b4a-88f7-9c4d1486bd7c",
+      "44b93238-fb4e-44aa-8959-901811e1caed",
+      "401f2a0b-d136-49cd-a43a-e0b251eb5076",
+      "afc0cc67-8d87-4c54-b55a-26d4c639d850",
+      "afa559d2-a4d3-4beb-ae7a-73c13849efe5",
+      "9ccb64b2-00e4-4217-8e75-1248bfc95e8d",
+      "ea8a74a3-17e7-4732-9d0b-c8322bb3d784",
+      "936664ae-97d8-457f-a512-33b50c651e3b",
+      "71f495da-7dab-40fc-8009-09430765a724",
+      "8da26893-01cf-4023-92f3-781c51bbf535",
+      "44e48b81-f760-45c3-b0f0-e9b2fa2b4be9",
+      "32cc01e8-b830-482d-beaa-9e7a92b4d70a"
+    ],
+    "tracks": [
+      {
+        "id": "4891e5f8-4c6e-4b4a-88f7-9c4d1486bd7c",
+        "title": "There in a heartbeat",
+        "url": "https://suno.com/song/4891e5f8-4c6e-4b4a-88f7-9c4d1486bd7c",
+        "createdAt": "2026-11-28T04:00:28.138Z",
+        "durationSeconds": 189.56,
+        "imageUrl": "https://cdn2.suno.ai/image_983d0c36-a984-43ae-9a0e-63d8b7376fa5.jpeg"
+      },
+      {
+        "id": "44b93238-fb4e-44aa-8959-901811e1caed",
+        "title": "Vanish and Reappear",
+        "url": "https://suno.com/song/44b93238-fb4e-44aa-8959-901811e1caed",
+        "createdAt": "2026-11-28T04:00:28.138Z",
+        "durationSeconds": 212.4,
+        "imageUrl": "https://cdn2.suno.ai/image_983d0c36-a984-43ae-9a0e-63d8b7376fa5.jpeg"
+      },
+      {
+        "id": "401f2a0b-d136-49cd-a43a-e0b251eb5076",
+        "title": "Bring Me To Your Heart",
+        "url": "https://suno.com/song/401f2a0b-d136-49cd-a43a-e0b251eb5076",
+        "createdAt": "2026-11-28T04:21:53.588Z",
+        "durationSeconds": 183.6,
+        "imageUrl": "https://cdn2.suno.ai/image_983d0c36-a984-43ae-9a0e-63d8b7376fa5.jpeg"
+      },
+      {
+        "id": "afc0cc67-8d87-4c54-b55a-26d4c639d850",
+        "title": "Before You Sleep",
+        "url": "https://suno.com/song/afc0cc67-8d87-4c54-b55a-26d4c639d850",
+        "createdAt": "2026-11-28T04:21:53.588Z",
+        "durationSeconds": 148.4,
+        "imageUrl": "https://cdn2.suno.ai/image_983d0c36-a984-43ae-9a0e-63d8b7376fa5.jpeg"
+      },
+      {
+        "id": "afa559d2-a4d3-4beb-ae7a-73c13849efe5",
+        "title": "Skip the Miles",
+        "url": "https://suno.com/song/afa559d2-a4d3-4beb-ae7a-73c13849efe5",
+        "createdAt": "2026-11-28T04:27:35.985Z",
+        "durationSeconds": 210.8,
+        "imageUrl": "https://cdn2.suno.ai/image_983d0c36-a984-43ae-9a0e-63d8b7376fa5.jpeg"
+      },
+      {
+        "id": "9ccb64b2-00e4-4217-8e75-1248bfc95e8d",
+        "title": "Arride Beside You",
+        "url": "https://suno.com/song/9ccb64b2-00e4-4217-8e75-1248bfc95e8d",
+        "createdAt": "2026-11-28T04:27:35.985Z",
+        "durationSeconds": 122.8,
+        "imageUrl": "https://cdn2.suno.ai/image_983d0c36-a984-43ae-9a0e-63d8b7376fa5.jpeg"
+      },
+      {
+        "id": "ea8a74a3-17e7-4732-9d0b-c8322bb3d784",
+        "title": "Moth with a Moon",
+        "url": "https://suno.com/song/ea8a74a3-17e7-4732-9d0b-c8322bb3d784",
+        "createdAt": "2026-11-28T04:28:47.077Z",
+        "durationSeconds": 226.8,
+        "imageUrl": "https://cdn2.suno.ai/image_983d0c36-a984-43ae-9a0e-63d8b7376fa5.jpeg"
+      },
+      {
+        "id": "936664ae-97d8-457f-a512-33b50c651e3b",
+        "title": "If Longing Had a North",
+        "url": "https://suno.com/song/936664ae-97d8-457f-a512-33b50c651e3b",
+        "createdAt": "2026-11-28T04:28:47.077Z",
+        "durationSeconds": 180.88,
+        "imageUrl": "https://cdn2.suno.ai/image_983d0c36-a984-43ae-9a0e-63d8b7376fa5.jpeg"
+      },
+      {
+        "id": "71f495da-7dab-40fc-8009-09430765a724",
+        "title": "Teleport to You",
+        "url": "https://suno.com/song/71f495da-7dab-40fc-8009-09430765a724",
+        "createdAt": "2026-11-28T04:36:24.920Z",
+        "durationSeconds": 150,
+        "imageUrl": "https://cdn2.suno.ai/image_983d0c36-a984-43ae-9a0e-63d8b7376fa5.jpeg"
+      },
+      {
+        "id": "8da26893-01cf-4023-92f3-781c51bbf535",
+        "title": "Ringing Your Frequency",
+        "url": "https://suno.com/song/8da26893-01cf-4023-92f3-781c51bbf535",
+        "createdAt": "2026-11-28T04:36:24.920Z",
+        "durationSeconds": 121.2,
+        "imageUrl": "https://cdn2.suno.ai/image_983d0c36-a984-43ae-9a0e-63d8b7376fa5.jpeg"
+      },
+      {
+        "id": "44e48b81-f760-45c3-b0f0-e9b2fa2b4be9",
+        "title": "Homing Frequency",
+        "url": "https://suno.com/song/44e48b81-f760-45c3-b0f0-e9b2fa2b4be9",
+        "createdAt": "2026-11-28T04:37:11.265Z",
+        "durationSeconds": 127.6,
+        "imageUrl": "https://cdn2.suno.ai/image_983d0c36-a984-43ae-9a0e-63d8b7376fa5.jpeg"
+      },
+      {
+        "id": "32cc01e8-b830-482d-beaa-9e7a92b4d70a",
+        "title": "My Heart's a Homing Pulse",
+        "url": "https://suno.com/song/32cc01e8-b830-482d-beaa-9e7a92b4d70a",
+        "createdAt": "2026-11-28T04:37:11.265Z",
+        "durationSeconds": 119.96,
+        "imageUrl": "https://cdn2.suno.ai/image_983d0c36-a984-43ae-9a0e-63d8b7376fa5.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "b539d7e3-e58f-4120-a87d-231ef55105a6",
+    "name": "The Path Forward?",
+    "resourceType": "album",
+    "url": "https://suno.com/album/b539d7e3-e58f-4120-a87d-231ef55105a6",
+    "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg",
+    "songCount": 51,
+    "durationSeconds": 8228.64,
+    "description": "An album about finding the path in your life?",
+    "trackIds": [
+      "a4e8633a-1399-4f2f-9c8f-6c358722c1e1",
+      "41cf5681-65ae-4eca-bfa6-8948d9bf9707",
+      "317ba8fa-8425-4d51-9818-bb260d700bf1",
+      "e5ba55c0-dc3e-44c2-ab2a-572d9833f07c",
+      "50f37d95-4f72-4288-b1ac-36df346d95cb",
+      "4c0124e2-c4a6-4c31-9b23-e5800b7bc26a",
+      "f67a414f-694e-4724-8a8e-1742f614fc12",
+      "8a95edbb-6d75-4990-a791-3146b07122e9",
+      "be9addfe-1d7e-4c00-b90c-db736ce9a741",
+      "a9abc0a4-c6e8-4b67-bfa0-b9d44f0ad33d",
+      "552de8d6-45ec-4040-af55-8ed54c5080a1",
+      "7b530298-23a8-4091-8431-0b123785a4a4",
+      "cb967726-726b-4fc1-9988-8dbecc7ecbec",
+      "6ac45c66-e767-4410-9309-14beda1f64a9",
+      "5470cd5f-c947-47d9-ba35-4d00320eb155",
+      "575d3291-7b39-4523-9162-177e6e2b1803",
+      "1fa90e15-e211-470f-8956-283cef26dc0a",
+      "47086dba-f546-4709-bc44-02d33d0ca933",
+      "b06737fb-884f-4b04-ad85-a4aa687b49f4",
+      "112d3536-fcb5-415e-b290-c383fa3fd357",
+      "984c275e-78ce-431c-a8fb-57c15b4ad41d",
+      "019b04e0-4ca9-4c94-8aa8-0b08d901907f",
+      "e0d0d397-1f57-42a5-8be0-cecccd44b303",
+      "f336f463-27d5-49d2-87c9-f480fc698cce",
+      "4445d9eb-7dc6-45b5-b8fa-2b2a6aa60777",
+      "dde7ec4d-5ad0-4668-b50c-6fe615e9d095",
+      "6c3eba89-86d0-49a5-b87e-9fd0db58154e",
+      "96d6ce77-4893-4dfb-a67f-6398869eaf35",
+      "fd151ad1-99c8-43b3-a2ba-462584af3801",
+      "21670a0a-5325-4ca5-9a43-72829246c16e",
+      "107ea8d9-3e6b-4070-8ca6-e3a4ab81f8d4",
+      "3f8d258b-ff04-4ff0-ac55-fad31f5dce99",
+      "938d5068-6a95-4041-92e7-5dfea433b712",
+      "555ccc1a-c4b0-4a21-8f7e-3767f621ca0e",
+      "90d59985-efd6-4185-a3d9-7985812f018d",
+      "05c831f8-a692-4c65-afd1-5ebc2b373458",
+      "5cb41e87-3636-42f0-aa48-e6d6f4d7e6ca",
+      "24a78a53-231e-4c5a-bdef-7ac5c768f0c5",
+      "93474ecf-e234-47b3-85b8-0b97ef8b6c82",
+      "5afcaa0e-9644-41a0-b643-36ceb3006896",
+      "0e8df238-218d-4191-b6e8-5dedfb4c57c2",
+      "da42c979-67a3-4b2c-9b68-0706e2b485dd",
+      "52e3a2b0-633c-4c3a-af05-82602f0bec3f",
+      "db9eb3ae-8e43-46a2-a5b1-6e0c7835d303",
+      "a513ec5e-342b-4ccf-bd76-f11efe71e704",
+      "74d119be-7686-440b-94e4-f6df5d2d3d70",
+      "46888daa-1970-4358-9de2-be68c2e0adb4",
+      "78801919-e884-4053-afe2-d5fa6f1b529b",
+      "eb4d9593-461b-48a6-90c3-14ebf855dde6",
+      "759881c2-47d4-403f-9929-a6546500a289",
+      "b57b9704-87c4-41a7-bb8a-d137f6dcb0c9"
+    ],
+    "tracks": [
+      {
+        "id": "a4e8633a-1399-4f2f-9c8f-6c358722c1e1",
+        "title": "The Long Cut",
+        "url": "https://suno.com/song/a4e8633a-1399-4f2f-9c8f-6c358722c1e1",
+        "createdAt": "2026-11-27T23:50:37.892Z",
+        "durationSeconds": 217.6,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "41cf5681-65ae-4eca-bfa6-8948d9bf9707",
+        "title": "Euphoric Counterpoint",
+        "url": "https://suno.com/song/41cf5681-65ae-4eca-bfa6-8948d9bf9707",
+        "createdAt": "2026-11-27T19:14:11.893Z",
+        "durationSeconds": 131.2,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "317ba8fa-8425-4d51-9818-bb260d700bf1",
+        "title": "Footpath Through the Fields",
+        "url": "https://suno.com/song/317ba8fa-8425-4d51-9818-bb260d700bf1",
+        "createdAt": "2026-11-27T22:01:57.823Z",
+        "durationSeconds": 197.2,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "e5ba55c0-dc3e-44c2-ab2a-572d9833f07c",
+        "title": "Where Our Paths Cross",
+        "url": "https://suno.com/song/e5ba55c0-dc3e-44c2-ab2a-572d9833f07c",
+        "createdAt": "2026-11-27T18:38:00.862Z",
+        "durationSeconds": 153.2,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "50f37d95-4f72-4288-b1ac-36df346d95cb",
+        "title": "Hidden Staircase",
+        "url": "https://suno.com/song/50f37d95-4f72-4288-b1ac-36df346d95cb",
+        "createdAt": "2026-11-27T19:14:11.893Z",
+        "durationSeconds": 118.76,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "4c0124e2-c4a6-4c31-9b23-e5800b7bc26a",
+        "title": "On The Other Side",
+        "url": "https://suno.com/song/4c0124e2-c4a6-4c31-9b23-e5800b7bc26a",
+        "createdAt": "2026-11-27T18:38:00.862Z",
+        "durationSeconds": 201.2,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "f67a414f-694e-4724-8a8e-1742f614fc12",
+        "title": "Searching for the Universe",
+        "url": "https://suno.com/song/f67a414f-694e-4724-8a8e-1742f614fc12",
+        "createdAt": "2026-11-27T18:44:59.280Z",
+        "durationSeconds": 192,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "8a95edbb-6d75-4990-a791-3146b07122e9",
+        "title": "Somewhere the Stars Turn True",
+        "url": "https://suno.com/song/8a95edbb-6d75-4990-a791-3146b07122e9",
+        "createdAt": "2026-11-27T18:44:59.280Z",
+        "durationSeconds": 181.2,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "be9addfe-1d7e-4c00-b90c-db736ce9a741",
+        "title": "Looking for the Universe",
+        "url": "https://suno.com/song/be9addfe-1d7e-4c00-b90c-db736ce9a741",
+        "createdAt": "2026-11-27T18:52:03.414Z",
+        "durationSeconds": 182.8,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "a9abc0a4-c6e8-4b67-bfa0-b9d44f0ad33d",
+        "title": "Universe Where Our Paths Cross",
+        "url": "https://suno.com/song/a9abc0a4-c6e8-4b67-bfa0-b9d44f0ad33d",
+        "createdAt": "2026-11-27T18:52:03.414Z",
+        "durationSeconds": 211.56,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "552de8d6-45ec-4040-af55-8ed54c5080a1",
+        "title": "Find Me The Universe",
+        "url": "https://suno.com/song/552de8d6-45ec-4040-af55-8ed54c5080a1",
+        "createdAt": "2026-11-27T18:58:20.432Z",
+        "durationSeconds": 219.2,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "7b530298-23a8-4091-8431-0b123785a4a4",
+        "title": "Where Our Two Paths Cross",
+        "url": "https://suno.com/song/7b530298-23a8-4091-8431-0b123785a4a4",
+        "createdAt": "2026-11-27T18:58:20.432Z",
+        "durationSeconds": 174.76,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "cb967726-726b-4fc1-9988-8dbecc7ecbec",
+        "title": "Somewhere, Our Two Roads Cross",
+        "url": "https://suno.com/song/cb967726-726b-4fc1-9988-8dbecc7ecbec",
+        "createdAt": "2026-11-27T19:02:19.675Z",
+        "durationSeconds": 169.56,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "6ac45c66-e767-4410-9309-14beda1f64a9",
+        "title": "Before I Spent My Heart",
+        "url": "https://suno.com/song/6ac45c66-e767-4410-9309-14beda1f64a9",
+        "createdAt": "2026-11-27T19:02:19.675Z",
+        "durationSeconds": 149.96,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "5470cd5f-c947-47d9-ba35-4d00320eb155",
+        "title": "Theatrical Swells",
+        "url": "https://suno.com/song/5470cd5f-c947-47d9-ba35-4d00320eb155",
+        "createdAt": "2026-11-27T19:10:57.771Z",
+        "durationSeconds": 121.76,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "575d3291-7b39-4523-9162-177e6e2b1803",
+        "title": "I Find My Way",
+        "url": "https://suno.com/song/575d3291-7b39-4523-9162-177e6e2b1803",
+        "createdAt": "2026-11-27T19:19:02.580Z",
+        "durationSeconds": 147.08,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "1fa90e15-e211-470f-8956-283cef26dc0a",
+        "title": "Needle Through the Maze",
+        "url": "https://suno.com/song/1fa90e15-e211-470f-8956-283cef26dc0a",
+        "createdAt": "2026-11-27T19:19:02.580Z",
+        "durationSeconds": 130.8,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "47086dba-f546-4709-bc44-02d33d0ca933",
+        "title": "The Delta Knows",
+        "url": "https://suno.com/song/47086dba-f546-4709-bc44-02d33d0ca933",
+        "createdAt": "2026-11-27T19:20:29.743Z",
+        "durationSeconds": 184.8,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "b06737fb-884f-4b04-ad85-a4aa687b49f4",
+        "title": "The Map Is Alive",
+        "url": "https://suno.com/song/b06737fb-884f-4b04-ad85-a4aa687b49f4",
+        "createdAt": "2026-11-27T19:31:09.453Z",
+        "durationSeconds": 121.2,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "112d3536-fcb5-415e-b290-c383fa3fd357",
+        "title": "River Under Stone",
+        "url": "https://suno.com/song/112d3536-fcb5-415e-b290-c383fa3fd357",
+        "createdAt": "2026-11-27T19:31:09.453Z",
+        "durationSeconds": 137.6,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "984c275e-78ce-431c-a8fb-57c15b4ad41d",
+        "title": "Cartographer of Closed Doors",
+        "url": "https://suno.com/song/984c275e-78ce-431c-a8fb-57c15b4ad41d",
+        "createdAt": "2026-11-27T19:29:36.989Z",
+        "durationSeconds": 156,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "019b04e0-4ca9-4c94-8aa8-0b08d901907f",
+        "title": "Cartographer of the Maze",
+        "url": "https://suno.com/song/019b04e0-4ca9-4c94-8aa8-0b08d901907f",
+        "createdAt": "2026-11-27T19:29:36.989Z",
+        "durationSeconds": 206.36,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "e0d0d397-1f57-42a5-8be0-cecccd44b303",
+        "title": "Redraws the Way",
+        "url": "https://suno.com/song/e0d0d397-1f57-42a5-8be0-cecccd44b303",
+        "createdAt": "2026-11-27T21:29:08.981Z",
+        "durationSeconds": 120.8,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "f336f463-27d5-49d2-87c9-f480fc698cce",
+        "title": "Stone by Stone",
+        "url": "https://suno.com/song/f336f463-27d5-49d2-87c9-f480fc698cce",
+        "createdAt": "2026-11-27T21:31:49.014Z",
+        "durationSeconds": 120.8,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "4445d9eb-7dc6-45b5-b8fa-2b2a6aa60777",
+        "title": "I'm Being Carved",
+        "url": "https://suno.com/song/4445d9eb-7dc6-45b5-b8fa-2b2a6aa60777",
+        "createdAt": "2026-11-27T21:31:49.014Z",
+        "durationSeconds": 120.76,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "dde7ec4d-5ad0-4668-b50c-6fe615e9d095",
+        "title": "The River Finding Stone",
+        "url": "https://suno.com/song/dde7ec4d-5ad0-4668-b50c-6fe615e9d095",
+        "createdAt": "2026-11-27T21:33:21.562Z",
+        "durationSeconds": 120.72,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "6c3eba89-86d0-49a5-b87e-9fd0db58154e",
+        "title": "Cartographer of Cracks",
+        "url": "https://suno.com/song/6c3eba89-86d0-49a5-b87e-9fd0db58154e",
+        "createdAt": "2026-11-27T21:33:21.562Z",
+        "durationSeconds": 128.8,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "96d6ce77-4893-4dfb-a67f-6398869eaf35",
+        "title": "Compass Made of Rain",
+        "url": "https://suno.com/song/96d6ce77-4893-4dfb-a67f-6398869eaf35",
+        "createdAt": "2026-11-27T21:43:46.172Z",
+        "durationSeconds": 119.96,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "fd151ad1-99c8-43b3-a2ba-462584af3801",
+        "title": "River Under the Stone",
+        "url": "https://suno.com/song/fd151ad1-99c8-43b3-a2ba-462584af3801",
+        "createdAt": "2026-11-27T21:23:59.366Z",
+        "durationSeconds": 122,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "21670a0a-5325-4ca5-9a43-72829246c16e",
+        "title": "The Needle Learning North",
+        "url": "https://suno.com/song/21670a0a-5325-4ca5-9a43-72829246c16e",
+        "createdAt": "2026-11-27T21:23:59.366Z",
+        "durationSeconds": 120.4,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "107ea8d9-3e6b-4070-8ca6-e3a4ab81f8d4",
+        "title": "Seed in the Cracked Stone",
+        "url": "https://suno.com/song/107ea8d9-3e6b-4070-8ca6-e3a4ab81f8d4",
+        "createdAt": "2026-11-27T21:23:12.479Z",
+        "durationSeconds": 120.4,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "3f8d258b-ff04-4ff0-ac55-fad31f5dce99",
+        "title": "Compass from Map Pins",
+        "url": "https://suno.com/song/3f8d258b-ff04-4ff0-ac55-fad31f5dce99",
+        "createdAt": "2026-11-27T21:23:12.479Z",
+        "durationSeconds": 189.16,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "938d5068-6a95-4041-92e7-5dfea433b712",
+        "title": "Still Moving When the Track Is Gone",
+        "url": "https://suno.com/song/938d5068-6a95-4041-92e7-5dfea433b712",
+        "createdAt": "2026-11-27T21:46:24.432Z",
+        "durationSeconds": 129.2,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "555ccc1a-c4b0-4a21-8f7e-3767f621ca0e",
+        "title": "Find the Seam",
+        "url": "https://suno.com/song/555ccc1a-c4b0-4a21-8f7e-3767f621ca0e",
+        "createdAt": "2026-11-27T21:46:27.602Z",
+        "durationSeconds": 120.8,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "90d59985-efd6-4185-a3d9-7985812f018d",
+        "title": "The River Through the Rock",
+        "url": "https://suno.com/song/90d59985-efd6-4185-a3d9-7985812f018d",
+        "createdAt": "2026-11-27T21:46:27.602Z",
+        "durationSeconds": 172.8,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "05c831f8-a692-4c65-afd1-5ebc2b373458",
+        "title": "The Thread I Earn",
+        "url": "https://suno.com/song/05c831f8-a692-4c65-afd1-5ebc2b373458",
+        "createdAt": "2026-11-27T21:45:59.007Z",
+        "durationSeconds": 153.84,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "5cb41e87-3636-42f0-aa48-e6d6f4d7e6ca",
+        "title": "The Key the Maze Couldn't Keep",
+        "url": "https://suno.com/song/5cb41e87-3636-42f0-aa48-e6d6f4d7e6ca",
+        "createdAt": "2026-11-27T21:45:59.007Z",
+        "durationSeconds": 145.84,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "24a78a53-231e-4c5a-bdef-7ac5c768f0c5",
+        "title": "River Under the Road",
+        "url": "https://suno.com/song/24a78a53-231e-4c5a-bdef-7ac5c768f0c5",
+        "createdAt": "2026-11-27T21:45:54.352Z",
+        "durationSeconds": 174,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "93474ecf-e234-47b3-85b8-0b97ef8b6c82",
+        "title": "Seed Beneath the Stone",
+        "url": "https://suno.com/song/93474ecf-e234-47b3-85b8-0b97ef8b6c82",
+        "createdAt": "2026-11-27T22:01:57.823Z",
+        "durationSeconds": 222.4,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "5afcaa0e-9644-41a0-b643-36ceb3006896",
+        "title": "The Current Runs Deep",
+        "url": "https://suno.com/song/5afcaa0e-9644-41a0-b643-36ceb3006896",
+        "createdAt": "2026-11-27T21:58:16.466Z",
+        "durationSeconds": 202.8,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "0e8df238-218d-4191-b6e8-5dedfb4c57c2",
+        "title": "Root Through the Split",
+        "url": "https://suno.com/song/0e8df238-218d-4191-b6e8-5dedfb4c57c2",
+        "createdAt": "2026-11-27T21:58:16.466Z",
+        "durationSeconds": 143.96,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "da42c979-67a3-4b2c-9b68-0706e2b485dd",
+        "title": "The Track That Threads the",
+        "url": "https://suno.com/song/da42c979-67a3-4b2c-9b68-0706e2b485dd",
+        "createdAt": "2026-11-27T21:58:12.793Z",
+        "durationSeconds": 161.16,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "52e3a2b0-633c-4c3a-af05-82602f0bec3f",
+        "title": "I Am The Thread",
+        "url": "https://suno.com/song/52e3a2b0-633c-4c3a-af05-82602f0bec3f",
+        "createdAt": "2026-11-27T21:58:12.793Z",
+        "durationSeconds": 177.48,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "db9eb3ae-8e43-46a2-a5b1-6e0c7835d303",
+        "title": "The Seam Through the Mountain",
+        "url": "https://suno.com/song/db9eb3ae-8e43-46a2-a5b1-6e0c7835d303",
+        "createdAt": "2026-11-27T21:53:13.993Z",
+        "durationSeconds": 231.56,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "a513ec5e-342b-4ccf-bd76-f11efe71e704",
+        "title": "I Am The Root",
+        "url": "https://suno.com/song/a513ec5e-342b-4ccf-bd76-f11efe71e704",
+        "createdAt": "2026-11-27T21:52:26.198Z",
+        "durationSeconds": 197.2,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "74d119be-7686-440b-94e4-f6df5d2d3d70",
+        "title": "The Thread Through the Maze",
+        "url": "https://suno.com/song/74d119be-7686-440b-94e4-f6df5d2d3d70",
+        "createdAt": "2026-11-27T21:53:13.993Z",
+        "durationSeconds": 190.72,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "46888daa-1970-4358-9de2-be68c2e0adb4",
+        "title": "Learning the Ground",
+        "url": "https://suno.com/song/46888daa-1970-4358-9de2-be68c2e0adb4",
+        "createdAt": "2026-11-27T21:52:26.198Z",
+        "durationSeconds": 120,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "78801919-e884-4053-afe2-d5fa6f1b529b",
+        "title": "Walking It Out",
+        "url": "https://suno.com/song/78801919-e884-4053-afe2-d5fa6f1b529b",
+        "createdAt": "2026-11-27T21:51:54.325Z",
+        "durationSeconds": 162,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "eb4d9593-461b-48a6-90c3-14ebf855dde6",
+        "title": "I Am The River",
+        "url": "https://suno.com/song/eb4d9593-461b-48a6-90c3-14ebf855dde6",
+        "createdAt": "2026-11-27T21:51:54.325Z",
+        "durationSeconds": 240.76,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "759881c2-47d4-403f-9929-a6546500a289",
+        "title": "The Moth’s Map",
+        "url": "https://suno.com/song/759881c2-47d4-403f-9929-a6546500a289",
+        "createdAt": "2026-11-27T23:50:25.998Z",
+        "durationSeconds": 120,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      },
+      {
+        "id": "b57b9704-87c4-41a7-bb8a-d137f6dcb0c9",
+        "title": "Miner of the Quiet Seam",
+        "url": "https://suno.com/song/b57b9704-87c4-41a7-bb8a-d137f6dcb0c9",
+        "createdAt": "2026-11-27T23:50:37.892Z",
+        "durationSeconds": 172.52,
+        "imageUrl": "https://cdn2.suno.ai/image_48be0fab-b9c0-4223-9d67-e8fff25148e9.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "c0219244-a186-4ef7-bbc3-0864ce814a92",
+    "name": "Fourth Quarter Hallelujah",
+    "resourceType": "album",
+    "url": "https://suno.com/album/c0219244-a186-4ef7-bbc3-0864ce814a92",
+    "imageUrl": "https://cdn2.suno.ai/image_40b93541-8afa-49bf-b658-4ed333187120.jpeg",
+    "songCount": 11,
+    "durationSeconds": 2257.56,
+    "description": "On Fourth Quarter Hallelujah, Alex Merced follows the last months of the year through Halloween porch lights, Día de los Muertos marigolds, Diwali lamps, and the many ways neighbors remember, give thanks, and gather before midnight on New Year’s Eve. Gospel call-and-response, syncopated phonk, heavy guitars, and bright chiptune bells give the season a sound as lively as the people coming together.",
+    "trackIds": [
+      "c21a57bf-04ad-445d-9c83-bc08be127462",
+      "e0e48033-0985-4383-9a3e-ac52a3be42ca",
+      "cff702e6-d9ee-46b8-bc6c-2e21f1499df1",
+      "6613dbc6-ba64-4579-9224-56890a30eb9d",
+      "a221758a-2a78-49a7-9624-aff733bc1a21",
+      "72725a2d-a4d7-434d-8cd6-16f7c6ca110d",
+      "f45ba583-d08b-4d69-bc26-1c0395927728",
+      "8f8d5ca5-f8ab-4cb2-aa14-1ff8fa3d2db7",
+      "d6d3ea2c-c47d-4991-af7d-92c2eb96f617",
+      "4b14596b-c3d0-4aec-bb6b-6e58b00fa8e4",
+      "dc99f217-d537-435a-ad00-14e9bf33deb5"
+    ],
+    "tracks": [
+      {
+        "id": "c21a57bf-04ad-445d-9c83-bc08be127462",
+        "title": "Happy Holidays",
+        "url": "https://suno.com/song/c21a57bf-04ad-445d-9c83-bc08be127462",
+        "createdAt": "2026-11-26T14:11:34.046Z",
+        "durationSeconds": 188,
+        "imageUrl": "https://cdn2.suno.ai/image_40b93541-8afa-49bf-b658-4ed333187120.jpeg"
+      },
+      {
+        "id": "e0e48033-0985-4383-9a3e-ac52a3be42ca",
+        "title": "Porch Lights On (Halloween)",
+        "url": "https://suno.com/song/e0e48033-0985-4383-9a3e-ac52a3be42ca",
+        "createdAt": "2026-11-27T02:06:14.791Z",
+        "durationSeconds": 194.4,
+        "imageUrl": "https://cdn2.suno.ai/image_40b93541-8afa-49bf-b658-4ed333187120.jpeg"
+      },
+      {
+        "id": "cff702e6-d9ee-46b8-bc6c-2e21f1499df1",
+        "title": "Marigold Road (Día de los Muertos)",
+        "url": "https://suno.com/song/cff702e6-d9ee-46b8-bc6c-2e21f1499df1",
+        "createdAt": "2026-11-27T02:06:25.205Z",
+        "durationSeconds": 204.8,
+        "imageUrl": "https://cdn2.suno.ai/image_40b93541-8afa-49bf-b658-4ed333187120.jpeg"
+      },
+      {
+        "id": "6613dbc6-ba64-4579-9224-56890a30eb9d",
+        "title": "Row of Lights (Diwali)",
+        "url": "https://suno.com/song/6613dbc6-ba64-4579-9224-56890a30eb9d",
+        "createdAt": "2026-11-27T02:09:33.423Z",
+        "durationSeconds": 191.2,
+        "imageUrl": "https://cdn2.suno.ai/image_40b93541-8afa-49bf-b658-4ed333187120.jpeg"
+      },
+      {
+        "id": "a221758a-2a78-49a7-9624-aff733bc1a21",
+        "title": "Eleventh Hour (Veterans Day)",
+        "url": "https://suno.com/song/a221758a-2a78-49a7-9624-aff733bc1a21",
+        "createdAt": "2026-11-27T02:09:42.825Z",
+        "durationSeconds": 209.6,
+        "imageUrl": "https://cdn2.suno.ai/image_40b93541-8afa-49bf-b658-4ed333187120.jpeg"
+      },
+      {
+        "id": "72725a2d-a4d7-434d-8cd6-16f7c6ca110d",
+        "title": "Pull Up Another Chair (Thanksgiving)",
+        "url": "https://suno.com/song/72725a2d-a4d7-434d-8cd6-16f7c6ca110d",
+        "createdAt": "2026-11-27T02:06:56.031Z",
+        "durationSeconds": 198.8,
+        "imageUrl": "https://cdn2.suno.ai/image_40b93541-8afa-49bf-b658-4ed333187120.jpeg"
+      },
+      {
+        "id": "f45ba583-d08b-4d69-bc26-1c0395927728",
+        "title": "Eight Nights Burning (Hanukkah)",
+        "url": "https://suno.com/song/f45ba583-d08b-4d69-bc26-1c0395927728",
+        "createdAt": "2026-11-27T02:07:06.843Z",
+        "durationSeconds": 197.2,
+        "imageUrl": "https://cdn2.suno.ai/image_40b93541-8afa-49bf-b658-4ed333187120.jpeg"
+      },
+      {
+        "id": "8f8d5ca5-f8ab-4cb2-aa14-1ff8fa3d2db7",
+        "title": "The Longest Night (Winter Solstice)",
+        "url": "https://suno.com/song/8f8d5ca5-f8ab-4cb2-aa14-1ff8fa3d2db7",
+        "createdAt": "2026-11-27T02:07:17.723Z",
+        "durationSeconds": 209.96,
+        "imageUrl": "https://cdn2.suno.ai/image_40b93541-8afa-49bf-b658-4ed333187120.jpeg"
+      },
+      {
+        "id": "d6d3ea2c-c47d-4991-af7d-92c2eb96f617",
+        "title": "Come Home, It's Christmas",
+        "url": "https://suno.com/song/d6d3ea2c-c47d-4991-af7d-92c2eb96f617",
+        "createdAt": "2026-11-27T02:07:27.846Z",
+        "durationSeconds": 204,
+        "imageUrl": "https://cdn2.suno.ai/image_40b93541-8afa-49bf-b658-4ed333187120.jpeg"
+      },
+      {
+        "id": "4b14596b-c3d0-4aec-bb6b-6e58b00fa8e4",
+        "title": "Seven Candles (Kwanzaa)",
+        "url": "https://suno.com/song/4b14596b-c3d0-4aec-bb6b-6e58b00fa8e4",
+        "createdAt": "2026-11-27T02:07:38.814Z",
+        "durationSeconds": 205.6,
+        "imageUrl": "https://cdn2.suno.ai/image_40b93541-8afa-49bf-b658-4ed333187120.jpeg"
+      },
+      {
+        "id": "dc99f217-d537-435a-ad00-14e9bf33deb5",
+        "title": "Count It Down (New Year's Eve)",
+        "url": "https://suno.com/song/dc99f217-d537-435a-ad00-14e9bf33deb5",
+        "createdAt": "2026-11-27T02:07:48.463Z",
+        "durationSeconds": 254,
+        "imageUrl": "https://cdn2.suno.ai/image_40b93541-8afa-49bf-b658-4ed333187120.jpeg"
+      }
+    ]
+  },
+  {
     "id": "327f1120-ddcd-4162-871f-3bd0dd7a331b",
     "name": "The Dark Road of Hate",
     "resourceType": "album",
