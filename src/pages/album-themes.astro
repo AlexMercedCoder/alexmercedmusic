@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CoverImage from '../components/CoverImage.astro';
+import { sunoAlbums } from '../data/catalog';
+import { SITE } from '../data/catalog-model';
+import { lyricalThemes, otherAlbumRoutes } from '../data/album-themes';
+
+const byName = new Map(sunoAlbums.map((album) => [album.name, album]));
+const assigned = new Set<string>();
+const resolve = (groups: typeof lyricalThemes) => groups.map((group) => ({
+  ...group,
+  albums: group.albums.map((name) => {
+    const album = byName.get(name);
+    if (!album) throw new Error(`Album theme points to a missing album: ${name}`);
+    if (assigned.has(album.id)) throw new Error(`Album appears in two primary routes: ${name}`);
+    assigned.add(album.id);
+    return album;
+  }),
+}));
+const themes = resolve(lyricalThemes);
+const otherRoutes = resolve(otherAlbumRoutes);
+const newArrivals = sunoAlbums.filter((album) => !assigned.has(album.id));
+const allRoutes = [...themes, ...otherRoutes];
+const jsonLd = [{
+  '@type': 'CollectionPage',
+  '@id': `${SITE}/album-themes/#page`,
+  name: 'Explore Alex Merced albums by theme',
+  url: `${SITE}/album-themes/`,
+  description: 'Follow recurring ideas across Alex Merced’s Suno albums, from love and kindness to inner conflict, technology and change.',
+  about: { '@id': `${SITE}/#musicgroup` },
+  hasPart: allRoutes.map((group) => ({
+    '@type': 'ItemList',
+    name: group.title,
+    description: group.description,
+    url: `${SITE}/album-themes/#${group.slug}`,
+    numberOfItems: group.albums.length,
+    itemListElement: group.albums.map((album, index) => ({
+      '@type': 'ListItem', position: index + 1, name: album.name, url: `${SITE}${album.pageUrl}`,
+    })),
+  })),
+}, {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: 'Explore by theme', item: `${SITE}/album-themes/` },
+  ],
+}];
+---
+
+<Base title="Explore albums by theme" description={`Find your way through ${sunoAlbums.length} Alex Merced Suno albums with listening routes for love, kindness, inner conflict, technology, change and more.`} keywords={['Alex Merced albums by theme', 'Alex Merced concept albums', 'Suno album guide']} jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Explore by theme' }]} />
+  <section class="section theme-hero" data-era="ai">
+    <div class="shell">
+      <p class="eyebrow">A listening guide</p>
+      <h1>Find an album for what is on your mind</h1>
+      <p class="lede">Some songs celebrate the strange. Others wrestle with love, the paths we take or the world we want to build. Follow a theme, choose a cover and hear the full album in track order.</p>
+      <div class="btn-row"><a class="btn" href="/suno/">Browse all {sunoAlbums.length} Suno albums</a><a class="btn" href="/stories/">More listening guides</a></div>
+    </div>
+  </section>
+
+  <nav class="section section--tight theme-index" aria-label="Album themes">
+    <div class="shell">
+      <h2>Choose a theme</h2>
+      <div class="theme-index__links">
+        {themes.map((group) => <a href={`#${group.slug}`}>{group.title} <span>{group.albums.length}</span></a>)}
+      </div>
+      <p><a href="#other-ways">Browse by sound and recording history</a></p>
+    </div>
+  </nav>
+
+  {themes.map((group) => <section class="section theme-section" id={group.slug} aria-labelledby={`${group.slug}-title`} data-era="ai">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">{group.albums.length} albums</p>
+        <h2 id={`${group.slug}-title`}>{group.title}</h2>
+        <p>{group.description}</p>
+      </div>
+      <div class="theme-albums">
+        {group.albums.map((album) => <a class="theme-album" href={album.pageUrl}>
+          {album.imageUrl && <CoverImage src={album.imageUrl} widths={[112, 160, 224]} sizes="(max-width: 34rem) 42vw, (max-width: 64rem) 27vw, 224px" alt={`Cover art for ${album.name}`} />}
+          <span class="theme-album__title">{album.name}</span>
+          <span class="theme-album__count">{album.songCount} songs</span>
+        </a>)}
+      </div>
+    </div>
+  </section>)}
+
+  <section class="section section--tight" id="other-ways" aria-labelledby="other-ways-title">
+    <div class="shell section__head">
+      <p class="eyebrow">Keep exploring</p>
+      <h2 id="other-ways-title">Other ways into the music</h2>
+      <p>Some albums are best explored by how they were made or collected.</p>
+    </div>
+  </section>
+  {otherRoutes.map((group) => <section class="section theme-section" id={group.slug} aria-labelledby={`${group.slug}-title`} data-era="ai">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">{group.albums.length} albums</p>
+        <h2 id={`${group.slug}-title`}>{group.title}</h2>
+        <p>{group.description}</p>
+      </div>
+      <div class="theme-albums">
+        {group.albums.map((album) => <a class="theme-album" href={album.pageUrl}>
+          {album.imageUrl && <CoverImage src={album.imageUrl} widths={[112, 160, 224]} sizes="(max-width: 34rem) 42vw, (max-width: 64rem) 27vw, 224px" alt={`Cover art for ${album.name}`} />}
+          <span class="theme-album__title">{album.name}</span>
+          <span class="theme-album__count">{album.songCount} songs</span>
+        </a>)}
+      </div>
+    </div>
+  </section>)}
+  {newArrivals.length > 0 && <section class="section theme-section" id="new-arrivals" aria-labelledby="new-arrivals-title" data-era="ai">
+    <div class="shell">
+      <div class="section__head"><p class="eyebrow">{newArrivals.length} albums</p><h2 id="new-arrivals-title">New arrivals</h2><p>The latest albums to join the collection.</p></div>
+      <div class="theme-albums">
+        {newArrivals.map((album) => <a class="theme-album" href={album.pageUrl}>
+          {album.imageUrl && <CoverImage src={album.imageUrl} widths={[112, 160, 224]} sizes="(max-width: 34rem) 42vw, (max-width: 64rem) 27vw, 224px" alt={`Cover art for ${album.name}`} />}
+          <span class="theme-album__title">{album.name}</span><span class="theme-album__count">{album.songCount} songs</span>
+        </a>)}
+      </div>
+    </div>
+  </section>}
+</Base>
+
+<style>
+  .theme-hero { padding-bottom: 2.5rem; }
+  .theme-index { border-bottom: 1px solid var(--rule); }
+  .theme-index h2 { font-size: 1.35rem; margin-bottom: 1rem; }
+  .theme-index__links { display: flex; flex-wrap: wrap; gap: .65rem; }
+  .theme-index__links a { display: inline-flex; align-items: center; gap: .55rem; padding: .65rem .9rem; border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; background: var(--night-800); }
+  .theme-index__links a:hover, .theme-index__links a:focus-visible { border-color: var(--ai); }
+  .theme-index__links span { color: var(--ink-soft); font-size: .85rem; }
+  .theme-index p { margin-top: 1rem; }
+  .theme-section { scroll-margin-top: 5rem; border-bottom: 1px solid var(--rule); }
+  .theme-section .section__head { max-width: 52rem; margin-bottom: 1.5rem; }
+  .theme-albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: 1rem; }
+  .theme-album { display: flex; flex-direction: column; gap: .45rem; min-width: 0; padding: .75rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--night-800); color: var(--ink); text-decoration: none; }
+  .theme-album:hover, .theme-album:focus-visible { border-color: var(--ai); transform: translateY(-2px); }
+  .theme-album :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--radius) - .25rem); }
+  .theme-album__title { font-weight: 700; line-height: 1.25; }
+  .theme-album__count { color: var(--ink-soft); font-size: .9rem; margin-top: auto; }
+  @media (prefers-reduced-motion: reduce) { .theme-album:hover, .theme-album:focus-visible { transform: none; } }
+</style>

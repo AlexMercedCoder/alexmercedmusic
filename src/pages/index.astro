@@ -287,7 +287,7 @@ const jsonLd = [
       <div class="grid grid--3">
         {recentAlbums.map((album) => <article class="card card--era" data-era="ai">{album.imageUrl && <CoverImage class="release-art" src={album.imageUrl} widths={[320, 480]} sizes="(max-width: 720px) 92vw, 380px" alt={`Artwork for ${album.name}`} />}<h3><a href={album.pageUrl}>{album.name}</a></h3><p>{album.description}</p><p>{album.songCount} songs</p></article>)}
       </div>
-      <div class="btn-row" style="margin-top:1.5rem"><a class="btn" href="/suno/">Browse all Suno albums</a></div>
+      <div class="btn-row" style="margin-top:1.5rem"><a class="btn btn--primary" href="/album-themes/">Explore albums by theme</a><a class="btn" href="/suno/">Browse all Suno albums</a></div>
     </div>
   </section>
 

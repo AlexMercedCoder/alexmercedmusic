@@ -28,6 +28,7 @@ Full YouTube videos: ${publicCatalog.counts.longFormVideos}
 - [Reimagined songs](${publicCatalog.site}/reimagined/)
 ${publicCatalog.suno.featuredReimaginingAlbums.map((album) => `- [${album.title}](${album.url})`).join('\n')}
 - [Suno albums](${publicCatalog.site}/suno/)
+- [Explore albums by theme](${publicCatalog.site}/album-themes/)
 - [Suno Prompting Field Guide](${publicCatalog.site}/suno-prompting-guide/)
 - [Music Theory for Songwriters and Producers](${publicCatalog.site}/music-theory/)
 - [${sampleMakers.melody.title}](${sampleMakers.melody.pageUrl}): ${sampleMakers.melody.summary}
