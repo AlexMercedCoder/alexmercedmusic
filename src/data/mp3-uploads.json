@@ -442,6 +442,14 @@
       "uploadedAt": "2026-11-29T00:08:04.353Z"
     },
     {
+      "sourcePath": "Alex Merced - Save Me the Sour Ones.mp3",
+      "sha256": "d1f2d5636f73b670ae8e7f0169f09ea79e496e2e81b744b2608b3f844f18df90",
+      "sizeBytes": 5205678,
+      "objectKey": "tracks/alex-merced-save-me-the-sour-ones-d1f2d5636f73b670.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-save-me-the-sour-ones-d1f2d5636f73b670.mp3",
+      "uploadedAt": "2026-11-30T13:16:28.015Z"
+    },
+    {
       "sourcePath": "Alex Merced - Scar and Stitches.mp3",
       "sha256": "437b482617e3fe9c8f911ee261a20bf34c16e6f38a972f8abd73e8eb3dcb5a0d",
       "sizeBytes": 6212473,
@@ -464,6 +472,22 @@
       "objectKey": "tracks/alex-merced-tell-my-heart-1bc056908a52da55.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-tell-my-heart-1bc056908a52da55.mp3",
       "uploadedAt": "2026-10-19T21:56:34.676Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Terminal Mile.mp3",
+      "sha256": "81389bcf31a02c65cd630f4d5b18e905820dc2a36b87a15b4671e19a0d02a684",
+      "sizeBytes": 5392765,
+      "objectKey": "tracks/alex-merced-terminal-mile-81389bcf31a02c65.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-terminal-mile-81389bcf31a02c65.mp3",
+      "uploadedAt": "2026-11-30T13:16:28.394Z"
+    },
+    {
+      "sourcePath": "Alex Merced - The Current Runs Deep.mp3",
+      "sha256": "a1d442480429c51d6bac4412e774ff5937a59928ca8bc2fd5be629bb3c4ffb4d",
+      "sizeBytes": 5399237,
+      "objectKey": "tracks/alex-merced-the-current-runs-deep-a1d442480429c51d.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-the-current-runs-deep-a1d442480429c51d.mp3",
+      "uploadedAt": "2026-11-30T13:16:27.939Z"
     },
     {
       "sourcePath": "Alex Merced - The Misprinted Stamp.mp3",
@@ -506,6 +530,14 @@
       "uploadedAt": "2026-11-26T02:10:46.229Z"
     },
     {
+      "sourcePath": "Alex Merced - Too Heavy to Cause.mp3",
+      "sha256": "010f179db8a6be69b3be632f966ade72ba660ca0e2d63402b67bb1a5c6f53863",
+      "sizeBytes": 4246841,
+      "objectKey": "tracks/alex-merced-too-heavy-to-cause-010f179db8a6be69.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-too-heavy-to-cause-010f179db8a6be69.mp3",
+      "uploadedAt": "2026-11-30T13:16:28.009Z"
+    },
+    {
       "sourcePath": "Alex Merced - Uninvited Firework.mp3",
       "sha256": "1cafdc470615a206dad0d5c2fd4b05dbf57985162da448192ea2d8552ef4bc33",
       "sizeBytes": 1838229,
@@ -520,6 +552,14 @@
       "objectKey": "tracks/alex-merced-where-the-world-fell-short-alexmercedmusic-com-59c07555dc2cd425.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-where-the-world-fell-short-alexmercedmusic-com-59c07555dc2cd425.mp3",
       "uploadedAt": "2026-10-19T21:56:37.467Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Worthy.mp3",
+      "sha256": "bc16f9c8b7edcf86123ff6260a60276055ca7704cdf421192835a4b658f29884",
+      "sizeBytes": 6384026,
+      "objectKey": "tracks/alex-merced-worthy-bc16f9c8b7edcf86.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-worthy-bc16f9c8b7edcf86.mp3",
+      "uploadedAt": "2026-11-30T13:16:30.458Z"
     },
     {
       "sourcePath": "Alex Merced Birthday.mp3",
@@ -2644,5 +2684,5 @@
   ],
   "bucket": "alexmercedmusic-mp3",
   "baseUrl": "https://mp3.alexmercedcloud.com",
-  "updatedAt": "2026-11-29T00:08:04.730Z"
+  "updatedAt": "2026-11-30T13:16:30.458Z"
 }

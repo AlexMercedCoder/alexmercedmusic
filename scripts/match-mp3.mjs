@@ -50,6 +50,13 @@ function runtime(song) {
   return null;
 }
 
+function embeddedSunoId(file) {
+  const metadata = JSON.parse(execFileSync('ffprobe', [
+    '-v', 'error', '-show_entries', 'format_tags=comment', '-of', 'json', file,
+  ], { encoding: 'utf8' }));
+  return metadata.format?.tags?.comment?.match(/\bid=([a-f0-9-]{36})\b/i)?.[1]?.toLowerCase();
+}
+
 function matchByRuntime(file, candidates) {
   const seconds = Number(execFileSync('ffprobe', [
     '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', file,
@@ -66,14 +73,17 @@ const unmatched = [];
 for (const upload of uploads.files) {
   if (next[upload.sourcePath]) continue;
   const filename = path.basename(upload.sourcePath, '.mp3');
+  const sunoId = embeddedSunoId(path.join(source, upload.sourcePath));
   const youtubeId = filename.match(/\[([A-Za-z0-9_-]{11})\]/)?.[1];
   const video = youtubeId ? catalog.videos.find((item) => item.youtubeId === youtubeId) : undefined;
-  let matches = video?.songIds.length === 1
+  let matches = sunoId
+    ? catalog.songs.filter((song) => song.links.some((link) => link.source === 'suno' && link.url.endsWith(`/${sunoId}`)))
+    : video?.songIds.length === 1
     ? catalog.songs.filter((song) => song.id === video.songIds[0])
     : youtubeId
       ? catalog.songs.filter((song) => song.links.some((link) => link.source === 'youtube' && new URL(link.url).searchParams.get('v') === youtubeId))
       : [];
-  if (!matches.length) matches = songsByTitle.get(normalize(filename)) ?? [];
+  if (!matches.length && !sunoId) matches = songsByTitle.get(normalize(filename)) ?? [];
   const hint = kindHint(upload.sourcePath);
   if (matches.length > 1 && hint) {
     const narrowed = matches.filter((song) => song.kind === hint);
