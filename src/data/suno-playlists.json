@@ -1,5 +1,443 @@
 [
   {
+    "id": "ed4d27af-4c67-4c10-bcfd-9c4c693e480d",
+    "name": "A Blip Worth Being",
+    "resourceType": "album",
+    "url": "https://suno.com/album/ed4d27af-4c67-4c10-bcfd-9c4c693e480d",
+    "imageUrl": "https://cdn2.suno.ai/image_00f6db70-0933-43a0-9e88-4c7ae543d4d2.jpeg",
+    "songCount": 10,
+    "durationSeconds": 1997.6,
+    "description": "On A Blip Worth Being, Alex Merced measures a human life against billions of years and finds its meaning in things only we were there to notice and small acts that reach people we’ll never meet. Sampled chiptune melodies, syncopated IDM and phonk beats, and heavy prog guitars carry the album from the wonder of arriving to the peace of knowing the world will go on after us.",
+    "trackIds": [
+      "6d428018-65a1-4dff-92c6-9af2f3f997fe",
+      "e556452e-680b-4a22-b41e-4ca7eb61fde7",
+      "7347266f-cc1b-4a35-9bb1-9bb5b88041d7",
+      "e16d72bc-61d0-4908-9355-16efe4a96a4d",
+      "c3acc63a-7d23-4850-acd0-8812e37c94ed",
+      "07fb1d46-b60e-4957-a58e-c12c1b6c91ee",
+      "81ee5f09-ebbe-413f-bfde-5965cf39abb9",
+      "8da2205d-8901-420c-9aee-9ec854cd5d07",
+      "e3df8361-4de0-4027-ad55-b21a7c7cbb38",
+      "448a3740-e058-4d0d-b7c3-36528e724859"
+    ],
+    "tracks": [
+      {
+        "id": "6d428018-65a1-4dff-92c6-9af2f3f997fe",
+        "title": "Before I Got Here",
+        "url": "https://suno.com/song/6d428018-65a1-4dff-92c6-9af2f3f997fe",
+        "createdAt": "2026-12-01T16:47:31.224Z",
+        "durationSeconds": 199.6,
+        "imageUrl": "https://cdn2.suno.ai/image_00f6db70-0933-43a0-9e88-4c7ae543d4d2.jpeg"
+      },
+      {
+        "id": "e556452e-680b-4a22-b41e-4ca7eb61fde7",
+        "title": "Blip",
+        "url": "https://suno.com/song/e556452e-680b-4a22-b41e-4ca7eb61fde7",
+        "createdAt": "2026-12-01T16:47:41.869Z",
+        "durationSeconds": 183.56,
+        "imageUrl": "https://cdn2.suno.ai/image_00f6db70-0933-43a0-9e88-4c7ae543d4d2.jpeg"
+      },
+      {
+        "id": "7347266f-cc1b-4a35-9bb1-9bb5b88041d7",
+        "title": "Nobody Asked the Stars",
+        "url": "https://suno.com/song/7347266f-cc1b-4a35-9bb1-9bb5b88041d7",
+        "createdAt": "2026-12-01T16:47:52.014Z",
+        "durationSeconds": 194.76,
+        "imageUrl": "https://cdn2.suno.ai/image_00f6db70-0933-43a0-9e88-4c7ae543d4d2.jpeg"
+      },
+      {
+        "id": "e16d72bc-61d0-4908-9355-16efe4a96a4d",
+        "title": "Made It, Broke It",
+        "url": "https://suno.com/song/e16d72bc-61d0-4908-9355-16efe4a96a4d",
+        "createdAt": "2026-12-01T16:48:02.664Z",
+        "durationSeconds": 188.4,
+        "imageUrl": "https://cdn2.suno.ai/image_00f6db70-0933-43a0-9e88-4c7ae543d4d2.jpeg"
+      },
+      {
+        "id": "c3acc63a-7d23-4850-acd0-8812e37c94ed",
+        "title": "Every Thread",
+        "url": "https://suno.com/song/c3acc63a-7d23-4850-acd0-8812e37c94ed",
+        "createdAt": "2026-12-01T16:48:14.126Z",
+        "durationSeconds": 204,
+        "imageUrl": "https://cdn2.suno.ai/image_00f6db70-0933-43a0-9e88-4c7ae543d4d2.jpeg"
+      },
+      {
+        "id": "07fb1d46-b60e-4957-a58e-c12c1b6c91ee",
+        "title": "Someone I'll Never Meet",
+        "url": "https://suno.com/song/07fb1d46-b60e-4957-a58e-c12c1b6c91ee",
+        "createdAt": "2026-12-01T16:48:24.282Z",
+        "durationSeconds": 209.56,
+        "imageUrl": "https://cdn2.suno.ai/image_00f6db70-0933-43a0-9e88-4c7ae543d4d2.jpeg"
+      },
+      {
+        "id": "81ee5f09-ebbe-413f-bfde-5965cf39abb9",
+        "title": "It Mattered to Somebody",
+        "url": "https://suno.com/song/81ee5f09-ebbe-413f-bfde-5965cf39abb9",
+        "createdAt": "2026-12-01T16:48:34.336Z",
+        "durationSeconds": 193.88,
+        "imageUrl": "https://cdn2.suno.ai/image_00f6db70-0933-43a0-9e88-4c7ae543d4d2.jpeg"
+      },
+      {
+        "id": "8da2205d-8901-420c-9aee-9ec854cd5d07",
+        "title": "A Thousand Years From Now",
+        "url": "https://suno.com/song/8da2205d-8901-420c-9aee-9ec854cd5d07",
+        "createdAt": "2026-12-01T16:48:44.532Z",
+        "durationSeconds": 193.88,
+        "imageUrl": "https://cdn2.suno.ai/image_00f6db70-0933-43a0-9e88-4c7ae543d4d2.jpeg"
+      },
+      {
+        "id": "e3df8361-4de0-4027-ad55-b21a7c7cbb38",
+        "title": "Only I Was Here for This",
+        "url": "https://suno.com/song/e3df8361-4de0-4027-ad55-b21a7c7cbb38",
+        "createdAt": "2026-12-01T16:48:55.135Z",
+        "durationSeconds": 199.16,
+        "imageUrl": "https://cdn2.suno.ai/image_00f6db70-0933-43a0-9e88-4c7ae543d4d2.jpeg"
+      },
+      {
+        "id": "448a3740-e058-4d0d-b7c3-36528e724859",
+        "title": "I Won't See How It Ends",
+        "url": "https://suno.com/song/448a3740-e058-4d0d-b7c3-36528e724859",
+        "createdAt": "2026-12-01T16:49:06.830Z",
+        "durationSeconds": 230.8,
+        "imageUrl": "https://cdn2.suno.ai/image_00f6db70-0933-43a0-9e88-4c7ae543d4d2.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "90364da3-f0c9-44c3-b480-ce58a1dd3570",
+    "name": "An Imp Called Named Pulse",
+    "resourceType": "album",
+    "url": "https://suno.com/album/90364da3-f0c9-44c3-b480-ce58a1dd3570",
+    "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg",
+    "songCount": 24,
+    "durationSeconds": 3492.76,
+    "description": "On An Imp Named Pulse, the narrator follows a velvet-grinning imp through endless indulgences, where every little thrill comes with a whispered promise of “just one more.” Glitchy IDM, chiptune melodies, and heavy guitars carry him from the rush of giving in to the uneasy trip home, where the guilt has already arrived and the bill is still nowhere in sight.",
+    "trackIds": [
+      "ea02c852-b51e-4005-b140-4abccb16caf2",
+      "c70c74b7-4cc9-4485-b3b7-ded05f50eb30",
+      "9eaac413-ac9f-4bf7-a4f3-de2c60308d17",
+      "2d8eb11b-b8e5-44b7-a5fa-d19910149688",
+      "792f7b9c-dca2-4fd9-a40f-602ffe472433",
+      "d7608f37-4345-40f8-a60e-29126d4c78d4",
+      "4d35373f-11f2-410b-ba46-293d6a1762ba",
+      "52b4cd9c-de42-4f77-8dc3-38a595176e5b",
+      "3dfc3f4b-fb0a-4df4-a3bf-7c8b5a35352a",
+      "df4842a1-1904-4492-a6cd-d24cfa936db8",
+      "4d9dacf8-c343-4e0f-9f90-5a7c9461a21f",
+      "6faeed28-8c55-4431-9b72-6a280666647c",
+      "36f34531-45e5-4d8d-8fb4-ee29b2c56fcf",
+      "19731903-6795-48c6-ab56-f6965b017b0e",
+      "102de661-c4c0-4798-a569-fb48a7a1df82",
+      "b2351c11-c2fa-4feb-8853-116c74b357e6",
+      "0fc5b29c-6de7-41d7-911e-8d703d17b5c8",
+      "3f55dd5b-107f-4b59-9db2-f7616d3ae5c2",
+      "822d25fb-bf7f-4830-b581-09af6844aaf5",
+      "e5a48147-4e20-4adf-8c5b-69ee7f9322db",
+      "50c1ce4a-2916-499e-bfd4-8c24fb254e5e",
+      "d92ed9bb-7471-4ed0-b15d-c6c42ee2c5a4",
+      "8c457253-4dfa-4f36-a48e-a2aae86f92d9",
+      "2d855ed6-92b6-4de1-bba5-b5fea903f1c7"
+    ],
+    "tracks": [
+      {
+        "id": "ea02c852-b51e-4005-b140-4abccb16caf2",
+        "title": "Pulse, Pull Me Through",
+        "url": "https://suno.com/song/ea02c852-b51e-4005-b140-4abccb16caf2",
+        "createdAt": "2026-12-01T02:18:11.459Z",
+        "durationSeconds": 119.6,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "c70c74b7-4cc9-4485-b3b7-ded05f50eb30",
+        "title": "Pulse, Pulse",
+        "url": "https://suno.com/song/c70c74b7-4cc9-4485-b3b7-ded05f50eb30",
+        "createdAt": "2026-12-01T02:18:11.459Z",
+        "durationSeconds": 165.04,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "9eaac413-ac9f-4bf7-a4f3-de2c60308d17",
+        "title": "Suspended Ache",
+        "url": "https://suno.com/song/9eaac413-ac9f-4bf7-a4f3-de2c60308d17",
+        "createdAt": "2026-11-30T15:22:37.120Z",
+        "durationSeconds": 121.2,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "2d8eb11b-b8e5-44b7-a5fa-d19910149688",
+        "title": "The Choice Arrives Before the Thought",
+        "url": "https://suno.com/song/2d8eb11b-b8e5-44b7-a5fa-d19910149688",
+        "createdAt": "2026-11-30T15:22:37.120Z",
+        "durationSeconds": 163.2,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "792f7b9c-dca2-4fd9-a40f-602ffe472433",
+        "title": "Outside, Watching Me",
+        "url": "https://suno.com/song/792f7b9c-dca2-4fd9-a40f-602ffe472433",
+        "createdAt": "2026-11-30T15:26:28.039Z",
+        "durationSeconds": 187.56,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "d7608f37-4345-40f8-a60e-29126d4c78d4",
+        "title": "There I Go",
+        "url": "https://suno.com/song/d7608f37-4345-40f8-a60e-29126d4c78d4",
+        "createdAt": "2026-11-30T15:26:28.039Z",
+        "durationSeconds": 182.4,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "4d35373f-11f2-410b-ba46-293d6a1762ba",
+        "title": "Sweet on My Tongue",
+        "url": "https://suno.com/song/4d35373f-11f2-410b-ba46-293d6a1762ba",
+        "createdAt": "2026-11-30T16:51:00.965Z",
+        "durationSeconds": 119.6,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "52b4cd9c-de42-4f77-8dc3-38a595176e5b",
+        "title": "Not At The Wheel",
+        "url": "https://suno.com/song/52b4cd9c-de42-4f77-8dc3-38a595176e5b",
+        "createdAt": "2026-11-30T16:31:02.682Z",
+        "durationSeconds": 195.8,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "3dfc3f4b-fb0a-4df4-a3bf-7c8b5a35352a",
+        "title": "Watching Me",
+        "url": "https://suno.com/song/3dfc3f4b-fb0a-4df4-a3bf-7c8b5a35352a",
+        "createdAt": "2026-11-30T16:31:02.682Z",
+        "durationSeconds": 190.8,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "df4842a1-1904-4492-a6cd-d24cfa936db8",
+        "title": "Taste the Regret",
+        "url": "https://suno.com/song/df4842a1-1904-4492-a6cd-d24cfa936db8",
+        "createdAt": "2026-12-01T01:41:49.470Z",
+        "durationSeconds": 120,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "4d9dacf8-c343-4e0f-9f90-5a7c9461a21f",
+        "title": "Sorry for Wanting More",
+        "url": "https://suno.com/song/4d9dacf8-c343-4e0f-9f90-5a7c9461a21f",
+        "createdAt": "2026-12-01T01:41:39.222Z",
+        "durationSeconds": 201.96,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "6faeed28-8c55-4431-9b72-6a280666647c",
+        "title": "Before the Cost Is Mine",
+        "url": "https://suno.com/song/6faeed28-8c55-4431-9b72-6a280666647c",
+        "createdAt": "2026-12-01T01:41:39.222Z",
+        "durationSeconds": 180.8,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "36f34531-45e5-4d8d-8fb4-ee29b2c56fcf",
+        "title": "Borrowed Quiet",
+        "url": "https://suno.com/song/36f34531-45e5-4d8d-8fb4-ee29b2c56fcf",
+        "createdAt": "2026-12-01T01:41:28.386Z",
+        "durationSeconds": 132.68,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "19731903-6795-48c6-ab56-f6965b017b0e",
+        "title": "Guilt at the Table",
+        "url": "https://suno.com/song/19731903-6795-48c6-ab56-f6965b017b0e",
+        "createdAt": "2026-12-01T01:41:13.867Z",
+        "durationSeconds": 124.8,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "102de661-c4c0-4798-a569-fb48a7a1df82",
+        "title": "Guilt in Advance",
+        "url": "https://suno.com/song/102de661-c4c0-4798-a569-fb48a7a1df82",
+        "createdAt": "2026-12-01T01:41:13.867Z",
+        "durationSeconds": 120.72,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "b2351c11-c2fa-4feb-8853-116c74b357e6",
+        "title": "Guilt Comes in Late",
+        "url": "https://suno.com/song/b2351c11-c2fa-4feb-8853-116c74b357e6",
+        "createdAt": "2026-12-01T01:41:02.578Z",
+        "durationSeconds": 125.2,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "0fc5b29c-6de7-41d7-911e-8d703d17b5c8",
+        "title": "One More, Then I'm Done",
+        "url": "https://suno.com/song/0fc5b29c-6de7-41d7-911e-8d703d17b5c8",
+        "createdAt": "2026-12-01T01:41:02.578Z",
+        "durationSeconds": 123.52,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "3f55dd5b-107f-4b59-9db2-f7616d3ae5c2",
+        "title": "Guilty in the Quiet",
+        "url": "https://suno.com/song/3f55dd5b-107f-4b59-9db2-f7616d3ae5c2",
+        "createdAt": "2026-12-01T01:40:52.328Z",
+        "durationSeconds": 122.76,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "822d25fb-bf7f-4830-b581-09af6844aaf5",
+        "title": "Guilty in Advance",
+        "url": "https://suno.com/song/822d25fb-bf7f-4830-b581-09af6844aaf5",
+        "createdAt": "2026-12-01T01:40:52.328Z",
+        "durationSeconds": 120,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "e5a48147-4e20-4adf-8c5b-69ee7f9322db",
+        "title": "Count the Cost",
+        "url": "https://suno.com/song/e5a48147-4e20-4adf-8c5b-69ee7f9322db",
+        "createdAt": "2026-11-30T17:00:28.266Z",
+        "durationSeconds": 119.6,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "50c1ce4a-2916-499e-bfd4-8c24fb254e5e",
+        "title": "No Bill Has Come Yet",
+        "url": "https://suno.com/song/50c1ce4a-2916-499e-bfd4-8c24fb254e5e",
+        "createdAt": "2026-11-30T17:00:28.266Z",
+        "durationSeconds": 121.56,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "d92ed9bb-7471-4ed0-b15d-c6c42ee2c5a4",
+        "title": "Weight In My Chest",
+        "url": "https://suno.com/song/d92ed9bb-7471-4ed0-b15d-c6c42ee2c5a4",
+        "createdAt": "2026-11-30T16:51:00.965Z",
+        "durationSeconds": 128.48,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "8c457253-4dfa-4f36-a48e-a2aae86f92d9",
+        "title": "Pulse, Take Me Back",
+        "url": "https://suno.com/song/8c457253-4dfa-4f36-a48e-a2aae86f92d9",
+        "createdAt": "2026-12-01T02:20:17.238Z",
+        "durationSeconds": 130.76,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      },
+      {
+        "id": "2d855ed6-92b6-4de1-bba5-b5fea903f1c7",
+        "title": "Pulse, Take Me Home",
+        "url": "https://suno.com/song/2d855ed6-92b6-4de1-bba5-b5fea903f1c7",
+        "createdAt": "2026-12-01T02:20:17.238Z",
+        "durationSeconds": 174.72,
+        "imageUrl": "https://cdn2.suno.ai/image_1898c5f8-133b-497f-9296-b1dbb87cf2f5.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "9f2d8008-d119-4396-986a-5699e4a35fcd",
+    "name": "Passenger In Chaos",
+    "resourceType": "album",
+    "url": "https://suno.com/album/9f2d8008-d119-4396-986a-5699e4a35fcd",
+    "imageUrl": "https://cdn2.suno.ai/image_9e0acdcc-04e1-42b1-ab36-2adcb869477d.jpeg",
+    "songCount": 10,
+    "durationSeconds": 1517.44,
+    "description": "On Passenger in Chaos, Alex Merced explores what it feels like to recognize a mistake before you make it and still watch yourself make the same turn. Glitching IDM rhythms, chiptune fragments, and heavy prog and sludge guitars give that loop its own momentum, leaving just enough space for a breath before the next impulse takes over.",
+    "trackIds": [
+      "4b9f76b5-208e-432a-8ebd-c585b9261ce9",
+      "da6b8e41-8a0f-47e2-b8ba-c5e0f14bd3a8",
+      "231c27e5-f5d0-4507-939f-e3178e59650e",
+      "60b78a24-4685-4e3d-aa28-cae965b81898",
+      "665dce43-19d6-4a1f-b484-31e34bfc207e",
+      "c7edbf57-3585-4972-bf92-8bceec244822",
+      "948d573f-bc74-4022-8457-f8af05063191",
+      "96ff0494-5d50-4386-81d7-ba21bd08972d",
+      "59cffd90-099d-4b2f-9ae3-46c7615e3d9e",
+      "8150b722-4245-4f69-b9e7-6166c091b742"
+    ],
+    "tracks": [
+      {
+        "id": "4b9f76b5-208e-432a-8ebd-c585b9261ce9",
+        "title": "In the Backseat",
+        "url": "https://suno.com/song/4b9f76b5-208e-432a-8ebd-c585b9261ce9",
+        "createdAt": "2026-11-30T13:45:36.914Z",
+        "durationSeconds": 175.44,
+        "imageUrl": "https://cdn2.suno.ai/image_9e0acdcc-04e1-42b1-ab36-2adcb869477d.jpeg"
+      },
+      {
+        "id": "da6b8e41-8a0f-47e2-b8ba-c5e0f14bd3a8",
+        "title": "Watching Me Go",
+        "url": "https://suno.com/song/da6b8e41-8a0f-47e2-b8ba-c5e0f14bd3a8",
+        "createdAt": "2026-11-30T14:04:12.135Z",
+        "durationSeconds": 160.8,
+        "imageUrl": "https://cdn2.suno.ai/image_9e0acdcc-04e1-42b1-ab36-2adcb869477d.jpeg"
+      },
+      {
+        "id": "231c27e5-f5d0-4507-939f-e3178e59650e",
+        "title": "Witness Inside My Skull",
+        "url": "https://suno.com/song/231c27e5-f5d0-4507-939f-e3178e59650e",
+        "createdAt": "2026-11-30T14:11:44.078Z",
+        "durationSeconds": 121.56,
+        "imageUrl": "https://cdn2.suno.ai/image_9e0acdcc-04e1-42b1-ab36-2adcb869477d.jpeg"
+      },
+      {
+        "id": "60b78a24-4685-4e3d-aa28-cae965b81898",
+        "title": "I’m In the Room",
+        "url": "https://suno.com/song/60b78a24-4685-4e3d-aa28-cae965b81898",
+        "createdAt": "2026-11-30T14:15:57.610Z",
+        "durationSeconds": 176.76,
+        "imageUrl": "https://cdn2.suno.ai/image_9e0acdcc-04e1-42b1-ab36-2adcb869477d.jpeg"
+      },
+      {
+        "id": "665dce43-19d6-4a1f-b484-31e34bfc207e",
+        "title": "In the Room, Not in Control",
+        "url": "https://suno.com/song/665dce43-19d6-4a1f-b484-31e34bfc207e",
+        "createdAt": "2026-11-30T14:22:03.750Z",
+        "durationSeconds": 178,
+        "imageUrl": "https://cdn2.suno.ai/image_9e0acdcc-04e1-42b1-ab36-2adcb869477d.jpeg"
+      },
+      {
+        "id": "c7edbf57-3585-4972-bf92-8bceec244822",
+        "title": "Wreckage of the Move",
+        "url": "https://suno.com/song/c7edbf57-3585-4972-bf92-8bceec244822",
+        "createdAt": "2026-11-30T13:45:36.914Z",
+        "durationSeconds": 176.36,
+        "imageUrl": "https://cdn2.suno.ai/image_9e0acdcc-04e1-42b1-ab36-2adcb869477d.jpeg"
+      },
+      {
+        "id": "948d573f-bc74-4022-8457-f8af05063191",
+        "title": "Passenger Watching Me Go",
+        "url": "https://suno.com/song/948d573f-bc74-4022-8457-f8af05063191",
+        "createdAt": "2026-11-30T14:04:12.135Z",
+        "durationSeconds": 120.52,
+        "imageUrl": "https://cdn2.suno.ai/image_9e0acdcc-04e1-42b1-ab36-2adcb869477d.jpeg"
+      },
+      {
+        "id": "96ff0494-5d50-4386-81d7-ba21bd08972d",
+        "title": "Run the Same Red Light Again",
+        "url": "https://suno.com/song/96ff0494-5d50-4386-81d7-ba21bd08972d",
+        "createdAt": "2026-11-30T14:11:44.078Z",
+        "durationSeconds": 140.8,
+        "imageUrl": "https://cdn2.suno.ai/image_9e0acdcc-04e1-42b1-ab36-2adcb869477d.jpeg"
+      },
+      {
+        "id": "59cffd90-099d-4b2f-9ae3-46c7615e3d9e",
+        "title": "Window of My Own Life",
+        "url": "https://suno.com/song/59cffd90-099d-4b2f-9ae3-46c7615e3d9e",
+        "createdAt": "2026-11-30T14:15:57.610Z",
+        "durationSeconds": 121.2,
+        "imageUrl": "https://cdn2.suno.ai/image_9e0acdcc-04e1-42b1-ab36-2adcb869477d.jpeg"
+      },
+      {
+        "id": "8150b722-4245-4f69-b9e7-6166c091b742",
+        "title": "The Far Side of My Face",
+        "url": "https://suno.com/song/8150b722-4245-4f69-b9e7-6166c091b742",
+        "createdAt": "2026-11-30T14:22:03.750Z",
+        "durationSeconds": 146,
+        "imageUrl": "https://cdn2.suno.ai/image_9e0acdcc-04e1-42b1-ab36-2adcb869477d.jpeg"
+      }
+    ]
+  },
+  {
     "id": "1f8e6d9f-62f0-4ed4-b3c2-c0604647d3c5",
     "name": "A Tool that Makes Sound",
     "resourceType": "album",

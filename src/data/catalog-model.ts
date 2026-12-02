@@ -25,7 +25,7 @@ import mp3Matches from './mp3-matches.json';
 
 export const SITE = 'https://alexmercedmusic.com';
 export const CATALOG_SCHEMA_VERSION = '2.2.0';
-export const CATALOG_UPDATED_AT = '2026-11-30';
+export const CATALOG_UPDATED_AT = '2026-12-02';
 
 export type SongKind = 'archive' | 'electronic' | 'reimagined' | 'generated';
 
@@ -416,6 +416,8 @@ const normalizeVideoTitle = (value: string) => value
   .replace(/[\u0300-\u036f]/g, '')
   .replace(/^clip:\s*/i, '')
   .replace(/^new song\s+/i, '')
+  .replace(/^free mp3 of\s+/i, '')
+  .replace(/\s+at\s+alexmercedmusic\.com\s*$/i, '')
   .replace(/^alex merced\s*[-–:]\s*/i, '')
   .replace(/\s*\((?:9x16|16x9) version\)\s*$/i, '')
   .replace(/(?:\s+#[\p{L}\p{N}_]+)+\s*$/u, '')

@@ -14,7 +14,7 @@
     "sync:suno": "node scripts/sync-suno.mjs",
     "sync:top-songs": "node scripts/sync-top-songs.mjs",
     "sync:spotify": "node scripts/sync-spotify.mjs",
-    "sync:youtube": "node scripts/sync-youtube-metadata.mjs",
+    "sync:youtube": "node --max-http-header-size=131072 scripts/sync-youtube-metadata.mjs",
     "sync:mp3": "node scripts/sync-mp3.mjs",
     "sync:youtube-mp3": "node scripts/sync-youtube-mp3.mjs",
     "match:mp3": "node scripts/match-mp3.mjs --write",

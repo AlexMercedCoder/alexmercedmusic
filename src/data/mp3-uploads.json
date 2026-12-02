@@ -322,6 +322,14 @@
       "uploadedAt": "2026-10-19T21:56:30.454Z"
     },
     {
+      "sourcePath": "Alex Merced - A Kingdom in the Making.mp3",
+      "sha256": "675b403cc8febfd67a003c72e6f5070c35edae6090c5d8e2123cdfe2a3519534",
+      "sizeBytes": 4158237,
+      "objectKey": "tracks/alex-merced-a-kingdom-in-the-making-675b403cc8febfd6.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-a-kingdom-in-the-making-675b403cc8febfd6.mp3",
+      "uploadedAt": "2026-12-02T05:18:47.392Z"
+    },
+    {
       "sourcePath": "Alex Merced - Am I the Problem.mp3",
       "sha256": "4448c35590293885504fced0e12b0255a09be70d56ab08e8bb8e303956a83b0e",
       "sizeBytes": 5213545,
@@ -426,6 +434,14 @@
       "uploadedAt": "2026-10-19T21:56:32.906Z"
     },
     {
+      "sourcePath": "Alex Merced - Nobody Asks About the Soil.mp3",
+      "sha256": "f39f9b45ae91cf643ab78bd16b271a7eafcd6a6a2fc8ebf10124af2c555d97f9",
+      "sizeBytes": 6164196,
+      "objectKey": "tracks/alex-merced-nobody-asks-about-the-soil-f39f9b45ae91cf64.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-nobody-asks-about-the-soil-f39f9b45ae91cf64.mp3",
+      "uploadedAt": "2026-12-02T05:18:46.863Z"
+    },
+    {
       "sourcePath": "Alex Merced - Paper Planets.mp3",
       "sha256": "cb909315a4ef1dfa142fc6f013b24d46ba71a6259f29a8492f2a6d5aac3abdf1",
       "sizeBytes": 1661191,
@@ -528,6 +544,14 @@
       "objectKey": "tracks/alex-merced-time-bomb-love-54bd5ca0aa11a392.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-time-bomb-love-54bd5ca0aa11a392.mp3",
       "uploadedAt": "2026-11-26T02:10:46.229Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Tomorrow's Ahead of Me.mp3",
+      "sha256": "40ab7f7ebca67d690bd63d57bee451b5e26328e89a9bf64d8c0c82ebdf5abbf5",
+      "sizeBytes": 4838609,
+      "objectKey": "tracks/alex-merced-tomorrow-s-ahead-of-me-40ab7f7ebca67d69.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-tomorrow-s-ahead-of-me-40ab7f7ebca67d69.mp3",
+      "uploadedAt": "2026-12-02T05:18:47.099Z"
     },
     {
       "sourcePath": "Alex Merced - Too Heavy to Cause.mp3",
@@ -2684,5 +2708,5 @@
   ],
   "bucket": "alexmercedmusic-mp3",
   "baseUrl": "https://mp3.alexmercedcloud.com",
-  "updatedAt": "2026-11-30T13:16:30.458Z"
+  "updatedAt": "2026-12-02T05:18:47.392Z"
 }
