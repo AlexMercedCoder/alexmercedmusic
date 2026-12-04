@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "windowDays": 90,
-  "asOf": "2026-12-02T05:30:12.872Z",
+  "asOf": "2026-12-04T14:27:30.546Z",
   "items": [
     {
       "song": "i-choose-you-in-the-ordinary",
@@ -13,8 +13,8 @@
     },
     {
       "song": "a-little-more-time",
-      "total": 14,
-      "views": 6,
+      "total": 15,
+      "views": 7,
       "plays": 7,
       "listens": 1,
       "downloads": 0
@@ -48,6 +48,22 @@
       "total": 4,
       "views": 3,
       "plays": 1,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "room-between-the-notes",
+      "total": 4,
+      "views": 4,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "sewing-my-name-on-the-flag",
+      "total": 4,
+      "views": 4,
+      "plays": 0,
       "listens": 0,
       "downloads": 0
     },
@@ -100,7 +116,31 @@
       "downloads": 0
     },
     {
+      "song": "a-second-skin",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "before-you-speak",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "don-t-give-me-a-key",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "figure-it-out-again-reimagined-15s67h",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -124,6 +164,70 @@
       "downloads": 0
     },
     {
+      "song": "just-the-fee",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "king-of-unclaimed-kingdoms",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "leave-some-space",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "love-is-a-tide-pool",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "minefields-in-the-rooms-we",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "no-one-owns-the-sun",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "quitting-the-audition",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "smile-while-the-room-comes",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "the-door-beneath-the-floor",
       "total": 3,
       "views": 2,
@@ -132,7 +236,55 @@
       "downloads": 0
     },
     {
+      "song": "the-platform-empties",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "we-re-more",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "before-i-know-your-name",
+      "total": 2,
+      "views": 1,
+      "plays": 1,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "if-i-was-ddr-song",
+      "total": 2,
+      "views": 1,
+      "plays": 1,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "make-it-count",
+      "total": 2,
+      "views": 1,
+      "plays": 1,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "a-day-that-asks-for-nothing",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "a-hand",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -148,7 +300,23 @@
       "downloads": 0
     },
     {
-      "song": "a-second-skin",
+      "song": "a-quick-distraction",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "after-the-storm",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "alex-merced-a-beautiful-dying-radio",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -172,6 +340,14 @@
       "downloads": 0
     },
     {
+      "song": "alex-merced-intro-adlibbing-then-i-will-never-hold",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "alex-merced-pain",
       "total": 2,
       "views": 2,
@@ -180,7 +356,87 @@
       "downloads": 0
     },
     {
+      "song": "another-waits",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "architects-of-tomorrow",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "banana-every-day",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "be-the-one-they-can-t-repeat",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "be-the-whole-thing",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "behind-this-little-wall",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "believe-in-the-power-of-you",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "bend-by-the-mill",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "beneath-this-roof",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "board-me",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "boarding-group-blue",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -212,6 +468,38 @@
       "downloads": 0
     },
     {
+      "song": "both-hands-open",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "bracing-for-a-drop",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "brass-key",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "broken-battery",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "characters-on-the-4-train",
       "total": 2,
       "views": 2,
@@ -229,6 +517,54 @@
     },
     {
       "song": "come-back-to-my-own",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "coming-home-to-me",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "common-as-the-sun",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "courtroom-of-your-eyes",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "crooked-little-cadence",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "edge-of-the-frame",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "epic-hip-hop-orchestra",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -268,6 +604,14 @@
       "downloads": 0
     },
     {
+      "song": "everyone-deserves-the-full-version",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "feets-turned-to-stone",
       "total": 2,
       "views": 2,
@@ -276,7 +620,7 @@
       "downloads": 0
     },
     {
-      "song": "figure-it-out-again-reimagined-15s67h",
+      "song": "first-light",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -292,7 +636,63 @@
       "downloads": 0
     },
     {
+      "song": "fractured-whole",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "funeral-seats",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "generosity-and-applause",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "ghosts-of-choices-acoustic",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "ghosts-of-mine",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "give-a-little-grace",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "give-the-agent-ground",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "glad-to-be-this-way",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -308,7 +708,63 @@
       "downloads": 0
     },
     {
+      "song": "good-person-inside",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "goodbye",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "gravel-and-wildflowers",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "groovy-head-bobber",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "halloween-again",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "heart-that-is-mine",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "home-beneath-my-skin",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "how-much-i-love",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -324,481 +780,25 @@
       "downloads": 0
     },
     {
+      "song": "i-ll-stay",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "i-ve-still-got-that-joke",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "i-want-the-fall",
       "total": 2,
       "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "just-a-heart-that-knows",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "just-past-the-stairs",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "just-the-fee",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "keep-score",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "king-of-unclaimed-kingdoms",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "leave-some-paint-on-the-walls",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "let-it-go",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "live-it-all",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "low-tide",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "make-it-kinder",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "mercy-with-a-backbone",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "more-of-this-life",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "my-heart-s-a-homing-pulse",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "no-single-verdict",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "notice-the-quiet-ones",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "old-scars-new-hands",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "relapse-and-reset",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "rush-of-your-eyes",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "salt-in-the-water",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "second-coat-of-paint",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "see-them-now",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "shadow-of-the-doubt",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "singapore-noodles",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "smile-while-the-room-comes",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "solemn-thoughts",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "spend-me-here",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "still-stalled",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "surrounded-still-alone",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "the-hole-still-knows-my-name",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "the-picture-keeps-developing",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "the-smile-i-keep",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "the-unchosen-paths",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "the-work-of-many-hands",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "tomorrow-s-still-a-door",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "we-re-more",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "welcome-back",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "when-the-signal-calls",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "where-our-two-paths-cross",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "who-takes-the-watch",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-beautiful-day",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-better-kind-of-wealth",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-bite-of-today",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-bright-mark",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-brighter-road",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-copy-of-my-arms",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-difficult-life",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-door-in-the-wall",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-dozen-knocks",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-face-i-remember",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-friend-that-isn-t-one",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-gentle-heart-can-be-its-own",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-glorious-mess",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-halo-made-of-teeth",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-hand",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-heart-that-can-t-get-enough",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-heart-with-two-doors",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-house-with-too-many-rooms",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-hundred-hearts",
-      "total": 1,
-      "views": 1,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-hundred-pieces-of-me",
-      "total": 1,
-      "views": 1,
       "plays": 0,
       "listens": 0,
       "downloads": 0

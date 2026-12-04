@@ -394,6 +394,22 @@
       "uploadedAt": "2026-11-26T15:58:59.112Z"
     },
     {
+      "sourcePath": "Alex Merced - I Meant Well.mp3",
+      "sha256": "17b9fb0cce4fc058489e45d32b664d13f2bf46a5b4a2957877618c08d5bf50a8",
+      "sizeBytes": 4701027,
+      "objectKey": "tracks/alex-merced-i-meant-well-17b9fb0cce4fc058.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-i-meant-well-17b9fb0cce4fc058.mp3",
+      "uploadedAt": "2026-12-04T14:16:43.347Z"
+    },
+    {
+      "sourcePath": "Alex Merced - I Missed You Still.mp3",
+      "sha256": "ffd38a3828641021a54c243e2d3ef31b208447454224102cbabeb7f65feec9de",
+      "sizeBytes": 3525668,
+      "objectKey": "tracks/alex-merced-i-missed-you-still-ffd38a3828641021.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-i-missed-you-still-ffd38a3828641021.mp3",
+      "uploadedAt": "2026-12-04T14:16:42.921Z"
+    },
+    {
       "sourcePath": "Alex Merced - I Wish I’d Saved a Life (AlexMercedMusic.com).mp3",
       "sha256": "53774b0ca3f36182cd470ee126e079b2fdbe9c548324b9654f8f1333517a45cf",
       "sizeBytes": 3519269,
@@ -418,6 +434,22 @@
       "uploadedAt": "2026-11-24T14:36:59.098Z"
     },
     {
+      "sourcePath": "Alex Merced - Is the Good in Me Still Good Enough.mp3",
+      "sha256": "004a100b7ae5c096f737dff9c1bcbe8433d0e9735f9a3f1e2c7acea1352016fa",
+      "sizeBytes": 4585706,
+      "objectKey": "tracks/alex-merced-is-the-good-in-me-still-good-enough-004a100b7ae5c096.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-is-the-good-in-me-still-good-enough-004a100b7ae5c096.mp3",
+      "uploadedAt": "2026-12-04T14:17:24.695Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Is There Still a Gentle Heart.mp3",
+      "sha256": "edc34024e40b2fe6c8bf26c446827a765da2e9fc88eaa9852b34d77a8a825ade",
+      "sizeBytes": 3528068,
+      "objectKey": "tracks/alex-merced-is-there-still-a-gentle-heart-edc34024e40b2fe6.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-is-there-still-a-gentle-heart-edc34024e40b2fe6.mp3",
+      "uploadedAt": "2026-12-04T14:16:42.661Z"
+    },
+    {
       "sourcePath": "Alex Merced - Jellyfish Orchestra.mp3",
       "sha256": "837867cc4b697dfd8b9580812f7881fb2a9da59b2c67497d8bd2271c7035de2c",
       "sizeBytes": 1798352,
@@ -426,12 +458,36 @@
       "uploadedAt": "2026-10-19T21:56:32.544Z"
     },
     {
+      "sourcePath": "Alex Merced - Kindness Takes Root.mp3",
+      "sha256": "7d5ee517f36b31e3736f96e8d193f6210b05640f797c4f9b92792691c1647383",
+      "sizeBytes": 5749396,
+      "objectKey": "tracks/alex-merced-kindness-takes-root-7d5ee517f36b31e3.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-kindness-takes-root-7d5ee517f36b31e3.mp3",
+      "uploadedAt": "2026-12-04T14:16:43.103Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Life Begins Inside the Aftermath.mp3",
+      "sha256": "9bccba0edfe78841217e0da23e4fff05729dffba08720631c8227b657d546d15",
+      "sizeBytes": 4936981,
+      "objectKey": "tracks/alex-merced-life-begins-inside-the-aftermath-9bccba0edfe78841.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-life-begins-inside-the-aftermath-9bccba0edfe78841.mp3",
+      "uploadedAt": "2026-12-04T14:16:45.097Z"
+    },
+    {
       "sourcePath": "Alex Merced - Make Some Room.mp3",
       "sha256": "72fbbde37aef08000a257e6e42889f226ceada1edbf44ecd438408c0644a0bb8",
       "sizeBytes": 1759032,
       "objectKey": "tracks/alex-merced-make-some-room-72fbbde37aef0800.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-make-some-room-72fbbde37aef0800.mp3",
       "uploadedAt": "2026-10-19T21:56:32.906Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Move Too Fast.mp3",
+      "sha256": "9e18190b1c2c3a07cc0ce7bbe0c5919dc2f66ff37396c0e4288fb9536458877a",
+      "sizeBytes": 4480209,
+      "objectKey": "tracks/alex-merced-move-too-fast-9e18190b1c2c3a07.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-move-too-fast-9e18190b1c2c3a07.mp3",
+      "uploadedAt": "2026-12-04T14:16:45.461Z"
     },
     {
       "sourcePath": "Alex Merced - Nobody Asks About the Soil.mp3",
@@ -2708,5 +2764,5 @@
   ],
   "bucket": "alexmercedmusic-mp3",
   "baseUrl": "https://mp3.alexmercedcloud.com",
-  "updatedAt": "2026-12-02T05:18:47.392Z"
+  "updatedAt": "2026-12-04T14:17:24.696Z"
 }
