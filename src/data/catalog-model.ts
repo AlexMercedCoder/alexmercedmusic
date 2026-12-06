@@ -25,7 +25,7 @@ import mp3Matches from './mp3-matches.json';
 
 export const SITE = 'https://alexmercedmusic.com';
 export const CATALOG_SCHEMA_VERSION = '2.2.0';
-export const CATALOG_UPDATED_AT = '2026-12-04';
+export const CATALOG_UPDATED_AT = '2026-12-06';
 
 export type SongKind = 'archive' | 'electronic' | 'reimagined' | 'generated';
 
@@ -478,6 +478,11 @@ const verifiedSunoVideoMatches: Record<string, string> = {
   'zWwDhuVzr5E': '0113761c-e5ce-4c2d-b4f2-b00cb3e10171',
   '-lGFsyvmiQ4': '3b46f793-c895-4a38-95fb-917c86221050',
   '7g-_k-aTuG8': '60123289-d1a3-4acb-abb9-291e2d082766',
+  // The upload runtimes match these MP3-backed versions of similarly named songs.
+  '2ffzLuMZG3E': 'f267937c-580e-4ee6-a147-a2d3454168f5',
+  'Cd1dwQbOhv8': 'ff2de71a-e561-4433-839a-449992698425',
+  // The promotional Short omits the leading "The" from the song title.
+  '0kCuC8J6TGc': 'dd91a271-7edc-4f99-8c96-6c2d9339c25d',
 };
 const verifiedCatalogVideoMatches: Record<string, string> = {
   // The video title omits the final "d" in Saved; the recording and MP3 use the full title.

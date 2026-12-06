@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "windowDays": 90,
-  "asOf": "2026-12-04T14:27:30.546Z",
+  "asOf": "2026-12-06T07:21:05.972Z",
   "items": [
     {
       "song": "i-choose-you-in-the-ordinary",
-      "total": 18,
-      "views": 17,
+      "total": 19,
+      "views": 18,
       "plays": 1,
       "listens": 0,
       "downloads": 0
@@ -20,11 +20,27 @@
       "downloads": 0
     },
     {
+      "song": "rather-have-the-scar",
+      "total": 7,
+      "views": 5,
+      "plays": 2,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "three-crooked-lines",
       "total": 6,
       "views": 4,
       "plays": 1,
       "listens": 1,
+      "downloads": 0
+    },
+    {
+      "song": "the-question-in-the-hall",
+      "total": 5,
+      "views": 4,
+      "plays": 1,
+      "listens": 0,
       "downloads": 0
     },
     {
@@ -41,14 +57,6 @@
       "views": 4,
       "plays": 0,
       "listens": 1,
-      "downloads": 0
-    },
-    {
-      "song": "the-question-in-the-hall",
-      "total": 4,
-      "views": 3,
-      "plays": 1,
-      "listens": 0,
       "downloads": 0
     },
     {
@@ -116,6 +124,14 @@
       "downloads": 0
     },
     {
+      "song": "slow-loris",
+      "total": 3,
+      "views": 2,
+      "plays": 1,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "a-second-skin",
       "total": 3,
       "views": 3,
@@ -164,6 +180,14 @@
       "downloads": 0
     },
     {
+      "song": "i-ll-stay",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "just-the-fee",
       "total": 3,
       "views": 3,
@@ -189,6 +213,22 @@
     },
     {
       "song": "love-is-a-tide-pool",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "love-you-gently",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "mercy-with-a-backbone",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -225,6 +265,22 @@
       "views": 3,
       "plays": 0,
       "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "spend-me-here",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "step-by-step",
+      "total": 3,
+      "views": 2,
+      "plays": 0,
+      "listens": 1,
       "downloads": 0
     },
     {
@@ -276,6 +332,14 @@
       "downloads": 0
     },
     {
+      "song": "a-coat-by-the-door",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "a-day-that-asks-for-nothing",
       "total": 2,
       "views": 2,
@@ -301,6 +365,22 @@
     },
     {
       "song": "a-quick-distraction",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "a-room-with-my-name",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "a-thousand-lives",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -364,6 +444,14 @@
       "downloads": 0
     },
     {
+      "song": "ant-farm-heart",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "architects-of-tomorrow",
       "total": 2,
       "views": 2,
@@ -380,6 +468,38 @@
       "downloads": 0
     },
     {
+      "song": "bank-the-fire",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "be-bright-and-odd",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "be-kind-because-you-want-to",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "be-the-greenhouse",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "be-the-one-they-can-t-repeat",
       "total": 2,
       "views": 2,
@@ -389,6 +509,22 @@
     },
     {
       "song": "be-the-whole-thing",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "be-weird-be-proud",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "beaver-teach-me-how-to-stay",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -420,7 +556,31 @@
       "downloads": 0
     },
     {
+      "song": "bend-the-hinge",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "beneath-this-roof",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "bless-you-let-go",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "board-by-board",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -492,6 +652,14 @@
       "downloads": 0
     },
     {
+      "song": "break-the-frame-and-come-through",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "broken-battery",
       "total": 2,
       "views": 2,
@@ -509,6 +677,14 @@
     },
     {
       "song": "choosing-myself",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "clearance-in-the-joint",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -556,7 +732,23 @@
       "downloads": 0
     },
     {
+      "song": "dance-in-the-doorway",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "edge-of-the-frame",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "elevator-to-a-secret-floor",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -573,6 +765,14 @@
     },
     {
       "song": "every-absent-place",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "every-life-i-couldn-t-tend",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -597,206 +797,6 @@
     },
     {
       "song": "everybody-has-a-name",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "everyone-deserves-the-full-version",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "feets-turned-to-stone",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "first-light",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "found-you-too-late",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "fractured-whole",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "funeral-seats",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "generosity-and-applause",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "ghosts-of-choices-acoustic",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "ghosts-of-mine",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "give-a-little-grace",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "give-the-agent-ground",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "glad-to-be-this-way",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "gold-in-the-cracks",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "good-person-inside",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "goodbye",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "gravel-and-wildflowers",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "groovy-head-bobber",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "halloween-again",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "heart-that-is-mine",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "home-beneath-my-skin",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "how-much-i-love",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "hunger-like-a-siren",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "i-ll-stay",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "i-ve-still-got-that-joke",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "i-want-the-fall",
       "total": 2,
       "views": 2,
       "plays": 0,

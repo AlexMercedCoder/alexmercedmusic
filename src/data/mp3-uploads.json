@@ -338,6 +338,14 @@
       "uploadedAt": "2026-11-24T14:36:59.183Z"
     },
     {
+      "sourcePath": "Alex Merced - Be the Whole Thing (Phonk Version).mp3",
+      "sha256": "ed23f7392dd560c162329e5f945eff14aced5254352ad056875d2102ed13b246",
+      "sizeBytes": 6798074,
+      "objectKey": "tracks/alex-merced-be-the-whole-thing-phonk-version-ed23f7392dd560c1.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-be-the-whole-thing-phonk-version-ed23f7392dd560c1.mp3",
+      "uploadedAt": "2026-12-06T07:12:43.777Z"
+    },
+    {
       "sourcePath": "Alex Merced - Be Weird, Be Wonderful.mp3",
       "sha256": "ce2f38ec984d30d1560e4faea5c6879ec924b1256e35c12438e7781795164d96",
       "sizeBytes": 2127383,
@@ -370,6 +378,22 @@
       "uploadedAt": "2026-10-19T21:56:31.168Z"
     },
     {
+      "sourcePath": "Alex Merced - Enough Good Left in Me.mp3",
+      "sha256": "c682512002bbdde93e64c7237c3b731b6eb02a0936f3de09ae5219e051097f56",
+      "sizeBytes": 5223939,
+      "objectKey": "tracks/alex-merced-enough-good-left-in-me-c682512002bbdde9.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-enough-good-left-in-me-c682512002bbdde9.mp3",
+      "uploadedAt": "2026-12-06T07:12:43.858Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Eyes Wide Open.mp3",
+      "sha256": "4fed6b0464dfbaca6d3c42ea00e0b49f4501a89b633cdda2f2f195bc53741f5d",
+      "sizeBytes": 4362483,
+      "objectKey": "tracks/alex-merced-eyes-wide-open-4fed6b0464dfbaca.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-eyes-wide-open-4fed6b0464dfbaca.mp3",
+      "uploadedAt": "2026-12-06T07:12:43.418Z"
+    },
+    {
       "sourcePath": "Alex Merced - Glass in My Hands.mp3",
       "sha256": "d8f75d97216c365bd7cafbcd9745e28495fe5995498b2eeea0966f6d3f05c7c9",
       "sizeBytes": 5264677,
@@ -384,6 +408,14 @@
       "objectKey": "tracks/alex-merced-half-life-47c249ad3cba8fdf.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-half-life-47c249ad3cba8fdf.mp3",
       "uploadedAt": "2026-11-26T02:10:44.568Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Hands Unfinished.mp3",
+      "sha256": "0ca1f15be3c7a93441614c686c8b452e6e19d841512aff9d0a5f77e0a1030f18",
+      "sizeBytes": 6085139,
+      "objectKey": "tracks/alex-merced-hands-unfinished-0ca1f15be3c7a934.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-hands-unfinished-0ca1f15be3c7a934.mp3",
+      "uploadedAt": "2026-12-06T07:12:43.798Z"
     },
     {
       "sourcePath": "Alex Merced - Happy Holidays.mp3",
@@ -464,6 +496,14 @@
       "objectKey": "tracks/alex-merced-kindness-takes-root-7d5ee517f36b31e3.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-kindness-takes-root-7d5ee517f36b31e3.mp3",
       "uploadedAt": "2026-12-04T14:16:43.103Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Least Wanted (Reflective Version).mp3",
+      "sha256": "3b109320d16d4943905a3bb791417ee69b288dba685b41b4ab989b76395f05ba",
+      "sizeBytes": 5936791,
+      "objectKey": "tracks/alex-merced-least-wanted-reflective-version-3b109320d16d4943.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-least-wanted-reflective-version-3b109320d16d4943.mp3",
+      "uploadedAt": "2026-12-06T07:12:45.835Z"
     },
     {
       "sourcePath": "Alex Merced - Life Begins Inside the Aftermath.mp3",
@@ -562,6 +602,14 @@
       "uploadedAt": "2026-11-30T13:16:27.939Z"
     },
     {
+      "sourcePath": "Alex Merced - The Future is Open.mp3",
+      "sha256": "a94bb5c306e42f3585a1dbba603a049f5d9621517e3c23f4a6e2a12a3aa0fbbd",
+      "sizeBytes": 7515275,
+      "objectKey": "tracks/alex-merced-the-future-is-open-a94bb5c306e42f35.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-the-future-is-open-a94bb5c306e42f35.mp3",
+      "uploadedAt": "2026-12-06T07:12:47.205Z"
+    },
+    {
       "sourcePath": "Alex Merced - The Misprinted Stamp.mp3",
       "sha256": "6569c09810a44862309cc14f3e4836a18dc741dd40dc7716b6e5a0a7778d1125",
       "sizeBytes": 2902236,
@@ -632,6 +680,14 @@
       "objectKey": "tracks/alex-merced-where-the-world-fell-short-alexmercedmusic-com-59c07555dc2cd425.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-where-the-world-fell-short-alexmercedmusic-com-59c07555dc2cd425.mp3",
       "uploadedAt": "2026-10-19T21:56:37.467Z"
+    },
+    {
+      "sourcePath": "Alex Merced - While I'm Here.mp3",
+      "sha256": "f95132cf271acf22cc943eba1e5937b27b0f492843a5cc0bf4bf7d6a7e240791",
+      "sizeBytes": 6029337,
+      "objectKey": "tracks/alex-merced-while-i-m-here-f95132cf271acf22.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-while-i-m-here-f95132cf271acf22.mp3",
+      "uploadedAt": "2026-12-06T07:12:46.974Z"
     },
     {
       "sourcePath": "Alex Merced - Worthy.mp3",
@@ -2764,5 +2820,5 @@
   ],
   "bucket": "alexmercedmusic-mp3",
   "baseUrl": "https://mp3.alexmercedcloud.com",
-  "updatedAt": "2026-12-04T14:17:24.696Z"
+  "updatedAt": "2026-12-06T07:12:47.205Z"
 }

@@ -25,7 +25,7 @@ export const lyricalThemes: AlbumTheme[] = [
   {
     slug: 'paths-change-acceptance', title: 'Paths, Change and Acceptance',
     description: 'Paths not taken, hard transitions and finding a way to live fully in the life you have.',
-    albums: ['A Blip Worth Being', 'Gold In The Cracks', 'The Path Forward?', 'Every Ending In Motion', 'Still Becoming', 'Smile In The Wreckage', 'A Chorus of Almosts', 'Enough As It Is', 'After The Storm, Before The Answer', 'Believe In The Power Of You', 'Unleash The Beast Within', 'Parallel  Generations', 'Wild about The Possibilities', 'The Act Of Loving You And Your Life', 'I Like Me, I Really Like Me', 'Decision Points', 'Seeing The Path Walked, And Moving Forward', 'Acceptance of the Life Being Lived', 'The Lives Never Lived', 'In Another Life, In Another Song', 'Feeling Something', 'Soy Disrupter', 'The Power Within'],
+    albums: ['If This Is What’s Left', 'A Blip Worth Being', 'Gold In The Cracks', 'The Path Forward?', 'Every Ending In Motion', 'Still Becoming', 'Smile In The Wreckage', 'A Chorus of Almosts', 'Enough As It Is', 'After The Storm, Before The Answer', 'Believe In The Power Of You', 'Unleash The Beast Within', 'Parallel  Generations', 'Wild about The Possibilities', 'The Act Of Loving You And Your Life', 'I Like Me, I Really Like Me', 'Decision Points', 'Seeing The Path Walked, And Moving Forward', 'Acceptance of the Life Being Lived', 'The Lives Never Lived', 'In Another Life, In Another Song', 'Feeling Something', 'Soy Disrupter', 'The Power Within'],
   },
   {
     slug: 'technology-work-creativity', title: 'Technology, Work and Creativity',
