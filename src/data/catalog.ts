@@ -914,7 +914,7 @@ export const platforms: Platform[] = [
     label: 'Suno',
     url: 'https://suno.com/@alexmerced',
     era: 'ai',
-    note: `The current generated catalog: ${sunoSongs.length} newer songs and ${sunoCoverGenerationCount} published generations of ${allReimagined.length} acoustic and electronic reimaginings.`,
+    note: `Explore ${sunoSongs.length} cataloged songs, ${sunoCoverGenerationCount} published reimaginings, and ${sunoAlbums.length} albums.`,
     stat: `${sunoPublishedCount} songs`,
   },
   {

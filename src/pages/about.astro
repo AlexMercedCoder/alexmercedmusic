@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import FeaturedReimaginingAlbums from '../components/FeaturedReimaginingAlbums.astro';
-import { acousticTracks, albums, allReimagined, electronicStats, sunoSongs } from '../data/catalog';
+import { acousticTracks, albums, electronicStats, sunoSongs } from '../data/catalog';
 import { SITE } from '../data/catalog-model';
 import { aiMusicPerspective } from '../data/editorial';
 
@@ -46,7 +46,7 @@ const jsonLd = [{
       <p><a href="/electronic/">Explore the electronic catalog</a></p>
 
       <h2>Reimagining earlier songs</h2>
-      <p>More recently, Alex used Suno to rebuild {allReimagined.length} acoustic and electronic songs in new arrangements. Hear the originals beside the new versions, along with {sunoSongs.length} more recent songs.</p>
+      <p>More recently, Alex used Suno to revisit earlier acoustic and electronic recordings in new arrangements. Hear the originals beside the new versions, and explore {sunoSongs.length} other songs in the public Suno catalog.</p>
       <FeaturedReimaginingAlbums />
       <p>Read <a href={aiMusicPerspective.url}>{aiMusicPerspective.title}</a> for Alex’s perspective on AI, art and creative work.</p>
 

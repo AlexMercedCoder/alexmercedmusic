@@ -2146,6 +2146,14 @@
       "uploadedAt": "2026-10-26T14:56:38.437Z"
     },
     {
+      "sourcePath": "THE HOLE STILL KNOWS MY NAME (5m52 version).mp3",
+      "sha256": "57e3d557eb0d98618978cc94a1fcae02ee3c62b98439e6fb24d2a95b15d7d9b1",
+      "sizeBytes": 8968073,
+      "objectKey": "tracks/the-hole-still-knows-my-name-5m52-version-57e3d557eb0d9861.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/the-hole-still-knows-my-name-5m52-version-57e3d557eb0d9861.mp3",
+      "uploadedAt": "2026-12-06T22:50:18.902Z"
+    },
+    {
       "sourcePath": "THE HOLE STILL KNOWS MY NAME.mp3",
       "sha256": "9a5b8cda735d355b790c4569c12065178806f3a63863cf3bf8d5173e67ddfd4b",
       "sizeBytes": 11511188,
@@ -2820,5 +2828,5 @@
   ],
   "bucket": "alexmercedmusic-mp3",
   "baseUrl": "https://mp3.alexmercedcloud.com",
-  "updatedAt": "2026-12-06T07:12:47.205Z"
+  "updatedAt": "2026-12-06T22:50:18.903Z"
 }
