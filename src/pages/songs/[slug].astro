@@ -44,8 +44,7 @@ const titleMatches = songs.filter((candidate) => normalizedTitle(candidate.title
 const matchNumber = titleMatches.findIndex((candidate) => candidate.id === song.id) + 1;
 const titleQualifier = titleMatches.length > 1 ? `${song.kind} ${matchNumber}` : '';
 const qualifiedSeoTitle = titleQualifier ? `${baseSeoTitle} (${titleQualifier})` : baseSeoTitle;
-const finalTitleToken = qualifiedSeoTitle.split(/\s+/).at(-1) ?? '';
-const seoTitle = qualifiedSeoTitle.length > 35 ? `${qualifiedSeoTitle.slice(0, 27).trim()}… ${finalTitleToken.slice(-6)}` : qualifiedSeoTitle;
+const seoTitle = qualifiedSeoTitle;
 const songIndex = songs.findIndex((candidate) => candidate.id === song.id);
 const previous = songIndex > 0 ? songs[songIndex - 1] : undefined;
 const next = songIndex < songs.length - 1 ? songs[songIndex + 1] : undefined;

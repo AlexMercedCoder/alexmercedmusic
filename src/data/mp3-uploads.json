@@ -610,6 +610,14 @@
       "uploadedAt": "2026-12-06T07:12:47.205Z"
     },
     {
+      "sourcePath": "Alex Merced - The Hole Still Knows My Name (Prog Version).mp3",
+      "sha256": "c9f7b0454240979b20db5178bc86c44c5e07a1a30fcc52d4991d362b571cca06",
+      "sizeBytes": 8285243,
+      "objectKey": "tracks/alex-merced-the-hole-still-knows-my-name-prog-version-c9f7b0454240979b.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-the-hole-still-knows-my-name-prog-version-c9f7b0454240979b.mp3",
+      "uploadedAt": "2026-12-07T22:36:16.626Z"
+    },
+    {
       "sourcePath": "Alex Merced - The Misprinted Stamp.mp3",
       "sha256": "6569c09810a44862309cc14f3e4836a18dc741dd40dc7716b6e5a0a7778d1125",
       "sizeBytes": 2902236,
@@ -2828,5 +2836,5 @@
   ],
   "bucket": "alexmercedmusic-mp3",
   "baseUrl": "https://mp3.alexmercedcloud.com",
-  "updatedAt": "2026-12-06T22:50:18.903Z"
+  "updatedAt": "2026-12-07T22:36:16.626Z"
 }

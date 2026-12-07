@@ -25,7 +25,7 @@ import mp3Matches from './mp3-matches.json';
 
 export const SITE = 'https://alexmercedmusic.com';
 export const CATALOG_SCHEMA_VERSION = '2.2.0';
-export const CATALOG_UPDATED_AT = '2026-12-06';
+export const CATALOG_UPDATED_AT = '2026-12-07';
 
 export type SongKind = 'archive' | 'electronic' | 'reimagined' | 'generated';
 
@@ -197,6 +197,7 @@ const youtubeOnlySongs = [
   { id: 'vJ3ywxrzpAs', title: 'Wear Your Own Name' },
   { id: '-gkX8ZOwBgY', title: 'Yo Soy Alex!' },
   { id: 'TNHeX9Y1fPM', title: 'The Open Agentic Platform' },
+  { id: 'mLWTN0PMRas', title: 'Open Architecture' },
 ];
 
 const seeds: SongSeed[] = [
@@ -288,7 +289,7 @@ const seeds: SongSeed[] = [
       title,
       era: 'ai' as const,
       kind: 'generated' as const,
-      description: `${title} is an AI-generated song by Alex Merced. Watch the full music video or download the recording.`,
+      description: `${title} is an AI-generated song by Alex Merced. Watch it on YouTube or download the recording.`,
       links: linksFor(undefined, url, 'generation'),
       createdAt: video.publishedAt,
       catalogedAt: CATALOG_UPDATED_AT,
@@ -483,6 +484,8 @@ const verifiedSunoVideoMatches: Record<string, string> = {
   'Cd1dwQbOhv8': 'ff2de71a-e561-4433-839a-449992698425',
   // The promotional Short omits the leading "The" from the song title.
   '0kCuC8J6TGc': 'dd91a271-7edc-4f99-8c96-6c2d9339c25d',
+  // This 314-second video matches the 313.56-second Prog Version and its MP3.
+  'BqfzuA-S7DY': '9224c9f3-7434-4b77-88cb-194909018727',
 };
 const verifiedCatalogVideoMatches: Record<string, string> = {
   // The video title omits the final "d" in Saved; the recording and MP3 use the full title.

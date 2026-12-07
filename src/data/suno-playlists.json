@@ -1,5 +1,109 @@
 [
   {
+    "id": "7e631a49-76f6-40ed-b578-d0c8f218ce7d",
+    "name": "The Life That Actually Happened",
+    "resourceType": "album",
+    "url": "https://suno.com/album/7e631a49-76f6-40ed-b578-d0c8f218ce7d",
+    "imageUrl": "https://cdn2.suno.ai/image_3e07efd1-12f1-4028-9b27-c0b7005c761f.jpeg",
+    "songCount": 10,
+    "durationSeconds": 1453.48,
+    "description": "The Life That Actually Happened explores the beauty and burden of embracing an imperfect existence, learning to live with our decisions rather than mourning how things might have been. Blending melodic progressive rock, IDM, chiptune, experimental rhythms and crushing sludge guitars, Alex Merced transforms the tension between acceptance and uncertainty into a cathartic celebration of living without having everything figured out.",
+    "trackIds": [
+      "af6ec841-86aa-420c-a293-dcb51a4d3336",
+      "3adfc715-0936-4dc3-8dfe-49b8d9258300",
+      "62115712-cb0d-4cd1-a1ce-61c7cef3bfcc",
+      "1f46790a-b20d-43bf-b0db-2c3c9cb16abe",
+      "392d09c9-d1b5-451e-9ae5-69f0a6907415",
+      "d8755e8f-1572-47af-921f-94bbe57472a3",
+      "6d4246dc-bed1-4716-86bb-0bfd6a7289a0",
+      "12bfdf49-a86a-4602-ad3e-a2de3d5c14f6",
+      "710446a0-4528-4661-b023-f6a852d386d9",
+      "83ddc676-89dd-48fe-a3bb-edd6f2e445e1"
+    ],
+    "tracks": [
+      {
+        "id": "af6ec841-86aa-420c-a293-dcb51a4d3336",
+        "title": "As It Lands",
+        "url": "https://suno.com/song/af6ec841-86aa-420c-a293-dcb51a4d3336",
+        "createdAt": "2026-12-06T15:49:04.232Z",
+        "durationSeconds": 141.12,
+        "imageUrl": "https://cdn2.suno.ai/image_3e07efd1-12f1-4028-9b27-c0b7005c761f.jpeg"
+      },
+      {
+        "id": "3adfc715-0936-4dc3-8dfe-49b8d9258300",
+        "title": "One Step, One Cost",
+        "url": "https://suno.com/song/3adfc715-0936-4dc3-8dfe-49b8d9258300",
+        "createdAt": "2026-12-06T15:49:04.232Z",
+        "durationSeconds": 187.6,
+        "imageUrl": "https://cdn2.suno.ai/image_3e07efd1-12f1-4028-9b27-c0b7005c761f.jpeg"
+      },
+      {
+        "id": "62115712-cb0d-4cd1-a1ce-61c7cef3bfcc",
+        "title": "As It Comes",
+        "url": "https://suno.com/song/62115712-cb0d-4cd1-a1ce-61c7cef3bfcc",
+        "createdAt": "2026-12-06T16:08:41.914Z",
+        "durationSeconds": 150,
+        "imageUrl": "https://cdn2.suno.ai/image_3e07efd1-12f1-4028-9b27-c0b7005c761f.jpeg"
+      },
+      {
+        "id": "1f46790a-b20d-43bf-b0db-2c3c9cb16abe",
+        "title": "Live With the Choice",
+        "url": "https://suno.com/song/1f46790a-b20d-43bf-b0db-2c3c9cb16abe",
+        "createdAt": "2026-12-06T16:08:41.914Z",
+        "durationSeconds": 161.2,
+        "imageUrl": "https://cdn2.suno.ai/image_3e07efd1-12f1-4028-9b27-c0b7005c761f.jpeg"
+      },
+      {
+        "id": "392d09c9-d1b5-451e-9ae5-69f0a6907415",
+        "title": "Carry the Cost",
+        "url": "https://suno.com/song/392d09c9-d1b5-451e-9ae5-69f0a6907415",
+        "createdAt": "2026-12-06T23:32:40.553Z",
+        "durationSeconds": 123.96,
+        "imageUrl": "https://cdn2.suno.ai/image_3e07efd1-12f1-4028-9b27-c0b7005c761f.jpeg"
+      },
+      {
+        "id": "d8755e8f-1572-47af-921f-94bbe57472a3",
+        "title": "Loose Ends",
+        "url": "https://suno.com/song/d8755e8f-1572-47af-921f-94bbe57472a3",
+        "createdAt": "2026-12-06T23:32:40.553Z",
+        "durationSeconds": 159.6,
+        "imageUrl": "https://cdn2.suno.ai/image_3e07efd1-12f1-4028-9b27-c0b7005c761f.jpeg"
+      },
+      {
+        "id": "6d4246dc-bed1-4716-86bb-0bfd6a7289a0",
+        "title": "Rough Parts in View",
+        "url": "https://suno.com/song/6d4246dc-bed1-4716-86bb-0bfd6a7289a0",
+        "createdAt": "2026-12-06T23:36:38.317Z",
+        "durationSeconds": 63.56,
+        "imageUrl": "https://cdn2.suno.ai/image_3e07efd1-12f1-4028-9b27-c0b7005c761f.jpeg"
+      },
+      {
+        "id": "12bfdf49-a86a-4602-ad3e-a2de3d5c14f6",
+        "title": "Here in It",
+        "url": "https://suno.com/song/12bfdf49-a86a-4602-ad3e-a2de3d5c14f6",
+        "createdAt": "2026-12-06T23:36:38.317Z",
+        "durationSeconds": 210,
+        "imageUrl": "https://cdn2.suno.ai/image_3e07efd1-12f1-4028-9b27-c0b7005c761f.jpeg"
+      },
+      {
+        "id": "710446a0-4528-4661-b023-f6a852d386d9",
+        "title": "One True Step",
+        "url": "https://suno.com/song/710446a0-4528-4661-b023-f6a852d386d9",
+        "createdAt": "2026-12-06T23:42:12.740Z",
+        "durationSeconds": 121.04,
+        "imageUrl": "https://cdn2.suno.ai/image_3e07efd1-12f1-4028-9b27-c0b7005c761f.jpeg"
+      },
+      {
+        "id": "83ddc676-89dd-48fe-a3bb-edd6f2e445e1",
+        "title": "One Clear Choice",
+        "url": "https://suno.com/song/83ddc676-89dd-48fe-a3bb-edd6f2e445e1",
+        "createdAt": "2026-12-06T23:42:12.740Z",
+        "durationSeconds": 135.4,
+        "imageUrl": "https://cdn2.suno.ai/image_3e07efd1-12f1-4028-9b27-c0b7005c761f.jpeg"
+      }
+    ]
+  },
+  {
     "id": "e6d6d926-8b0f-4ee6-acb0-8b46ca41d70e",
     "name": "If This Is What’s Left",
     "resourceType": "album",
@@ -15977,7 +16081,7 @@
       },
       {
         "id": "47f49865-624a-4122-9eb9-2811710e7c3d",
-        "title": "One True Step",
+        "title": "Hope Is a Muscle",
         "url": "https://suno.com/song/47f49865-624a-4122-9eb9-2811710e7c3d",
         "createdAt": "2026-10-28T04:08:27.417Z",
         "durationSeconds": 149.52,

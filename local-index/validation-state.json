@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "validatedAt": "2026-12-07T22:52:27.923Z",
+  "sourceSha256": "9c4e1ffcfd05dbb9ec255c9b59d19e2d4708dd6e06cce7e4a917861e098c8067",
+  "catalogSha256": "be68cd4ed0fb897dd379bb09e5efffc10099c8d09aef99bd7f4446878f9dc31c",
+  "counts": {
+    "songs": 3875,
+    "acoustic": 50,
+    "electronic": 274,
+    "reimagined": 30,
+    "generated": 3521,
+    "albums": 7,
+    "sunoPublished": 3613,
+    "sunoAlbums": 154,
+    "videos": 566,
+    "shorts": 168,
+    "longFormVideos": 398,
+    "mp3Files": 354,
+    "songsWithMp3": 325
+  },
+  "checks": "npm run validate"
+}

@@ -1,12 +1,18 @@
-import { mkdir, readFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rename } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const root = new URL('../', import.meta.url);
 const catalog = JSON.parse(await readFile(new URL('dist/catalog.json', root), 'utf8'));
 const outputRoot = new URL('dist/social/', root);
+const cacheRoot = new URL('.catalog-cache/social-images/', root);
 await mkdir(new URL('songs/', outputRoot), { recursive: true });
 await mkdir(new URL('albums/', outputRoot), { recursive: true });
+await mkdir(cacheRoot, { recursive: true });
+let generated = 0;
+let reused = 0;
+let temporaryId = 0;
 
 const palette = { acoustic: '#e0a458', electronic: '#4fc4b8', ai: '#a78bda' };
 const escape = (value) => String(value)
@@ -35,7 +41,20 @@ const render = async ({ title, label, accent, output }) => {
     <text x="76" y="585" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#a9b6c4">Alex Merced Music</text>
     <text x="1124" y="585" text-anchor="end" font-family="monospace" font-size="20" fill="#6f7f8f">alexmercedmusic.com</text>
   </svg>`;
-  await sharp(Buffer.from(svg)).png({ compressionLevel: 9, palette: true }).toFile(fileURLToPath(output));
+  const key = createHash('sha256').update(`png-palette-v1|sharp-${sharp.versions.sharp}|${svg}`).digest('hex');
+  const cached = new URL(`${key}.png`, cacheRoot);
+  try {
+    await copyFile(cached, output);
+    reused += 1;
+    return;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  const temporary = new URL(`${key}.${process.pid}.${temporaryId++}.tmp.png`, cacheRoot);
+  await sharp(Buffer.from(svg)).png({ compressionLevel: 9, palette: true }).toFile(fileURLToPath(temporary));
+  await rename(temporary, cached);
+  await copyFile(cached, output);
+  generated += 1;
 };
 
 const jobs = [
@@ -50,4 +69,4 @@ await Promise.all(Array.from({ length: 12 }, async () => {
     await render(job);
   }
 }));
-console.log(`Generated ${jobs.length} social images.`);
+console.log(`Social images: ${generated} rendered, ${reused} reused from the local cache (${jobs.length} total).`);
