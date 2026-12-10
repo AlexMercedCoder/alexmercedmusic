@@ -15,7 +15,7 @@ export const lyricalThemes: AlbumTheme[] = [
   {
     slug: 'complexities-of-love', title: 'The Complexities of Love',
     description: 'The joy of connection, the limits of what we can give and the ache of letting go.',
-    albums: ['Not Enough of Me for Everyone', 'The Rush and The Rest', 'Teleport', 'The Great Responsibility Of Loving', 'The Dark Road of Hate', 'I Kept Yours Warm', 'What’s Left of Me to Give', 'Love In The Minutes Left', 'When The Old Names Fade', 'masakit bittersüß adios', 'My Screamo Album, cause I’m A Millennial', 'Never Enough Love', 'Cliche Love Songs, Why Not?', 'A Division Of Hearts', 'Scarred Heart Chronicles'],
+    albums: ['The Shape Of Staying', 'Let This Be Your Certainty', 'Not Enough of Me for Everyone', 'The Rush and The Rest', 'Teleport', 'The Great Responsibility Of Loving', 'The Dark Road of Hate', 'I Kept Yours Warm', 'What’s Left of Me to Give', 'Love In The Minutes Left', 'When The Old Names Fade', 'masakit bittersüß adios', 'My Screamo Album, cause I’m A Millennial', 'Never Enough Love', 'Cliche Love Songs, Why Not?', 'A Division Of Hearts', 'Scarred Heart Chronicles'],
   },
   {
     slug: 'world-of-kindness', title: 'A World of Kindness and Love',
@@ -25,7 +25,7 @@ export const lyricalThemes: AlbumTheme[] = [
   {
     slug: 'paths-change-acceptance', title: 'Paths, Change and Acceptance',
     description: 'Paths not taken, hard transitions and finding a way to live fully in the life you have.',
-    albums: ['The Life That Actually Happened', 'If This Is What’s Left', 'A Blip Worth Being', 'Gold In The Cracks', 'The Path Forward?', 'Every Ending In Motion', 'Still Becoming', 'Smile In The Wreckage', 'A Chorus of Almosts', 'Enough As It Is', 'After The Storm, Before The Answer', 'Believe In The Power Of You', 'Unleash The Beast Within', 'Parallel  Generations', 'Wild about The Possibilities', 'The Act Of Loving You And Your Life', 'I Like Me, I Really Like Me', 'Decision Points', 'Seeing The Path Walked, And Moving Forward', 'Acceptance of the Life Being Lived', 'The Lives Never Lived', 'In Another Life, In Another Song', 'Feeling Something', 'Soy Disrupter', 'The Power Within'],
+    albums: ['Happiness Is Still Possible', 'The Life That Actually Happened', 'If This Is What’s Left', 'A Blip Worth Being', 'Gold In The Cracks', 'The Path Forward?', 'Every Ending In Motion', 'Still Becoming', 'Smile In The Wreckage', 'A Chorus of Almosts', 'Enough As It Is', 'After The Storm, Before The Answer', 'Believe In The Power Of You', 'Unleash The Beast Within', 'Parallel  Generations', 'Wild about The Possibilities', 'The Act Of Loving You And Your Life', 'I Like Me, I Really Like Me', 'Decision Points', 'Seeing The Path Walked, And Moving Forward', 'Acceptance of the Life Being Lived', 'The Lives Never Lived', 'In Another Life, In Another Song', 'Feeling Something', 'Soy Disrupter', 'The Power Within'],
   },
   {
     slug: 'technology-work-creativity', title: 'Technology, Work and Creativity',
@@ -50,7 +50,7 @@ export const lyricalThemes: AlbumTheme[] = [
   {
     slug: 'alexs-introspection', title: 'Alex’s Introspection',
     description: 'Inner conflicts, hidden needs, self-judgment and the work of understanding yourself.',
-    albums: ['An Imp Called Named Pulse', 'Passenger In Chaos', 'The People V. Me', 'Who is Alex Merced?', 'The Smile I Keep', 'The Quiet Contradiction', 'Friendly Force of Havoc', 'What’s Fits In My Hands', 'Overdrawn In Good Faith', 'The Waiting Pattern', 'The Void I Call Home', 'The Search For The Missing Link', 'The Mirror Has A Pulse', 'The Crushing Weight of Dissapointing', 'The Search For Affirmation', 'The Heart Shaped Hole', 'Me, My Angels And My Demons', 'Me, My Angels And My Demons (Alternate Version)', 'Feelings, Hopes And Trauma Wrapped In Songs', 'Roller Coaster Of Mixed Emotions', 'Metaphors And Meta-Conflicts', 'Strength In Weakness, Weakness In Strength', 'The Seams Inside That Burst', 'Am I Good?', 'Deep Thoughts', 'A Fun Journey In My Mind', 'Sad Songs Of Catharsis', 'The Battle Best Fought Inside', 'The Damned Man Of Masks', 'Unsustainably Fragmented', 'Happiness Or Goodness', 'Lofi Thoughts', 'Stress and Calm', 'One-Way Alibi', 'Blast Radius of a Gentle Heart'],
+    albums: ['The Mercy I Fail to Give', 'The Distance Between Me And Myself', 'The Unpunished Undoing', 'An Imp Called Named Pulse', 'Passenger In Chaos', 'The People V. Me', 'Who is Alex Merced?', 'The Smile I Keep', 'The Quiet Contradiction', 'Friendly Force of Havoc', 'What’s Fits In My Hands', 'Overdrawn In Good Faith', 'The Waiting Pattern', 'The Void I Call Home', 'The Search For The Missing Link', 'The Mirror Has A Pulse', 'The Crushing Weight of Dissapointing', 'The Search For Affirmation', 'The Heart Shaped Hole', 'Me, My Angels And My Demons', 'Me, My Angels And My Demons (Alternate Version)', 'Feelings, Hopes And Trauma Wrapped In Songs', 'Roller Coaster Of Mixed Emotions', 'Metaphors And Meta-Conflicts', 'Strength In Weakness, Weakness In Strength', 'The Seams Inside That Burst', 'Am I Good?', 'Deep Thoughts', 'A Fun Journey In My Mind', 'Sad Songs Of Catharsis', 'The Battle Best Fought Inside', 'The Damned Man Of Masks', 'Unsustainably Fragmented', 'Happiness Or Goodness', 'Lofi Thoughts', 'Stress and Calm', 'One-Way Alibi', 'Blast Radius of a Gentle Heart'],
   },
 ];
 

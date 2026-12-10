@@ -330,6 +330,14 @@
       "uploadedAt": "2026-12-02T05:18:47.392Z"
     },
     {
+      "sourcePath": "Alex Merced - A Little Warmth.mp3",
+      "sha256": "85cc4534213e9c7752942e8708781f3fa501e832b13dfafb655ab6edd1187b0d",
+      "sizeBytes": 2773341,
+      "objectKey": "tracks/alex-merced-a-little-warmth-85cc4534213e9c77.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-a-little-warmth-85cc4534213e9c77.mp3",
+      "uploadedAt": "2026-12-10T04:55:35.189Z"
+    },
+    {
       "sourcePath": "Alex Merced - Am I the Problem.mp3",
       "sha256": "4448c35590293885504fced0e12b0255a09be70d56ab08e8bb8e303956a83b0e",
       "sizeBytes": 5213545,
@@ -386,6 +394,14 @@
       "uploadedAt": "2026-12-06T07:12:43.858Z"
     },
     {
+      "sourcePath": "Alex Merced - Every Truth I Hide Comes Due.mp3",
+      "sha256": "dc605b1ce54a05601a281a9d5fad9302f6393ba5f720a72535c1cc6ae0aa54ff",
+      "sizeBytes": 5698089,
+      "objectKey": "tracks/alex-merced-every-truth-i-hide-comes-due-dc605b1ce54a0560.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-every-truth-i-hide-comes-due-dc605b1ce54a0560.mp3",
+      "uploadedAt": "2026-12-10T04:55:35.913Z"
+    },
+    {
       "sourcePath": "Alex Merced - Eyes Wide Open.mp3",
       "sha256": "4fed6b0464dfbaca6d3c42ea00e0b49f4501a89b633cdda2f2f195bc53741f5d",
       "sizeBytes": 4362483,
@@ -402,12 +418,28 @@
       "uploadedAt": "2026-11-24T14:36:59.405Z"
     },
     {
+      "sourcePath": "Alex Merced - Glass Ledger (Prog Version).mp3",
+      "sha256": "89162b57c67241e2950de5fc9565ec37f2617a5c9cfb669a45d4401a0d6abff3",
+      "sizeBytes": 5919233,
+      "objectKey": "tracks/alex-merced-glass-ledger-prog-version-89162b57c67241e2.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-glass-ledger-prog-version-89162b57c67241e2.mp3",
+      "uploadedAt": "2026-12-10T04:55:34.412Z"
+    },
+    {
       "sourcePath": "Alex Merced - Half Life.mp3",
       "sha256": "47c249ad3cba8fdf1bc6f0970ef960fb5313fa4a8ae667ac631bf43b44cbaeb4",
       "sizeBytes": 4763589,
       "objectKey": "tracks/alex-merced-half-life-47c249ad3cba8fdf.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-half-life-47c249ad3cba8fdf.mp3",
       "uploadedAt": "2026-11-26T02:10:44.568Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Half-Truths.mp3",
+      "sha256": "b05ed5b964c820554f9cf92aa65d521e9cd3a06746e0d7878a096f2e181fa155",
+      "sizeBytes": 4146228,
+      "objectKey": "tracks/alex-merced-half-truths-b05ed5b964c82055.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-half-truths-b05ed5b964c82055.mp3",
+      "uploadedAt": "2026-12-10T04:55:34.810Z"
     },
     {
       "sourcePath": "Alex Merced - Hands Unfinished.mp3",
@@ -448,6 +480,14 @@
       "objectKey": "tracks/alex-merced-i-wish-i-d-saved-a-life-alexmercedmusic-com-53774b0ca3f36182.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-i-wish-i-d-saved-a-life-alexmercedmusic-com-53774b0ca3f36182.mp3",
       "uploadedAt": "2026-10-19T21:56:31.726Z"
+    },
+    {
+      "sourcePath": "Alex Merced - I'm Losing Mine.mp3",
+      "sha256": "63eba5c44442820e3f608d02350645612631f64065830c0237940c05b6821684",
+      "sizeBytes": 6214903,
+      "objectKey": "tracks/alex-merced-i-m-losing-mine-63eba5c44442820e.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-i-m-losing-mine-63eba5c44442820e.mp3",
+      "uploadedAt": "2026-12-10T04:55:38.118Z"
     },
     {
       "sourcePath": "Alex Merced - If I Had Another Life.mp3",
@@ -522,6 +562,14 @@
       "uploadedAt": "2026-10-19T21:56:32.906Z"
     },
     {
+      "sourcePath": "Alex Merced - Mercy and Care.mp3",
+      "sha256": "615ef343ea781988676630a43133b76378497fe6b7981bbb05ecb7617d0e3051",
+      "sizeBytes": 4935115,
+      "objectKey": "tracks/alex-merced-mercy-and-care-615ef343ea781988.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-mercy-and-care-615ef343ea781988.mp3",
+      "uploadedAt": "2026-12-10T04:55:39.003Z"
+    },
+    {
       "sourcePath": "Alex Merced - Move Too Fast.mp3",
       "sha256": "9e18190b1c2c3a07cc0ce7bbe0c5919dc2f66ff37396c0e4288fb9536458877a",
       "sizeBytes": 4480209,
@@ -536,6 +584,22 @@
       "objectKey": "tracks/alex-merced-nobody-asks-about-the-soil-f39f9b45ae91cf64.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-nobody-asks-about-the-soil-f39f9b45ae91cf64.mp3",
       "uploadedAt": "2026-12-02T05:18:46.863Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Old Jackets in the Closet.mp3",
+      "sha256": "b73cd325da7d61fd38f94d77e8fd6fbf83a9e98482e333e93724db3ee61725cb",
+      "sizeBytes": 4438325,
+      "objectKey": "tracks/alex-merced-old-jackets-in-the-closet-b73cd325da7d61fd.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-old-jackets-in-the-closet-b73cd325da7d61fd.mp3",
+      "uploadedAt": "2026-12-10T04:55:39.625Z"
+    },
+    {
+      "sourcePath": "Alex Merced - One Small Reach.mp3",
+      "sha256": "8c1452ccea5319c212e8a6a4744249fecaf843065c590bd108b1a8e60321f2d7",
+      "sizeBytes": 5574230,
+      "objectKey": "tracks/alex-merced-one-small-reach-8c1452ccea5319c2.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-one-small-reach-8c1452ccea5319c2.mp3",
+      "uploadedAt": "2026-12-10T04:55:39.640Z"
     },
     {
       "sourcePath": "Alex Merced - Paper Planets.mp3",
@@ -2836,5 +2900,5 @@
   ],
   "bucket": "alexmercedmusic-mp3",
   "baseUrl": "https://mp3.alexmercedcloud.com",
-  "updatedAt": "2026-12-07T22:36:16.626Z"
+  "updatedAt": "2026-12-10T04:55:39.640Z"
 }

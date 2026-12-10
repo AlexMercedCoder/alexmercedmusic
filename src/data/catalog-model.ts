@@ -25,7 +25,7 @@ import mp3Matches from './mp3-matches.json';
 
 export const SITE = 'https://alexmercedmusic.com';
 export const CATALOG_SCHEMA_VERSION = '2.2.0';
-export const CATALOG_UPDATED_AT = '2026-12-07';
+export const CATALOG_UPDATED_AT = '2026-12-09';
 
 export type SongKind = 'archive' | 'electronic' | 'reimagined' | 'generated';
 
@@ -486,6 +486,9 @@ const verifiedSunoVideoMatches: Record<string, string> = {
   '0kCuC8J6TGc': 'dd91a271-7edc-4f99-8c96-6c2d9339c25d',
   // This 314-second video matches the 313.56-second Prog Version and its MP3.
   'BqfzuA-S7DY': '9224c9f3-7434-4b77-88cb-194909018727',
+  // These promotional Shorts name the exact published songs.
+  'EWJ2JFr_5w4': '489066d2-ca53-4470-b1a9-d310ff71e72c',
+  '7urhq1GTjd0': 'a4c925b1-96a1-4479-a764-9f346295b564',
 };
 const verifiedCatalogVideoMatches: Record<string, string> = {
   // The video title omits the final "d" in Saved; the recording and MP3 use the full title.

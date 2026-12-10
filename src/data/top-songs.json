@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "windowDays": 90,
-  "asOf": "2026-12-07T22:51:13.222Z",
+  "asOf": "2026-12-10T05:02:05.565Z",
   "items": [
     {
       "song": "i-choose-you-in-the-ordinary",
@@ -33,6 +33,14 @@
       "views": 5,
       "plays": 1,
       "listens": 1,
+      "downloads": 0
+    },
+    {
+      "song": "untamed-syntax",
+      "total": 5,
+      "views": 2,
+      "plays": 3,
+      "listens": 0,
       "downloads": 0
     },
     {
@@ -148,7 +156,23 @@
       "downloads": 0
     },
     {
+      "song": "the-longest-night-winter-solstice",
+      "total": 3,
+      "views": 2,
+      "plays": 1,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "a-second-skin",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "after-the-storm",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -165,6 +189,14 @@
     },
     {
       "song": "before-you-speak",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "bless-you-let-go",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -197,6 +229,14 @@
     },
     {
       "song": "glasses-on-your-head",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "here-and-now",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -244,7 +284,23 @@
       "downloads": 0
     },
     {
+      "song": "leave-the-porch-light-on",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "ledger-of-small-omissions",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "lives-ahead",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -268,6 +324,14 @@
       "downloads": 0
     },
     {
+      "song": "make-this-moment-count",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "mercy-with-a-backbone",
       "total": 3,
       "views": 3,
@@ -284,7 +348,23 @@
       "downloads": 0
     },
     {
+      "song": "move-too-fast",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "no-one-owns-the-sun",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "scars-and-stitches",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -324,6 +404,22 @@
       "downloads": 0
     },
     {
+      "song": "the-moth-s-map",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "the-one-who-stays-in-here",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "the-platform-empties",
       "total": 3,
       "views": 3,
@@ -332,7 +428,23 @@
       "downloads": 0
     },
     {
+      "song": "the-road-doesn-t-owe-you",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "we-re-more",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "when-the-signal-turns",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -357,6 +469,14 @@
     },
     {
       "song": "make-it-count",
+      "total": 2,
+      "views": 1,
+      "plays": 1,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "pieces-in-the-wrong-places",
       "total": 2,
       "views": 1,
       "plays": 1,
@@ -444,14 +564,6 @@
       "downloads": 0
     },
     {
-      "song": "after-the-storm",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
       "song": "alex-merced-a-beautiful-dying-radio",
       "total": 2,
       "views": 2,
@@ -500,6 +612,14 @@
       "downloads": 0
     },
     {
+      "song": "answer-the-drum",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "ant-farm-heart",
       "total": 2,
       "views": 2,
@@ -509,6 +629,14 @@
     },
     {
       "song": "architects-of-tomorrow",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "arride-beside-you",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -572,6 +700,14 @@
       "downloads": 0
     },
     {
+      "song": "be-the-whole-thing-phonk-version",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "be-weird-be-proud",
       "total": 2,
       "views": 2,
@@ -620,6 +756,14 @@
       "downloads": 0
     },
     {
+      "song": "bend-the-hinge-alternate-version",
+      "total": 2,
+      "views": 2,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "beneath-this-roof",
       "total": 2,
       "views": 2,
@@ -628,7 +772,7 @@
       "downloads": 0
     },
     {
-      "song": "bless-you-let-go",
+      "song": "best-you-there-is",
       "total": 2,
       "views": 2,
       "plays": 0,
@@ -653,150 +797,6 @@
     },
     {
       "song": "boarding-group-blue",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "borrowed-hours",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "borrowed-years",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "borrowing-joy",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "both-hands-open",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "bracing-for-a-drop",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "brass-key",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "break-the-barrier",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "break-the-frame-and-come-through",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "broken-battery",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "choosing-myself",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "clearance-in-the-joint",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "come-back-to-my-own",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "coming-home-to-me",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "common-as-the-sun",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "courtroom-of-your-eyes",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "crooked-little-cadence",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "dance-in-the-doorway",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "demolition-permit",
       "total": 2,
       "views": 2,
       "plays": 0,
