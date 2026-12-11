@@ -682,6 +682,14 @@
       "uploadedAt": "2026-12-07T22:36:16.626Z"
     },
     {
+      "sourcePath": "Alex Merced - The Measure of a Masterpiece.mp3",
+      "sha256": "58d7b419e4465a1b63f4d85d523f6f478a9834faa9a6fa22e5ba62aea75fcbbd",
+      "sizeBytes": 7078133,
+      "objectKey": "tracks/alex-merced-the-measure-of-a-masterpiece-58d7b419e4465a1b.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-the-measure-of-a-masterpiece-58d7b419e4465a1b.mp3",
+      "uploadedAt": "2026-12-11T18:23:30.632Z"
+    },
+    {
       "sourcePath": "Alex Merced - The Misprinted Stamp.mp3",
       "sha256": "6569c09810a44862309cc14f3e4836a18dc741dd40dc7716b6e5a0a7778d1125",
       "sizeBytes": 2902236,
@@ -760,6 +768,14 @@
       "objectKey": "tracks/alex-merced-while-i-m-here-f95132cf271acf22.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-while-i-m-here-f95132cf271acf22.mp3",
       "uploadedAt": "2026-12-06T07:12:46.974Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Who Decides What Matters.mp3",
+      "sha256": "adb83b30d65b3ed0daf4f31b4562907a728678bebd15ef0de86aeed6f5157011",
+      "sizeBytes": 4779855,
+      "objectKey": "tracks/alex-merced-who-decides-what-matters-adb83b30d65b3ed0.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-who-decides-what-matters-adb83b30d65b3ed0.mp3",
+      "uploadedAt": "2026-12-11T18:23:30.601Z"
     },
     {
       "sourcePath": "Alex Merced - Worthy.mp3",
@@ -2900,5 +2916,5 @@
   ],
   "bucket": "alexmercedmusic-mp3",
   "baseUrl": "https://mp3.alexmercedcloud.com",
-  "updatedAt": "2026-12-10T04:55:39.640Z"
+  "updatedAt": "2026-12-11T18:23:30.632Z"
 }
