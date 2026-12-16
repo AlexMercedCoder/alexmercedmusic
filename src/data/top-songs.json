@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "windowDays": 90,
-  "asOf": "2026-12-16T03:46:09.268Z",
+  "asOf": "2026-12-16T23:04:56.394Z",
   "items": [
     {
       "song": "i-choose-you-in-the-ordinary",
@@ -52,6 +52,14 @@
       "downloads": 0
     },
     {
+      "song": "no-tower-holds-the-choir-bonus-track",
+      "total": 6,
+      "views": 5,
+      "plays": 0,
+      "listens": 1,
+      "downloads": 0
+    },
+    {
       "song": "step-toward-the-light",
       "total": 5,
       "views": 3,
@@ -76,18 +84,18 @@
       "downloads": 0
     },
     {
-      "song": "no-tower-holds-the-choir-bonus-track",
-      "total": 5,
-      "views": 4,
-      "plays": 0,
-      "listens": 1,
-      "downloads": 0
-    },
-    {
       "song": "quitting-the-audition",
       "total": 5,
       "views": 5,
       "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "stay-till-the-morning",
+      "total": 4,
+      "views": 2,
+      "plays": 2,
       "listens": 0,
       "downloads": 0
     },
@@ -277,6 +285,14 @@
     },
     {
       "song": "bless-you-let-go",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "brass-key",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -500,6 +516,14 @@
       "downloads": 0
     },
     {
+      "song": "playing-through-your-rests",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "rain-fed-ground",
       "total": 3,
       "views": 3,
@@ -588,6 +612,14 @@
       "downloads": 0
     },
     {
+      "song": "teach-the-ghost-to-sing",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "the-arithmetic-of-hunger",
       "total": 3,
       "views": 3,
@@ -636,6 +668,14 @@
       "downloads": 0
     },
     {
+      "song": "the-mirror-loves-me-back",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "the-moth-s-map",
       "total": 3,
       "views": 3,
@@ -653,6 +693,14 @@
     },
     {
       "song": "the-place-stays-set",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "the-reset-i-can-t-make",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -684,6 +732,14 @@
       "downloads": 0
     },
     {
+      "song": "top-floor-steps",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "we-re-more",
       "total": 3,
       "views": 3,
@@ -701,6 +757,14 @@
     },
     {
       "song": "when-the-signal-turns",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "with-a-softer-view",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -736,70 +800,6 @@
       "total": 2,
       "views": 1,
       "plays": 1,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "make-it-count",
-      "total": 2,
-      "views": 1,
-      "plays": 1,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "pieces-in-the-wrong-places",
-      "total": 2,
-      "views": 1,
-      "plays": 1,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "stay-you",
-      "total": 2,
-      "views": 1,
-      "plays": 1,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-coat-by-the-door",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-day-that-asks-for-nothing",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-glorious-mess",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-hand",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "a-kind-no",
-      "total": 2,
-      "views": 2,
-      "plays": 0,
       "listens": 0,
       "downloads": 0
     }

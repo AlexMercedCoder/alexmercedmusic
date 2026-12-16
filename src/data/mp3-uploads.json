@@ -370,12 +370,28 @@
       "uploadedAt": "2026-10-19T21:56:30.893Z"
     },
     {
+      "sourcePath": "Alex Merced - Before the Damage is Done.mp3",
+      "sha256": "c9e77d5a72d25fdce300b66ea66742597d2d0d4714e69f31e85a95a5247d0f3e",
+      "sizeBytes": 5700288,
+      "objectKey": "tracks/alex-merced-before-the-damage-is-done-c9e77d5a72d25fdc.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-before-the-damage-is-done-c9e77d5a72d25fdc.mp3",
+      "uploadedAt": "2026-12-16T23:00:10.977Z"
+    },
+    {
       "sourcePath": "Alex Merced - Borrowed Weight.mp3",
       "sha256": "a3767207695d767132d4f0dd51f120a99cf3f626a6069387a078d4b0a31d7199",
       "sizeBytes": 5625318,
       "objectKey": "tracks/alex-merced-borrowed-weight-a3767207695d7671.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-borrowed-weight-a3767207695d7671.mp3",
       "uploadedAt": "2026-11-26T02:10:44.528Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Bread Across the Line.mp3",
+      "sha256": "4549328083a49ac93a8a4dd6fef89f43e8223232387c0e1712c2f4ef4a5ccb76",
+      "sizeBytes": 5523063,
+      "objectKey": "tracks/alex-merced-bread-across-the-line-4549328083a49ac9.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-bread-across-the-line-4549328083a49ac9.mp3",
+      "uploadedAt": "2026-12-16T23:00:11.286Z"
     },
     {
       "sourcePath": "Alex Merced - Crooked Crown.mp3",
@@ -586,6 +602,14 @@
       "uploadedAt": "2026-12-04T14:16:45.097Z"
     },
     {
+      "sourcePath": "Alex Merced - Love Me Freely, Leave Me Free.mp3",
+      "sha256": "0c9e593d9638976911780225376e87c41907c8057dd3320f5ff4478a17ce8ac7",
+      "sizeBytes": 6963695,
+      "objectKey": "tracks/alex-merced-love-me-freely-leave-me-free-0c9e593d96389769.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-love-me-freely-leave-me-free-0c9e593d96389769.mp3",
+      "uploadedAt": "2026-12-16T23:00:12.569Z"
+    },
+    {
       "sourcePath": "Alex Merced - Make Some Room.mp3",
       "sha256": "72fbbde37aef08000a257e6e42889f226ceada1edbf44ecd438408c0644a0bb8",
       "sizeBytes": 1759032,
@@ -624,6 +648,14 @@
       "objectKey": "tracks/alex-merced-nobody-asks-about-the-soil-f39f9b45ae91cf64.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-nobody-asks-about-the-soil-f39f9b45ae91cf64.mp3",
       "uploadedAt": "2026-12-02T05:18:46.863Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Now I Choose.mp3",
+      "sha256": "e96dac2a2aab51b74ff13e21c206d1f7d24c40da43bf52f69591bf2626698b76",
+      "sizeBytes": 6471003,
+      "objectKey": "tracks/alex-merced-now-i-choose-e96dac2a2aab51b7.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-now-i-choose-e96dac2a2aab51b7.mp3",
+      "uploadedAt": "2026-12-16T23:00:11.027Z"
     },
     {
       "sourcePath": "Alex Merced - Old Jackets in the Closet.mp3",
@@ -728,6 +760,14 @@
       "objectKey": "tracks/alex-merced-terminal-mile-81389bcf31a02c65.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-terminal-mile-81389bcf31a02c65.mp3",
       "uploadedAt": "2026-11-30T13:16:28.394Z"
+    },
+    {
+      "sourcePath": "Alex Merced - The Crime of Still Living.mp3",
+      "sha256": "91e90c59418649e2710206a5e435f0a37347a11397ced149ce7cf4434f29a138",
+      "sizeBytes": 5464660,
+      "objectKey": "tracks/alex-merced-the-crime-of-still-living-91e90c59418649e2.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-the-crime-of-still-living-91e90c59418649e2.mp3",
+      "uploadedAt": "2026-12-16T23:00:13.264Z"
     },
     {
       "sourcePath": "Alex Merced - The Current Runs Deep.mp3",
@@ -3004,5 +3044,5 @@
   ],
   "bucket": "alexmercedmusic-mp3",
   "baseUrl": "https://mp3.alexmercedcloud.com",
-  "updatedAt": "2026-12-16T03:36:23.285Z"
+  "updatedAt": "2026-12-16T23:00:13.264Z"
 }
