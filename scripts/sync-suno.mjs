@@ -55,7 +55,7 @@ const clipsById = new Map();
 let profilePlaylists = [];
 let page = 1;
 let total = Infinity;
-while (clipsById.size < total && page <= 200) {
+while (clipsById.size < total && page <= 1000) {
   const url = new URL(endpoint);
   url.searchParams.set('page', String(page));
   url.searchParams.set('playlists_sort_by', 'created_at');

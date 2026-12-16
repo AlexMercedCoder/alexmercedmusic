@@ -25,7 +25,7 @@ import mp3Matches from './mp3-matches.json';
 
 export const SITE = 'https://alexmercedmusic.com';
 export const CATALOG_SCHEMA_VERSION = '2.2.0';
-export const CATALOG_UPDATED_AT = '2026-12-13';
+export const CATALOG_UPDATED_AT = '2026-12-15';
 
 export type SongKind = 'archive' | 'electronic' | 'reimagined' | 'generated';
 
@@ -420,6 +420,8 @@ const normalizeVideoTitle = (value: string) => value
   .replace(/^free mp3 of\s+/i, '')
   .replace(/\s+at\s+alexmercedmusic\.com\s*$/i, '')
   .replace(/^alex merced\s*[-–:]\s*/i, '')
+  .replace(/\s*\(promo\)\s*$/i, '')
+  .replace(/\s*[-–:]\s*sing\s+a\s*long\s+visualizer(?:\s*#\d+)?\s*$/i, '')
   .replace(/\s*\((?:9x16|16x9) version\)\s*$/i, '')
   .replace(/(?:\s+#[\p{L}\p{N}_]+)+\s*$/u, '')
   .replace(/\s*[([][^)\]]*(?:cover|music video|theme song|alexmercedmusic\.com)[^)\]]*[)\]]\s*$/i, '')
@@ -652,7 +654,8 @@ for (const match of spotifyMatches) {
 }
 
 const downloadsBySongId = new Map<string, CatalogSong['downloads']>();
-for (const upload of mp3Uploads.files) {
+const uniqueMp3Uploads = [...new Map(mp3Uploads.files.map((file) => [file.sha256, file])).values()];
+for (const upload of uniqueMp3Uploads) {
   const songId = (mp3Matches as Record<string, string>)[upload.sourcePath];
   if (!songId) continue;
   const downloads = downloadsBySongId.get(songId) ?? [];
@@ -755,7 +758,7 @@ export const publicCatalog = {
     videos: videos.length,
     shorts: videos.filter((video) => video.videoType === 'short').length,
     longFormVideos: videos.filter((video) => video.videoType === 'video').length,
-    mp3Files: mp3Uploads.files.length,
+    mp3Files: uniqueMp3Uploads.length,
     songsWithMp3: songs.filter((song) => song.downloads.length > 0).length,
   },
   electronic: { stats: electronicStats, runtime: electronicRuntime },

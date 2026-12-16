@@ -418,6 +418,14 @@
       "uploadedAt": "2026-12-06T07:12:43.418Z"
     },
     {
+      "sourcePath": "Alex Merced - Flawed, Kind Narcissist.mp3",
+      "sha256": "6b20234550c31149499f5817b28f3e9b90d4501be64912668c631162a75c4894",
+      "sizeBytes": 5026916,
+      "objectKey": "tracks/alex-merced-flawed-kind-narcissist-6b20234550c31149.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-flawed-kind-narcissist-6b20234550c31149.mp3",
+      "uploadedAt": "2026-12-16T03:36:21.772Z"
+    },
+    {
       "sourcePath": "Alex Merced - Glass in My Hands.mp3",
       "sha256": "d8f75d97216c365bd7cafbcd9745e28495fe5995498b2eeea0966f6d3f05c7c9",
       "sizeBytes": 5264677,
@@ -634,12 +642,36 @@
       "uploadedAt": "2026-12-10T04:55:39.640Z"
     },
     {
+      "sourcePath": "Alex Merced - Paper Planets (Video Master).mp3",
+      "sha256": "9e653c585828d85ff8361cc77cc046e4f3ee4682e67eab266ae47dc9462860fe",
+      "sizeBytes": 3480832,
+      "objectKey": "tracks/alex-merced-paper-planets-video-master-9e653c585828d85f.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-paper-planets-video-master-9e653c585828d85f.mp3",
+      "uploadedAt": "2026-12-16T03:36:21.171Z"
+    },
+    {
       "sourcePath": "Alex Merced - Paper Planets.mp3",
       "sha256": "cb909315a4ef1dfa142fc6f013b24d46ba71a6259f29a8492f2a6d5aac3abdf1",
       "sizeBytes": 1661191,
       "objectKey": "tracks/alex-merced-paper-planets-cb909315a4ef1dfa.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-paper-planets-cb909315a4ef1dfa.mp3",
       "uploadedAt": "2026-10-19T21:56:33.107Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Paper Prison.mp3",
+      "sha256": "38410459d97376b7785548f0b18d1a00c80674c178d3c0be01cc3a0cd61af78e",
+      "sizeBytes": 5829036,
+      "objectKey": "tracks/alex-merced-paper-prison-38410459d97376b7.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-paper-prison-38410459d97376b7.mp3",
+      "uploadedAt": "2026-12-16T03:36:21.380Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Piece by Piece.mp3",
+      "sha256": "596736ea30725ddfcddfc7cdcaac34fdba8a3571efcb20f4e9666cc79a4678a6",
+      "sizeBytes": 6900701,
+      "objectKey": "tracks/alex-merced-piece-by-piece-596736ea30725ddf.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-piece-by-piece-596736ea30725ddf.mp3",
+      "uploadedAt": "2026-12-16T03:36:21.844Z"
     },
     {
       "sourcePath": "Alex Merced - Pleasure of the Hand.mp3",
@@ -1970,6 +2002,14 @@
       "uploadedAt": "2026-10-19T21:58:03.114Z"
     },
     {
+      "sourcePath": "Paper Planets.mp3",
+      "sha256": "9e653c585828d85ff8361cc77cc046e4f3ee4682e67eab266ae47dc9462860fe",
+      "sizeBytes": 3480832,
+      "objectKey": "tracks/paper-planets-9e653c585828d85f.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/paper-planets-9e653c585828d85f.mp3",
+      "uploadedAt": "2026-12-16T03:36:23.285Z"
+    },
+    {
       "sourcePath": "Paper Thin Mercy.mp3",
       "sha256": "e55a66254d9b2e7e07994647d56aaa64a226c2415f3fb2b65c6420eb628ac7a7",
       "sizeBytes": 4480253,
@@ -2964,5 +3004,5 @@
   ],
   "bucket": "alexmercedmusic-mp3",
   "baseUrl": "https://mp3.alexmercedcloud.com",
-  "updatedAt": "2026-12-13T14:19:13.030Z"
+  "updatedAt": "2026-12-16T03:36:23.285Z"
 }

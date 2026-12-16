@@ -47,7 +47,8 @@ assert.equal(songRedirectTargets.get('/songs/hope-is-a-hand/'), '/songs/hope-is-
 assert.equal(songRedirectTargets.get('/songs/you-can-rest-here/'), '/songs/your-chair-in-the-hall/');
 const mp3Uploads = JSON.parse(read('src/data/mp3-uploads.json'));
 const mp3Matches = JSON.parse(read('src/data/mp3-matches.json'));
-assert.equal(catalog.counts.mp3Files, mp3Uploads.files.length);
+const uniqueMp3ByHash = new Map(mp3Uploads.files.map((file) => [file.sha256, file]));
+assert.equal(catalog.counts.mp3Files, uniqueMp3ByHash.size);
 assert.equal(catalog.counts.songsWithMp3, catalog.songs.filter((song) => song.downloads.length).length);
 assert.equal(new Set(mp3Uploads.files.map((file) => file.sourcePath)).size, mp3Uploads.files.length);
 assert.equal(new Set(mp3Uploads.files.map((file) => file.url)).size, mp3Uploads.files.length);
@@ -58,8 +59,10 @@ for (const file of mp3Uploads.files) {
   assert.ok(file.sizeBytes > 0);
   const songId = mp3Matches[file.sourcePath];
   if (!songId) continue;
+  const displayedFile = uniqueMp3ByHash.get(file.sha256);
+  assert.equal(mp3Matches[displayedFile.sourcePath], songId, `${file.sourcePath} and its identical copy have different song matches.`);
   const song = catalog.songs.find((candidate) => candidate.id === songId);
-  assert.ok(song?.downloads.some((download) => download.url === file.url), `${file.sourcePath} is not connected to its song.`);
+  assert.ok(song?.downloads.some((download) => download.url === displayedFile.url), `${file.sourcePath} is not connected to its song.`);
 }
 for (const file of ['I Gave, I Took.mp3', 'Many Fins, One Sea.mp3', 'You Lean, I Catch.mp3']) {
   assert.ok(mp3Matches[file], `${file} needs a song-page download.`);
@@ -74,8 +77,8 @@ assert.ok(mercySong?.links.some((link) => link.url === 'https://suno.com/song/c6
 const wreckingBallSong = catalog.songs.find((song) => song.id === mp3Matches['Friendly Face, Wrecking Ball.mp3']);
 assert.ok(wreckingBallSong?.links.some((link) => link.url === 'https://suno.com/song/48d7cc18-0893-4ee9-b836-5c7e7f6fad4d'), 'Friendly Face, Wrecking Ball MP3 must link to its matching Suno recording.');
 const downloadsPage = read('dist/downloads/index.html');
-assert.ok(downloadsPage.includes(`Browse ${mp3Uploads.files.length} MP3 recordings`), 'Downloads page count is stale.');
-for (const file of mp3Uploads.files) assert.ok(downloadsPage.includes(file.url), `${file.sourcePath} is missing from downloads.`);
+assert.ok(downloadsPage.includes(`Browse ${uniqueMp3ByHash.size} MP3 recordings`), 'Downloads page count is stale.');
+for (const file of uniqueMp3ByHash.values()) assert.ok(downloadsPage.includes(file.url), `${file.sourcePath} is missing from downloads.`);
 for (const title of ['Stacked Up', 'Work in the Ordinary', 'Because I Knew You', 'The Firm Edge']) {
   const song = catalog.songs.find((item) => item.title === title && item.links.some((link) => link.source === 'suno'));
   assert.ok(song?.downloads.length, `${title} needs its original-song MP3 download.`);
