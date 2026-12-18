@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../data/catalog-model';
+import { answeringAiMusicCritics as page, ethicsOfAiMusic } from '../data/editorial';
+import pageDates from '../data/page-dates.json';
+
+const dateModified = (pageDates as Record<string, string>)[page.path];
+
+const sections = [
+  ['baseline', '"Anyone can make AI slop"'],
+  ['effort', 'An AI output tells you nothing about the effort'],
+  ['slop-is-old', 'Slop is not new'],
+  ['smoothie', 'The process changed, and the urge did not'],
+  ['credit', 'Credit should match the work'],
+  ['streaming', 'Give AI music its own pool'],
+  ['consistency', 'Pick a consistent standard'],
+  ['earlier', 'What I argued before'],
+  ['bottom-line', 'The bottom line'],
+];
+
+const jsonLd = [{
+  '@type': 'Article',
+  '@id': `${SITE}${page.path}#article`,
+  url: `${SITE}${page.path}`,
+  headline: page.title,
+  description: page.description,
+  datePublished: page.publishedAt,
+  ...(dateModified ? { dateModified } : {}),
+  author: { '@id': 'https://alexmerced.com/#alexmerced' },
+  isPartOf: { '@id': `${SITE}/#website` },
+  citation: `${SITE}${ethicsOfAiMusic.path}`,
+}, {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: 'Answering AI music critics', item: `${SITE}${page.path}` },
+  ],
+}];
+---
+
+<Base title={page.title} description={page.description} jsonLd={jsonLd} ogType="article" dateModified={dateModified}>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Answering AI music critics' }]} />
+  <article class="section prose essay" data-era="ai">
+    <div class="shell prose__body" style="margin-top:0">
+      <p class="eyebrow">Essay by Alex Merced</p>
+      <h1>{page.title}</h1>
+      <p class="lede">{page.standfirst}</p>
+
+      <nav class="essay__toc" aria-label="Sections in this essay">
+        <p class="eyebrow">In this essay</p>
+        <ol>{sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+      </nav>
+
+      <p>A few weeks ago I published <a href="/ethics-of-ai-music/">The Ethics of Making Music with AI</a>, a long essay about who counts as a musician, who counts as a songwriter, what generative tools are good for and where they cause harm. Since then I have kept having the same conversations about it, online and in person. The objections tend to fall into a handful of patterns, and several of them deserve a better answer than a reply thread allows.</p>
+      <p>So this piece takes the most common criticisms of AI music one at a time. Some of them I disagree with. Some of them I agree with more than the critics might expect, and I will say what I think should change. I make music with Suno now, after years of playing acoustic guitar and years of producing electronic tracks in FL Studio, so I am not a neutral party. I will try to be clear about where my own experience is shaping the argument.</p>
+
+      <h2 id="baseline">"Anyone can make AI slop"</h2>
+      <p>This is true, and I do not think it is the argument people believe it is.</p>
+      <p>Yes, anyone can type a one-line prompt, accept the first result and call it a song. But consider the person who has never played guitar, picks one up, strums three open chords badly and calls that a song. Both of them have produced the baseline of their tool. The baseline of a guitar is a few chords and a familiar melody. The baseline of a generative model is a competent, generic track in a popular genre. The only real difference between those two people is where the floor of the tool sits.</p>
+      <p>And in both cases the baseline stops being interesting fast. Nobody wants to hear the hundredth campfire song built on G, C and D with nothing new in it, and nobody wants to hear the hundredth pleasant pop track generated from "upbeat song about summer love." Listeners get tired of the baseline no matter which tool produced it. That has always been true. The flood of baseline AI tracks is already producing the same reaction: people skip them, platforms bury them, and the people uploading them make very little.</p>
+      <p>The more useful question is how far above the baseline a person can go. With a guitar the answer is obvious: years of practice, better songwriting, better playing. With a tool like Suno the path looks different, but it exists. You can feed the model your own audio: a melody you recorded, a chord progression you played, a vocal line you sang, a texture you built in a DAW. You can write your own lyrics and annotate them with section tags and performance cues, marking where a verse should drop to a whisper, where a chorus should open up, where the band cuts out for a bar, where the tempo should feel half as fast. You can blend genres that rarely sit together and then keep iterating until the blend works. You can train a voice on recordings of your own singing and use it instead of a stock voice. Each of those steps takes the result further from the baseline and closer to something only you would have made.</p>
+      <p>I can point to my own albums as examples. <a href="/suno/albums/decay-in-hate-reborn-in-love/">Decay In Hate, Reborn In Love</a> is an album with a message: it tells the story of a world poisoned by hate and the slow path back through love, one track at a time. <a href="/suno/albums/a-universe-for-one/">A Universe For One</a> is twenty tracks of interconnected science-fiction stories about dying stars, immortal rulers, artificial gods and impossible sacrifices, and it blends melodic metalcore, progressive metal, post-hardcore, IDM and glitch electronics. I would argue both sound quite different from most of the AI-assisted music you will run into, and that difference is the result of work: deliberately mixing styles, feeding in audio I made, annotating every lyric sheet and using a voice built on my own.</p>
+      <p>That voice deserves a note, because it connects to something I wrote in the earlier essay. There I said I would not describe myself as the singer on my Suno songs, and for the performance itself that still holds: I did not sing those takes. But the voice on my recent albums is not a generic model voice. It is built from my actual singing voice. If you want to hear where it comes from, my old recordings of me singing with an acoustic guitar are on my YouTube channel, and every one of them is indexed in the <a href="/acoustic/">acoustic archive</a> on this site. You can play an acoustic song from fifteen years ago next to a track from A Universe For One and hear the same person in both.</p>
+      <p>So the claim "anyone can make slop" is correct and beside the point. Anyone can make the baseline with any tool. What matters is whether a person goes past it.</p>
+
+      <h2 id="effort">An AI output tells you nothing about the effort</h2>
+      <p>A related criticism treats "made with AI" as a measure of effort, as if knowing a model produced the final audio tells you the person behind it did nothing. It does not tell you that.</p>
+      <p>The fact that a song was output by a model says nothing about how much human work went into it, especially now that you can supply your own audio, MIDI, lyrics, structure and voice. One person typed six words and pressed a button. Another wrote the lyrics over a month, recorded melody and harmony ideas on real instruments, uploaded those recordings as seeds, annotated the dynamics of every section, generated dozens of versions, picked the parts that worked, extended and rebuilt the sections that did not, and sequenced the results into an album with a story arc. Both songs came out of the same model. Treating them as the same thing is like treating a frozen dinner and a meal someone cooked from scratch as equivalent because both were heated in an oven.</p>
+      <p>Recorded music has never worked this way for any other tool. Nobody hears a song made in a DAW and assumes the producer did nothing because the computer rendered the audio. Nobody assumes a synth player did no work because the synthesizer generated the waveform. The final step in the chain tells you which tool was used. It does not tell you how much a person put in, and it cannot tell you whether the result is good. Your ears can do the second part. For the first part, ask the person how they made it, which is one reason I care so much about disclosing method.</p>
+
+      <h2 id="slop-is-old">Slop is not new</h2>
+      <p>Much of the anger at AI music is really anger at shallow, generic music made purely to collect money. I share that frustration. But that kind of music did not arrive with AI. It is one of the oldest businesses in recorded sound.</p>
+      <p>Background music services piped forgettable instrumentals into elevators, shops and offices for most of the twentieth century. Budget labels hired session players to record quick sound-alike versions of current hits and sold them cheaply to people who would not notice the difference. Production libraries have long turned out thousands of interchangeable tracks for television, advertising and online video. On streaming platforms, people have reported for years on playlists of mood and sleep music filled by production companies under invented artist names. Song mills churned out formula tracks long before anyone trained a model. Generic music made for commercial reasons has always existed, and most of it was made by humans.</p>
+      <p>What AI changed is the speed. A music factory that once needed a room full of session players and a week of studio time can now produce a thousand tracks in an afternoon. That is a real change, and it causes real problems, which I get to below. But it is a change in the rate of production, not a new kind of thing. If the complaint is about cynical, generic music made only for money, the complaint is a fair one, and it applies equally to the human-made version. The answer is to change the incentives that reward volume, not to treat every person who uses the tool as part of the factory.</p>
+
+      <h2 id="smoothie">The process changed, and the urge did not</h2>
+      <p>Another argument holds that using AI means a person has stopped expressing themselves and handed the job to a machine. My own experience has been the opposite.</p>
+      <p>Nothing about AI changed my willingness or ability to express myself. If anything, working with these tools reawakened my songwriting. Songs I wrote years ago and had given up on got new arrangements and a second life, which I wrote about in <a href="/stories/revisiting-songs-with-suno/">revisiting older songs with Suno</a>. Material I had stopped working on became useful again. I have even been buying new instruments for the specific purpose of recording melodic and harmonic ideas to seed new songs. A tool that has me picking up instruments more often, not less, is hard for me to see as the end of my musicianship.</p>
+      <p>What did change is the process, and it has changed every time I switched tools. When I wrote songs on an acoustic guitar, my thinking was almost entirely about melody, harmony and lyrics. The guitar and my voice were the whole arrangement, so the song lived in the chords and the words. When I moved to producing electronic music in FL Studio, my focus shifted to sound design: building blocks of sound, patterns, textures and automation, then assembling those blocks into something I enjoyed hearing. The melodic instinct was still there, but the work happened somewhere else.</p>
+      <p>With AI the process feels more like making a smoothie. I create a set of ingredients, my lyrics with their annotations, my recorded melody ideas, my voice, a blend of genres and production references, and put them into the blender to see what the result tastes like. It is a little less deterministic than playing every note myself or placing every note on a piano roll. Sometimes the result is wonderful, sometimes it needs a different ingredient, and sometimes I throw it out and start over. Over time I learn which ingredients and amounts produce what I am after.</p>
+      <p>Nobody would say that a person inventing new smoothie or juice recipes is not being creative because they are not cooking a five-course meal with precise technique. Recipe development is creative work. It is a different kind of creative work than classical cooking, with less control over each step and more emphasis on combination, taste and iteration, but it still comes from a person with intent and judgment deciding what goes in and whether the result is good enough to serve. Making music with AI, done seriously, looks a lot like that.</p>
+
+      <h2 id="credit">Credit should match the work</h2>
+      <p>Here is a criticism I largely agree with: the way music creators get credited and paid does not fit the way music is now made.</p>
+      <p>A simple "songwriter" credit is probably too blunt for the world we are in. In the earlier essay I separated the song creator, the person who decided a song should exist and made the choices that shaped it, from the songwriter in the traditional sense. I would go further now and say credit should be split along the lines of the actual work:</p>
+      <ul>
+      <li><strong>Creation:</strong> the person who intended the work, made the decisions and released it.</li>
+      <li><strong>Lyrics:</strong> whoever wrote the words.</li>
+      <li><strong>Arrangement and composition:</strong> the actual notes, melody, harmony, tempo and instrumentation, whether a person wrote them, a model generated them or both contributed.</li>
+      </ul>
+      <p>Royalties should reflect the scope of what each party did. Someone who writes every lyric and supplies the melody as audio has done more of the traditional songwriting than someone who typed a mood into a text box, and the credits and the money should be able to show that difference.</p>
+      <p>The same principle applies to the models themselves. The music these systems learned from was made by people, and those people should be part of the economics. Ideally, models should be trained on licensed music, and there should be a royalty model that lets some of the money earned from AI music flow back to the artists and rights holders whose work the model was licensed on. Some of the major labels have already started settling lawsuits and signing licensing deals with AI music companies, which suggests this is achievable rather than a fantasy. The sampling era offers a useful precedent: sampling became an accepted art form once a clearance system existed to pay the people being sampled. AI music needs its equivalent, and the people who use these tools, me included, should want it.</p>
+
+      <h2 id="streaming">Give AI music its own pool</h2>
+      <p>The other place I agree that something should change is streaming.</p>
+      <p>Platforms like Spotify pay artists out of a shared pool. Subscription and ad revenue goes into one pot, and each rights holder gets a share based on their portion of total plays. In that system every track competes with every other track for the same money. When a cheap, high-volume source of tracks enters the pool, it does not just add music. It dilutes the payout of everyone else, including working musicians who are already paid very little per stream. That is the economic engine behind what I would call AI slophouses: operations that shallowly generate music in bulk solely to collect a slice of the pool.</p>
+      <p>I do not think streaming services should put AI music in the same payment category as the mostly human-made catalog. A better structure would be one of these:</p>
+      <ul>
+      <li>A separate section of the catalog for AI-generated music that is royalty free or pays from its own distinct pool.</li>
+      <li>A separate add-on charge for listeners who want AI music in their library, with that revenue funding a separate royalty pool for AI creators.</li>
+      </ul>
+      <p>Either approach removes the incentive to flood the main pool with generated filler, because generated filler would no longer take money from human artists. It would also separate the slophouses from people who make AI music as genuine artistic expression. If you are making music because you have something to say, a smaller, separate pool does not stop you. If you are generating ten thousand tracks to game a payout formula, it removes most of the reason to bother.</p>
+      <p>In an ideal world, Suno would partner with streaming platforms to offer this directly: an extension of the platform's library, available for an extra fee, where tracks published through Suno are streamable and compensated from their own royalty pool. Listeners who want AI music could get it in the apps they already use, creators would have a legitimate way to earn from it, and human artists would not watch their share of the main pool shrink. Some services already label AI-generated tracks, and labeling is a good first step. A separate pool would finish the job.</p>
+
+      <h2 id="consistency">Pick a consistent standard</h2>
+      <p>There is one pattern in the criticism that I find hard to take seriously: people who object to AI in one creative field while happily using it in every other.</p>
+      <p>If you have used AI to edit your writing, copywriters and editors are not happy about that. If you have used it to make a poster, a logo or the artwork for your release, graphic designers and illustrators are not happy about that. If you have used it to draft a marketing plan or automate your social posts, marketing agencies and social media managers are not happy about that. If you have used it to write code for your website, the developers you would otherwise have hired are not happy about that either. All of those are commercial and creative fields, and all of them have people whose livelihoods are affected exactly the way working musicians are.</p>
+      <p>Being upset about AI in your own field while using it to save money in everyone else's does not sit well with me. It turns a principled argument about creative labor into an argument about protecting your own lane. I am not saying every critic of AI music does this. Many critics avoid these tools entirely and hold a consistent position, and I respect that even where I disagree. But I am sure many critics do use AI elsewhere, and if the objection is that AI harms creative workers, it has to apply to all creative workers, or it is not really the objection.</p>
+
+      <h2 id="earlier">What I argued before</h2>
+      <p>Several of these responses build on <a href="/ethics-of-ai-music/">The Ethics of Making Music with AI</a>, so here is a summary of the main points from that essay for anyone who has not read it:</p>
+      <ul>
+      <li><strong>AI is a tool that makes sound.</strong> It belongs to the same family as the guitar, the drum machine, the sampler and the DAW. The ethics live in what people claim and what they take, not in the tool.</li>
+      <li><strong>"Musician" is broad, and the specific labels are earned.</strong> Anyone acting with intent to make music is doing what musicians do. Guitarist, vocalist, drummer, composer and producer describe specific skills, and you should not claim them for parts a model performed.</li>
+      <li><strong>Songwriting credit has always been shared.</strong> Lyricists and composers have split the work for a century. Say what you wrote and what the tool generated.</li>
+      <li><strong>The benefits are real.</strong> Experimenting with ideas, quick demos, personal expression and therapy, samples and loops for a DAW, and stems to round out a song are legitimate uses that replace nobody.</li>
+      <li><strong>Some uses are plainly wrong.</strong> Claiming skills you do not have, inventing fake humans to sell generated music, and cloning other artists' voices or reworking their songs without consent. Shame the act, not the tool.</li>
+      <li><strong>The cost to working musicians is real.</strong> Session players, library composers and others who make functional music will lose work, and people who benefit from the tools should say so plainly.</li>
+      <li><strong>We have had this argument before.</strong> Player pianos, recorded sound, drum machines, sampling and DAWs all drew claims that real music was ending. Complaints about authenticity faded. Concerns about payment and consent led to lasting change.</li>
+      <li><strong>Fans buy connection, not just audio.</strong> Careers depend on relationships and community, which a model cannot replace, so disclosure of method is both ethical and practical.</li>
+      <li><strong>Making music for yourself needs no justification.</strong> More people can now make songs, which means more voices, each one a little quieter. I would take that trade.</li>
+      </ul>
+
+      <h2 id="bottom-line">The bottom line</h2>
+      <p>Most criticisms of AI music turn out to be criticisms of something narrower. "Anyone can make slop" is a complaint about the baseline, and every tool has one. "It is just AI output" assumes the final step in the chain tells you how much work went in, and it does not. Generic music made for money is a very old problem that got faster. None of those are reasons to dismiss everyone who makes music with these tools.</p>
+      <p>The criticisms I take most seriously are about money and consent, and on those I think the critics are mostly right. Credits should describe the actual work. Models should be trained on licensed music with royalties that reach the people they learned from. Streaming platforms should stop letting generated filler dilute the pool that pays human artists, and give AI music its own section and its own pool instead. Those changes would make the bad actors less profitable without punishing the people using these tools to say something.</p>
+      <p>For my part, AI did not replace my music. It brought old songs back to life, gave me new uses for what I create, and has me recording on instruments again. The method keeps changing, from guitar to DAW to blender. The reason I make music has not changed at all.</p>
+
+      <aside class="essay__related">
+        <p class="eyebrow">Related reading</p>
+        <p>This essay builds on <a href={ethicsOfAiMusic.path}>{ethicsOfAiMusic.title}</a>, which covers credit, honest and dishonest uses, the history of music technology and why disclosure matters.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={ethicsOfAiMusic.path}>Read the earlier essay</a>
+          <a class="btn" href="/suno/albums/a-universe-for-one/">Hear A Universe For One</a>
+          <a class="btn" href="/suno/albums/decay-in-hate-reborn-in-love/">Hear Decay In Hate, Reborn In Love</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .essay__toc { margin: 2rem 0 2.5rem; padding: 1.2rem 1.4rem; background: var(--night-800); border: 1px solid var(--rule); border-left: 3px solid var(--era); border-radius: var(--radius); }
+  .essay__toc ol { margin: 0; padding-left: 1.3rem; columns: 2 16rem; column-gap: 2rem; }
+  .essay__toc li { margin: 0.2rem 0; break-inside: avoid; }
+  .essay h2 { scroll-margin-top: 5rem; }
+  .essay ul { margin: 0.8rem 0 1.2rem; padding-left: 1.3rem; }
+  .essay li { margin: 0.35rem 0; }
+  .essay__related { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+</style>

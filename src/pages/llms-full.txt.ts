@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { publicCatalog } from '../data/catalog-model';
-import { aiMusicPerspective, ethicsOfAiMusic } from '../data/editorial';
+import { aiMusicPerspective, answeringAiMusicCritics, ethicsOfAiMusic } from '../data/editorial';
 import { sampleMakers } from '../data/sample-makers';
 
 export const GET: APIRoute = () => {
@@ -24,6 +24,11 @@ ${Object.entries(publicCatalog.counts).map(([name, count]) => `- ${name}: ${coun
 - URL: ${publicCatalog.site}${ethicsOfAiMusic.path}
 - Published: ${ethicsOfAiMusic.publishedAt}
 - Summary: ${ethicsOfAiMusic.description}
+
+- Essay: ${answeringAiMusicCritics.title}
+- URL: ${publicCatalog.site}${answeringAiMusicCritics.path}
+- Published: ${answeringAiMusicCritics.publishedAt}
+- Summary: ${answeringAiMusicCritics.description}
 
 ## Learning guides
 

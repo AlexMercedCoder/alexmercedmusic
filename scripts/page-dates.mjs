@@ -23,6 +23,7 @@ const pages = {
   '/about/': ['src/pages/about.astro'],
   '/stories/': ['src/pages/stories/index.astro'],
   '/ethics-of-ai-music/': ['src/pages/ethics-of-ai-music.astro'],
+  '/answering-ai-music-critics/': ['src/pages/answering-ai-music-critics.astro'],
   '/suno-prompting-guide/': ['src/pages/suno-prompting-guide.astro', 'src/data/suno-prompting-guide.ts', 'src/components/SunoPromptWorkbench.astro'],
   '/music-theory/': ['src/pages/music-theory/index.astro', 'src/data/music-theory-guide.ts', 'src/components/MusicTheoryWorkbench.astro'],
   '/melody-sample-maker/': ['src/pages/melody-sample-maker/index.astro', 'src/components/MelodySampleMaker.astro', 'src/data/sample-makers.ts', 'public/scripts/sample-audio.js'],

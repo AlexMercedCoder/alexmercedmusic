@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../data/catalog-model';
-import { aiMusicPerspective, ethicsOfAiMusic as page } from '../data/editorial';
+import { aiMusicPerspective, answeringAiMusicCritics, ethicsOfAiMusic as page } from '../data/editorial';
 import pageDates from '../data/page-dates.json';
 
 const dateModified = (pageDates as Record<string, string>)['/ethics-of-ai-music/'];
@@ -195,7 +195,7 @@ const jsonLd = [{
 
       <aside class="essay__related">
         <p class="eyebrow">Related reading</p>
-        <p>I made a related argument about creative access, artistic skill and working artists in <a href={aiMusicPerspective.url}>{aiMusicPerspective.title}</a> on Substack.</p>
+        <p>I made a related argument about creative access, artistic skill and working artists in <a href={aiMusicPerspective.url}>{aiMusicPerspective.title}</a> on Substack. I answered the most common objections to AI music in a follow-up, <a href={answeringAiMusicCritics.path}>{answeringAiMusicCritics.title}</a>.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={aiMusicPerspective.url}>Read it on Substack ↗</a>
           <a class="btn" href="/suno/">Hear the generated songs</a>

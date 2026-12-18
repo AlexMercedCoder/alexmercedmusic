@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { publicCatalog } from '../data/catalog-model';
-import { aiMusicPerspective, ethicsOfAiMusic } from '../data/editorial';
+import { aiMusicPerspective, answeringAiMusicCritics, ethicsOfAiMusic } from '../data/editorial';
 import { sampleMakers } from '../data/sample-makers';
 
 export const GET: APIRoute = () => {
@@ -34,6 +34,7 @@ ${publicCatalog.suno.featuredReimaginingAlbums.map((album) => `- [${album.title}
 - [${sampleMakers.melody.title}](${sampleMakers.melody.pageUrl}): ${sampleMakers.melody.summary}
 - [${sampleMakers.drum.title}](${sampleMakers.drum.pageUrl}): ${sampleMakers.drum.summary}
 - [${ethicsOfAiMusic.title}](${publicCatalog.site}${ethicsOfAiMusic.path})
+- [${answeringAiMusicCritics.title}](${publicCatalog.site}${answeringAiMusicCritics.path})
 - [${aiMusicPerspective.title}](${aiMusicPerspective.url})
 - [WebMCP guide](${publicCatalog.site}/webmcp/)
 
