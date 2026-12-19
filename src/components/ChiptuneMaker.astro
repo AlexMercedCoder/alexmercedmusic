@@ -1,0 +1,316 @@
+---
+const notes = ['-', 'C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'G5'];
+const bassNotes = ['-', 'C2', 'D2', 'E2', 'F2', 'G2', 'A2', 'B2', 'C3'];
+---
+
+<div class="sample-tool" data-chiptune-maker>
+  <div class="tool-bar">
+    <button type="button" class="tool-primary" data-cm-action="play">Play 4-channel loop</button>
+    <button type="button" data-cm-action="stop" disabled>Stop</button>
+    <label class="inline">BPM<input data-cm-bpm type="number" min="60" max="220" value="136" inputmode="numeric" /></label>
+    <label class="inline">Loop preset
+      <select data-cm-preset>
+        <option value="overworld" selected>Overworld adventure</option>
+        <option value="boss">Boss battle (minor)</option>
+        <option value="town">Cozy town</option>
+      </select>
+    </label>
+    <button type="button" data-cm-sfx="jump">SFX: Jump</button>
+    <button type="button" data-cm-sfx="coin">SFX: Coin</button>
+    <button type="button" data-cm-sfx="laser">SFX: Laser</button>
+    <button type="button" data-cm-sfx="powerup">SFX: Powerup</button>
+    <span class="tool-status" data-cm-status aria-live="polite">4-channel NES/Game Boy tracker ready.</span>
+  </div>
+
+  <section class="rack" aria-labelledby="cm-grid-title">
+    <div class="rack-head">
+      <h2 id="cm-grid-title">16-step 4-channel pattern</h2>
+      <p>Pulse 1 (lead), Pulse 2 (arp/harmony), Triangle (bass) and Noise (percussion).</p>
+    </div>
+    <div class="chip-scroll">
+      <div class="chip-grid" data-cm-grid>
+        <div class="ch-label">Pulse 1</div>
+        {Array.from({ length: 16 }, (_, s) => <select data-ch="p1" data-step={s} aria-label={`Pulse 1 step ${s + 1}`}>{notes.map((n) => <option value={n}>{n}</option>)}</select>)}
+        <div class="ch-label">Pulse 2</div>
+        {Array.from({ length: 16 }, (_, s) => <select data-ch="p2" data-step={s} aria-label={`Pulse 2 step ${s + 1}`}>{notes.map((n) => <option value={n}>{n}</option>)}</select>)}
+        <div class="ch-label">Triangle</div>
+        {Array.from({ length: 16 }, (_, s) => <select data-ch="tri" data-step={s} aria-label={`Triangle bass step ${s + 1}`}>{bassNotes.map((n) => <option value={n}>{n}</option>)}</select>)}
+        <div class="ch-label">Noise</div>
+        {Array.from({ length: 16 }, (_, s) => <select data-ch="noi" data-step={s} aria-label={`Noise perc step ${s + 1}`}><option value="-">-</option><option value="K">Kick</option><option value="S">Snare</option><option value="H">Hat</option></select>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="export" aria-labelledby="cm-export-title">
+    <div>
+      <h2 id="cm-export-title">Export 8-bit loop</h2>
+      <p>Render 4 repeats of the 4-channel chiptune pattern as WAV, MP3 or Format-1 MIDI.</p>
+    </div>
+    <div class="export-row">
+      <button type="button" class="tool-primary" data-cm-action="wav">Download WAV (4x)</button>
+      <button type="button" class="tool-primary" data-cm-action="mp3">Download MP3 (4x)</button>
+      <button type="button" data-cm-action="midi">Download MIDI</button>
+    </div>
+    <p class="export-result" data-cm-export aria-live="polite"></p>
+  </section>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-chiptune-maker]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const $ = (s) => root.querySelector(s);
+    const statusEl = $('[data-cm-status]');
+    const exportEl = $('[data-cm-export]');
+    let audioCtx;
+    let srcNode;
+
+    const NOTE_MIDI = {
+      C2: 36, D2: 38, E2: 40, F2: 41, G2: 43, A2: 45, B2: 47, C3: 48,
+      C4: 60, D4: 62, E4: 64, F4: 65, G4: 67, A4: 69, B4: 71, C5: 72, D5: 74, E5: 76, G5: 79,
+    };
+
+    const PRESETS = {
+      overworld: {
+        bpm: 136,
+        p1: ['E5','-','E5','-','-','E5','-','C5','E5','-','G5','-','-','-','G4','-'],
+        p2: ['C4','E4','G4','E4','C4','E4','G4','E4','G4','B4','D5','B4','G4','B4','D5','B4'],
+        tri: ['C2','-','G2','-','C2','-','G2','-','G2','-','D2','-','G2','-','B2','-'],
+        noi: ['K','-','H','-','S','-','H','H','K','-','H','-','S','-','H','S'],
+      },
+      boss: {
+        bpm: 156,
+        p1: ['A4','C5','E5','A4','G4','B4','D5','G4','F4','A4','C5','F4','E4','G4','B4','E5'],
+        p2: ['E4','-','A4','-','D4','-','G4','-','C4','-','F4','-','B4','-','E4','-'],
+        tri: ['A2','A2','E2','A2','G2','G2','D2','G2','F2','F2','C2','F2','E2','E2','B2','E2'],
+        noi: ['K','H','K','H','S','H','K','H','K','H','K','H','S','H','S','S'],
+      },
+      town: {
+        bpm: 108,
+        p1: ['C5','-','G4','-','A4','-','E4','-','F4','-','C4','-','D4','-','G4','-'],
+        p2: ['-','E4','-','C4','-','E4','-','C4','-','A4','-','F4','-','B4','-','G4'],
+        tri: ['C2','-','-','G2','A2','-','-','E2','F2','-','-','C2','G2','-','D2','-'],
+        noi: ['K','-','H','-','-','-','H','-','K','-','H','-','S','-','H','-'],
+      },
+    };
+
+    const loadPreset = (key) => {
+      const p = PRESETS[key] ?? PRESETS.overworld;
+      $('[data-cm-bpm]').value = String(p.bpm);
+      ['p1', 'p2', 'tri', 'noi'].forEach((ch) => {
+        p[ch].forEach((val, idx) => {
+          const sel = root.querySelector(`[data-ch="${ch}"][data-step="${idx}"]`);
+          if (sel) sel.value = val;
+        });
+      });
+    };
+
+    const readPattern = () => {
+      const out = { p1: [], p2: [], tri: [], noi: [] };
+      ['p1', 'p2', 'tri', 'noi'].forEach((ch) => {
+        for (let s = 0; s < 16; s += 1) out[ch].push(root.querySelector(`[data-ch="${ch}"][data-step="${s}"]`).value);
+      });
+      return out;
+    };
+
+    const renderChip = async (repeats) => {
+      const bpm = Math.max(60, Math.min(220, Number($('[data-cm-bpm]').value) || 136));
+      const pat = readPattern();
+      const stepSec = 60 / bpm / 4;
+      const totalSec = 16 * repeats * stepSec + 0.2;
+      const sr = 44100;
+      const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const ctx = new OC(2, Math.ceil(totalSec * sr), sr);
+      const master = ctx.createGain();
+      master.gain.value = 0.65;
+      master.connect(ctx.destination);
+
+      const tone = (midi, start, dur, wave, amp) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(440 * (2 ** ((midi - 69) / 12)), start);
+        g.gain.setValueAtTime(amp, start);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(g).connect(master);
+        osc.start(start);
+        osc.stop(start + dur + 0.01);
+      };
+      const noiseHit = (start, kind) => {
+        const dur = kind === 'S' ? 0.1 : kind === 'K' ? 0.08 : 0.035;
+        const buf = ctx.createBuffer(1, Math.floor(sr * dur), sr);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i += 1) d[i] = Math.random() * 2 - 1;
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const flt = ctx.createBiquadFilter();
+        flt.type = kind === 'K' ? 'lowpass' : 'highpass';
+        flt.frequency.value = kind === 'K' ? 280 : kind === 'S' ? 1400 : 6500;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(kind === 'H' ? 0.16 : 0.3, start);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        src.connect(flt).connect(g).connect(master);
+        src.start(start);
+      };
+
+      for (let rep = 0; rep < repeats; rep += 1) {
+        for (let s = 0; s < 16; s += 1) {
+          const t = (rep * 16 + s) * stepSec;
+          if (NOTE_MIDI[pat.p1[s]]) tone(NOTE_MIDI[pat.p1[s]], t, stepSec * 0.9, 'square', 0.22);
+          if (NOTE_MIDI[pat.p2[s]]) tone(NOTE_MIDI[pat.p2[s]], t, stepSec * 0.85, 'square', 0.13);
+          if (NOTE_MIDI[pat.tri[s]]) tone(NOTE_MIDI[pat.tri[s]], t, stepSec * 1.15, 'triangle', 0.34);
+          if (pat.noi[s] !== '-') noiseHit(t, pat.noi[s]);
+        }
+      }
+      const buffer = await ctx.startRendering();
+      return { channels: [buffer.getChannelData(0), buffer.getChannelData(1)], sampleRate: sr, buffer, bpm, pat };
+    };
+
+    const playSfx = async (kind) => {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx ||= new AC();
+      if (audioCtx.state !== 'running') await audioCtx.resume();
+      const now = audioCtx.currentTime + 0.01;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'square';
+      if (kind === 'jump') {
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(680, now + 0.18);
+      } else if (kind === 'coin') {
+        osc.frequency.setValueAtTime(987, now);
+        osc.frequency.setValueAtTime(1318, now + 0.07);
+      } else if (kind === 'laser') {
+        osc.frequency.setValueAtTime(1100, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.2);
+      } else {
+        [523, 659, 784, 1046].forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * 0.055));
+      }
+      g.gain.setValueAtTime(0.24, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+      osc.connect(g).connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.28);
+      statusEl.textContent = `Played 8-bit SFX: ${kind}.`;
+    };
+
+    const stop = () => {
+      if (srcNode) { try { srcNode.stop(); srcNode.disconnect(); } catch {} srcNode = undefined; }
+      $('[data-cm-action="play"]').disabled = false;
+      $('[data-cm-action="stop"]').disabled = true;
+    };
+
+    const play = async () => {
+      stop();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx ||= new AC();
+      if (audioCtx.state !== 'running') await audioCtx.resume();
+      const { buffer, bpm } = await renderChip(1);
+      srcNode = audioCtx.createBufferSource();
+      srcNode.buffer = buffer;
+      srcNode.loop = true;
+      srcNode.loopEnd = 16 * (60 / bpm / 4);
+      srcNode.connect(audioCtx.destination);
+      srcNode.start();
+      $('[data-cm-action="play"]').disabled = true;
+      $('[data-cm-action="stop"]').disabled = false;
+      statusEl.textContent = `Playing 4-channel chiptune loop at ${bpm} BPM.`;
+    };
+
+    const exportLoop = async (kind) => {
+      const chordAudio = await import('/scripts/chord-audio.js');
+      const fxMod = await import('/scripts/fx-audio.js');
+      const rendered = await renderChip(4);
+      if (kind === 'midi') {
+        const toNotes = (arr) => arr.map((v, s) => (NOTE_MIDI[v] ? { pitch: NOTE_MIDI[v], start: s * 120, duration: 110, velocity: 0.85 } : null)).filter(Boolean);
+        const midi = fxMod.encodeMultiTrackMidi({
+          bpm: rendered.bpm,
+          beatsPerBar: 4,
+          tracks: [
+            { name: 'Pulse 1', channel: 0, program: 80, notes: toNotes(rendered.pat.p1) },
+            { name: 'Pulse 2', channel: 1, program: 80, notes: toNotes(rendered.pat.p2) },
+            { name: 'Triangle Bass', channel: 2, program: 38, notes: toNotes(rendered.pat.tri) },
+          ].filter((t) => t.notes.length),
+        });
+        chordAudio.downloadBytes(midi, `chiptune-${rendered.bpm}bpm.mid`, 'audio/midi');
+        exportEl.textContent = `Saved chiptune-${rendered.bpm}bpm.mid.`;
+        return { format: 'midi' };
+      }
+      if (kind === 'mp3') {
+        exportEl.textContent = 'Encoding MP3...';
+        const mp3 = await chordAudio.encodeMp3FromChannels(rendered.channels, rendered.sampleRate, 192);
+        chordAudio.downloadBytes(mp3, `chiptune-${rendered.bpm}bpm-4x.mp3`, 'audio/mpeg');
+        exportEl.textContent = `Saved chiptune-${rendered.bpm}bpm-4x.mp3 (${Math.round(mp3.length / 1024)} KB).`;
+        return { format: 'mp3', bytes: mp3.length };
+      }
+      const wav = chordAudio.encodeWavFromChannels(rendered.channels, rendered.sampleRate);
+      chordAudio.downloadBytes(wav, `chiptune-${rendered.bpm}bpm-4x.wav`, 'audio/wav');
+      exportEl.textContent = `Saved chiptune-${rendered.bpm}bpm-4x.wav (${Math.round(wav.length / 1024)} KB).`;
+      return { format: 'wav', bytes: wav.length };
+    };
+
+    $('[data-cm-preset]').addEventListener('change', (e) => { loadPreset(e.target.value); });
+    root.querySelectorAll('[data-cm-sfx]').forEach((b) => b.addEventListener('click', () => void playSfx(b.dataset.cmSfx)));
+    root.querySelectorAll('[data-cm-action]').forEach((b) => b.addEventListener('click', () => {
+      const a = b.dataset.cmAction;
+      if (a === 'play') void play();
+      else if (a === 'stop') stop();
+      else void exportLoop(a);
+    }));
+    loadPreset('overworld');
+    document.addEventListener('astro:before-swap', stop, { once: true });
+
+    void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
+      registerPageWebMcpTools([
+        {
+          name: 'chiptune_maker_control',
+          description: 'Load a chiptune preset (overworld, boss, town), set BPM, trigger an 8-bit SFX (jump, coin, laser, powerup), play/stop or export WAV, MP3 or MIDI.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              preset: { type: 'string', enum: ['overworld', 'boss', 'town'] },
+              bpm: { type: 'integer', minimum: 60, maximum: 220 },
+              sfx: { type: 'string', enum: ['jump', 'coin', 'laser', 'powerup'] },
+              action: { type: 'string', enum: ['play', 'stop', 'export_wav', 'export_mp3', 'export_midi'] },
+            },
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            if (input.preset) { $('[data-cm-preset]').value = input.preset; loadPreset(input.preset); }
+            if (input.bpm) $('[data-cm-bpm]').value = String(input.bpm);
+            if (input.sfx) { await playSfx(input.sfx); return { playedSfx: input.sfx }; }
+            if (input.action === 'play') { await play(); return { playing: true }; }
+            if (input.action === 'stop') { stop(); return { playing: false }; }
+            if (input.action === 'export_wav') return exportLoop('wav');
+            if (input.action === 'export_mp3') return exportLoop('mp3');
+            if (input.action === 'export_midi') return exportLoop('midi');
+            return { updated: true };
+          },
+        },
+      ]);
+    });
+  })();
+</script>
+
+<style>
+  .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
+  .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.55rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
+  .tool-status { flex:1 1 12rem; color:var(--ai); font:650 .72rem/1.4 var(--mono); text-align:right; align-self:center; }
+  button { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.5rem .85rem; font:650 .76rem/1.1 var(--sans); cursor:pointer; min-height:2.3rem; }
+  .tool-primary { background:var(--ai); border-color:var(--ai); color:var(--night-900); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  label { display:grid; gap:.35rem; color:var(--ink-faint); font:650 .68rem/1.2 var(--mono); }
+  select, input { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.4rem .45rem; font:500 .78rem/1.2 var(--mono); }
+  .rack, .export { padding:1.25rem; border-bottom:1px solid var(--rule); }
+  .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.5rem 1rem; margin-bottom:1rem; }
+  .rack-head h2, .export h2 { margin:0; font-size:1.15rem; color:var(--ink); }
+  .rack-head p { margin:0; color:var(--ink-soft); font-size:.86rem; }
+  .chip-scroll { overflow-x:auto; }
+  .chip-grid { display:grid; grid-template-columns:5.2rem repeat(16, minmax(3.2rem, 1fr)); gap:.3rem; align-items:center; min-width:58rem; }
+  .ch-label { color:var(--ai); font:700 .72rem/1 var(--mono); }
+  .export { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:1rem 2rem; align-items:end; border-bottom:0; }
+  .export-row { display:flex; flex-wrap:wrap; gap:.6rem; }
+  .export .export-result { grid-column:1 / -1; color:var(--electronic); font:600 .78rem/1.4 var(--mono); min-height:1.2em; margin:0; }
+  @media (max-width:760px) { .export { grid-template-columns:1fr; } }
+</style>

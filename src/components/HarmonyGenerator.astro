@@ -1,0 +1,310 @@
+---
+const roots = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+---
+
+<div class="sample-tool" data-harmony-generator>
+  <div class="tool-bar">
+    <button type="button" class="tool-primary" data-hg-action="play">Play with harmony</button>
+    <button type="button" data-hg-action="stop" disabled>Stop</button>
+    <label class="inline">Key<select data-hg-key>{roots.map((r) => <option value={r}>{r}</option>)}</select></label>
+    <label class="inline">Mode
+      <select data-hg-mode>
+        <option value="major" selected>Major</option>
+        <option value="minor">Natural Minor</option>
+        <option value="dorian">Dorian</option>
+        <option value="mixolydian">Mixolydian</option>
+      </select>
+    </label>
+    <label class="inline">Harmony style
+      <select data-hg-style>
+        <option value="third-above" selected>Diatonic 3rd above</option>
+        <option value="sixth-below">Diatonic 6th below</option>
+        <option value="contrary">Contrary-motion counter-melody</option>
+        <option value="vocal-stack">3-part vocal stack (lead + 3rd + 5th)</option>
+      </select>
+    </label>
+    <button type="button" data-hg-action="load-melody">Load from Melody Maker</button>
+    <label class="file-button">Import MIDI<input type="file" accept=".mid,.midi,audio/midi" data-hg-midi-in /></label>
+    <span class="tool-status" data-hg-status aria-live="polite">Loaded starter melody. Press Play with harmony.</span>
+  </div>
+
+  <section class="rack" aria-labelledby="hg-preview-title">
+    <div class="rack-head">
+      <h2 id="hg-preview-title">Generated harmony voices</h2>
+      <p data-hg-summary></p>
+    </div>
+    <div class="voice-preview" data-hg-preview></div>
+  </section>
+
+  <section class="export" aria-labelledby="hg-export-title">
+    <div>
+      <h2 id="hg-export-title">Export harmony arrangement</h2>
+      <p>Download lead + generated harmony voices as WAV, MP3 or Format-1 multi-track MIDI.</p>
+    </div>
+    <div class="export-row">
+      <button type="button" class="tool-primary" data-hg-action="wav">Download WAV</button>
+      <button type="button" class="tool-primary" data-hg-action="mp3">Download MP3</button>
+      <button type="button" data-hg-action="midi">Download Multi-Track MIDI</button>
+    </div>
+    <p class="export-result" data-hg-export aria-live="polite"></p>
+  </section>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-harmony-generator]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const $ = (s) => root.querySelector(s);
+    const statusEl = $('[data-hg-status]');
+    const summaryEl = $('[data-hg-summary]');
+    const previewEl = $('[data-hg-preview]');
+    const exportEl = $('[data-hg-export]');
+    const ROOTS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+    const SCALES = { major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10], dorian: [0, 2, 3, 5, 7, 9, 10], mixolydian: [0, 2, 4, 5, 7, 9, 10] };
+    const noteName = (m) => `${ROOTS[m % 12]}${Math.floor(m / 12) - 1}`;
+    let bpm = 112;
+    let leadNotes = [
+      { pitch: 60, start: 0, duration: 480, velocity: 0.8 },
+      { pitch: 64, start: 480, duration: 480, velocity: 0.8 },
+      { pitch: 67, start: 960, duration: 480, velocity: 0.85 },
+      { pitch: 65, start: 1440, duration: 480, velocity: 0.8 },
+      { pitch: 64, start: 1920, duration: 480, velocity: 0.8 },
+      { pitch: 62, start: 2400, duration: 480, velocity: 0.8 },
+      { pitch: 60, start: 2880, duration: 960, velocity: 0.85 },
+    ];
+    let audioCtx;
+    let srcNode;
+
+    const scalePitches = (key, mode) => {
+      const r = ROOTS.indexOf(key);
+      const steps = SCALES[mode] || SCALES.major;
+      const list = [];
+      for (let oct = 2; oct <= 7; oct += 1) steps.forEach((s) => list.push(oct * 12 + r + s));
+      return list;
+    };
+
+    const diatonicShift = (midi, degreeOffset, pool) => {
+      let bestIdx = 0; let bestDist = 999;
+      pool.forEach((p, idx) => { const d = Math.abs(p - midi); if (d < bestDist) { bestDist = d; bestIdx = idx; } });
+      return pool[Math.max(0, Math.min(pool.length - 1, bestIdx + degreeOffset))];
+    };
+
+    const buildVoices = () => {
+      const key = $('[data-hg-key]').value;
+      const mode = $('[data-hg-mode]').value;
+      const style = $('[data-hg-style]').value;
+      const pool = scalePitches(key, mode);
+      const lead = leadNotes.map((n) => ({ ...n }));
+      const harm1 = [];
+      const harm2 = [];
+      let pivot = lead[0]?.pitch ?? 64;
+
+      lead.forEach((n, idx) => {
+        if (style === 'third-above') {
+          harm1.push({ ...n, pitch: diatonicShift(n.pitch, 2, pool), velocity: n.velocity * 0.8 });
+        } else if (style === 'sixth-below') {
+          harm1.push({ ...n, pitch: diatonicShift(n.pitch, -5, pool), velocity: n.velocity * 0.8 });
+        } else if (style === 'contrary') {
+          const delta = idx === 0 ? 0 : n.pitch - lead[idx - 1].pitch;
+          const stepShift = delta > 0 ? -2 : delta < 0 ? 2 : 0;
+          pivot = diatonicShift(pivot, stepShift, pool);
+          harm1.push({ ...n, pitch: pivot, velocity: n.velocity * 0.82 });
+        } else {
+          harm1.push({ ...n, pitch: diatonicShift(n.pitch, 2, pool), velocity: n.velocity * 0.78 });
+          harm2.push({ ...n, pitch: diatonicShift(n.pitch, 4, pool), velocity: n.velocity * 0.72 });
+        }
+      });
+      return { lead, harm1, harm2, key, mode, style };
+    };
+
+    const refresh = () => {
+      const { lead, harm1, harm2, key, mode, style } = buildVoices();
+      summaryEl.textContent = `${lead.length} lead notes in ${key} ${mode} (${style}) at ${bpm} BPM.`;
+      previewEl.innerHTML = [
+        `<div class="v-row"><strong>Lead:</strong> <span>${lead.slice(0, 16).map((n) => noteName(n.pitch)).join(' · ')}</span></div>`,
+        `<div class="v-row"><strong>Harmony 1:</strong> <span>${harm1.slice(0, 16).map((n) => noteName(n.pitch)).join(' · ')}</span></div>`,
+        harm2.length ? `<div class="v-row"><strong>Harmony 2:</strong> <span>${harm2.slice(0, 16).map((n) => noteName(n.pitch)).join(' · ')}</span></div>` : '',
+      ].join('');
+    };
+
+    const renderVoices = async () => {
+      const { lead, harm1, harm2 } = buildVoices();
+      const secPerTick = 60 / bpm / 480;
+      const maxTick = Math.max(1920, ...lead.map((n) => n.start + n.duration));
+      const totalSec = maxTick * secPerTick + 0.6;
+      const sr = 44100;
+      const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const ctx = new OC(2, Math.ceil(totalSec * sr), sr);
+      const master = ctx.createGain();
+      master.gain.value = 0.7;
+      master.connect(ctx.destination);
+      const sched = (list, pan, wave, gainScale) => {
+        list.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          const p = typeof ctx.createStereoPanner === 'function' ? ctx.createStereoPanner() : null;
+          const start = n.start * secPerTick;
+          const dur = Math.max(0.06, n.duration * secPerTick);
+          osc.type = wave;
+          osc.frequency.setValueAtTime(440 * (2 ** ((n.pitch - 69) / 12)), start);
+          g.gain.setValueAtTime(0.0001, start);
+          g.gain.linearRampToValueAtTime(0.28 * gainScale * n.velocity, start + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, start + dur + 0.15);
+          if (p) { p.pan.value = pan; osc.connect(g).connect(p).connect(master); }
+          else osc.connect(g).connect(master);
+          osc.start(start);
+          osc.stop(start + dur + 0.18);
+        });
+      };
+      sched(lead, 0, 'triangle', 1.0);
+      sched(harm1, -0.35, 'sine', 0.8);
+      if (harm2.length) sched(harm2, 0.35, 'sine', 0.75);
+      const buffer = await ctx.startRendering();
+      return { channels: [buffer.getChannelData(0), buffer.getChannelData(1)], sampleRate: sr, buffer, lead, harm1, harm2 };
+    };
+
+    const stop = () => {
+      if (srcNode) { try { srcNode.stop(); srcNode.disconnect(); } catch {} srcNode = undefined; }
+      $('[data-hg-action="play"]').disabled = false;
+      $('[data-hg-action="stop"]').disabled = true;
+    };
+
+    const play = async () => {
+      stop();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx ||= new AC();
+      if (audioCtx.state !== 'running') await audioCtx.resume();
+      const { buffer } = await renderVoices();
+      srcNode = audioCtx.createBufferSource();
+      srcNode.buffer = buffer;
+      srcNode.connect(audioCtx.destination);
+      srcNode.onended = stop;
+      srcNode.start();
+      $('[data-hg-action="play"]').disabled = true;
+      $('[data-hg-action="stop"]').disabled = false;
+      statusEl.textContent = 'Playing harmonized melody...';
+    };
+
+    const exportHarmony = async (kind) => {
+      const chordAudio = await import('/scripts/chord-audio.js');
+      const fxMod = await import('/scripts/fx-audio.js');
+      const rendered = await renderVoices();
+      if (kind === 'midi') {
+        const midi = fxMod.encodeMultiTrackMidi({
+          bpm,
+          beatsPerBar: 4,
+          tracks: [
+            { name: 'Lead', channel: 0, program: 52, notes: rendered.lead },
+            { name: 'Harmony 1', channel: 1, program: 53, notes: rendered.harm1 },
+            ...(rendered.harm2.length ? [{ name: 'Harmony 2', channel: 2, program: 54, notes: rendered.harm2 }] : []),
+          ],
+        });
+        chordAudio.downloadBytes(midi, `harmony-${bpm}bpm.mid`, 'audio/midi');
+        exportEl.textContent = `Saved harmony-${bpm}bpm.mid (Format-1 multi-track).`;
+        return { format: 'midi' };
+      }
+      if (kind === 'mp3') {
+        exportEl.textContent = 'Encoding MP3...';
+        const mp3 = await chordAudio.encodeMp3FromChannels(rendered.channels, rendered.sampleRate, 192);
+        chordAudio.downloadBytes(mp3, `harmony-${bpm}bpm.mp3`, 'audio/mpeg');
+        exportEl.textContent = `Saved harmony-${bpm}bpm.mp3 (${Math.round(mp3.length / 1024)} KB).`;
+        return { format: 'mp3', bytes: mp3.length };
+      }
+      const wav = chordAudio.encodeWavFromChannels(rendered.channels, rendered.sampleRate);
+      chordAudio.downloadBytes(wav, `harmony-${bpm}bpm.wav`, 'audio/wav');
+      exportEl.textContent = `Saved harmony-${bpm}bpm.wav (${Math.round(wav.length / 1024)} KB).`;
+      return { format: 'wav', bytes: wav.length };
+    };
+
+    $('[data-hg-midi-in]').addEventListener('change', async (e) => {
+      const f = e.target.files?.[0];
+      e.target.value = '';
+      if (!f) return;
+      const sample = await import('/scripts/sample-audio.js');
+      const parsed = sample.parseMidi(await f.arrayBuffer());
+      if (parsed.notes.length) {
+        const scale = 480 / (parsed.ppq || 480);
+        if (parsed.bpm) bpm = Math.round(parsed.bpm);
+        leadNotes = parsed.notes.slice(0, 128).map((n) => ({ pitch: n.pitch, start: Math.round(n.start * scale), duration: Math.max(60, Math.round(n.duration * scale)), velocity: (n.velocity || 96) / 127 }));
+        refresh();
+        statusEl.textContent = `Imported ${leadNotes.length} notes from ${f.name}.`;
+      }
+    });
+    ['[data-hg-key]', '[data-hg-mode]', '[data-hg-style]'].forEach((s) => $(s).addEventListener('change', refresh));
+    root.querySelectorAll('[data-hg-action]').forEach((b) => b.addEventListener('click', () => {
+      const a = b.dataset.hgAction;
+      if (a === 'play') void play();
+      else if (a === 'stop') stop();
+      else if (a === 'load-melody') {
+        try {
+          const saved = JSON.parse(localStorage.getItem('amm-melody-sample-maker') || 'null');
+          if (saved?.notes?.length) {
+            leadNotes = saved.notes.slice(0, 128);
+            if (saved.bpm) bpm = saved.bpm;
+            refresh();
+            statusEl.textContent = `Loaded ${leadNotes.length} notes from Melody Sample Maker.`;
+            return;
+          }
+        } catch {}
+        statusEl.textContent = 'No saved melody found in Melody Sample Maker yet.';
+      } else void exportHarmony(a);
+    }));
+    refresh();
+    document.addEventListener('astro:before-swap', stop, { once: true });
+
+    void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
+      registerPageWebMcpTools([
+        {
+          name: 'harmony_generator_build',
+          description: 'Generate diatonic 3rd, 6th, contrary-motion or 3-part vocal harmony in a key and mode, optionally play or export WAV, MP3 or multi-track MIDI.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              key: { type: 'string' },
+              mode: { type: 'string', enum: ['major', 'minor', 'dorian', 'mixolydian'] },
+              style: { type: 'string', enum: ['third-above', 'sixth-below', 'contrary', 'vocal-stack'] },
+              action: { type: 'string', enum: ['preview', 'play', 'export_wav', 'export_mp3', 'export_midi'] },
+            },
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            if (input.key && ROOTS.includes(input.key)) $('[data-hg-key]').value = input.key;
+            if (input.mode) $('[data-hg-mode]').value = input.mode;
+            if (input.style) $('[data-hg-style]').value = input.style;
+            refresh();
+            if (input.action === 'play') { await play(); return { playing: true }; }
+            if (input.action === 'export_wav') return exportHarmony('wav');
+            if (input.action === 'export_mp3') return exportHarmony('mp3');
+            if (input.action === 'export_midi') return exportHarmony('midi');
+            const built = buildVoices();
+            return { key: built.key, mode: built.mode, style: built.style, leadCount: built.lead.length, harmony1Count: built.harm1.length, harmony2Count: built.harm2.length };
+          },
+        },
+      ]);
+    });
+  })();
+</script>
+
+<style>
+  .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
+  .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.55rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
+  .tool-status { flex:1 1 12rem; color:var(--electronic); font:650 .72rem/1.4 var(--mono); text-align:right; align-self:center; }
+  button, .file-button { display:inline-flex; align-items:center; border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.5rem .85rem; font:650 .76rem/1.1 var(--sans); cursor:pointer; min-height:2.3rem; }
+  .file-button input { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+  .tool-primary { background:var(--electronic); border-color:var(--electronic); color:var(--night-900); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  label { display:grid; gap:.35rem; color:var(--ink-faint); font:650 .68rem/1.2 var(--mono); }
+  select { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.45rem .55rem; min-height:2.3rem; }
+  .rack, .export { padding:1.25rem; border-bottom:1px solid var(--rule); }
+  .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.5rem 1rem; margin-bottom:1rem; }
+  .rack-head h2, .export h2 { margin:0; font-size:1.15rem; color:var(--ink); }
+  .rack-head p { margin:0; color:var(--ink-soft); font:600 .8rem/1.4 var(--mono); }
+  .voice-preview { display:grid; gap:.5rem; }
+  .v-row { padding:.65rem .8rem; border:1px solid var(--rule-soft); border-radius:.35rem; background:var(--night-900); font:500 .82rem/1.4 var(--mono); color:var(--ink-soft); }
+  .v-row strong { color:var(--electronic); }
+  .export { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:1rem 2rem; align-items:end; border-bottom:0; }
+  .export-row { display:flex; flex-wrap:wrap; gap:.6rem; }
+  .export .export-result { grid-column:1 / -1; color:var(--electronic); font:600 .78rem/1.4 var(--mono); min-height:1.2em; margin:0; }
+  @media (max-width:760px) { .export { grid-template-columns:1fr; } }
+</style>

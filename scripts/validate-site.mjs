@@ -530,6 +530,13 @@ for (const [slug, marker] of [
   ['song-structure-planner', 'data-structure-planner'],
   ['ear-trainer', 'data-ear-trainer'],
   ['voicing-finder', 'data-voicing-finder'],
+  ['bpm-delay-calc', 'data-bpm-calc'],
+  ['loop-analyzer', 'data-loop-analyzer'],
+  ['lyric-workbench', 'data-lyric-workbench'],
+  ['chiptune-maker', 'data-chiptune-maker'],
+  ['harmony-generator', 'data-harmony-generator'],
+  ['freq-trainer', 'data-freq-trainer'],
+  ['modulation-map', 'data-modulation-map'],
 ]) {
   const html = read(`dist/${slug}/index.html`);
   assert.ok(html.includes('TechArticle') && html.includes('FAQPage') && html.includes('BreadcrumbList') && html.includes('WebApplication'), `/${slug}/ is missing structured data.`);
@@ -538,7 +545,8 @@ for (const [slug, marker] of [
   assert.ok(sitemap.includes(`<loc>https://alexmercedmusic.com/${slug}/</loc>`), `/${slug}/ is missing from the sitemap.`);
   assert.ok(read('dist/llms.txt').includes(`/${slug}/`) && read('dist/llms-full.txt').includes(`/${slug}/`), `/${slug}/ is missing from llms.txt.`);
 }
-for (const path of ['src/pages/melody-sample-maker/index.astro', 'src/pages/drum-sample-maker/index.astro', 'src/pages/chord-progression-maker/index.astro', 'src/pages/bass-arp-maker/index.astro', 'src/pages/seed-studio/index.astro', 'src/pages/meter-click-maker/index.astro', 'src/pages/song-structure-planner/index.astro', 'src/pages/ear-trainer/index.astro', 'src/pages/voicing-finder/index.astro', 'src/components/MelodySampleMaker.astro', 'src/components/DrumSampleMaker.astro', 'src/components/ChordProgressionMaker.astro', 'src/components/BassArpMaker.astro', 'src/components/SeedStudio.astro', 'src/components/MeterClickMaker.astro', 'src/components/SongStructurePlanner.astro', 'src/components/EarTrainer.astro', 'src/components/VoicingFinder.astro', 'src/data/sample-makers.ts', 'public/scripts/sample-audio.js', 'public/scripts/chord-audio.js', 'public/scripts/webmcp-helper.js']) {
+assert.ok(read('dist/tools/index.html').includes('Browser Music Tools') && sitemap.includes('<loc>https://alexmercedmusic.com/tools/</loc>'), '/tools/ hub page is missing.');
+for (const path of ['src/pages/tools/index.astro', 'src/pages/melody-sample-maker/index.astro', 'src/pages/drum-sample-maker/index.astro', 'src/pages/chord-progression-maker/index.astro', 'src/pages/bass-arp-maker/index.astro', 'src/pages/seed-studio/index.astro', 'src/pages/meter-click-maker/index.astro', 'src/pages/song-structure-planner/index.astro', 'src/pages/ear-trainer/index.astro', 'src/pages/voicing-finder/index.astro', 'src/pages/bpm-delay-calc/index.astro', 'src/pages/loop-analyzer/index.astro', 'src/pages/lyric-workbench/index.astro', 'src/pages/chiptune-maker/index.astro', 'src/pages/harmony-generator/index.astro', 'src/pages/freq-trainer/index.astro', 'src/pages/modulation-map/index.astro', 'src/components/MelodySampleMaker.astro', 'src/components/DrumSampleMaker.astro', 'src/components/ChordProgressionMaker.astro', 'src/components/BassArpMaker.astro', 'src/components/SeedStudio.astro', 'src/components/MeterClickMaker.astro', 'src/components/SongStructurePlanner.astro', 'src/components/EarTrainer.astro', 'src/components/VoicingFinder.astro', 'src/components/BpmDelayCalc.astro', 'src/components/LoopAnalyzer.astro', 'src/components/LyricWorkbench.astro', 'src/components/ChiptuneMaker.astro', 'src/components/HarmonyGenerator.astro', 'src/components/FreqTrainer.astro', 'src/components/ModulationMap.astro', 'src/data/sample-makers.ts', 'public/scripts/sample-audio.js', 'public/scripts/chord-audio.js', 'public/scripts/fx-audio.js', 'public/scripts/midi-input.js', 'public/scripts/webmcp-helper.js']) {
   const source = read(path);
   assert.ok(!source.includes('—'), `${path} contains an em dash.`);
   assert.ok(!/\b(delv(?:e|es|ing)|unlock(?:s|ed|ing)?|tapestry|game-changer|seamless(?:ly)?|revolutioni[sz]e|embark)\b/i.test(source), `${path} contains an AI writing cliche.`);
@@ -560,11 +568,21 @@ for (const [componentPath, toolNames] of [
   ['src/components/SongStructurePlanner.astro', ['structure_planner_get_plan', 'structure_planner_set_plan']],
   ['src/components/EarTrainer.astro', ['ear_trainer_control']],
   ['src/components/VoicingFinder.astro', ['voicing_finder_identify']],
+  ['src/components/BpmDelayCalc.astro', ['bpm_calc_compute']],
+  ['src/components/LoopAnalyzer.astro', ['loop_analyzer_get_analysis']],
+  ['src/components/LyricWorkbench.astro', ['lyric_workbench_analyze']],
+  ['src/components/ChiptuneMaker.astro', ['chiptune_maker_control']],
+  ['src/components/HarmonyGenerator.astro', ['harmony_generator_build']],
+  ['src/components/FreqTrainer.astro', ['freq_trainer_control']],
+  ['src/components/ModulationMap.astro', ['modulation_map_explore']],
 ]) {
   const componentSource = read(componentPath);
   for (const toolName of toolNames) assert.ok(componentSource.includes(`'${toolName}'`), `${componentPath} is missing WebMCP tool ${toolName}.`);
 }
-for (const path of ['dist/scripts/sample-audio.js', 'dist/scripts/chord-audio.js', 'dist/scripts/webmcp-helper.js', 'dist/scripts/vendor/tone-15.1.22.js', 'dist/scripts/vendor/tone-15.1.22.LICENSE.txt', 'dist/scripts/vendor/lamejs-1.2.7.js', 'dist/scripts/vendor/lamejs-1.2.7.LICENSE.txt']) assert.ok(existsSync(new URL(path, root)), `Missing ${path}.`);
+for (const path of ['dist/scripts/sample-audio.js', 'dist/scripts/chord-audio.js', 'dist/scripts/fx-audio.js', 'dist/scripts/midi-input.js', 'dist/scripts/webmcp-helper.js', 'dist/scripts/vendor/tone-15.1.22.js', 'dist/scripts/vendor/tone-15.1.22.LICENSE.txt', 'dist/scripts/vendor/lamejs-1.2.7.js', 'dist/scripts/vendor/lamejs-1.2.7.LICENSE.txt']) assert.ok(existsSync(new URL(path, root)), `Missing ${path}.`);
+const fxAudio = await import(new URL('../public/scripts/fx-audio.js', import.meta.url));
+const multiMidi = fxAudio.encodeMultiTrackMidi({ bpm: 110, beatsPerBar: 4, tracks: [{ name: 'Drums', channel: 9, notes: [{ pitch: 36, start: 0, duration: 120, velocity: 0.9 }] }, { name: 'Chords', channel: 0, program: 4, notes: [{ pitch: 60, start: 0, duration: 1920, velocity: 0.7 }] }] });
+assert.ok(multiMidi instanceof Uint8Array && multiMidi[9] === 1 && multiMidi[11] === 3, 'Format-1 multi-track MIDI must have format=1 and 3 tracks.');
 assert.ok(read('public/scripts/vendor/tone-15.1.22.LICENSE.txt').includes('MIT License'), 'The vendored Tone.js license is missing.');
 assert.ok(read('public/scripts/vendor/lamejs-1.2.7.LICENSE.txt').includes('LGPL') || read('public/scripts/vendor/lamejs-1.2.7.LICENSE.txt').includes('GNU') || read('public/scripts/vendor/lamejs-1.2.7.LICENSE.txt').length > 40, 'The vendored lamejs license is missing.');
 const chordAudio = await import(new URL('../public/scripts/chord-audio.js', import.meta.url));

@@ -2,6 +2,7 @@
 // Plain ES module so both the browser page and scripts/validate-site.mjs can import it.
 import { encodeWavFromChannels } from './theory-audio.js';
 import { encodeMidi, downloadBytes, SAMPLE_RATE, PPQ } from './sample-audio.js';
+import { connectMasterFx } from './fx-audio.js';
 
 export { encodeWavFromChannels, downloadBytes, SAMPLE_RATE, PPQ };
 
@@ -340,13 +341,14 @@ export const renderChordProgression = async ({
   repeats = 3,
   instrument = 'keys',
   rhythm = 'block',
+  fx = {},
   sampleRate = SAMPLE_RATE,
 }) => {
   const OfflineContext = globalThis.OfflineAudioContext ?? globalThis.webkitOfflineAudioContext;
   if (!OfflineContext) throw new Error('Offline audio rendering is not supported in this browser.');
   const beatSec = 60 / bpm;
   const chordSeconds = beatSec * beatsPerChord;
-  const releaseTail = instrument === 'pad' ? 1.4 : 0.8;
+  const releaseTail = (instrument === 'pad' ? 1.4 : 0.8) + ((fx?.reverb || 0) > 0.05 ? 0.9 : 0);
   const totalSeconds = (plan.length * repeats * chordSeconds) + releaseTail;
   if (totalSeconds > 240) throw new Error('This render is longer than four minutes. Raise the tempo or reduce beats per chord.');
   const context = new OfflineContext(2, Math.ceil(totalSeconds * sampleRate), sampleRate);
@@ -356,7 +358,8 @@ export const renderChordProgression = async ({
   compressor.threshold.value = -14;
   compressor.knee.value = 18;
   compressor.ratio.value = 5;
-  master.connect(compressor).connect(context.destination);
+  master.connect(compressor);
+  connectMasterFx(context, compressor, context.destination, { ...fx, bpm });
   for (let repeat = 0; repeat < repeats; repeat += 1) {
     plan.forEach((notes, chordIndex) => {
       const start = ((repeat * plan.length) + chordIndex) * chordSeconds;

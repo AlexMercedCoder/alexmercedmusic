@@ -1,0 +1,157 @@
+---
+---
+
+<div class="sample-tool" data-freq-trainer>
+  <div class="tool-bar">
+    <button type="button" class="tool-primary" data-ft-action="new">New EQ quiz</button>
+    <button type="button" data-ft-action="toggle-eq" disabled>Bypass EQ (A/B)</button>
+    <button type="button" data-ft-action="stop" disabled>Stop audio</button>
+    <label class="inline">Gain<select data-ft-gain><option value="9" selected>+9 dB boost</option><option value="-9">-9 dB cut</option></select></label>
+    <span class="tool-status" data-ft-stats aria-live="polite">Score: 0 / 0 · Streak: 0</span>
+  </div>
+
+  <section class="rack" aria-labelledby="ft-quiz-title">
+    <div class="rack-head">
+      <h2 id="ft-quiz-title">Identify the active EQ frequency band</h2>
+      <p data-ft-feedback aria-live="polite">Press New EQ quiz to hear pink noise with an active peaking EQ filter.</p>
+    </div>
+    <div class="choice-grid" data-ft-choices></div>
+  </section>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-freq-trainer]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const $ = (s) => root.querySelector(s);
+    const statsEl = $('[data-ft-stats]');
+    const feedbackEl = $('[data-ft-feedback]');
+    const choicesEl = $('[data-ft-choices]');
+    const BANDS = [
+      { freq: 80, label: '80 Hz (Sub / Weight)' },
+      { freq: 250, label: '250 Hz (Warmth / Mud)' },
+      { freq: 500, label: '500 Hz (Boxy low-mids)' },
+      { freq: 1000, label: '1 kHz (Nasal midrange)' },
+      { freq: 2500, label: '2.5 kHz (Presence / Bite)' },
+      { freq: 5000, label: '5 kHz (Clarity / Sibilance)' },
+      { freq: 10000, label: '10 kHz (Air / Sparkle)' },
+    ];
+    let audioCtx;
+    let srcNode;
+    let eqNode;
+    let eqActive = true;
+    let target = null;
+    let answered = false;
+    let stats = { correct: 0, total: 0, streak: 0 };
+
+    const stop = () => {
+      if (srcNode) { try { srcNode.stop(); srcNode.disconnect(); } catch {} srcNode = undefined; }
+      $('[data-ft-action="stop"]').disabled = true;
+      $('[data-ft-action="toggle-eq"]').disabled = true;
+    };
+
+    const startNoise = async (freq, gainDb) => {
+      stop();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx ||= new AC();
+      if (audioCtx.state !== 'running') await audioCtx.resume();
+      const sr = audioCtx.sampleRate;
+      const len = sr * 4;
+      const buf = audioCtx.createBuffer(1, len, sr);
+      const out = buf.getChannelData(0);
+      let b0 = 0; let b1 = 0; let b2 = 0;
+      for (let i = 0; i < len; i += 1) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.950 * b2 + white * 0.048;
+        out[i] = (b0 + b1 + b2 + white * 0.015) * 0.35;
+      }
+      srcNode = audioCtx.createBufferSource();
+      srcNode.buffer = buf;
+      srcNode.loop = true;
+      eqNode = audioCtx.createBiquadFilter();
+      eqNode.type = 'peaking';
+      eqNode.frequency.value = freq;
+      eqNode.Q.value = 1.8;
+      eqNode.gain.value = gainDb;
+      eqActive = true;
+      srcNode.connect(eqNode).connect(audioCtx.destination);
+      srcNode.start();
+      $('[data-ft-action="stop"]').disabled = false;
+      $('[data-ft-action="toggle-eq"]').disabled = false;
+      $('[data-ft-action="toggle-eq"]').textContent = 'Bypass EQ (currently ON)';
+    };
+
+    const renderChoices = () => {
+      choicesEl.innerHTML = BANDS.map((b) => `<button type="button" class="choice-btn" data-freq="${b.freq}">${b.label}</button>`).join('');
+      choicesEl.querySelectorAll('[data-freq]').forEach((btn) => btn.addEventListener('click', () => {
+        if (!target || answered) return;
+        answered = true;
+        stats.total += 1;
+        const ok = Number(btn.dataset.freq) === target.freq;
+        if (ok) { stats.correct += 1; stats.streak += 1; btn.classList.add('is-right'); feedbackEl.textContent = `Correct! That was ${target.label}.`; }
+        else { stats.streak = 0; btn.classList.add('is-wrong'); choicesEl.querySelector(`[data-freq="${target.freq}"]`)?.classList.add('is-right'); feedbackEl.textContent = `Not quite. The active band was ${target.label}.`; }
+        statsEl.textContent = `Score: ${stats.correct} / ${stats.total} · Streak: ${stats.streak}`;
+      }));
+    };
+
+    const newQuiz = async () => {
+      target = BANDS[Math.floor(Math.random() * BANDS.length)];
+      answered = false;
+      renderChoices();
+      const gainDb = Number($('[data-ft-gain]').value) || 9;
+      await startNoise(target.freq, gainDb);
+      feedbackEl.textContent = `Listening (${gainDb > 0 ? `+${gainDb}` : gainDb} dB). Toggle Bypass EQ to A/B compare, then pick the band.`;
+      return { gainDb, options: BANDS.map((b) => b.label) };
+    };
+
+    root.querySelectorAll('[data-ft-action]').forEach((b) => b.addEventListener('click', () => {
+      const a = b.dataset.ftAction;
+      if (a === 'new') void newQuiz();
+      else if (a === 'stop') { stop(); feedbackEl.textContent = 'Audio stopped.'; }
+      else if (a === 'toggle-eq' && eqNode) {
+        eqActive = !eqActive;
+        eqNode.gain.value = eqActive ? (Number($('[data-ft-gain]').value) || 9) : 0;
+        b.textContent = eqActive ? 'Bypass EQ (currently ON)' : 'Enable EQ (currently BYPASSED)';
+      }
+    }));
+    renderChoices();
+    document.addEventListener('astro:before-swap', stop, { once: true });
+
+    void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
+      registerPageWebMcpTools([
+        {
+          name: 'freq_trainer_control',
+          description: 'Start a new Mixing and EQ frequency recognition drill, stop audio, or read current score.',
+          inputSchema: { type: 'object', properties: { action: { type: 'string', enum: ['new_quiz', 'stop', 'get_stats'] } }, required: ['action'], additionalProperties: false },
+          execute: async (input) => {
+            if (input.action === 'new_quiz') return newQuiz();
+            if (input.action === 'stop') { stop(); return { stopped: true }; }
+            return { stats };
+          },
+        },
+      ]);
+    });
+  })();
+</script>
+
+<style>
+  .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
+  .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
+  .tool-status { flex:1 1 12rem; color:var(--electronic); font:650 .74rem/1.4 var(--mono); text-align:right; align-self:center; }
+  button { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.55rem .9rem; font:650 .78rem/1.1 var(--sans); cursor:pointer; min-height:2.4rem; }
+  .tool-primary { background:var(--ai); border-color:var(--ai); color:var(--night-900); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  label { display:grid; gap:.35rem; color:var(--ink-faint); font:650 .68rem/1.2 var(--mono); }
+  select { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.5rem .55rem; min-height:2.4rem; }
+  .rack { padding:1.25rem; }
+  .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.5rem 1rem; margin-bottom:1rem; }
+  .rack-head h2 { margin:0; font-size:1.15rem; color:var(--ink); }
+  .rack-head p { margin:0; color:var(--ink-soft); font-size:.9rem; }
+  .choice-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr)); gap:.65rem; }
+  .choice-btn { border-radius:var(--radius); padding:.85rem 1rem; background:var(--night-900); text-align:left; }
+  .choice-btn.is-right { border-color:var(--electronic); background:color-mix(in srgb, var(--electronic) 22%, var(--night-900)); }
+  .choice-btn.is-wrong { border-color:#e06c75; background:color-mix(in srgb, #e06c75 20%, var(--night-900)); }
+</style>

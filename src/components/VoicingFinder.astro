@@ -6,7 +6,18 @@ const noteNames = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', '
   <div class="tool-bar">
     <button type="button" class="tool-primary" data-vf-action="play">Play selected notes</button>
     <button type="button" data-vf-action="midi">Download MIDI</button>
+    <button type="button" data-vf-action="midi-in">Connect MIDI keyboard</button>
     <button type="button" data-vf-action="clear">Clear notes</button>
+    <label class="inline">Voicing preset
+      <select data-vf-root>{noteNames.map((n) => <option value={n}>{n}</option>)}</select>
+    </label>
+    <label class="inline">Quality
+      <select data-vf-qual><option value="maj">Major</option><option value="min">Minor</option><option value="maj7">Maj7</option><option value="min7">Min7</option><option value="7">Dom7</option><option value="maj9">Maj9</option></select>
+    </label>
+    <label class="inline">Style
+      <select data-vf-style><option value="caged">Guitar CAGED</option><option value="drop2">Piano Drop-2</option><option value="rootless">Piano Rootless</option><option value="open">Open Triad</option></select>
+    </label>
+    <button type="button" data-vf-action="apply-voicing">Load voicing</button>
     <span class="tool-status" data-vf-result aria-live="polite">Click piano keys or fretboard positions to identify a chord.</span>
   </div>
 
@@ -142,6 +153,29 @@ const noteNames = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', '
       if (a === 'play') void playSelected();
       else if (a === 'midi') void exportMidi();
       else if (a === 'clear') { selected.clear(); sync(); }
+      else if (a === 'midi-in') {
+        void import('/scripts/midi-input.js').then(({ connectMidiInput }) => connectMidiInput({
+          onStatus: (msg) => { resultEl.textContent = msg; },
+          onNoteOn: (midi) => { selected.add(midi); sync(); },
+          onNoteOff: (midi) => { selected.delete(midi); sync(); },
+        }));
+      } else if (a === 'apply-voicing') {
+        const rIdx = NAMES.indexOf($('[data-vf-root]').value);
+        const qual = $('[data-vf-qual]').value;
+        const style = $('[data-vf-style]').value;
+        const ivMap = { maj: [0, 4, 7], min: [0, 3, 7], maj7: [0, 4, 7, 11], min7: [0, 3, 7, 10], '7': [0, 4, 7, 10], maj9: [0, 4, 7, 11, 14] };
+        const ivs = ivMap[qual] || [0, 4, 7];
+        const base = 48 + rIdx;
+        let notes;
+        if (style === 'drop2' && ivs.length >= 4) notes = [base + ivs[2] - 12, base + ivs[0], base + ivs[1], base + ivs[3]];
+        else if (style === 'rootless' && ivs.length >= 4) notes = ivs.slice(1).map((iv) => base + 12 + iv);
+        else if (style === 'open') notes = [base, base + ivs[2], base + 12 + ivs[1]];
+        else notes = [base, base + 7, base + 12, ...ivs.slice(1).map((iv) => base + 12 + iv)];
+        selected.clear();
+        notes.filter((m) => m >= 40 && m <= 71).forEach((m) => selected.add(m));
+        sync();
+        void playSelected();
+      }
     }));
     sync();
 

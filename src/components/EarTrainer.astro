@@ -11,8 +11,22 @@
         <option value="progressions">Common progressions</option>
       </select>
     </label>
+    <label class="inline">Timbre
+      <select data-et-timbre>
+        <option value="piano" selected>Warm piano</option>
+        <option value="synth">Analog synth</option>
+        <option value="guitar">Plucked guitar</option>
+      </select>
+    </label>
+    <label class="inline">Interval style
+      <select data-et-style>
+        <option value="melodic" selected>Melodic (sequential)</option>
+        <option value="harmonic">Harmonic (together)</option>
+      </select>
+    </label>
     <button type="button" class="tool-primary" data-et-action="new">New question</button>
     <button type="button" data-et-action="replay">Replay audio</button>
+    <button type="button" data-et-action="midi-in">MIDI keyboard</button>
     <button type="button" data-et-action="reset">Reset stats</button>
     <span class="tool-status" data-et-stats aria-live="polite">Score: 0 / 0 · Streak: 0</span>
   </div>
@@ -72,7 +86,7 @@
       ],
     };
 
-    const loadStats = () => { try { return JSON.parse(localStorage.getItem(STORE) || 'null') ?? { correct: 0, total: 0, streak: 0, best: 0 }; } catch { return { correct: 0, total: 0, streak: 0, best: 0 }; } };
+    const loadStats = () => { try { return JSON.parse(localStorage.getItem(STORE) || 'null') ?? { correct: 0, total: 0, streak: 0, best: 0, missed: {} }; } catch { return { correct: 0, total: 0, streak: 0, best: 0, missed: {} }; } };
     const saveStats = (s) => { try { localStorage.setItem(STORE, JSON.stringify(s)); } catch {} };
     let stats = loadStats();
     const renderStats = () => {
@@ -81,14 +95,18 @@
     };
 
     const playNote = (ctx, midi, start, dur, amp = 0.2) => {
+      const timbre = $('[data-et-timbre]')?.value || 'piano';
       const osc = ctx.createOscillator();
+      const flt = ctx.createBiquadFilter();
       const gain = ctx.createGain();
-      osc.type = 'triangle';
+      osc.type = timbre === 'synth' ? 'sawtooth' : 'triangle';
+      flt.type = 'lowpass';
+      flt.frequency.setValueAtTime(timbre === 'synth' ? 1900 : timbre === 'guitar' ? 2800 : 3600, start);
       osc.frequency.setValueAtTime(440 * (2 ** ((midi - 69) / 12)), start);
       gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.linearRampToValueAtTime(amp, start + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-      osc.connect(gain).connect(ctx.destination);
+      gain.gain.linearRampToValueAtTime(amp, start + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + (timbre === 'guitar' ? dur * 0.72 : dur));
+      osc.connect(flt).connect(gain).connect(ctx.destination);
       osc.start(start);
       osc.stop(start + dur + 0.03);
     };
@@ -100,8 +118,9 @@
       if (audioCtx.state !== 'running') await audioCtx.resume();
       const now = audioCtx.currentTime + 0.04;
       const base = current.base;
+      const harmonic = $('[data-et-style]')?.value === 'harmonic';
       if (current.mode === 'intervals') {
-        current.item.notes.forEach((off, i) => playNote(audioCtx, base + off, now + i * 0.45, 0.55, 0.24));
+        current.item.notes.forEach((off, i) => playNote(audioCtx, base + off, harmonic ? now : now + i * 0.45, harmonic ? 1.1 : 0.55, 0.22));
       } else if (current.mode === 'chords') {
         current.item.notes.forEach((off) => playNote(audioCtx, base + off, now, 1.25, 0.16));
       } else if (current.mode === 'modes') {
@@ -130,6 +149,8 @@
           feedbackEl.textContent = `Correct! That was ${current.item.label}.`;
         } else {
           stats.streak = 0;
+          stats.missed = stats.missed || {};
+          stats.missed[current.item.label] = (stats.missed[current.item.label] || 0) + 1;
           btn.classList.add('is-wrong');
           choicesEl.querySelector(`[data-choice="${current.item.label}"]`)?.classList.add('is-right');
           feedbackEl.textContent = `Not quite. The correct answer was ${current.item.label}.`;
@@ -142,7 +163,9 @@
     const nextQuestion = async () => {
       const mode = $('[data-et-mode]').value;
       const bank = BANKS[mode];
-      const item = bank[Math.floor(Math.random() * bank.length)];
+      // Adaptive weighting: missed items appear more frequently until mastered.
+      const weighted = bank.flatMap((b) => Array(1 + Math.min(3, stats.missed?.[b.label] || 0)).fill(b));
+      const item = weighted[Math.floor(Math.random() * weighted.length)];
       const base = 55 + Math.floor(Math.random() * 12);
       current = { mode, item, base };
       answered = false;
@@ -157,7 +180,15 @@
       const a = btn.dataset.etAction;
       if (a === 'new') void nextQuestion();
       else if (a === 'replay') void playCurrent();
-      else if (a === 'reset') { stats = { correct: 0, total: 0, streak: 0, best: 0 }; saveStats(stats); renderStats(); feedbackEl.textContent = 'Stats reset.'; }
+      else if (a === 'midi-in') {
+        void import('/scripts/midi-input.js').then(({ connectMidiInput }) => connectMidiInput({
+          onStatus: (msg) => { feedbackEl.textContent = msg; },
+          onNoteOn: (midi) => {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            playNote(audioCtx, midi, audioCtx.currentTime + 0.01, 0.5, 0.22);
+          },
+        }));
+      } else if (a === 'reset') { stats = { correct: 0, total: 0, streak: 0, best: 0, missed: {} }; saveStats(stats); renderStats(); feedbackEl.textContent = 'Stats reset.'; }
     }));
     renderChoices();
     renderStats();

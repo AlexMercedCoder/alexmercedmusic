@@ -7,6 +7,7 @@
     <button type="button" data-ss-action="stop" disabled>Stop</button>
     <label class="inline">Shared BPM<input data-ss-bpm type="number" min="40" max="240" value="110" inputmode="numeric" /></label>
     <label class="inline">Repeats<select data-ss-repeats><option value="1">1x (4 bars)</option><option value="2" selected>2x (8 bars)</option><option value="3">3x (12 bars)</option><option value="4">4x (16 bars)</option></select></label>
+    <button type="button" data-ss-action="fit30">Fit ~30s Suno seed</button>
     <button type="button" data-ss-action="refresh">Refresh saved libraries</button>
     <span class="tool-status" data-ss-status aria-live="polite">Ready. Layer drums, chords and melody into one seed.</span>
   </div>
@@ -30,6 +31,7 @@
         <legend>Channel 2: Chords</legend>
         <label>Source<select data-ss-chords><option value="starter">Starter C - G - Am - F</option></select></label>
         <label>Volume <output data-ss-vol-out="chords">75%</output><input type="range" min="0" max="100" value="75" data-ss-vol="chords" /></label>
+        <label>High-pass EQ <output data-ss-eq-out="chords">180 Hz</output><input type="range" min="40" max="600" step="10" value="180" data-ss-eq="chords" /></label>
         <label class="check"><input type="checkbox" data-ss-mute="chords" /> Mute chords</label>
       </fieldset>
       <fieldset class="osc">
@@ -38,6 +40,17 @@
         <label>Volume <output data-ss-vol-out="melody">70%</output><input type="range" min="0" max="100" value="70" data-ss-vol="melody" /></label>
         <label class="check"><input type="checkbox" data-ss-mute="melody" /> Mute melody</label>
       </fieldset>
+      <fieldset class="osc">
+        <legend>Channel 4: Bassline</legend>
+        <label>Pattern<select data-ss-bass><option value="root-fifth" selected>Root-fifth pulse</option><option value="octave">Octave drive</option><option value="sustained">Sustained sub</option></select></label>
+        <label>Volume <output data-ss-vol-out="bass">75%</output><input type="range" min="0" max="100" value="75" data-ss-vol="bass" /></label>
+        <label class="check"><input type="checkbox" data-ss-mute="bass" /> Mute bass</label>
+      </fieldset>
+    </div>
+    <div class="fx-bar">
+      <label>Master Reverb <input type="range" min="0" max="100" value="15" data-ss-fx="reverb" /></label>
+      <label>Master Tape Sat <input type="range" min="0" max="100" value="15" data-ss-fx="tape" /></label>
+      <label class="check"><input type="checkbox" data-ss-fade /> Smooth fade-out ending</label>
     </div>
     <p class="roll-summary" data-ss-summary aria-live="polite"></p>
   </section>
@@ -109,6 +122,7 @@
 
     const renderMix = async (repeats) => {
       const chordAudio = await import('/scripts/chord-audio.js');
+      const fxMod = await import('/scripts/fx-audio.js');
       const bpm = Math.max(40, Math.min(240, Number($('[data-ss-bpm]').value) || 110));
       const src = getSources();
       const drumEntry = src.drums.find((d) => d.id === $('[data-ss-drums]').value) ?? src.drums[0];
@@ -118,23 +132,37 @@
       const volD = $('[data-ss-mute="drums"]').checked ? 0 : Number($('[data-ss-vol="drums"]').value) / 100;
       const volC = $('[data-ss-mute="chords"]').checked ? 0 : Number($('[data-ss-vol="chords"]').value) / 100;
       const volM = $('[data-ss-mute="melody"]').checked ? 0 : Number($('[data-ss-vol="melody"]').value) / 100;
+      const volB = $('[data-ss-mute="bass"]')?.checked ? 0 : Number($('[data-ss-vol="bass"]')?.value || 75) / 100;
+      const chordHpFreq = Number($('[data-ss-eq="chords"]')?.value || 180);
+      const bassMode = $('[data-ss-bass]')?.value || 'root-fifth';
 
       const bars = 4;
       const beatSec = 60 / bpm;
       const loopSec = bars * 4 * beatSec;
-      const totalSec = loopSec * repeats + 0.6;
+      const totalSec = loopSec * repeats + 0.8;
       const sr = 44100;
       const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
       const ctx = new OC(2, Math.ceil(totalSec * sr), sr);
       const master = ctx.createGain();
       master.gain.value = 0.72;
-      master.connect(ctx.destination);
+      if ($('[data-ss-fade]')?.checked) {
+        master.gain.setValueAtTime(0.72, Math.max(0.1, loopSec * repeats - 2.0));
+        master.gain.linearRampToValueAtTime(0.001, loopSec * repeats + 0.3);
+      }
+      fxMod.connectMasterFx(ctx, master, ctx.destination, {
+        reverb: Number($('[data-ss-fx="reverb"]')?.value || 0) / 100,
+        tape: Number($('[data-ss-fx="tape"]')?.value || 0) / 100,
+        bpm,
+      });
 
-      const allMidiNotes = [];
+      const drumNotes = [];
+      const chordNotes = [];
+      const melodyNotes = [];
+      const bassNotes = [];
       const chordList = (chordEntry.data.chords || []).slice(0, 4);
-      const chordPlan = chordAudio.buildVoicedProgression({ chords: chordList.length ? chordList : [{ root: 'C', type: 'maj' }], voicing: 'voice-led', register: 0, includeBass: true });
+      const chordPlan = chordAudio.buildVoicedProgression({ chords: chordList.length ? chordList : [{ root: 'C', type: 'maj' }], voicing: 'voice-led', register: 0, includeBass: false });
 
-      const scheduleTone = (midi, start, dur, amp, wave, cutoff) => {
+      const scheduleTone = (midi, start, dur, amp, wave, cutoff, hpFreq = 0) => {
         const osc = ctx.createOscillator();
         const flt = ctx.createBiquadFilter();
         const g = ctx.createGain();
@@ -145,7 +173,14 @@
         g.gain.setValueAtTime(0.0001, start);
         g.gain.linearRampToValueAtTime(amp, start + 0.01);
         g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-        osc.connect(flt).connect(g).connect(master);
+        if (hpFreq > 0) {
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.setValueAtTime(hpFreq, start);
+          osc.connect(hp).connect(flt).connect(g).connect(master);
+        } else {
+          osc.connect(flt).connect(g).connect(master);
+        }
         osc.start(start);
         osc.stop(start + dur + 0.03);
       };
@@ -188,17 +223,34 @@
             const k = (pat.kick || [])[s % (pat.kick?.length || 16)] || 0;
             const sn = (pat.snare || [])[s % (pat.snare?.length || 16)] || 0;
             const h = (pat.hat || [])[s % (pat.hat?.length || 16)] || 0;
-            if (k) { scheduleKick(t, 0.45 * volD * (k === 2 ? 1 : 0.75)); if (rep === 0) allMidiNotes.push({ pitch: 36, start: s * 120, duration: 90, velocity: 0.85 }); }
-            if (sn) { scheduleNoise(t, 0.14, 1400, 0.28 * volD * (sn === 2 ? 1 : 0.72)); if (rep === 0) allMidiNotes.push({ pitch: 38, start: s * 120, duration: 90, velocity: 0.8 }); }
-            if (h) { scheduleNoise(t, 0.05, 7000, 0.14 * volD * (h === 2 ? 1 : 0.7)); if (rep === 0) allMidiNotes.push({ pitch: 42, start: s * 120, duration: 60, velocity: 0.65 }); }
+            if (k) { scheduleKick(t, 0.45 * volD * (k === 2 ? 1 : 0.75)); if (rep === 0) drumNotes.push({ pitch: 36, start: s * 120, duration: 90, velocity: 0.85 }); }
+            if (sn) { scheduleNoise(t, 0.14, 1400, 0.28 * volD * (sn === 2 ? 1 : 0.72)); if (rep === 0) drumNotes.push({ pitch: 38, start: s * 120, duration: 90, velocity: 0.8 }); }
+            if (h) { scheduleNoise(t, 0.05, 7000, 0.14 * volD * (h === 2 ? 1 : 0.7)); if (rep === 0) drumNotes.push({ pitch: 42, start: s * 120, duration: 60, velocity: 0.65 }); }
           }
         }
         if (volC > 0) {
           chordPlan.forEach((notes, idx) => {
             const start = repOff + idx * 4 * beatSec;
             notes.forEach((midi) => {
-              scheduleTone(midi, start, 4 * beatSec + 0.2, (0.22 * volC) / Math.sqrt(notes.length), 'triangle', 2600);
-              if (rep === 0) allMidiNotes.push({ pitch: midi, start: idx * 1920, duration: 1920, velocity: 0.7 });
+              scheduleTone(midi, start, 4 * beatSec + 0.2, (0.22 * volC) / Math.sqrt(notes.length), 'triangle', 2600, chordHpFreq);
+              if (rep === 0) chordNotes.push({ pitch: midi, start: idx * 1920, duration: 1920, velocity: 0.7 });
+            });
+          });
+        }
+        if (volB > 0) {
+          (chordList.length ? chordList : [{ root: 'C', type: 'maj' }]).forEach((ch, idx) => {
+            const rootMidi = 36 + chordAudio.ROOTS.indexOf(chordAudio.normalizeRoot(ch.root));
+            const barStart = repOff + idx * 4 * beatSec;
+            const seq = bassMode === 'octave'
+              ? [0, 12, 0, 12, 0, 12, 0, 12]
+              : bassMode === 'sustained'
+                ? [0]
+                : [0, 7, 0, 7];
+            const stepLen = (4 * beatSec) / seq.length;
+            const stepTick = Math.round(1920 / seq.length);
+            seq.forEach((off, sIdx) => {
+              scheduleTone(rootMidi + off, barStart + sIdx * stepLen, stepLen * 0.88, 0.34 * volB, 'triangle', 680);
+              if (rep === 0) bassNotes.push({ pitch: rootMidi + off, start: idx * 1920 + sIdx * stepTick, duration: Math.round(stepTick * 0.88), velocity: 0.85 });
             });
           });
         }
@@ -208,13 +260,13 @@
             const start = repOff + (n.start / 480) * beatSec;
             const dur = Math.max(0.08, (n.duration / 480) * beatSec);
             scheduleTone(n.pitch, start, dur + 0.12, 0.28 * volM * (n.velocity ?? 0.8), 'sawtooth', 2200);
-            if (rep === 0) allMidiNotes.push({ pitch: n.pitch, start: n.start, duration: n.duration, velocity: n.velocity ?? 0.8 });
+            if (rep === 0) melodyNotes.push({ pitch: n.pitch, start: n.start, duration: n.duration, velocity: n.velocity ?? 0.8 });
           });
         }
       }
 
       const buffer = await ctx.startRendering();
-      return { channels: [buffer.getChannelData(0), buffer.getChannelData(1)], sampleRate: sr, buffer, bpm, allMidiNotes };
+      return { channels: [buffer.getChannelData(0), buffer.getChannelData(1)], sampleRate: sr, buffer, bpm, drumNotes, chordNotes, melodyNotes, bassNotes };
     };
 
     const stop = () => {
@@ -252,10 +304,20 @@
       exportResult.textContent = kind === 'mp3' ? 'Rendering mix and encoding MP3...' : kind === 'wav' ? 'Rendering stereo WAV...' : 'Building MIDI...';
       const rendered = await renderMix(repeats);
       if (kind === 'midi') {
-        const midi = sample.encodeMidi({ notes: rendered.allMidiNotes, bpm: rendered.bpm, beatsPerBar: 4, name: 'Seed Studio Mix' });
-        const name = `seed-studio-${rendered.bpm}bpm.mid`;
+        const fxMod = await import('/scripts/fx-audio.js');
+        const midi = fxMod.encodeMultiTrackMidi({
+          bpm: rendered.bpm,
+          beatsPerBar: 4,
+          tracks: [
+            { name: 'Drums', channel: 9, notes: rendered.drumNotes },
+            { name: 'Chords', channel: 0, program: 4, notes: rendered.chordNotes },
+            { name: 'Melody', channel: 1, program: 81, notes: rendered.melodyNotes },
+            { name: 'Bass', channel: 2, program: 38, notes: rendered.bassNotes },
+          ].filter((t) => t.notes.length),
+        });
+        const name = `seed-studio-${rendered.bpm}bpm-multitrack.mid`;
         chordAudio.downloadBytes(midi, name, 'audio/midi');
-        exportResult.textContent = `Saved ${name}: ${rendered.allMidiNotes.length} combined note events.`;
+        exportResult.textContent = `Saved ${name}: Format-1 multi-track MIDI (Drums Ch10, Chords Ch1, Melody Ch2, Bass Ch3).`;
         return { fileName: name, format: 'midi' };
       }
       if (kind === 'mp3') {
@@ -275,12 +337,22 @@
     root.querySelectorAll('[data-ss-vol]').forEach((input) => input.addEventListener('input', () => {
       root.querySelector(`[data-ss-vol-out="${input.dataset.ssVol}"]`).textContent = `${input.value}%`;
     }));
+    root.querySelectorAll('[data-ss-eq]').forEach((input) => input.addEventListener('input', () => {
+      root.querySelector(`[data-ss-eq-out="${input.dataset.ssEq}"]`).textContent = `${input.value} Hz`;
+    }));
     root.querySelectorAll('[data-ss-action]').forEach((btn) => btn.addEventListener('click', () => {
       const a = btn.dataset.ssAction;
       if (a === 'play') void play();
       else if (a === 'stop') stop();
       else if (a === 'refresh') populateLibraries();
-      else void exportMix(a);
+      else if (a === 'fit30') {
+        const bpm = Math.max(40, Math.min(240, Number($('[data-ss-bpm]').value) || 110));
+        const loopSec = (4 * 4 * 60) / bpm;
+        const best = [1, 2, 3, 4].reduce((a, b) => (Math.abs(b * loopSec - 30) < Math.abs(a * loopSec - 30) ? b : a));
+        $('[data-ss-repeats]').value = String(best);
+        $('[data-ss-fade]').checked = true;
+        status.textContent = `Set ${best}x repeats (~${(best * loopSec).toFixed(1)} s) with smooth fade-out for a ~30s Suno seed.`;
+      } else void exportMix(a);
     }));
     populateLibraries();
     document.addEventListener('astro:before-swap', stop, { once: true });
@@ -338,7 +410,9 @@
   .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem 1rem; margin-bottom:1rem; }
   .rack-head h2, .export h2 { margin:0; font-size:1.15rem; color:var(--ink); }
   .slot-transport, .export-row { display:flex; flex-wrap:wrap; align-items:end; gap:.6rem; }
-  .mix-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.9rem; }
+  .mix-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:.9rem; }
+  .fx-bar { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-top:1rem; padding:.8rem 1rem; border:1px solid var(--rule-soft); border-radius:var(--radius); background:var(--night-900); }
+  @media (max-width:1020px) { .mix-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
   .osc { display:grid; gap:.75rem; margin:0; padding:1rem; border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-900); }
   .osc legend { padding:0 .35rem; color:var(--electronic); font:700 .72rem/1 var(--mono); text-transform:uppercase; }
   .roll-summary, .export p { margin:.8rem 0 0; color:var(--ink-soft); font-size:.88rem; }

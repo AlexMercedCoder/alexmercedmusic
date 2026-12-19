@@ -1,0 +1,128 @@
+---
+---
+
+<div class="sample-tool" data-bpm-calc>
+  <div class="tool-bar">
+    <button type="button" class="tool-primary" data-bc-tap>Tap tempo (or Space)</button>
+    <button type="button" data-bc-reset>Reset taps</button>
+    <label class="inline">BPM<input data-bc-bpm type="number" min="30" max="300" step="0.1" value="120" inputmode="decimal" /></label>
+    <span class="tool-status" data-bc-status aria-live="polite">Tap rhythmically or enter a BPM.</span>
+  </div>
+
+  <section class="rack" aria-labelledby="bc-table-title">
+    <div class="rack-head">
+      <h2 id="bc-table-title">Delay, reverb pre-delay and LFO sync table</h2>
+      <p data-bc-summary>120.0 BPM · 500.0 ms per quarter note</p>
+    </div>
+    <div class="table-wrap">
+      <table class="sync-table">
+        <thead>
+          <tr><th>Note value</th><th>Straight (ms)</th><th>Dotted (ms)</th><th>Triplet (ms)</th><th>Straight LFO (Hz)</th></tr>
+        </thead>
+        <tbody data-bc-rows></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-bpm-calc]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const $ = (s) => root.querySelector(s);
+    const bpmInput = $('[data-bc-bpm]');
+    const rowsEl = $('[data-bc-rows]');
+    const summaryEl = $('[data-bc-summary]');
+    const statusEl = $('[data-bc-status]');
+    let taps = [];
+
+    const SUBDIVS = [
+      ['1/1 (Whole / 1 bar)', 4],
+      ['1/2 (Half note)', 2],
+      ['1/4 (Quarter note)', 1],
+      ['1/8 (Eighth note)', 0.5],
+      ['1/16 (Sixteenth note)', 0.25],
+      ['1/32 (Thirty-second)', 0.125],
+      ['1/64 (Sixty-fourth)', 0.0625],
+    ];
+
+    const computeTable = (bpm) => {
+      const clean = Math.max(30, Math.min(300, Number(bpm) || 120));
+      const quarterMs = 60000 / clean;
+      return {
+        bpm: Number(clean.toFixed(2)),
+        quarterMs: Number(quarterMs.toFixed(2)),
+        rows: SUBDIVS.map(([label, mult]) => {
+          const straight = quarterMs * mult;
+          const dotted = straight * 1.5;
+          const triplet = (straight * 2) / 3;
+          const hz = 1000 / straight;
+          return { label, straightMs: Number(straight.toFixed(2)), dottedMs: Number(dotted.toFixed(2)), tripletMs: Number(triplet.toFixed(2)), hz: Number(hz.toFixed(3)) };
+        }),
+      };
+    };
+
+    const render = () => {
+      const data = computeTable(bpmInput.value);
+      summaryEl.textContent = `${data.bpm} BPM · ${data.quarterMs} ms per quarter note · Reverb pre-delay suggestion: ${(data.quarterMs / 16).toFixed(1)} ms (1/64)`;
+      rowsEl.innerHTML = data.rows.map((r) => `<tr><td>${r.label}</td><td>${r.straightMs} ms</td><td>${r.dottedMs} ms</td><td>${r.tripletMs} ms</td><td>${r.hz} Hz</td></tr>`).join('');
+      return data;
+    };
+
+    const recordTap = () => {
+      const now = performance.now();
+      if (taps.length && now - taps.at(-1) > 2500) taps = [];
+      taps.push(now);
+      if (taps.length > 8) taps.shift();
+      if (taps.length >= 2) {
+        const avg = (taps.at(-1) - taps[0]) / (taps.length - 1);
+        const bpm = Math.max(30, Math.min(300, 60000 / avg));
+        bpmInput.value = bpm.toFixed(1);
+        render();
+        statusEl.textContent = `Detected ${bpm.toFixed(1)} BPM from ${taps.length} taps.`;
+      } else {
+        statusEl.textContent = 'Keep tapping...';
+      }
+    };
+
+    $('[data-bc-tap]').addEventListener('click', recordTap);
+    $('[data-bc-reset]').addEventListener('click', () => { taps = []; statusEl.textContent = 'Tap history cleared.'; });
+    bpmInput.addEventListener('input', render);
+    render();
+
+    void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
+      registerPageWebMcpTools([
+        {
+          name: 'bpm_calc_compute',
+          description: 'Calculate exact straight, dotted and triplet millisecond delay/reverb times and LFO frequencies (Hz) for any BPM.',
+          inputSchema: { type: 'object', properties: { bpm: { type: 'number', minimum: 30, maximum: 300 } }, required: ['bpm'], additionalProperties: false },
+          annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
+          execute: async (input) => {
+            bpmInput.value = String(input.bpm);
+            return render();
+          },
+        },
+      ]);
+    });
+  })();
+</script>
+
+<style>
+  .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
+  .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
+  .tool-status { flex:1 1 14rem; color:var(--electronic); font:650 .74rem/1.4 var(--mono); text-align:right; align-self:center; }
+  button { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.55rem .9rem; font:650 .78rem/1.1 var(--sans); cursor:pointer; min-height:2.4rem; }
+  .tool-primary { background:var(--electronic); border-color:var(--electronic); color:var(--night-900); }
+  label { display:grid; gap:.35rem; color:var(--ink-faint); font:650 .68rem/1.2 var(--mono); }
+  input { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.5rem .55rem; font:500 .86rem/1.2 var(--sans); width:6rem; min-height:2.4rem; }
+  .rack { padding:1.25rem; }
+  .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.5rem 1rem; margin-bottom:1rem; }
+  .rack-head h2 { margin:0; font-size:1.15rem; color:var(--ink); }
+  .rack-head p { margin:0; color:var(--ink-soft); font:600 .82rem/1.4 var(--mono); }
+  .table-wrap { overflow-x:auto; }
+  .sync-table { width:100%; border-collapse:collapse; font:500 .84rem/1.4 var(--mono); }
+  .sync-table th, .sync-table td { text-align:left; padding:.65rem .75rem; border-bottom:1px solid var(--rule-soft); }
+  .sync-table th { color:var(--ink-faint); font-size:.72rem; text-transform:uppercase; }
+  .sync-table td { color:var(--ink); }
+</style>

@@ -111,10 +111,15 @@ const defaultChords = [
           </select>
         </label>
         <button type="button" class="tool-primary" data-chord-action="randomize">Generate random progression</button>
+        <div class="spice-row">
+          <button type="button" data-chord-spice="sec-dom">Spice: V/V or V/ii</button>
+          <button type="button" data-chord-spice="borrow">Spice: Modal bVI/iv</button>
+          <button type="button" data-chord-spice="tritone">Spice: Tritone sub</button>
+        </div>
       </fieldset>
 
       <fieldset class="osc">
-        <legend>Playback voice</legend>
+        <legend>Playback voice and FX</legend>
         <label>Sound<select data-chord-instrument>{instruments.map(([id, label]) => <option value={id}>{label}</option>)}</select></label>
         <label>Rhythm pattern
           <select data-chord-rhythm>
@@ -142,6 +147,12 @@ const defaultChords = [
           </select>
         </label>
         <label class="check"><input type="checkbox" data-chord-bass checked /> Include octave bass root</label>
+        <div class="fx-mini">
+          <label>Reverb <input type="range" min="0" max="100" value="15" data-chord-fx="reverb" /></label>
+          <label>Chorus <input type="range" min="0" max="100" value="0" data-chord-fx="chorus" /></label>
+          <label>Tape <input type="range" min="0" max="100" value="10" data-chord-fx="tape" /></label>
+          <label>Delay <input type="range" min="0" max="100" value="0" data-chord-fx="delay" /></label>
+        </div>
       </fieldset>
     </div>
   </section>
@@ -153,6 +164,8 @@ const defaultChords = [
         <button type="button" class="tool-primary" data-chord-action="play">Play</button>
         <button type="button" data-chord-action="stop" disabled>Stop</button>
         <button type="button" data-chord-action="copy">Copy chord symbols</button>
+        <button type="button" data-chord-action="share">Copy share link</button>
+        <button type="button" data-chord-action="midi-in">Connect MIDI keyboard</button>
         <a class="tool-link" data-chord-send-melody href="/melody-sample-maker/">Send to Melody Maker</a>
         <a class="tool-link" data-chord-send-bass href="/bass-arp-maker/">Send to Bass & Arp</a>
       </div>
@@ -189,6 +202,7 @@ const defaultChords = [
         </fieldset>
       ))}
     </div>
+    <div class="vl-graph" data-chord-graph aria-label="Voice leading pitch movement graph"></div>
     <p class="roll-summary" data-chord-summary aria-live="polite"></p>
   </section>
 
@@ -305,6 +319,26 @@ const defaultChords = [
       root.querySelectorAll('[data-chord-action="stop"]').forEach((button) => { button.disabled = !isPlaying; });
     };
 
+    const readFx = () => ({
+      reverb: Number($('[data-chord-fx="reverb"]')?.value || 0) / 100,
+      chorus: Number($('[data-chord-fx="chorus"]')?.value || 0) / 100,
+      tape: Number($('[data-chord-fx="tape"]')?.value || 0) / 100,
+      delay: Number($('[data-chord-fx="delay"]')?.value || 0) / 100,
+    });
+    const renderVoiceLeadingGraph = (audio) => {
+      const box = $('[data-chord-graph]');
+      if (!box) return;
+      const plan = audio.buildVoicedProgression({ chords: activeChords(), voicing: state.voicing, register: state.register, includeBass: false });
+      const w = 480; const h = 72;
+      const stepX = plan.length > 1 ? (w - 40) / (plan.length - 1) : 0;
+      const yFor = (midi) => h - 10 - ((Math.max(48, Math.min(84, midi)) - 48) / 36) * (h - 20);
+      const voices = [0, 1, 2].map((vIdx) => {
+        const pts = plan.map((ch, i) => `${20 + i * stepX},${yFor(ch[Math.min(vIdx, ch.length - 1)]).toFixed(1)}`).join(' ');
+        return `<polyline fill="none" stroke="${vIdx === 0 ? 'var(--acoustic)' : vIdx === 1 ? 'var(--electronic)' : 'var(--ai)'}" stroke-width="2" points="${pts}" />`;
+      }).join('');
+      const dots = plan.flatMap((ch, i) => ch.slice(0, 3).map((m) => `<circle cx="${20 + i * stepX}" cy="${yFor(m).toFixed(1)}" r="3" fill="var(--ink)" />`)).join('');
+      box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="72" role="img" aria-label="Voice leading contour">${voices}${dots}</svg>`;
+    };
     const updateExportLabels = () => {
       $('[data-chord-action="wav"]').textContent = `Download WAV (${state.repeats}x)`;
       $('[data-chord-action="mp3"]').textContent = `Download MP3 (${state.repeats}x)`;
@@ -357,6 +391,7 @@ const defaultChords = [
       if (melLink) melLink.href = `/melody-sample-maker/?key=${encodeURIComponent(state.genKey)}&mode=${encodeURIComponent(state.genMode)}&bpm=${state.bpm}`;
       const bassLink = $('[data-chord-send-bass]');
       if (bassLink) bassLink.href = `/bass-arp-maker/?chords=${encodeURIComponent(param)}&bpm=${state.bpm}`;
+      renderVoiceLeadingGraph(audio);
 
       const symbols = activeChords().map((item) => audio.chordSymbol(item.root, item.type));
       const loopDur = audio.progressionSeconds({ chordCount: state.length, bpm: state.bpm, beatsPerChord: state.beatsPerChord, repeats: 1 });
@@ -447,6 +482,7 @@ const defaultChords = [
         repeats: 1,
         instrument: state.instrument,
         rhythm: state.rhythm,
+        fx: readFx(),
         sampleRate: audioContext.sampleRate,
       });
       const loopFrames = Math.round(state.length * chordSeconds * audioContext.sampleRate);
@@ -578,6 +614,7 @@ const defaultChords = [
         repeats: state.repeats,
         instrument: state.instrument,
         rhythm: state.rhythm,
+        fx: readFx(),
       });
       const slug = `${state.length}chords-${state.bpm}bpm-${state.repeats}x`;
       if (format === 'mp3') {
@@ -749,6 +786,25 @@ const defaultChords = [
           status.textContent = `Chords: ${text}`;
         }
       },
+      share: async () => {
+        const param = activeChords().map((c) => `${c.root}:${c.type}`).join(',');
+        const url = `${window.location.origin}/chord-progression-maker/?chords=${encodeURIComponent(param)}&bpm=${state.bpm}&beats=${state.beatsPerChord}&instrument=${state.instrument}`;
+        try { await navigator.clipboard.writeText(url); status.textContent = 'Copied shareable progression link.'; } catch { status.textContent = url; }
+      },
+      'midi-in': async () => {
+        const { connectMidiInput } = await import('/scripts/midi-input.js');
+        const audio = await getAudioModule();
+        await connectMidiInput({
+          onStatus: (msg) => { status.textContent = msg; },
+          onNoteOn: (midi) => {
+            const rootName = audio.ROOTS[midi % 12];
+            const idx = activeSlot >= 0 ? activeSlot : 0;
+            state.chords[idx].root = rootName;
+            void renderSlots();
+            void auditionSlot(idx);
+          },
+        });
+      },
       save: () => saveToLibrary(),
       load: () => loadFromLibrary(),
       new: async () => {
@@ -791,6 +847,29 @@ const defaultChords = [
       midi: () => exportMidiFile(),
     };
 
+    root.querySelectorAll('[data-chord-spice]').forEach((btn) => btn.addEventListener('click', async () => {
+      const audio = await getAudioModule();
+      const last = state.length - 1;
+      const targetIdx = audio.ROOTS.indexOf(state.chords[0].root);
+      const kind = btn.dataset.chordSpice;
+      if (kind === 'sec-dom') {
+        const secRoot = audio.ROOTS[(targetIdx + 2) % 12];
+        state.chords[last] = { root: secRoot, type: '7', bass: 'auto', locked: false };
+        status.textContent = `Applied secondary dominant ${secRoot}7 on Chord ${last + 1}.`;
+      } else if (kind === 'borrow') {
+        const b6 = audio.ROOTS[(targetIdx + 8) % 12];
+        const iv = audio.ROOTS[(targetIdx + 5) % 12];
+        state.chords[Math.max(0, last - 1)] = { root: b6, type: 'maj7', bass: 'auto', locked: false };
+        state.chords[last] = { root: iv, type: 'min7', bass: 'auto', locked: false };
+        status.textContent = `Applied modal interchange (${b6}maj7 -> ${iv}m7).`;
+      } else if (kind === 'tritone') {
+        const sub = audio.ROOTS[(targetIdx + 1) % 12];
+        state.chords[last] = { root: sub, type: '7', bass: 'auto', locked: false };
+        status.textContent = `Applied tritone substitution ${sub}7 resolving to ${state.chords[0].root}.`;
+      }
+      await renderSlots();
+      persist();
+    }));
     root.querySelectorAll('[data-chord-action]').forEach((button) => button.addEventListener('click', async () => {
       try { await actions[button.dataset.chordAction](); }
       catch (error) { console.warn(error); status.textContent = `Audio error: ${error instanceof Error ? error.message : String(error)}`; }
@@ -1002,6 +1081,11 @@ const defaultChords = [
   .chord-badge[data-diatonic="false"] { color:var(--acoustic); }
   .tool-link { display:inline-flex; align-items:center; border:1px solid var(--rule); border-radius:999px; padding:.5rem .85rem; color:var(--ink-soft); font:650 .76rem/1.1 var(--sans); text-decoration:none; min-height:2.4rem; }
   .tool-link:hover { border-color:var(--acoustic); color:var(--acoustic); }
+  .spice-row { display:flex; flex-wrap:wrap; gap:.35rem; }
+  .spice-row button { padding:.35rem .65rem; min-height:2rem; font-size:.7rem; }
+  .fx-mini { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.4rem .75rem; }
+  .fx-mini input[type="range"] { width:100%; accent-color:var(--acoustic); }
+  .vl-graph { margin-top:.8rem; border:1px solid var(--rule-soft); border-radius:.35rem; background:var(--night-900); padding:.25rem; }
   .chord-symbol { font-size:1.35rem; color:var(--ink); font-family:var(--display, var(--sans)); }
   .slot-audition { padding:.35rem .7rem; min-height:2rem; font-size:.72rem; }
   .chord-notes { margin:0; color:var(--electronic); font:600 .76rem/1.3 var(--mono); min-height:1.1em; }

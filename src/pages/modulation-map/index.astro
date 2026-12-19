@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ModulationMap from '../../components/ModulationMap.astro';
+import { SITE } from '../../data/catalog-model';
+
+const title = 'Scale & Mode Modulation Map';
+const pageUrl = `${SITE}/modulation-map/`;
+const description = 'Explore smooth key changes from any tonic using relative keys, parallel modes, dominant lifts, chromatic mediants and playable 4-chord pivot bridges.';
+const faqs = [
+  ['How do pivot-chord modulations work?', 'A pivot chord belongs to both the starting key and the destination key (or resolves cleanly into the new dominant), making the key change sound intentional rather than abrupt.'],
+  ['Can I customize a modulation bridge?', 'Yes. Click Open in Chord Maker on any destination card to load all 4 bridge chords directly into the Chord Progression Maker for playback and WAV/MP3/MIDI export.'],
+];
+const jsonLd = [
+  { '@type': 'TechArticle', '@id': `${pageUrl}#article`, headline: title, description, url: pageUrl, datePublished: '2026-12-19', dateModified: '2026-12-19', author: { '@id': 'https://alexmerced.com/#alexmerced' }, publisher: { '@id': 'https://alexmerced.com/#alexmerced' } },
+  { '@type': 'WebApplication', '@id': `${pageUrl}#app`, name: title, url: pageUrl, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any modern web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: title, item: pageUrl }] },
+];
+---
+
+<Base title={title} description={description} keywords={['key modulation map', 'pivot chord generator', 'chromatic mediant bridge', 'songwriting key change tool']} jsonLd={jsonLd} ogType="article" dateModified="2026-12-19">
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools/' }, { label: title }]} />
+  <section class="section section--tight" data-era="acoustic"><div class="shell"><p class="eyebrow">Browser tool · no upload · WebMCP enabled</p><h1>{title}</h1><p class="lede">Pick any starting key to hear playable 4-chord modulation bridges into relative keys, parallel modes, fifths, chromatic mediants and half-step lifts.</p><div class="btn-row"><a class="btn btn--primary" href="#maker">Explore modulations</a><a class="btn" href="/chord-progression-maker/">Chord Maker</a><a class="btn" href="/tools/">All tools</a></div></div></section>
+  <section class="section section--tight" id="maker"><div class="shell"><ModulationMap /></div></section>
+  <section class="section section--tight"><div class="shell"><div class="section__head"><p class="eyebrow">Common questions</p><h2>Short answers</h2></div><div class="faq-list">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+</Base>
+<style>.faq-list { display:grid; gap:.75rem; max-width:55rem; }.faq-list details { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); }.faq-list summary { cursor:pointer; padding:1rem; color:var(--ink); font-weight:700; }.faq-list p { padding:1rem; margin:0; color:var(--ink-soft); border-top:1px solid var(--rule); }</style>

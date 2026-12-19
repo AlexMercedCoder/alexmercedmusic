@@ -74,14 +74,22 @@ ${publicCatalog.videos.map((video) => `### ${video.title}\n\n- ID: ${video.id}\n
 - ${publicCatalog.site}/video-index.json
 - ${publicCatalog.site}/music-theory/
 - ${publicCatalog.site}/suno-prompting-guide/
+- ${publicCatalog.site}/tools/
 - ${publicCatalog.site}/chord-progression-maker/
 - ${publicCatalog.site}/melody-sample-maker/
 - ${publicCatalog.site}/drum-sample-maker/
 - ${publicCatalog.site}/bass-arp-maker/
 - ${publicCatalog.site}/seed-studio/
+- ${publicCatalog.site}/chiptune-maker/
+- ${publicCatalog.site}/harmony-generator/
+- ${publicCatalog.site}/loop-analyzer/
 - ${publicCatalog.site}/meter-click-maker/
 - ${publicCatalog.site}/song-structure-planner/
+- ${publicCatalog.site}/lyric-workbench/
+- ${publicCatalog.site}/bpm-delay-calc/
+- ${publicCatalog.site}/modulation-map/
 - ${publicCatalog.site}/ear-trainer/
+- ${publicCatalog.site}/freq-trainer/
 - ${publicCatalog.site}/voicing-finder/
 - ${publicCatalog.site}/webmcp/
 `;

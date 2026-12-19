@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ChiptuneMaker from '../../components/ChiptuneMaker.astro';
+import { SITE } from '../../data/catalog-model';
+
+const title = 'Chiptune 8-Bit Sound Effect & Loop Maker';
+const pageUrl = `${SITE}/chiptune-maker/`;
+const description = 'Compose 4-channel NES/Game Boy-style chiptune loops (Pulse 1, Pulse 2, Triangle bass, Noise drums), audition retro 8-bit SFX and export WAV, MP3 or MIDI.';
+const faqs = [
+  ['What sound channels are modeled?', 'Two square-wave pulse channels for leads and arpeggios, one triangle wave for punchy retro bass, and a filtered noise channel for kick, snare and hi-hat percussion.'],
+  ['Can I use the exported loops as Suno audio seeds?', 'Yes. Download a 4x WAV or MP3 loop to seed chiptune fusions, or export Format-1 multi-track MIDI for your DAW.'],
+];
+const jsonLd = [
+  { '@type': 'TechArticle', '@id': `${pageUrl}#article`, headline: title, description, url: pageUrl, datePublished: '2026-12-19', dateModified: '2026-12-19', author: { '@id': 'https://alexmerced.com/#alexmerced' }, publisher: { '@id': 'https://alexmerced.com/#alexmerced' } },
+  { '@type': 'WebApplication', '@id': `${pageUrl}#app`, name: title, url: pageUrl, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any modern web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: title, item: pageUrl }] },
+];
+---
+
+<Base title={title} description={description} keywords={['chiptune maker online', '8-bit loop generator', 'NES tracker browser', 'retro SFX generator WAV MP3']} jsonLd={jsonLd} ogType="article" dateModified="2026-12-19">
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools/' }, { label: title }]} />
+  <section class="section section--tight" data-era="ai"><div class="shell"><p class="eyebrow">Browser tool · no upload · WebMCP enabled</p><h1>{title}</h1><p class="lede">Program 4-channel NES/Game Boy loops with Pulse, Triangle and Noise channels, fire retro 8-bit SFX and export WAV, MP3 or Format-1 MIDI.</p><div class="btn-row"><a class="btn btn--primary" href="#maker">Open chiptune maker</a><a class="btn" href="/tools/">All tools</a></div></div></section>
+  <section class="section section--tight" id="maker"><div class="shell"><ChiptuneMaker /></div></section>
+  <section class="section section--tight"><div class="shell"><div class="section__head"><p class="eyebrow">Common questions</p><h2>Short answers</h2></div><div class="faq-list">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+</Base>
+<style>.faq-list { display:grid; gap:.75rem; max-width:55rem; }.faq-list details { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); }.faq-list summary { cursor:pointer; padding:1rem; color:var(--ink); font-weight:700; }.faq-list p { padding:1rem; margin:0; color:var(--ink-soft); border-top:1px solid var(--rule); }</style>

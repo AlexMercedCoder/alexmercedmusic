@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../data/catalog-model';
+
+const title = 'Browser Music Tools';
+const pageUrl = `${SITE}/tools/`;
+const description = 'Eighteen free, zero-upload, WebMCP-enabled browser music tools for songwriting, chord progressions, chiptune, Suno audio seeds, ear training and DAW studio math.';
+
+const categories = [
+  {
+    name: 'Sketch chords and harmony',
+    items: [
+      { title: 'Chord Progression Maker', href: '/chord-progression-maker/', summary: 'Build 4- or 8-chord progressions, randomize in 7 modes, add slash chords and FX, and export WAV, MP3 (3x) or MIDI.' },
+      { title: 'Bassline & Arpeggio Generator', href: '/bass-arp-maker/', summary: 'Turn any chord progression into walking bass, octave disco, synthwave 16ths or arpeggios with WAV/MP3/MIDI export.' },
+      { title: 'Counter-Melody & Harmony Generator', href: '/harmony-generator/', summary: 'Generate 3rd/6th parallel harmonies, contrary-motion counter-melodies or 3-part vocal stacks from any melody.' },
+      { title: 'Scale & Mode Modulation Map', href: '/modulation-map/', summary: 'Explore pivot chords, parallel modes, relative keys and chromatic mediants with playable 4-chord bridges.' },
+      { title: 'Guitar & Piano Voicing Finder', href: '/voicing-finder/', summary: 'Reverse chord identifier on piano and 6-string fretboard plus CAGED, Drop-2 and rootless voicing browser.' },
+    ],
+  },
+  {
+    name: 'Build loops, beats and Suno seeds',
+    items: [
+      { title: 'Melody Sample Maker', href: '/melody-sample-maker/', summary: '3xOsc synth, 160-bar piano roll with scale snap, chord ghost notes, MIDI import, Web MIDI and WAV/MP3/MIDI export.' },
+      { title: 'Drum Sample Maker', href: '/drum-sample-maker/', summary: '7-piece synthesized kit, odd meters, swing, probability, ratchets, kit presets and WAV/MP3/MIDI loop export.' },
+      { title: 'Suno Audio Seed Studio', href: '/seed-studio/', summary: 'Layer saved Drums, Chords, Melody and Bass into a 4-channel mix, fit ~30s Suno seeds and export WAV, MP3 or Format-1 MIDI.' },
+      { title: 'Chiptune 8-Bit Maker', href: '/chiptune-maker/', summary: '4-channel NES/Game Boy tracker (2 Pulse, Triangle bass, Noise drums) plus retro SFX presets and WAV/MP3/MIDI export.' },
+      { title: 'Audio Loop Slicer & Analyzer', href: '/loop-analyzer/', summary: 'Drop any local WAV/MP3 to inspect waveform, estimated BPM, key spectrum and loudness, then trim/fade and export.' },
+    ],
+  },
+  {
+    name: 'Rhythm, lyrics, structure and studio math',
+    items: [
+      { title: 'Odd-Meter & Polyrhythm Click Maker', href: '/meter-click-maker/', summary: 'Additive meters (5/8 to 13/8) and polyrhythms (3:2 to 7:4) with live visual pulse and WAV/MP3/MIDI click export.' },
+      { title: 'Song Structure & Tempo Map Planner', href: '/song-structure-planner/', summary: 'Map section bar counts, energy curves and timestamps, then export a Suno arrangement prompt or DAW marker MIDI.' },
+      { title: 'Lyric Cadence & Rhyme Scratchpad', href: '/lyric-workbench/', summary: 'Syllable counter, rhyme highlighting, Suno tag helpers and side-by-side chord/drum loop playback while writing.' },
+      { title: 'Tap Tempo & Delay/Reverb Calculator', href: '/bpm-delay-calc/', summary: 'Tap tempo detector with exact millisecond and Hz tables for straight, dotted and triplet delay, reverb and LFO settings.' },
+      { title: 'Suno Prompting Workbench', href: '/suno-prompting-guide/', summary: 'Build structured Style/Exclude prompts, transpose chords, hear odd meters, check lyric syllables and diagnose results.' },
+    ],
+  },
+  {
+    name: 'Theory, ear and mix training',
+    items: [
+      { title: 'Music Theory Workbench', href: '/music-theory/', summary: 'Scale explorer, chord builder, progression translator, vibe palettes and clickable Circle of Fifths with piano and fretboard diagrams.' },
+      { title: 'Ear Training & Interval Trainer', href: '/ear-trainer/', summary: 'Adaptive Web Audio drills for intervals, chords, modes and progressions with harmonic/melodic modes and Web MIDI.' },
+      { title: 'Mixing & EQ Frequency Trainer', href: '/freq-trainer/', summary: 'Train your ears to spot EQ boosts and cuts from 80 Hz sub-bass to 10 kHz air with instant A/B bypass.' },
+    ],
+  },
+];
+
+const jsonLd = [
+  { '@type': 'CollectionPage', '@id': `${pageUrl}#page`, name: title, description, url: pageUrl, author: { '@id': 'https://alexmerced.com/#alexmerced' } },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: title, item: pageUrl }] },
+];
+---
+
+<Base title={title} description={description} keywords={['free browser music tools', 'online chord progression maker', 'online synth', 'Web Audio DAW tools', 'WebMCP music tools']} jsonLd={jsonLd} dateModified="2026-12-19">
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: title }]} />
+  <section class="section section--tight" data-era="electronic">
+    <div class="shell">
+      <p class="eyebrow">18 browser tools · zero upload · WebMCP enabled</p>
+      <h1>{title}</h1>
+      <p class="lede">Every tool runs locally in your browser using the Web Audio API. Nothing is uploaded, no account is needed, and AI agents can interact with every tool through WebMCP.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/chord-progression-maker/?chords=C:maj7,A:min7,D:min7,G:7&bpm=96">Quick start: Jazz ii-V-I</a>
+        <a class="btn" href="/chord-progression-maker/?chords=D:min,Bb:maj,F:maj,C:maj&bpm=118">Quick start: Minor anthem</a>
+        <a class="btn" href="/seed-studio/">Open Seed Studio</a>
+        <a class="btn" href="/webmcp/">WebMCP agent guide</a>
+      </div>
+    </div>
+  </section>
+
+  {categories.map((cat) => (
+    <section class="section section--tight">
+      <div class="shell">
+        <div class="section__head"><h2>{cat.name}</h2></div>
+        <div class="grid grid--3">
+          {cat.items.map((item) => (
+            <article class="card">
+              <h3><a href={item.href}>{item.title}</a></h3>
+              <p>{item.summary}</p>
+              <a class="card-cta" href={item.href}>Open tool</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .card h3 a { color:var(--ink); text-decoration:none; }
+  .card h3 a:hover { color:var(--electronic); }
+  .card-cta { display:inline-block; margin-top:.75rem; color:var(--electronic); font:650 .78rem/1 var(--mono); text-decoration:none; }
+  .card-cta:hover { text-decoration:underline; }
+</style>

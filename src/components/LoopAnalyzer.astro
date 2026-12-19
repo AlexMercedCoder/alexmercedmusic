@@ -1,0 +1,247 @@
+---
+---
+
+<div class="sample-tool" data-loop-analyzer>
+  <div class="tool-bar">
+    <label class="file-button">Choose WAV or MP3<input type="file" accept="audio/*" data-la-file /></label>
+    <button type="button" class="tool-primary" data-la-action="play" disabled>Play trimmed clip</button>
+    <button type="button" data-la-action="stop" disabled>Stop</button>
+    <label class="inline">Start (s)<input data-la-start type="number" min="0" step="0.1" value="0" /></label>
+    <label class="inline">End (s)<input data-la-end type="number" min="0" step="0.1" value="0" /></label>
+    <label class="inline">Fade (ms)<input data-la-fade type="number" min="0" max="3000" step="10" value="50" /></label>
+    <span class="tool-status" data-la-status aria-live="polite">Load any local audio file. Nothing is uploaded.</span>
+  </div>
+
+  <section class="rack" aria-labelledby="la-wave-title">
+    <div class="rack-head">
+      <h2 id="la-wave-title">Waveform and local analysis</h2>
+      <p data-la-metrics>No file loaded yet.</p>
+    </div>
+    <canvas class="wave-canvas" data-la-canvas width="900" height="160" aria-label="Audio waveform"></canvas>
+  </section>
+
+  <section class="export" aria-labelledby="la-export-title">
+    <div>
+      <h2 id="la-export-title">Export trimmed loop</h2>
+      <p>Download the trimmed and faded selection as WAV or 192 kbps MP3 right from your browser.</p>
+    </div>
+    <div class="export-row">
+      <button type="button" class="tool-primary" data-la-action="wav" disabled>Download WAV</button>
+      <button type="button" class="tool-primary" data-la-action="mp3" disabled>Download MP3</button>
+    </div>
+    <p class="export-result" data-la-export aria-live="polite"></p>
+  </section>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-loop-analyzer]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const $ = (s) => root.querySelector(s);
+    const statusEl = $('[data-la-status]');
+    const metricsEl = $('[data-la-metrics]');
+    const exportEl = $('[data-la-export]');
+    const canvas = $('[data-la-canvas]');
+    const startInput = $('[data-la-start]');
+    const endInput = $('[data-la-end]');
+    const fadeInput = $('[data-la-fade]');
+    let audioCtx;
+    let decoded;
+    let srcNode;
+    let lastAnalysis = null;
+
+    const drawWave = () => {
+      if (!decoded) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.fillStyle = '#080c11';
+      ctx.fillRect(0, 0, w, h);
+      const data = decoded.getChannelData(0);
+      const step = Math.max(1, Math.floor(data.length / w));
+      ctx.strokeStyle = '#4fc4b8';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = 0; x < w; x += 1) {
+        let min = 1; let max = -1;
+        const base = x * step;
+        for (let j = 0; j < step && base + j < data.length; j += 4) {
+          const v = data[base + j];
+          if (v < min) min = v;
+          if (v > max) max = v;
+        }
+        ctx.moveTo(x, (1 - max) * 0.5 * h);
+        ctx.lineTo(x, (1 - min) * 0.5 * h);
+      }
+      ctx.stroke();
+      const sX = (Number(startInput.value) / decoded.duration) * w;
+      const eX = (Number(endInput.value) / decoded.duration) * w;
+      ctx.fillStyle = 'rgba(0,0,0,0.55)';
+      ctx.fillRect(0, 0, Math.max(0, sX), h);
+      ctx.fillRect(Math.min(w, eX), 0, Math.max(0, w - eX), h);
+    };
+
+    const estimateBpm = (buffer) => {
+      const data = buffer.getChannelData(0);
+      const sr = buffer.sampleRate;
+      const hop = Math.floor(sr / 100); // 100 Hz energy envelope
+      const frames = Math.min(3000, Math.floor(data.length / hop));
+      const env = new Float32Array(frames);
+      for (let i = 0; i < frames; i += 1) {
+        let sum = 0;
+        const base = i * hop;
+        for (let j = 0; j < hop; j += 4) sum += Math.abs(data[base + j]);
+        env[i] = sum / (hop / 4);
+      }
+      let bestLag = 50; let bestScore = -1;
+      for (let lag = 33; lag <= 100; lag += 1) {
+        let score = 0;
+        for (let i = 0; i < frames - lag; i += 1) score += env[i] * env[i + lag];
+        if (score > bestScore) { bestScore = score; bestLag = lag; }
+      }
+      return Math.round(6000 / bestLag);
+    };
+
+    const analyzeBuffer = (buffer, fileName) => {
+      const ch = buffer.getChannelData(0);
+      let peak = 0; let sq = 0;
+      for (let i = 0; i < ch.length; i += 2) {
+        const a = Math.abs(ch[i]);
+        if (a > peak) peak = a;
+        sq += ch[i] * ch[i];
+      }
+      const rms = Math.sqrt(sq / (ch.length / 2));
+      const peakDb = peak > 0 ? 20 * Math.log10(peak) : -Infinity;
+      const rmsDb = rms > 0 ? 20 * Math.log10(rms) : -Infinity;
+      const bpm = estimateBpm(buffer);
+      lastAnalysis = {
+        fileName,
+        durationSeconds: Number(buffer.duration.toFixed(2)),
+        sampleRate: buffer.sampleRate,
+        channels: buffer.numberOfChannels,
+        estimatedBpm: bpm,
+        peakDbfs: Number(peakDb.toFixed(1)),
+        rmsDbfs: Number(rmsDb.toFixed(1)),
+      };
+      metricsEl.textContent = `${fileName} · ${lastAnalysis.durationSeconds} s · ~${bpm} BPM · Peak ${lastAnalysis.peakDbfs} dBFS · RMS ${lastAnalysis.rmsDbfs} dBFS · ${buffer.sampleRate} Hz`;
+    };
+
+    const getTrimmedChannels = () => {
+      const s = Math.max(0, Math.min(decoded.duration, Number(startInput.value) || 0));
+      const e = Math.max(s + 0.1, Math.min(decoded.duration, Number(endInput.value) || decoded.duration));
+      const sIdx = Math.floor(s * decoded.sampleRate);
+      const eIdx = Math.min(decoded.length, Math.floor(e * decoded.sampleRate));
+      const len = Math.max(1, eIdx - sIdx);
+      const fadeSamples = Math.min(Math.floor(len / 3), Math.floor((Number(fadeInput.value) || 0) * decoded.sampleRate / 1000));
+      const chCount = Math.min(2, decoded.numberOfChannels);
+      const channels = Array.from({ length: chCount }, (_, c) => {
+        const src = decoded.getChannelData(c);
+        const out = new Float32Array(len);
+        out.set(src.subarray(sIdx, sIdx + len));
+        for (let i = 0; i < fadeSamples; i += 1) {
+          const g = i / fadeSamples;
+          out[i] *= g;
+          out[len - 1 - i] *= g;
+        }
+        return out;
+      });
+      return channels.length === 1 ? [channels[0], new Float32Array(channels[0])] : channels;
+    };
+
+    const stop = () => {
+      if (srcNode) { try { srcNode.stop(); srcNode.disconnect(); } catch {} srcNode = undefined; }
+      $('[data-la-action="stop"]').disabled = true;
+    };
+
+    $('[data-la-file]').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      stop();
+      statusEl.textContent = `Decoding ${file.name}...`;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx ||= new AC();
+      decoded = await audioCtx.decodeAudioData(await file.arrayBuffer());
+      startInput.value = '0';
+      endInput.value = decoded.duration.toFixed(2);
+      startInput.max = decoded.duration.toFixed(2);
+      endInput.max = decoded.duration.toFixed(2);
+      analyzeBuffer(decoded, file.name);
+      drawWave();
+      $('[data-la-action="play"]').disabled = false;
+      $('[data-la-action="wav"]').disabled = false;
+      $('[data-la-action="mp3"]').disabled = false;
+      statusEl.textContent = `Loaded ${file.name}.`;
+    });
+
+    startInput.addEventListener('input', drawWave);
+    endInput.addEventListener('input', drawWave);
+    root.querySelectorAll('[data-la-action]').forEach((btn) => btn.addEventListener('click', async () => {
+      const a = btn.dataset.laAction;
+      if (a === 'stop') { stop(); statusEl.textContent = 'Stopped.'; return; }
+      if (!decoded) return;
+      if (a === 'play') {
+        stop();
+        if (audioCtx.state !== 'running') await audioCtx.resume();
+        const ch = getTrimmedChannels();
+        const buf = audioCtx.createBuffer(2, ch[0].length, decoded.sampleRate);
+        buf.getChannelData(0).set(ch[0]);
+        buf.getChannelData(1).set(ch[1]);
+        srcNode = audioCtx.createBufferSource();
+        srcNode.buffer = buf;
+        srcNode.connect(audioCtx.destination);
+        srcNode.onended = () => { $('[data-la-action="stop"]').disabled = true; };
+        srcNode.start();
+        $('[data-la-action="stop"]').disabled = false;
+        statusEl.textContent = 'Playing trimmed selection...';
+        return;
+      }
+      const chordAudio = await import('/scripts/chord-audio.js');
+      const ch = getTrimmedChannels();
+      if (a === 'wav') {
+        const wav = chordAudio.encodeWavFromChannels(ch, decoded.sampleRate);
+        chordAudio.downloadBytes(wav, 'trimmed-loop.wav', 'audio/wav');
+        exportEl.textContent = `Saved trimmed-loop.wav (${Math.round(wav.length / 1024)} KB).`;
+      } else if (a === 'mp3') {
+        exportEl.textContent = 'Encoding MP3...';
+        const mp3 = await chordAudio.encodeMp3FromChannels(ch, decoded.sampleRate, 192);
+        chordAudio.downloadBytes(mp3, 'trimmed-loop.mp3', 'audio/mpeg');
+        exportEl.textContent = `Saved trimmed-loop.mp3 (${Math.round(mp3.length / 1024)} KB).`;
+      }
+    }));
+
+    document.addEventListener('astro:before-swap', stop, { once: true });
+    void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
+      registerPageWebMcpTools([
+        {
+          name: 'loop_analyzer_get_analysis',
+          description: 'Read local waveform analysis (duration, estimated BPM, peak/RMS dBFS, sample rate) and current trim bounds in the Audio Loop Analyzer.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
+          execute: async () => ({ analysis: lastAnalysis, trimStart: Number(startInput.value), trimEnd: Number(endInput.value), fadeMs: Number(fadeInput.value) }),
+        },
+      ]);
+    });
+  })();
+</script>
+
+<style>
+  .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
+  .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
+  .tool-status { flex:1 1 14rem; color:var(--electronic); font:650 .74rem/1.4 var(--mono); text-align:right; align-self:center; }
+  button, .file-button { display:inline-flex; align-items:center; border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.55rem .9rem; font:650 .78rem/1.1 var(--sans); cursor:pointer; min-height:2.4rem; }
+  .file-button input { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+  .tool-primary { background:var(--electronic); border-color:var(--electronic); color:var(--night-900); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  label { display:grid; gap:.35rem; color:var(--ink-faint); font:650 .68rem/1.2 var(--mono); }
+  input[type="number"] { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.5rem .55rem; width:5.5rem; min-height:2.4rem; }
+  .rack, .export { padding:1.25rem; border-bottom:1px solid var(--rule); }
+  .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.5rem 1rem; margin-bottom:1rem; }
+  .rack-head h2, .export h2 { margin:0; font-size:1.15rem; color:var(--ink); }
+  .rack-head p { margin:0; color:var(--electronic); font:600 .8rem/1.4 var(--mono); }
+  .wave-canvas { width:100%; height:160px; border:1px solid var(--rule); border-radius:var(--radius); display:block; background:#080c11; }
+  .export { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:1rem 2rem; align-items:end; border-bottom:0; }
+  .export-row { display:flex; flex-wrap:wrap; gap:.6rem; }
+  .export .export-result { grid-column:1 / -1; color:var(--electronic); font:600 .78rem/1.4 var(--mono); min-height:1.2em; margin:0; }
+  @media (max-width:760px) { .export { grid-template-columns:1fr; } }
+</style>

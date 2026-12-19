@@ -31,15 +31,23 @@ ${publicCatalog.suno.featuredReimaginingAlbums.map((album) => `- [${album.title}
 - [Explore albums by theme](${publicCatalog.site}/album-themes/)
 - [Suno Prompting Field Guide](${publicCatalog.site}/suno-prompting-guide/)
 - [Music Theory for Songwriters and Producers](${publicCatalog.site}/music-theory/)
+- [All Browser Music Tools](${publicCatalog.site}/tools/): Hub for all 18 zero-upload, WebMCP-enabled browser music tools.
 - [${sampleMakers.chords.title}](${sampleMakers.chords.pageUrl}): ${sampleMakers.chords.summary}
 - [${sampleMakers.melody.title}](${sampleMakers.melody.pageUrl}): ${sampleMakers.melody.summary}
 - [${sampleMakers.drum.title}](${sampleMakers.drum.pageUrl}): ${sampleMakers.drum.summary}
 - [Bassline & Arpeggio Generator](${publicCatalog.site}/bass-arp-maker/): Turn 4- or 8-chord progressions into basslines or arpeggios with WAV, MP3 and MIDI export.
-- [Suno Audio Seed Studio](${publicCatalog.site}/seed-studio/): Combine saved Drum loops, Chord progressions and Melodies into one stereo WAV, MP3 or MIDI seed.
+- [Suno Audio Seed Studio](${publicCatalog.site}/seed-studio/): Combine saved Drum loops, Chord progressions, Melodies and Bass into one stereo WAV, MP3 or Format-1 MIDI seed.
+- [Chiptune 8-Bit Maker](${publicCatalog.site}/chiptune-maker/): 4-channel NES/Game Boy tracker and retro SFX generator with WAV, MP3 and MIDI export.
+- [Counter-Melody & Harmony Generator](${publicCatalog.site}/harmony-generator/): Generate diatonic harmonies, contrary-motion counter-melodies or 3-part vocal stacks.
+- [Audio Loop Slicer & Analyzer](${publicCatalog.site}/loop-analyzer/): Local waveform, BPM and loudness analyzer with trim/fade WAV and MP3 export.
 - [Odd-Meter & Polyrhythm Click Track Maker](${publicCatalog.site}/meter-click-maker/): Additive meters and polyrhythm click tracks with WAV, MP3 and MIDI export.
 - [Song Structure & Tempo Map Planner](${publicCatalog.site}/song-structure-planner/): Map sections, energy curves, timestamps, Suno arrangement prompts and DAW marker MIDI.
+- [Lyric Cadence & Rhyme Scratchpad](${publicCatalog.site}/lyric-workbench/): Syllable counter, rhyme highlighter and side-by-side chord playback.
+- [Tap Tempo & Delay/Reverb Calculator](${publicCatalog.site}/bpm-delay-calc/): Tap tempo and straight/dotted/triplet ms and LFO Hz studio table.
+- [Scale & Mode Modulation Map](${publicCatalog.site}/modulation-map/): Pivot chords, parallel modes, chromatic mediants and playable 4-chord modulation bridges.
 - [Ear Training & Interval Trainer](${publicCatalog.site}/ear-trainer/): Interactive Web Audio drills for intervals, chords, modes and progressions.
-- [Guitar & Piano Chord Voicing Finder](${publicCatalog.site}/voicing-finder/): Reverse chord identifier on interactive piano and 6-string fretboard with MIDI export.
+- [Mixing & EQ Frequency Trainer](${publicCatalog.site}/freq-trainer/): Identify EQ boosts and cuts from 80 Hz to 10 kHz with instant A/B bypass.
+- [Guitar & Piano Chord Voicing Finder](${publicCatalog.site}/voicing-finder/): Reverse chord identifier and CAGED/Drop-2/rootless voicing browser with MIDI export.
 - [${ethicsOfAiMusic.title}](${publicCatalog.site}${ethicsOfAiMusic.path})
 - [${answeringAiMusicCritics.title}](${publicCatalog.site}${answeringAiMusicCritics.path})
 - [${aiMusicPerspective.title}](${aiMusicPerspective.url})

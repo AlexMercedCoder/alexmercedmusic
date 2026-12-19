@@ -18,6 +18,8 @@ const STEPS = 64;
     <button type="button" data-drum-action="stop" disabled>Stop</button>
     <label class="inline">BPM<input data-drum-bpm type="number" min="40" max="240" step="1" value="120" inputmode="numeric" /></label>
     <label class="inline">Pattern<select data-drum-preset><option value="">Choose a preset</option><option value="four">Four on the floor</option><option value="backbeat">Rock backbeat</option><option value="break">Breakbeat</option><option value="halftime">Half-time</option><option value="clear">Clear all steps</option></select></label>
+    <label class="inline">Kit style<select data-drum-kit-preset><option value="">Kit preset</option><option value="808">808 Sub</option><option value="909">909 Punch</option><option value="lofi">Lo-Fi Dusty</option><option value="chip">Chiptune NES</option><option value="industrial">Electro Industrial</option></select></label>
+    <button type="button" data-drum-action="share">Copy share link</button>
     <span class="tool-status" data-drum-status aria-live="polite">Audio is off. Press Start audio or Play to begin.</span>
   </div>
 
@@ -66,6 +68,8 @@ const STEPS = 64;
       <label class="inline">Loop length<select data-drum-bars>{[1, 2, 3, 4].map((bars) => <option value={bars} selected={bars === 4}>{bars} {bars === 1 ? 'bar' : 'bars'}</option>)}</select></label>
       <label class="inline">Meter<select data-drum-steps-per-bar><option value="16" selected>4/4 (16 steps)</option><option value="12">3/4 or 6/8 (12 steps)</option><option value="14">7/8 (14 steps)</option><option value="10">5/8 (10 steps)</option></select></label>
       <label class="inline">Swing <output data-drum-swing-out>0%</output><input data-drum-swing type="range" min="0" max="65" step="1" value="0" /></label>
+      <label class="inline">Hit prob <output data-drum-prob-out>100%</output><input data-drum-prob type="range" min="30" max="100" step="5" value="100" /></label>
+      <label class="check"><input type="checkbox" data-drum-ratchet /> Ratchet accented hats</label>
       <button type="button" data-drum-action="fill">Randomize last-bar fill</button>
     </div>
     <div class="seq-scroll">
@@ -123,6 +127,8 @@ const STEPS = 64;
     let bars = 4;
     let stepsPerBar = 16;
     let swing = 0;
+    let hitProb = 100;
+    let ratchetHats = false;
     let playing = false;
     const loopSteps = () => bars * stepsPerBar;
     const stepIndex = (bar, stepInBar) => bar * 16 + stepInBar;
@@ -251,7 +257,13 @@ const STEPS = 64;
         const current = step % loopSteps();
         const gridIdx = activeStepAt(current);
         const swingOffset = (current % 2 === 1 && swing > 0) ? (swing / 100) * stepSeconds() * 0.66 : 0;
-        for (const row of ROWS) if (pattern[row][gridIdx]) liveKit.hit(row, time + swingOffset, VELOCITY[pattern[row][gridIdx]]);
+        for (const row of ROWS) {
+          const lvl = pattern[row][gridIdx];
+          if (!lvl) continue;
+          if (lvl === 1 && hitProb < 100 && Math.random() * 100 > hitProb) continue;
+          liveKit.hit(row, time + swingOffset, VELOCITY[lvl]);
+          if (ratchetHats && row === 'hat' && lvl === 2) liveKit.hit('hat', time + swingOffset + stepSeconds() * 0.5, 0.65);
+        }
         draw.schedule(() => showStep(gridIdx), time + swingOffset);
         step = (current + 1) % loopSteps();
       }, '16n');
@@ -467,6 +479,26 @@ const STEPS = 64;
       describe();
       save();
     });
+    $('[data-drum-prob]')?.addEventListener('input', (event) => {
+      hitProb = Number(event.target.value);
+      $('[data-drum-prob-out]').textContent = `${hitProb}%`;
+    });
+    $('[data-drum-ratchet]')?.addEventListener('change', (event) => { ratchetHats = event.target.checked; });
+    const KIT_PRESETS = {
+      '808': { 'kick.tune': 42, 'kick.decay': 0.85, 'kick.punch': 4.5, 'snare.tune': 170, 'snare.decay': 0.16, 'snare.snappy': 85, 'hat.tone': 9500, 'hat.decay': 0.045 },
+      '909': { 'kick.tune': 56, 'kick.decay': 0.38, 'kick.punch': 6.5, 'snare.tune': 210, 'snare.decay': 0.24, 'snare.snappy': 78, 'hat.tone': 8200, 'hat.decay': 0.065 },
+      lofi: { 'kick.tune': 48, 'kick.decay': 0.32, 'kick.punch': 3.2, 'snare.tune': 155, 'snare.decay': 0.26, 'snare.snappy': 45, 'hat.tone': 4600, 'hat.decay': 0.08 },
+      chip: { 'kick.tune': 68, 'kick.decay': 0.14, 'kick.punch': 7.5, 'snare.tune': 260, 'snare.decay': 0.1, 'snare.snappy': 95, 'hat.tone': 11500, 'hat.decay': 0.03 },
+      industrial: { 'kick.tune': 45, 'kick.decay': 0.55, 'kick.punch': 7.8, 'snare.tune': 140, 'snare.decay': 0.34, 'snare.snappy': 92, 'hat.tone': 6400, 'hat.decay': 0.12 },
+    };
+    $('[data-drum-kit-preset]')?.addEventListener('change', (event) => {
+      const p = KIT_PRESETS[event.target.value];
+      if (!p) return;
+      applyControls(p);
+      save();
+      status.textContent = `Loaded ${event.target.selectedOptions[0].textContent} kit preset.`;
+      event.target.value = '';
+    });
 
     // ---- controls -------------------------------------------------------
     root.querySelectorAll('[data-param]').forEach((input) => input.addEventListener('input', () => {
@@ -517,6 +549,10 @@ const STEPS = 64;
         libraryStatus.textContent = `Downloaded a backup of ${items.length} ${items.length === 1 ? 'loop' : 'loops'}.`;
       },
       start: async () => { await engine(); status.textContent = `Audio on (${audioContext.state}, ${audioContext.sampleRate} Hz).`; },
+      share: async () => {
+        const url = `${window.location.origin}/drum-sample-maker/?bpm=${bpm}&bars=${bars}&steps=${stepsPerBar}&swing=${swing}`;
+        try { await navigator.clipboard.writeText(url); status.textContent = 'Copied shareable drum link.'; } catch { status.textContent = url; }
+      },
       play,
       stop,
       fill: () => {
@@ -615,6 +651,11 @@ const STEPS = 64;
       catch (error) { console.warn(error); status.textContent = `Audio error: ${error instanceof Error ? error.message : String(error)}`; }
     }));
     document.addEventListener('astro:before-swap', () => { stop(); liveKit?.dispose(); liveKit = undefined; }, { once: true });
+    const drumParams = new URLSearchParams(window.location.search);
+    if (drumParams.get('bpm')) { bpm = Math.max(40, Math.min(240, Number(drumParams.get('bpm')) || 120)); $('[data-drum-bpm]').value = String(bpm); }
+    if (drumParams.get('bars') && [1, 2, 3, 4].includes(Number(drumParams.get('bars')))) bars = Number(drumParams.get('bars'));
+    if (drumParams.get('steps') && [10, 12, 14, 16].includes(Number(drumParams.get('steps')))) stepsPerBar = Number(drumParams.get('steps'));
+    if (drumParams.get('swing')) swing = Math.max(0, Math.min(65, Number(drumParams.get('swing')) || 0));
     showBars();
     refresh();
 

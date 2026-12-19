@@ -1,0 +1,177 @@
+---
+const roots = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+---
+
+<div class="sample-tool" data-modulation-map>
+  <div class="tool-bar">
+    <label class="inline">Starting tonic<select data-mod-root>{roots.map((r) => <option value={r}>{r}</option>)}</select></label>
+    <label class="inline">Starting quality<select data-mod-qual><option value="major" selected>Major</option><option value="minor">Minor</option></select></label>
+    <span class="tool-status" data-mod-status aria-live="polite">Click any modulation path to hear its 4-chord bridge or send it to Chord Maker.</span>
+  </div>
+
+  <section class="rack" aria-labelledby="mod-paths-title">
+    <div class="rack-head">
+      <h2 id="mod-paths-title">Modulation destinations and 4-chord bridges</h2>
+      <p data-mod-summary></p>
+    </div>
+    <div class="mod-grid" data-mod-grid></div>
+  </section>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-modulation-map]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const $ = (s) => root.querySelector(s);
+    const gridEl = $('[data-mod-grid]');
+    const summaryEl = $('[data-mod-summary]');
+    const statusEl = $('[data-mod-status]');
+    const ROOTS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+    let audioCtx;
+
+    const noteAt = (baseIdx, offset) => ROOTS[(baseIdx + offset + 12) % 12];
+
+    const buildPaths = (tonic, quality) => {
+      const idx = ROOTS.indexOf(tonic);
+      const isMaj = quality === 'major';
+      const tType = isMaj ? 'maj' : 'min';
+      return [
+        {
+          name: isMaj ? 'Relative minor' : 'Relative major',
+          target: isMaj ? `${noteAt(idx, 9)} minor` : `${noteAt(idx, 3)} major`,
+          relation: 'Shares all 7 scale tones; smooth pivot through vi or III.',
+          bridge: isMaj
+            ? [{ root: tonic, type: 'maj' }, { root: noteAt(idx, 9), type: 'min' }, { root: noteAt(idx, 4), type: '7' }, { root: noteAt(idx, 9), type: 'min' }]
+            : [{ root: tonic, type: 'min' }, { root: noteAt(idx, 5), type: 'min' }, { root: noteAt(idx, 10), type: '7' }, { root: noteAt(idx, 3), type: 'maj' }],
+        },
+        {
+          name: isMaj ? 'Parallel minor' : 'Parallel major',
+          target: isMaj ? `${tonic} minor` : `${tonic} major`,
+          relation: 'Same tonic, dramatic shift in brightness via modal interchange.',
+          bridge: isMaj
+            ? [{ root: tonic, type: 'maj' }, { root: noteAt(idx, 5), type: 'min' }, { root: noteAt(idx, 7), type: '7' }, { root: tonic, type: 'min' }]
+            : [{ root: tonic, type: 'min' }, { root: noteAt(idx, 5), type: 'maj' }, { root: noteAt(idx, 7), type: '7' }, { root: tonic, type: 'maj' }],
+        },
+        {
+          name: 'Dominant lift (up a 5th)',
+          target: `${noteAt(idx, 7)} ${quality}`,
+          relation: 'Adds one sharp; classic bright chorus or bridge lift.',
+          bridge: [{ root: tonic, type: tType }, { root: noteAt(idx, 9), type: 'min7' }, { root: noteAt(idx, 2), type: '7' }, { root: noteAt(idx, 7), type: tType }],
+        },
+        {
+          name: 'Subdominant warmth (up a 4th)',
+          target: `${noteAt(idx, 5)} ${quality}`,
+          relation: 'Adds one flat; relaxes tension into a warmer key center.',
+          bridge: [{ root: tonic, type: tType }, { root: tonic, type: '7' }, { root: noteAt(idx, 10), type: 'maj7' }, { root: noteAt(idx, 5), type: tType }],
+        },
+        {
+          name: 'Chromatic mediant (bVI)',
+          target: `${noteAt(idx, 8)} major`,
+          relation: 'Cinematic, bold film-score pivot sharing a common tone.',
+          bridge: [{ root: tonic, type: tType }, { root: noteAt(idx, 5), type: 'min' }, { root: noteAt(idx, 3), type: '7' }, { root: noteAt(idx, 8), type: 'maj7' }],
+        },
+        {
+          name: 'Half-step truck-driver lift',
+          target: `${noteAt(idx, 1)} ${quality}`,
+          relation: 'Final-chorus key change driven by the new dominant 7th.',
+          bridge: [{ root: tonic, type: tType }, { root: noteAt(idx, 5), type: 'maj' }, { root: noteAt(idx, 8), type: '7' }, { root: noteAt(idx, 1), type: tType }],
+        },
+      ];
+    };
+
+    const playBridge = async (bridge, label) => {
+      const chordAudio = await import('/scripts/chord-audio.js');
+      const plan = chordAudio.buildVoicedProgression({ chords: bridge, voicing: 'voice-led', register: 0, includeBass: true });
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx ||= new AC();
+      if (audioCtx.state !== 'running') await audioCtx.resume();
+      const rendered = await chordAudio.renderChordProgression({ plan, bpm: 100, beatsPerChord: 2, repeats: 1, instrument: 'keys', sampleRate: audioCtx.sampleRate });
+      const buf = audioCtx.createBuffer(2, rendered.channels[0].length, audioCtx.sampleRate);
+      buf.getChannelData(0).set(rendered.channels[0]);
+      buf.getChannelData(1).set(rendered.channels[1]);
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.connect(audioCtx.destination);
+      src.start();
+      statusEl.textContent = `Playing bridge: ${label}`;
+    };
+
+    const render = async () => {
+      const chordAudio = await import('/scripts/chord-audio.js');
+      const tonic = $('[data-mod-root]').value;
+      const qual = $('[data-mod-qual]').value;
+      const paths = buildPaths(tonic, qual);
+      summaryEl.textContent = `Modulation paths from ${tonic} ${qual}`;
+      gridEl.innerHTML = paths.map((p, idx) => {
+        const syms = p.bridge.map((c) => chordAudio.chordSymbol(c.root, c.type)).join(' -> ');
+        const param = p.bridge.map((c) => `${c.root}:${c.type}`).join(',');
+        return `<article class="mod-card">
+          <h3>${p.name}: <span>${p.target}</span></h3>
+          <p class="mod-rel">${p.relation}</p>
+          <p class="mod-bridge">${syms}</p>
+          <div class="mod-actions">
+            <button type="button" data-play-idx="${idx}">Hear bridge</button>
+            <a class="mod-link" href="/chord-progression-maker/?chords=${encodeURIComponent(param)}&bpm=100">Open in Chord Maker</a>
+          </div>
+        </article>`;
+      }).join('');
+      gridEl.querySelectorAll('[data-play-idx]').forEach((btn) => btn.addEventListener('click', () => {
+        const p = paths[Number(btn.dataset.playIdx)];
+        void playBridge(p.bridge, `${p.name} (${p.target})`);
+      }));
+      return paths;
+    };
+
+    $('[data-mod-root]').addEventListener('change', () => void render());
+    $('[data-mod-qual]').addEventListener('change', () => void render());
+    void render();
+
+    void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
+      registerPageWebMcpTools([
+        {
+          name: 'modulation_map_explore',
+          description: 'Compute 6 modulation paths (relative, parallel, dominant, subdominant, chromatic mediant, half-step lift) and 4-chord pivot bridges from any tonic and quality.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              tonic: { type: 'string', enum: ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'] },
+              quality: { type: 'string', enum: ['major', 'minor'] },
+            },
+            additionalProperties: false,
+          },
+          annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
+          execute: async (input) => {
+            if (input.tonic) $('[data-mod-root]').value = input.tonic;
+            if (input.quality) $('[data-mod-qual]').value = input.quality;
+            const paths = await render();
+            return { tonic: $('[data-mod-root]').value, quality: $('[data-mod-qual]').value, paths };
+          },
+        },
+      ]);
+    });
+  })();
+</script>
+
+<style>
+  .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
+  .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
+  .tool-status { flex:1 1 14rem; color:var(--acoustic); font:650 .74rem/1.4 var(--mono); text-align:right; align-self:center; }
+  label { display:grid; gap:.35rem; color:var(--ink-faint); font:650 .68rem/1.2 var(--mono); }
+  select { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.5rem .55rem; min-height:2.4rem; }
+  .rack { padding:1.25rem; }
+  .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.5rem 1rem; margin-bottom:1rem; }
+  .rack-head h2 { margin:0; font-size:1.15rem; color:var(--ink); }
+  .rack-head p { margin:0; color:var(--ink-soft); font-size:.88rem; }
+  .mod-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.85rem; }
+  .mod-card { display:grid; gap:.55rem; align-content:start; padding:1rem; border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-900); }
+  .mod-card h3 { margin:0; font-size:1rem; color:var(--ink); }
+  .mod-card h3 span { color:var(--acoustic); }
+  .mod-rel { margin:0; color:var(--ink-soft); font-size:.82rem; }
+  .mod-bridge { margin:0; color:var(--electronic); font:700 .86rem/1.4 var(--mono); }
+  .mod-actions { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.3rem; }
+  .mod-actions button, .mod-link { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.45rem .8rem; font:650 .74rem/1.1 var(--sans); text-decoration:none; cursor:pointer; }
+  .mod-actions button:hover, .mod-link:hover { border-color:var(--acoustic); color:var(--acoustic); }
+  @media (max-width:900px) { .mod-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:560px) { .mod-grid { grid-template-columns:1fr; } }
+</style>

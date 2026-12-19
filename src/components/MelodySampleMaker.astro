@@ -90,6 +90,9 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
         <label class="inline">Scale key<select data-melody-scale-key><option value="">Off</option>{['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'].map((k) => <option value={k}>{k}</option>)}</select></label>
         <label class="inline">Mode<select data-melody-scale-mode><option value="major">Major</option><option value="minor">Minor</option><option value="dorian">Dorian</option><option value="phrygian">Phrygian</option><option value="lydian">Lydian</option><option value="mixolydian">Mixolydian</option><option value="pentatonic">Pentatonic</option></select></label>
         <label class="check"><input type="checkbox" data-melody-scale-snap /> Snap to scale</label>
+        <label class="check"><input type="checkbox" data-melody-ghosts checked /> Chord ghost notes</label>
+        <label class="file-button">Import MIDI<input type="file" accept=".mid,.midi,audio/midi" data-melody-midi-import /></label>
+        <button type="button" data-melody-action="midi-in">Connect MIDI keyboard</button>
         <label class="inline">Velocity<input data-melody-velocity type="range" min="10" max="100" value="80" aria-label="Selected note velocity" /></label>
         <button type="button" data-melody-action="undo" disabled>Undo</button>
         <button type="button" data-melody-action="redo" disabled>Redo</button>
@@ -148,7 +151,19 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
     const lib = import('/scripts/sample-audio.js');
     const cutoffHz = (value) => Math.round(40 * Math.pow(18000 / 40, value / 1000));
 
-    const state = { bpm: 120, beatsPerBar: 4, bars: 8, snap: 240, zoom: 48, rowHeight: 14, tool: 'draw', follow: true, scaleKey: '', scaleMode: 'major', scaleSnap: false, notes: [], selected: null, nextId: 1, defaultLength: 480, startTick: 0, playing: false };
+    const state = { bpm: 120, beatsPerBar: 4, bars: 8, snap: 240, zoom: 48, rowHeight: 14, tool: 'draw', follow: true, scaleKey: '', scaleMode: 'major', scaleSnap: false, showGhosts: true, notes: [], selected: null, nextId: 1, defaultLength: 480, startTick: 0, playing: false };
+    const getGhostPitchClasses = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem('amm-chord-progression-maker') || 'null');
+        if (!saved?.chords?.length) return null;
+        const map = { maj: [0, 4, 7], min: [0, 3, 7], dim: [0, 3, 6], aug: [0, 4, 8], sus2: [0, 2, 7], sus4: [0, 5, 7], '5': [0, 7], '6': [0, 4, 7, 9], m6: [0, 3, 7, 9], '7': [0, 4, 7, 10], maj7: [0, 4, 7, 11], min7: [0, 3, 7, 10], m7b5: [0, 3, 6, 10], dim7: [0, 3, 6, 9], add9: [0, 2, 4, 7], madd9: [0, 2, 3, 7], '9': [0, 2, 4, 7, 10], maj9: [0, 2, 4, 7, 11], min9: [0, 2, 3, 7, 10] };
+        const roots = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+        return saved.chords.slice(0, saved.length === 8 ? 8 : 4).map((c) => {
+          const r = Math.max(0, roots.indexOf(c.root));
+          return new Set((map[c.type] || [0, 4, 7]).map((iv) => (r + iv) % 12));
+        });
+      } catch { return null; }
+    };
     const SCALE_ROOTS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
     const SCALE_STEPS = {
       major: [0, 2, 4, 5, 7, 9, 11],
@@ -405,10 +420,21 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
       g.fillRect(0, 0, width, height);
       const firstRow = Math.max(LOW, yPitch(top + height));
       const lastRow = Math.min(HIGH, yPitch(top));
+      const ghosts = state.showGhosts ? getGhostPitchClasses() : null;
       for (let pitch = firstRow; pitch <= lastRow; pitch += 1) {
         const y = pitchY(pitch) - top;
         if (isBlack(pitch)) { g.fillStyle = palette.black; g.fillRect(0, y, width, state.rowHeight); }
         if (isPitchInScale(pitch)) { g.fillStyle = 'rgba(79, 196, 184, 0.085)'; g.fillRect(0, y, width, state.rowHeight); }
+        if (ghosts?.length) {
+          for (let b = 0; b < state.bars; b += 1) {
+            const set = ghosts[b % ghosts.length];
+            if (set.has(pitch % 12)) {
+              const bx = tickX(b * barTicks) - left;
+              const bw = tickX(barTicks);
+              if (bx + bw >= 0 && bx <= width) { g.fillStyle = 'rgba(227, 169, 98, 0.09)'; g.fillRect(bx, y + 1, bw, state.rowHeight - 2); }
+            }
+          }
+        }
         g.fillStyle = pitch % 12 === 0 ? palette.rule : palette.soft;
         g.fillRect(0, y + state.rowHeight - 1, width, 1);
       }
@@ -757,6 +783,26 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
     $('[data-melody-scale-key]')?.addEventListener('change', (event) => { state.scaleKey = event.target.value; draw(); });
     $('[data-melody-scale-mode]')?.addEventListener('change', (event) => { state.scaleMode = event.target.value; draw(); });
     $('[data-melody-scale-snap]')?.addEventListener('change', (event) => { state.scaleSnap = event.target.checked; });
+    $('[data-melody-ghosts]')?.addEventListener('change', (event) => { state.showGhosts = event.target.checked; draw(); });
+    $('[data-melody-midi-import]')?.addEventListener('change', async (event) => {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file) return;
+      try {
+        const audio = await lib;
+        const parsed = audio.parseMidi(await file.arrayBuffer());
+        if (!parsed.notes.length) throw new Error('No notes found in MIDI file.');
+        const scale = PPQ / (parsed.ppq || 480);
+        if (parsed.bpm) { state.bpm = Math.max(40, Math.min(240, Math.round(parsed.bpm))); $('[data-melody-bpm]').value = String(state.bpm); }
+        state.notes = cleanNotes(parsed.notes.map((n) => ({ pitch: n.pitch, start: Math.round(n.start * scale), duration: Math.max(60, Math.round(n.duration * scale)), velocity: (n.velocity || 96) / 127 })), songTicks());
+        state.nextId = state.notes.length + 1;
+        state.selected = null;
+        notesChanged();
+        status.textContent = `Imported ${state.notes.length} notes from ${file.name}.`;
+      } catch (err) {
+        status.textContent = `MIDI import failed: ${err instanceof Error ? err.message : String(err)}`;
+      }
+    });
     $('[data-melody-velocity]')?.addEventListener('input', (event) => {
       const selected = state.notes.find((item) => item.id === state.selected);
       if (!selected) return;
@@ -848,6 +894,20 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
         updateHistoryButtons();
       },
       audition: async () => { await engine(); audition(60); },
+      'midi-in': async () => {
+        await engine();
+        const { connectMidiInput } = await import('/scripts/midi-input.js');
+        await connectMidiInput({
+          onStatus: (msg) => { status.textContent = msg; },
+          onNoteOn: (pitch, velocity) => {
+            audition(pitch);
+            const note = { id: state.nextId++, pitch: clampPitch(pitch), start: state.startTick, duration: state.defaultLength, velocity: Math.max(0.2, velocity) };
+            state.notes.push(note);
+            state.startTick = (state.startTick + state.snap) % songTicks();
+            notesChanged();
+          },
+        });
+      },
       demo: () => {
         stop();
         const offset = state.startTick;
