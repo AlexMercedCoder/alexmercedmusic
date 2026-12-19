@@ -144,7 +144,7 @@
         execute: async (_input, signal) => {
           const catalog = await getCatalog(signal);
           return { schemaVersion: catalog.schemaVersion, updatedAt: catalog.updatedAt, counts: catalog.counts, electronic: catalog.electronic, suno: catalog.suno, primaryListening: { originalsAndReimaginings: catalog.suno.featuredReimaginingAlbums }, mainPages: {
-            explore: `${catalog.site}/songs/`, videos: `${catalog.site}/videos/`, acoustic: `${catalog.site}/acoustic/`, electronic: `${catalog.site}/electronic/`, reimagined: `${catalog.site}/reimagined/`, sunoPromptingGuide: `${catalog.site}/suno-prompting-guide/`, musicTheoryGuide: `${catalog.site}/music-theory/`, stories: `${catalog.site}/stories/`, listen: `${catalog.site}/listen/`, about: `${catalog.site}/about/`, webMcp: `${catalog.site}/webmcp/`,
+            explore: `${catalog.site}/songs/`, videos: `${catalog.site}/videos/`, acoustic: `${catalog.site}/acoustic/`, electronic: `${catalog.site}/electronic/`, reimagined: `${catalog.site}/reimagined/`, sunoPromptingGuide: `${catalog.site}/suno-prompting-guide/`, musicTheoryGuide: `${catalog.site}/music-theory/`, melodySampleMaker: `${catalog.site}/melody-sample-maker/`, drumSampleMaker: `${catalog.site}/drum-sample-maker/`, chordProgressionMaker: `${catalog.site}/chord-progression-maker/`, stories: `${catalog.site}/stories/`, listen: `${catalog.site}/listen/`, about: `${catalog.site}/about/`, webMcp: `${catalog.site}/webmcp/`,
           } };
         },
       },
@@ -686,24 +686,167 @@
       },
       {
         name: 'get_sample_maker_tools',
-        description: 'Describe the two in-browser sample makers on AlexMercedMusic.com: the Melody Sample Maker (3xOsc synth, piano roll up to 160 bars, WAV and MIDI export) and the Drum Sample Maker (synthesized kick, snare, hi-hat and tom, 1- to 4-bar step sequencer, WAV loop export). Optionally calculate the exact WAV length and sample count for a tempo, bar count and repeat count.',
-        inputSchema: { type: 'object', properties: { tool: { type: 'string', enum: ['all', 'melody', 'drum'], default: 'all' }, bpm: { type: 'number', minimum: 40, maximum: 240 }, bars: { type: 'integer', minimum: 1, maximum: 160, description: 'Melody length in bars (1 to 160), or drum loop length in bars (1 to 4, default 4).' }, beatsPerBar: { type: 'integer', enum: [3, 4, 5, 7], default: 4 }, repeats: { type: 'integer', minimum: 1, maximum: 10, description: 'How many times the drum loop repeats (drum tool only).' } }, additionalProperties: false },
+        description: 'Describe the three in-browser music makers on AlexMercedMusic.com: the Melody Sample Maker (3xOsc synth, piano roll up to 160 bars, WAV and MIDI export), the Drum Sample Maker (synthesized kick, snare, hi-hat and tom, 1- to 4-bar step sequencer, WAV loop export), and the Chord Progression Maker (4- or 8-chord builder and key/mode randomizer, WAV and MP3 3x export and MIDI export). Optionally calculate the exact WAV/MP3 length and sample count.',
+        inputSchema: { type: 'object', properties: { tool: { type: 'string', enum: ['all', 'melody', 'drum', 'chords'], default: 'all' }, bpm: { type: 'number', minimum: 40, maximum: 240 }, bars: { type: 'integer', minimum: 1, maximum: 160, description: 'Melody length in bars (1 to 160), drum loop length in bars (1 to 4, default 4), or chord count (4 or 8) for chords.' }, beatsPerBar: { type: 'integer', enum: [1, 2, 3, 4, 5, 7, 8], default: 4 }, repeats: { type: 'integer', minimum: 1, maximum: 10, description: 'How many times the loop or progression repeats (drum default 1, chords default 3).' } }, additionalProperties: false },
         execute: async (input) => {
           const site = 'https://alexmercedmusic.com';
           const selected = textValue(input, 'tool') || 'all';
           const tools = {
-            melody: { name: 'Melody Sample Maker', url: `${site}/melody-sample-maker/`, voice: { oscillators: 3, waveforms: ['sine', 'triangle', 'sawtooth', 'square'], perOscillator: ['level', 'coarse semitones', 'fine cents', 'octave offset'], shared: ['ADSR amplitude envelope', 'low-pass filter cutoff', 'filter resonance'] }, composition: { maxBars: 160, bpm: [40, 240], meters: ['3/4', '4/4', '5/4', '7/4'], ppq: 480 }, exports: { wav: 'The melody rendered offline through the designed voice, 44.1 kHz 16-bit stereo.', midi: 'Notes, tempo and time signature only; the DAW instrument decides the sound.' }, library: 'Save, load and back up melodies, including the voice settings, in browser storage.' },
-            drum: { name: 'Drum Sample Maker', url: `${site}/drum-sample-maker/`, instruments: { kick: ['tune', 'decay', 'punch'], snare: ['tune', 'decay', 'snappy'], hat: ['tone', 'decay'], tom: ['tune', 'decay'] }, sequencer: { bars: [1, 4], stepsPerBar: 16, stepStates: ['off', 'on', 'accent'], bpm: [40, 240] }, exports: { wav: 'The loop repeated 1 to 10 times, 44.1 kHz 16-bit stereo.' }, library: 'Save, load and back up loops in browser storage.' },
+            melody: { name: 'Melody Sample Maker', url: `${site}/melody-sample-maker/`, pageWebMcpTools: ['melody_maker_get_state', 'melody_maker_set_composition', 'melody_maker_control'], voice: { oscillators: 3, waveforms: ['sine', 'triangle', 'sawtooth', 'square'], perOscillator: ['level', 'coarse semitones', 'fine cents', 'octave offset'], shared: ['ADSR amplitude envelope', 'low-pass filter cutoff', 'filter resonance'] }, composition: { maxBars: 160, bpm: [40, 240], meters: ['3/4', '4/4', '5/4', '7/4'], ppq: 480 }, exports: { wav: 'The melody rendered offline through the designed voice, 44.1 kHz 16-bit stereo.', midi: 'Notes, tempo and time signature only; the DAW instrument decides the sound.' }, library: 'Save, load and back up melodies, including the voice settings, in browser storage.' },
+            drum: { name: 'Drum Sample Maker', url: `${site}/drum-sample-maker/`, pageWebMcpTools: ['drum_maker_get_state', 'drum_maker_set_pattern', 'drum_maker_control'], instruments: { kick: ['tune', 'decay', 'punch'], snare: ['tune', 'decay', 'snappy'], hat: ['tone', 'decay'], tom: ['tune', 'decay'] }, sequencer: { bars: [1, 4], stepsPerBar: 16, stepStates: ['off', 'on', 'accent'], bpm: [40, 240] }, exports: { wav: 'The loop repeated 1 to 10 times, 44.1 kHz 16-bit stereo.' }, library: 'Save, load and back up loops in browser storage.' },
+            chords: { name: 'Chord Progression Maker', url: `${site}/chord-progression-maker/`, pageWebMcpTools: ['chord_maker_get_state', 'chord_maker_set_progression', 'chord_maker_generate_random', 'chord_maker_control'], voices: ['keys', 'piano', 'synth', 'pad', 'organ', 'pluck'], composition: { lengths: [4, 8], chordTypes: 19, modes: ['major', 'minor', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'harmonic-minor'], bpm: [40, 240], beatsPerChord: [1, 2, 4, 8] }, exports: { wav: 'Progression played 3 times by default, 44.1 kHz 16-bit stereo.', mp3: 'Progression played 3 times by default, 192 kbps stereo MP3 encoded in the browser.', midi: 'Voiced chord notes, tempo and instrument program.' }, library: 'Save, load and back up progressions in browser storage.' },
           };
-          const result = { privacy: 'Both tools run entirely in the browser. Nothing is uploaded.', tools: selected === 'all' ? tools : { [selected]: tools[selected] } };
+          const result = { privacy: 'All tools run entirely in the browser. Nothing is uploaded.', tools: selected === 'all' ? tools : { [selected]: tools[selected] } };
           if (input?.bpm !== undefined && selected !== 'all') {
             const bpm = numberValue(input, 'bpm', 120, 40, 240);
-            const beatsPerBar = selected === 'drum' ? 4 : numberValue(input, 'beatsPerBar', 4, 3, 7);
-            const bars = selected === 'drum' ? numberValue(input, 'bars', 4, 1, 4) * numberValue(input, 'repeats', 1, 1, 10) : numberValue(input, 'bars', 8, 1, 160);
+            const beatsPerBar = selected === 'drum' ? 4 : numberValue(input, 'beatsPerBar', 4, 1, 8);
+            const bars = selected === 'drum'
+              ? numberValue(input, 'bars', 4, 1, 4) * numberValue(input, 'repeats', 1, 1, 10)
+              : selected === 'chords'
+                ? (numberValue(input, 'bars', 4, 4, 8) === 8 ? 8 : 4) * numberValue(input, 'repeats', 3, 1, 6)
+                : numberValue(input, 'bars', 8, 1, 160);
             const seconds = (bars * beatsPerBar * 60) / bpm;
-            result.wavLength = { bpm, bars, beatsPerBar, seconds, sampleRate: 44100, frames: Math.round(seconds * 44100), note: 'With the default Wrap tail setting the WAV is exactly this long.' };
+            result.wavLength = { bpm, bars, beatsPerBar, seconds, sampleRate: 44100, frames: Math.round(seconds * 44100), note: selected === 'chords' ? 'Duration before the release tail (0.8 s, or 1.4 s for slow pad).' : 'With the default Wrap tail setting the WAV is exactly this long.' };
           }
           return result;
+        },
+      },
+      {
+        name: 'generate_chord_progression',
+        description: 'Generate a random 4- or 8-chord progression in a selected key and mode (Major, Natural Minor, Dorian, Phrygian, Lydian, Mixolydian or Harmonic Minor) and return chord symbols, note spellings and a direct Chord Progression Maker URL.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            key: { type: 'string', enum: ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'], default: 'C' },
+            mode: { type: 'string', enum: ['major', 'minor', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'harmonic-minor'], default: 'major' },
+            length: { type: 'integer', enum: [4, 8], default: 4 },
+            flavor: { type: 'string', enum: ['triads', 'mixed', 'sevenths'], default: 'mixed' },
+            bpm: { type: 'integer', minimum: 40, maximum: 240, default: 100 },
+          },
+          additionalProperties: false,
+        },
+        execute: async (input) => {
+          const roots = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+          const flat = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+          const sharp = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+          const modes = {
+            major: { steps: [0, 2, 4, 5, 7, 9, 11], triads: ['maj', 'min', 'min', 'maj', 'maj', 'min', 'dim'], sevenths: ['maj7', 'min7', 'min7', 'maj7', '7', 'min7', 'm7b5'], numerals: ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii dim'], cadences: [4, 3, 1] },
+            minor: { steps: [0, 2, 3, 5, 7, 8, 10], triads: ['min', 'dim', 'maj', 'min', 'min', 'maj', 'maj'], sevenths: ['min7', 'm7b5', 'maj7', 'min7', 'min7', 'maj7', '7'], numerals: ['i', 'ii dim', 'III', 'iv', 'v', 'VI', 'VII'], cadences: [6, 4, 3, 5] },
+            dorian: { steps: [0, 2, 3, 5, 7, 9, 10], triads: ['min', 'min', 'maj', 'maj', 'min', 'dim', 'maj'], sevenths: ['min7', 'min7', 'maj7', '7', 'min7', 'm7b5', 'maj7'], numerals: ['i', 'ii', 'III', 'IV', 'v', 'vi dim', 'VII'], cadences: [3, 6, 4] },
+            phrygian: { steps: [0, 1, 3, 5, 7, 8, 10], triads: ['min', 'maj', 'maj', 'min', 'dim', 'maj', 'min'], sevenths: ['min7', 'maj7', '7', 'min7', 'm7b5', 'maj7', 'min7'], numerals: ['i', 'bII', 'III', 'iv', 'v dim', 'VI', 'vii'], cadences: [1, 6, 3] },
+            lydian: { steps: [0, 2, 4, 6, 7, 9, 11], triads: ['maj', 'maj', 'min', 'dim', 'maj', 'min', 'min'], sevenths: ['maj7', '7', 'min7', 'm7b5', 'maj7', 'min7', 'min7'], numerals: ['I', 'II', 'iii', '#iv dim', 'V', 'vi', 'vii'], cadences: [1, 4, 5] },
+            mixolydian: { steps: [0, 2, 4, 5, 7, 9, 10], triads: ['maj', 'min', 'dim', 'maj', 'min', 'min', 'maj'], sevenths: ['7', 'min7', 'm7b5', 'maj7', 'min7', 'min7', 'maj7'], numerals: ['I', 'ii', 'iii dim', 'IV', 'v', 'vi', 'bVII'], cadences: [6, 3, 4] },
+            'harmonic-minor': { steps: [0, 2, 3, 5, 7, 8, 11], triads: ['min', 'dim', 'aug', 'min', 'maj', 'maj', 'dim'], sevenths: ['min7', 'm7b5', 'maj7', 'min7', '7', 'maj7', 'dim7'], numerals: ['i', 'ii dim', 'III+', 'iv', 'V', 'VI', 'vii dim'], cadences: [4, 3, 5] },
+          };
+          const intervals = { maj: [0, 4, 7], min: [0, 3, 7], dim: [0, 3, 6], aug: [0, 4, 8], '7': [0, 4, 7, 10], maj7: [0, 4, 7, 11], min7: [0, 3, 7, 10], m7b5: [0, 3, 6, 10], dim7: [0, 3, 6, 9], add9: [0, 4, 7, 14], sus2: [0, 2, 7] };
+          const suffixes = { maj: '', min: 'm', dim: 'dim', aug: 'aug', '7': '7', maj7: 'maj7', min7: 'm7', m7b5: 'm7b5', dim7: 'dim7', add9: 'add9', sus2: 'sus2' };
+          const key = roots.includes(textValue(input, 'key')) ? textValue(input, 'key') : 'C';
+          const modeKey = modes[textValue(input, 'mode')] ? textValue(input, 'mode') : 'major';
+          const spec = modes[modeKey];
+          const length = Number(input?.length) === 8 ? 8 : 4;
+          const flavor = ['triads', 'mixed', 'sevenths'].includes(textValue(input, 'flavor')) ? textValue(input, 'flavor') : 'mixed';
+          const bpm = numberValue(input, 'bpm', 100, 40, 240);
+          const keyIndex = roots.indexOf(key);
+          const table = ['D', 'E', 'F#', 'G', 'A', 'B'].includes(key) ? sharp : flat;
+          const usable = [0, 1, 2, 3, 4, 5, 6].filter((deg) => spec.triads[deg] !== 'dim');
+          const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+          const degrees = [];
+          for (let index = 0; index < length; index += 1) {
+            const prev = degrees[index - 1];
+            if (index === 0) degrees.push(pick([0, 0, 5, 3].filter((deg) => usable.includes(deg))));
+            else if (index === length - 1) degrees.push(pick(spec.cadences.filter((deg) => deg !== prev)));
+            else degrees.push(pick(usable.filter((deg) => deg !== prev)));
+          }
+          const chords = degrees.map((deg, idx) => {
+            const pitch = (keyIndex + spec.steps[deg]) % 12;
+            const root = roots[pitch];
+            let type = spec.triads[deg];
+            if (flavor === 'sevenths') type = spec.sevenths[deg];
+            else if (flavor === 'mixed' && Math.random() < 0.45) type = spec.sevenths[deg];
+            return {
+              slot: idx + 1,
+              root,
+              type,
+              roman: spec.numerals[deg],
+              symbol: `${root}${suffixes[type]}`,
+              notes: intervals[type].map((step) => table[(pitch + step) % 12]),
+            };
+          });
+          const param = chords.map((c) => `${c.root}:${c.type}`).join(',');
+          return {
+            key,
+            mode: modeKey,
+            length,
+            flavor,
+            bpm,
+            chords,
+            exportDuration3xSeconds: Number(((length * 3 * 4 * 60) / bpm).toFixed(2)),
+            openUrl: `https://alexmercedmusic.com/chord-progression-maker/?chords=${encodeURIComponent(param)}&bpm=${bpm}`,
+          };
+        },
+      },
+      {
+        name: 'build_chord_progression',
+        description: 'Validate a custom 4- or 8-chord progression (root and chord type per slot), return note spellings, 3x WAV/MP3 export duration and a direct URL to open and export it in the Chord Progression Maker.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            chords: {
+              type: 'array',
+              minItems: 4,
+              maxItems: 8,
+              items: {
+                type: 'object',
+                properties: {
+                  root: { type: 'string', enum: ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'] },
+                  type: { type: 'string', enum: ['maj', 'min', 'dim', 'aug', 'sus2', 'sus4', '5', '6', 'm6', '7', 'maj7', 'min7', 'm7b5', 'dim7', 'add9', 'madd9', '9', 'maj9', 'min9'] },
+                },
+                required: ['root', 'type'],
+              },
+            },
+            bpm: { type: 'integer', minimum: 40, maximum: 240, default: 100 },
+            beatsPerChord: { type: 'integer', enum: [1, 2, 4, 8], default: 4 },
+            repeats: { type: 'integer', enum: [1, 2, 3, 4, 6], default: 3 },
+          },
+          required: ['chords'],
+          additionalProperties: false,
+        },
+        execute: async (input) => {
+          const roots = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+          const flat = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+          const sharp = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+          const types = {
+            maj: ['', [0, 4, 7]], min: ['m', [0, 3, 7]], dim: ['dim', [0, 3, 6]], aug: ['aug', [0, 4, 8]],
+            sus2: ['sus2', [0, 2, 7]], sus4: ['sus4', [0, 5, 7]], '5': ['5', [0, 7]],
+            '6': ['6', [0, 4, 7, 9]], m6: ['m6', [0, 3, 7, 9]], '7': ['7', [0, 4, 7, 10]],
+            maj7: ['maj7', [0, 4, 7, 11]], min7: ['m7', [0, 3, 7, 10]], m7b5: ['m7b5', [0, 3, 6, 10]],
+            dim7: ['dim7', [0, 3, 6, 9]], add9: ['add9', [0, 4, 7, 14]], madd9: ['madd9', [0, 3, 7, 14]],
+            '9': ['9', [0, 4, 7, 10, 14]], maj9: ['maj9', [0, 4, 7, 11, 14]], min9: ['m9', [0, 3, 7, 10, 14]],
+          };
+          const raw = Array.isArray(input?.chords) ? input.chords : [];
+          if (raw.length !== 4 && raw.length !== 8) return { error: 'Provide either 4 or 8 chords.' };
+          const bpm = numberValue(input, 'bpm', 100, 40, 240);
+          const beatsPerChord = [1, 2, 4, 8].includes(Number(input?.beatsPerChord)) ? Number(input.beatsPerChord) : 4;
+          const repeats = [1, 2, 3, 4, 6].includes(Number(input?.repeats)) ? Number(input.repeats) : 3;
+          const chords = raw.map((item, idx) => {
+            const root = roots.includes(item?.root) ? item.root : 'C';
+            const type = types[item?.type] ? item.type : 'maj';
+            const [suffix, intervals] = types[type];
+            const pitch = roots.indexOf(root);
+            const table = ['D', 'E', 'F#', 'G', 'A', 'B'].includes(root) ? sharp : flat;
+            return { slot: idx + 1, root, type, symbol: `${root}${suffix}`, notes: intervals.map((step) => table[(pitch + step) % 12]) };
+          });
+          const param = chords.map((c) => `${c.root}:${c.type}`).join(',');
+          const seconds = (chords.length * repeats * beatsPerChord * 60) / bpm;
+          return {
+            length: chords.length,
+            bpm,
+            beatsPerChord,
+            repeats,
+            chords,
+            exportDurationSeconds: Number(seconds.toFixed(2)),
+            openUrl: `https://alexmercedmusic.com/chord-progression-maker/?chords=${encodeURIComponent(param)}&bpm=${bpm}&beats=${beatsPerChord}`,
+          };
         },
       },
       {
@@ -721,6 +864,7 @@
             { label: 'Music Theory for Songwriters and Producers', url: `${catalog.site}/music-theory/` },
             { label: 'Melody Sample Maker', url: `${catalog.site}/melody-sample-maker/` },
             { label: 'Drum Sample Maker', url: `${catalog.site}/drum-sample-maker/` },
+            { label: 'Chord Progression Maker', url: `${catalog.site}/chord-progression-maker/` },
             { label: 'The Ethics of Making Music with AI', url: `${catalog.site}/ethics-of-ai-music/` },
             { label: 'Answering the Criticisms of AI Music', url: `${catalog.site}/answering-ai-music-critics/` },
             { label: 'Where to listen', url: `${catalog.site}/listen/` }, { label: 'About Alex Merced', url: `${catalog.site}/about/` },

@@ -31,6 +31,7 @@ ${publicCatalog.suno.featuredReimaginingAlbums.map((album) => `- [${album.title}
 - [Explore albums by theme](${publicCatalog.site}/album-themes/)
 - [Suno Prompting Field Guide](${publicCatalog.site}/suno-prompting-guide/)
 - [Music Theory for Songwriters and Producers](${publicCatalog.site}/music-theory/)
+- [${sampleMakers.chords.title}](${sampleMakers.chords.pageUrl}): ${sampleMakers.chords.summary}
 - [${sampleMakers.melody.title}](${sampleMakers.melody.pageUrl}): ${sampleMakers.melody.summary}
 - [${sampleMakers.drum.title}](${sampleMakers.drum.pageUrl}): ${sampleMakers.drum.summary}
 - [${ethicsOfAiMusic.title}](${publicCatalog.site}${ethicsOfAiMusic.path})
@@ -63,7 +64,7 @@ ${recent.map((song) => `- [${song.title}](${song.pageUrl})${song.createdAt ? `, 
 
 ## Browser agent tools
 
-The site registers 31 read-only WebMCP tools. Use music_overview for orientation, search_songs or list_songs for song discovery, list_videos and get_video for music video connections, get_suno_album for ordered album tracks, get_catalog_updates_since for polling, the Suno prompting tools for creation guidance, and the music theory tools for scales, chords, progressions and harmonic palettes. Tool results return stable IDs and canonical URLs.
+The site registers 34 global read-only WebMCP tools plus 13 interactive page-scoped tools on the music tool pages (Chord Progression Maker, Melody Sample Maker, Drum Sample Maker, Music Theory Workbench and Suno Prompting Workbench). Use music_overview for orientation, search_songs or list_songs for song discovery, list_videos and get_video for music video connections, get_suno_album for ordered album tracks, get_catalog_updates_since for polling, generate_chord_progression and build_chord_progression for chord workflows, the Suno prompting tools for creation guidance, and the music theory tools for scales, chords, progressions and harmonic palettes. Tool results return stable IDs and canonical URLs.
 `;
   return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
 };

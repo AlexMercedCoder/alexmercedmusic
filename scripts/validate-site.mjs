@@ -504,7 +504,11 @@ for (const path of ['dist/suno/index.html', 'dist/stories/index.html', 'dist/sto
   assert.ok(read(path).includes(aiPerspectiveUrl), `${path} is missing Alex's AI and music perspective article.`);
 }
 
-for (const [slug, marker, actions] of [['melody-sample-maker', 'data-melody-maker', ['start', 'play', 'stop', 'wav', 'midi', 'save', 'load', 'remove', 'backup']], ['drum-sample-maker', 'data-drum-maker', ['start', 'play', 'stop', 'wav', 'save', 'load', 'remove', 'backup']]]) {
+for (const [slug, marker, actions] of [
+  ['melody-sample-maker', 'data-melody-maker', ['start', 'play', 'stop', 'wav', 'midi', 'save', 'load', 'remove', 'backup']],
+  ['drum-sample-maker', 'data-drum-maker', ['start', 'play', 'stop', 'wav', 'save', 'load', 'remove', 'backup']],
+  ['chord-progression-maker', 'data-chord-maker', ['start', 'play', 'stop', 'randomize', 'wav', 'mp3', 'midi', 'save', 'load', 'remove', 'backup']],
+]) {
   const html = read(`dist/${slug}/index.html`);
   assert.ok(html.includes('TechArticle') && html.includes('FAQPage') && html.includes('BreadcrumbList') && html.includes('WebApplication'), `/${slug}/ is missing structured data.`);
   assert.ok(html.includes(marker) && html.includes('class="breadcrumbs'), `/${slug}/ is missing its tool or breadcrumbs.`);
@@ -519,7 +523,7 @@ for (const [slug, marker, actions] of [['melody-sample-maker', 'data-melody-make
 assert.equal((read('dist/drum-sample-maker/index.html').match(/<button[^>]+class="step/g) ?? []).length, 256, 'The drum sequencer must render 4 rows of 64 steps.');
 assert.ok(/data-drum-bars[^>]*>(?:<option[^>]*>[^<]*<\/option>){4}<\/select>/.test(read('dist/drum-sample-maker/index.html')), 'The drum sequencer needs a 1 to 4 bar length control.');
 assert.ok(read('public/scripts/sample-audio.js').includes("clockSource = 'timeout'"), 'sample-audio.js must fall back to the timeout clock when a CSP blocks Tone worker clock.');
-for (const path of ['src/pages/melody-sample-maker/index.astro', 'src/pages/drum-sample-maker/index.astro', 'src/components/MelodySampleMaker.astro', 'src/components/DrumSampleMaker.astro', 'src/data/sample-makers.ts', 'public/scripts/sample-audio.js']) {
+for (const path of ['src/pages/melody-sample-maker/index.astro', 'src/pages/drum-sample-maker/index.astro', 'src/pages/chord-progression-maker/index.astro', 'src/components/MelodySampleMaker.astro', 'src/components/DrumSampleMaker.astro', 'src/components/ChordProgressionMaker.astro', 'src/data/sample-makers.ts', 'public/scripts/sample-audio.js', 'public/scripts/chord-audio.js', 'public/scripts/webmcp-helper.js']) {
   const source = read(path);
   assert.ok(!source.includes('—'), `${path} contains an em dash.`);
   assert.ok(!/\b(delv(?:e|es|ing)|unlock(?:s|ed|ing)?|tapestry|game-changer|seamless(?:ly)?|revolutioni[sz]e|embark)\b/i.test(source), `${path} contains an AI writing cliche.`);
@@ -529,8 +533,32 @@ for (const path of ['src/pages/melody-sample-maker/index.astro', 'src/pages/drum
     assert.doesNotThrow(() => new Function(clientScript), `${path} contains invalid JavaScript.`);
   }
 }
-for (const path of ['dist/scripts/sample-audio.js', 'dist/scripts/vendor/tone-15.1.22.js', 'dist/scripts/vendor/tone-15.1.22.LICENSE.txt']) assert.ok(existsSync(new URL(path, root)), `Missing ${path}.`);
+for (const [componentPath, toolNames] of [
+  ['src/components/MelodySampleMaker.astro', ['melody_maker_get_state', 'melody_maker_set_composition', 'melody_maker_control']],
+  ['src/components/DrumSampleMaker.astro', ['drum_maker_get_state', 'drum_maker_set_pattern', 'drum_maker_control']],
+  ['src/components/ChordProgressionMaker.astro', ['chord_maker_get_state', 'chord_maker_set_progression', 'chord_maker_generate_random', 'chord_maker_control']],
+  ['src/components/MusicTheoryWorkbench.astro', ['theory_workbench_set_view', 'theory_workbench_audio']],
+  ['src/components/SunoPromptWorkbench.astro', ['suno_workbench_set_view']],
+]) {
+  const componentSource = read(componentPath);
+  for (const toolName of toolNames) assert.ok(componentSource.includes(`'${toolName}'`), `${componentPath} is missing WebMCP tool ${toolName}.`);
+}
+for (const path of ['dist/scripts/sample-audio.js', 'dist/scripts/chord-audio.js', 'dist/scripts/webmcp-helper.js', 'dist/scripts/vendor/tone-15.1.22.js', 'dist/scripts/vendor/tone-15.1.22.LICENSE.txt', 'dist/scripts/vendor/lamejs-1.2.7.js', 'dist/scripts/vendor/lamejs-1.2.7.LICENSE.txt']) assert.ok(existsSync(new URL(path, root)), `Missing ${path}.`);
 assert.ok(read('public/scripts/vendor/tone-15.1.22.LICENSE.txt').includes('MIT License'), 'The vendored Tone.js license is missing.');
+assert.ok(read('public/scripts/vendor/lamejs-1.2.7.LICENSE.txt').includes('LGPL') || read('public/scripts/vendor/lamejs-1.2.7.LICENSE.txt').includes('GNU') || read('public/scripts/vendor/lamejs-1.2.7.LICENSE.txt').length > 40, 'The vendored lamejs license is missing.');
+const chordAudio = await import(new URL('../public/scripts/chord-audio.js', import.meta.url));
+const random4 = chordAudio.generateRandomProgression({ key: 'D', mode: 'dorian', length: 4, flavor: 'mixed', rng: () => 0.3 });
+assert.equal(random4.length, 4);
+const random8 = chordAudio.generateRandomProgression({ key: 'A', mode: 'minor', length: 8, flavor: 'sevenths', rng: () => 0.6 });
+assert.equal(random8.length, 8);
+const chordPlan = chordAudio.buildVoicedProgression({ chords: random4, voicing: 'voice-led', register: 0, includeBass: true });
+assert.equal(chordPlan.length, 4);
+assert.ok(chordPlan.every((notes) => notes.length >= 4));
+const chordMidi = chordAudio.encodeChordMidi({ plan: chordPlan, bpm: 100, beatsPerChord: 4, repeats: 1 });
+const testTone = new Float32Array(4410);
+for (let i = 0; i < testTone.length; i += 1) testTone[i] = Math.sin((2 * Math.PI * 440 * i) / 44100) * 0.4;
+const encodedMp3 = await chordAudio.encodeMp3FromChannels([testTone, testTone], 44100, 192);
+assert.ok(encodedMp3 instanceof Uint8Array && encodedMp3.length > 500, 'MP3 encoding must produce valid output.');
 const sampleAudio = await import(new URL('../public/scripts/sample-audio.js', import.meta.url));
 assert.equal(sampleAudio.loopSeconds({ bpm: 120, bars: 4, repeats: 10 }), 80);
 assert.equal(sampleAudio.frameCount(sampleAudio.loopSeconds({ bpm: 97, bars: 4, repeats: 3 })), Math.round((48 * 60 / 97) * 44100));
@@ -547,6 +575,11 @@ assert.equal(parsedMidi.timeSignature, '3/4');
 assert.ok(Math.abs(parsedMidi.bpm - 93) < 0.01);
 assert.equal(parsedMidi.notes.length, midiNotes.length);
 assert.deepEqual(parsedMidi.notes.map(({ pitch, start, duration }) => [pitch, start, duration]), midiNotes.map(({ pitch, start, duration }) => [pitch, start, duration]).sort((a, b) => a[1] - b[1] || a[0] - b[0]));
+const parsedChordMidi = sampleAudio.parseMidi(chordMidi);
+assert.equal(parsedChordMidi.format, 0);
+assert.equal(parsedChordMidi.ppq, 480);
+assert.ok(Math.abs(parsedChordMidi.bpm - 100) < 0.01);
+assert.ok(parsedChordMidi.notes.length >= 16);
 
 const webMcpSource = read('src/components/WebMCP.astro');
 const script = webMcpSource.match(/<script is:inline>([\s\S]*)<\/script>/)?.[1];
@@ -582,7 +615,7 @@ runInNewContext(script, {
 });
 await new Promise((resolve) => setTimeout(resolve, 0));
 
-const expectedTools = ['music_overview', 'get_song', 'search_songs', 'list_songs', 'get_recent_songs', 'list_videos', 'get_video', 'compare_versions', 'list_suno_albums', 'get_suno_album', 'get_catalog_updates_since', 'get_suno_prompting_guide', 'get_suno_prompting_section', 'search_suno_prompting_guide', 'compose_suno_prompt', 'transpose_chord_progression', 'design_meter_prompt', 'diagnose_suno_result', 'build_arrangement_blueprint', 'create_album_style_bible', 'get_music_theory_guide', 'get_music_theory_section', 'build_scale', 'build_chord', 'translate_roman_progression', 'suggest_theory_palette', 'list_reimaginings', 'list_albums', 'where_to_listen', 'get_ai_music_perspective', 'get_sample_maker_tools', 'navigate_catalog'];
+const expectedTools = ['music_overview', 'get_song', 'search_songs', 'list_songs', 'get_recent_songs', 'list_videos', 'get_video', 'compare_versions', 'list_suno_albums', 'get_suno_album', 'get_catalog_updates_since', 'get_suno_prompting_guide', 'get_suno_prompting_section', 'search_suno_prompting_guide', 'compose_suno_prompt', 'transpose_chord_progression', 'design_meter_prompt', 'diagnose_suno_result', 'build_arrangement_blueprint', 'create_album_style_bible', 'get_music_theory_guide', 'get_music_theory_section', 'build_scale', 'build_chord', 'translate_roman_progression', 'suggest_theory_palette', 'list_reimaginings', 'list_albums', 'where_to_listen', 'get_ai_music_perspective', 'get_sample_maker_tools', 'generate_chord_progression', 'build_chord_progression', 'navigate_catalog'];
 assert.deepEqual(registered.map(({ tool }) => tool.name), expectedTools);
 for (const { tool, options } of registered) {
   assert.equal(tool.annotations.readOnlyHint, true);
@@ -699,8 +732,17 @@ const pairs = JSON.parse(await getTool('list_reimaginings').execute({}));
 assert.equal(pairs.pairs.length, catalog.counts.reimagined);
 assert.ok(pairs.pairs.every((pair) => pair.original?.pageUrl));
 const sampleTools = JSON.parse(await getTool('get_sample_maker_tools').execute({}));
-assert.deepEqual(Object.keys(sampleTools.tools), ['melody', 'drum']);
+assert.deepEqual(Object.keys(sampleTools.tools), ['melody', 'drum', 'chords']);
 assert.equal(sampleTools.tools.melody.url, `${catalog.site}/melody-sample-maker/`);
+assert.equal(sampleTools.tools.chords.url, `${catalog.site}/chord-progression-maker/`);
+const chordLength = JSON.parse(await getTool('get_sample_maker_tools').execute({ tool: 'chords', bpm: 100, bars: 4, beatsPerBar: 4, repeats: 3 }));
+assert.equal(chordLength.wavLength.bars, 12);
+const generatedChords = JSON.parse(await getTool('generate_chord_progression').execute({ key: 'G', mode: 'mixolydian', length: 8, flavor: 'mixed', bpm: 110 }));
+assert.equal(generatedChords.chords.length, 8);
+assert.ok(generatedChords.openUrl.includes('/chord-progression-maker/?chords='));
+const builtChords = JSON.parse(await getTool('build_chord_progression').execute({ chords: [{ root: 'C', type: 'maj7' }, { root: 'A', type: 'min7' }, { root: 'D', type: 'min7' }, { root: 'G', type: '7' }], bpm: 120, beatsPerChord: 4, repeats: 3 }));
+assert.deepEqual(builtChords.chords.map((c) => c.symbol), ['Cmaj7', 'Am7', 'Dm7', 'G7']);
+assert.equal(builtChords.exportDurationSeconds, 24);
 const drumLength = JSON.parse(await getTool('get_sample_maker_tools').execute({ tool: 'drum', bpm: 120, repeats: 10 }));
 assert.equal(drumLength.wavLength.seconds, 80);
 assert.equal(drumLength.wavLength.frames, 80 * 44100);

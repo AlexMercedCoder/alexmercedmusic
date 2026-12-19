@@ -787,6 +787,112 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
     layout();
     viewport.scrollTop = pitchY(76);
     describe();
+
+    void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
+      registerPageWebMcpTools([
+        {
+          name: 'melody_maker_get_state',
+          description: 'Read the current Melody Sample Maker state: tempo, meter, bars, notes, 3xOsc voice settings, playback state and saved library.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
+          execute: async () => ({
+            bpm: state.bpm,
+            beatsPerBar: state.beatsPerBar,
+            bars: state.bars,
+            ppq: PPQ,
+            playing: state.playing,
+            audioState: root.dataset.audioState,
+            noteCount: state.notes.length,
+            notes: state.notes.map(({ pitch, start, duration, velocity }) => ({ pitch, note: noteName(pitch), start, duration, velocity })),
+            voice: readVoice(),
+            savedLibrary: readLibrary().map((item) => ({ id: item.id, name: item.name, bpm: item.bpm, bars: item.bars })),
+          }),
+        },
+        {
+          name: 'melody_maker_set_composition',
+          description: 'Set BPM, meter, bar length, notes or load the demo phrase in the live Melody Sample Maker.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              bpm: { type: 'integer', minimum: 40, maximum: 240 },
+              beatsPerBar: { type: 'integer', enum: [3, 4, 5, 7] },
+              bars: { type: 'integer', enum: [1, 2, 4, 8, 16, 32, 64, 96, 128, 160] },
+              loadDemo: { type: 'boolean', description: 'Load the built-in demo phrase.' },
+              clearNotes: { type: 'boolean', description: 'Clear all notes.' },
+              notes: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    pitch: { type: 'integer', minimum: 24, maximum: 108 },
+                    start: { type: 'integer', minimum: 0, description: 'Start tick at 480 PPQ.' },
+                    duration: { type: 'integer', minimum: 60, description: 'Duration in ticks at 480 PPQ.' },
+                    velocity: { type: 'number', minimum: 0.1, maximum: 1 },
+                  },
+                  required: ['pitch', 'start', 'duration'],
+                },
+              },
+            },
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            if (state.playing) stop();
+            if (input.bpm !== undefined) {
+              state.bpm = Math.max(40, Math.min(240, Math.round(Number(input.bpm)) || 120));
+              $('[data-melody-bpm]').value = String(state.bpm);
+            }
+            if ([3, 4, 5, 7].includes(Number(input.beatsPerBar))) {
+              state.beatsPerBar = Number(input.beatsPerBar);
+              $('[data-melody-meter]').value = String(state.beatsPerBar);
+            }
+            if ([1, 2, 4, 8, 16, 32, 64, 96, 128, 160].includes(Number(input.bars))) {
+              state.bars = Number(input.bars);
+              $('[data-melody-bars]').value = String(state.bars);
+            }
+            if (input.clearNotes) {
+              state.notes = [];
+              state.selected = null;
+            }
+            if (input.loadDemo) {
+              actions.demo();
+            } else if (Array.isArray(input.notes)) {
+              state.notes = cleanNotes(input.notes, songTicks());
+              state.selected = null;
+            }
+            clampNotes();
+            layout();
+            notesChanged();
+            return { updated: true, bpm: state.bpm, beatsPerBar: state.beatsPerBar, bars: state.bars, noteCount: state.notes.length };
+          },
+        },
+        {
+          name: 'melody_maker_control',
+          description: 'Control playback, C4 audition, library saving, or WAV and MIDI export in the live Melody Sample Maker.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              action: { type: 'string', enum: ['play', 'stop', 'audition', 'export_wav', 'export_midi', 'save'] },
+              name: { type: 'string', description: 'Optional name when saving to browser storage.' },
+            },
+            required: ['action'],
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            if (input.action === 'play') { await play(); return { playing: true, bpm: state.bpm, bars: state.bars }; }
+            if (input.action === 'stop') { stop(); return { playing: false }; }
+            if (input.action === 'audition') { await actions.audition(); return { auditioned: 'C4' }; }
+            if (input.action === 'export_wav') { await actions.wav(); return { exported: 'wav', message: exportResult.textContent }; }
+            if (input.action === 'export_midi') { await actions.midi(); return { exported: 'midi', message: exportResult.textContent }; }
+            if (input.action === 'save') {
+              if (input.name) nameInput.value = String(input.name).slice(0, 60);
+              saveToLibrary();
+              return { saved: true, message: libraryStatus.textContent };
+            }
+            return { error: 'Unknown action.' };
+          },
+        },
+      ]);
+    });
   })();
 </script>
 

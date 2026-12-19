@@ -498,6 +498,116 @@ const STEPS = 64;
     document.addEventListener('astro:before-swap', () => { stop(); liveKit?.dispose(); liveKit = undefined; }, { once: true });
     showBars();
     refresh();
+
+    void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
+      registerPageWebMcpTools([
+        {
+          name: 'drum_maker_get_state',
+          description: 'Read the current Drum Sample Maker state: tempo, loop bars (1 to 4), active steps for kick, snare, hi-hat and tom, kit settings and saved loops.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
+          execute: async () => ({
+            bpm,
+            bars,
+            stepsPerBar: 16,
+            playing,
+            audioState: root.dataset.audioState,
+            kit: readKit(),
+            pattern: Object.fromEntries(ROWS.map((row) => [row, pattern[row].slice(0, loopSteps())])),
+            savedLibrary: readLibrary().map((item) => ({ id: item.id, name: item.name, bpm: item.bpm, bars: item.bars })),
+          }),
+        },
+        {
+          name: 'drum_maker_set_pattern',
+          description: 'Load a drum preset or set custom BPM, bar length (1 to 4), step patterns (0 off, 1 on, 2 accent) and kit parameters in the live Drum Sample Maker.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              preset: { type: 'string', enum: ['four', 'backbeat', 'break', 'halftime', 'clear'] },
+              bpm: { type: 'integer', minimum: 40, maximum: 240 },
+              bars: { type: 'integer', minimum: 1, maximum: 4 },
+              pattern: {
+                type: 'object',
+                properties: {
+                  kick: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
+                  snare: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
+                  hat: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
+                  tom: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
+                },
+                additionalProperties: false,
+              },
+            },
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            if (input.bpm !== undefined) {
+              bpm = Math.max(40, Math.min(240, Math.round(Number(input.bpm)) || 120));
+              $('[data-drum-bpm]').value = String(bpm);
+              if (Tone) Tone.getTransport().bpm.value = bpm;
+            }
+            if ([1, 2, 3, 4].includes(Number(input.bars))) {
+              bars = Number(input.bars);
+              showBars();
+            }
+            if (input.preset) {
+              const select = $('[data-drum-preset]');
+              select.value = input.preset;
+              select.dispatchEvent(new Event('change'));
+            }
+            if (input.pattern && typeof input.pattern === 'object') {
+              for (const row of ROWS) {
+                if (Array.isArray(input.pattern[row])) {
+                  pattern[row].fill(0);
+                  input.pattern[row].slice(0, STEPS).forEach((value, index) => {
+                    pattern[row][index] = [0, 1, 2].includes(value) ? value : 0;
+                  });
+                }
+              }
+              refresh();
+            }
+            return { updated: true, bpm, bars, summary: summary.textContent };
+          },
+        },
+        {
+          name: 'drum_maker_control',
+          description: 'Control playback, drum audition, library saving, or WAV loop export in the live Drum Sample Maker.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              action: { type: 'string', enum: ['play', 'stop', 'audition', 'export_wav', 'save'] },
+              instrument: { type: 'string', enum: ['kick', 'snare', 'hat', 'tom'] },
+              repeats: { type: 'integer', minimum: 1, maximum: 10 },
+              tail: { type: 'string', enum: ['wrap', 'cut', 'keep'] },
+              name: { type: 'string' },
+            },
+            required: ['action'],
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            if (input.action === 'play') { await play(); return { playing: true, bpm, bars }; }
+            if (input.action === 'stop') { stop(); return { playing: false }; }
+            if (input.action === 'audition') {
+              const inst = ROWS.includes(input.instrument) ? input.instrument : 'kick';
+              await engine();
+              liveKit.hit(inst, Tone.now(), 1);
+              return { auditioned: inst };
+            }
+            if (input.action === 'export_wav') {
+              if (input.repeats >= 1 && input.repeats <= 10) $('[data-drum-repeats]').value = String(input.repeats);
+              if (['wrap', 'cut', 'keep'].includes(input.tail)) $('[data-drum-tail]').value = input.tail;
+              await actions.wav();
+              return { exported: 'wav', message: exportResult.textContent };
+            }
+            if (input.action === 'save') {
+              if (input.name) nameInput.value = String(input.name).slice(0, 60);
+              saveToLibrary();
+              return { saved: true, message: libraryStatus.textContent };
+            }
+            return { error: 'Unknown action.' };
+          },
+        },
+      ]);
+    });
   })();
 </script>
 

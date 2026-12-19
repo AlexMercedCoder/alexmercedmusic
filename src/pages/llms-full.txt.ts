@@ -74,6 +74,7 @@ ${publicCatalog.videos.map((video) => `### ${video.title}\n\n- ID: ${video.id}\n
 - ${publicCatalog.site}/video-index.json
 - ${publicCatalog.site}/music-theory/
 - ${publicCatalog.site}/suno-prompting-guide/
+- ${publicCatalog.site}/chord-progression-maker/
 - ${publicCatalog.site}/melody-sample-maker/
 - ${publicCatalog.site}/drum-sample-maker/
 - ${publicCatalog.site}/webmcp/

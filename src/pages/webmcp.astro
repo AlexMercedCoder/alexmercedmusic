@@ -33,8 +33,25 @@ const tools = [
   ['list_albums', 'Albums or one complete album track list.'],
   ['where_to_listen', 'Verified hosting profiles and playlists by era.'],
   ['get_ai_music_perspective', 'Alex’s first-person article about AI-assisted creativity, artistic skill, access and the effect on working artists.'],
-  ['get_sample_maker_tools', 'What the in-browser Melody and Drum Sample Makers do, plus exact WAV length and sample count for a tempo and bar count.'],
+  ['get_sample_maker_tools', 'What the in-browser Melody, Drum and Chord Progression Makers do, plus exact WAV/MP3 length and sample count for a tempo, length and repeat count.'],
+  ['generate_chord_progression', 'Generate a random 4- or 8-chord progression in any key and mode with chord symbols, notes and a direct Chord Progression Maker URL.'],
+  ['build_chord_progression', 'Validate a custom 4- or 8-chord progression, calculate 3x export length and return a direct Chord Progression Maker URL.'],
   ['navigate_catalog', 'Canonical human and machine-readable site destinations.'],
+];
+const pageTools = [
+  ['chord_maker_get_state', '/chord-progression-maker/ — Read the active 4- or 8-chord progression, sound settings and saved library.'],
+  ['chord_maker_set_progression', '/chord-progression-maker/ — Load custom chords, tempo, beats per chord, sound, voicing and export repeats.'],
+  ['chord_maker_generate_random', '/chord-progression-maker/ — Generate a random progression in a selected key, mode and chord color.'],
+  ['chord_maker_control', '/chord-progression-maker/ — Play, stop, audition a chord slot, save, or export WAV, MP3 (3x default) or MIDI.'],
+  ['melody_maker_get_state', '/melody-sample-maker/ — Read the active melody notes, BPM, meter, bars, 3xOsc voice and saved library.'],
+  ['melody_maker_set_composition', '/melody-sample-maker/ — Set BPM, meter, bars, notes, or load the demo phrase in the live piano roll.'],
+  ['melody_maker_control', '/melody-sample-maker/ — Play, stop, audition C4, save, or export WAV and MIDI.'],
+  ['drum_maker_get_state', '/drum-sample-maker/ — Read the active drum pattern, BPM, bar length, synthesized kit and saved loops.'],
+  ['drum_maker_set_pattern', '/drum-sample-maker/ — Load a preset or set custom step patterns, BPM and bar length.'],
+  ['drum_maker_control', '/drum-sample-maker/ — Play, stop, audition a drum, save, or export a repeated WAV loop.'],
+  ['theory_workbench_set_view', '/music-theory/ — Switch theory workbench tabs and inspect scales, chords, progressions and palettes.'],
+  ['theory_workbench_audio', '/music-theory/ — Configure and play, stop or export WAV/MIDI from the theory progression player.'],
+  ['suno_workbench_set_view', '/suno-prompting-guide/ — Switch workbench tabs, fill prompt fields and read generated Style/Exclude outputs and warnings.'],
 ];
 ---
 
@@ -44,10 +61,15 @@ const tools = [
     <div class="shell prose__body" style="margin-top:0">
       <p class="eyebrow">Agent interface · schema {CATALOG_SCHEMA_VERSION}</p>
       <h1>WebMCP for the music catalog</h1>
-      <p class="lede">AlexMercedMusic.com registers {tools.length} read-only browser tools. Agents can find recordings and videos, inspect Suno albums, build and diagnose prompts, calculate scales and chords, translate Roman-numeral progressions, size sample-maker exports, plan projects and navigate to canonical pages without scraping visual lists.</p>
-      <h2>Available tools</h2>
+      <p class="lede">AlexMercedMusic.com registers {tools.length} global read-only browser tools plus {pageTools.length} interactive page-scoped tools on the music maker and workbench pages. Agents can find recordings and videos, inspect Suno albums, build and diagnose prompts, calculate scales and chords, generate and export chord progressions, drive the melody and drum makers, and navigate to canonical pages without scraping visual lists.</p>
+      <h2>Global read-only tools</h2>
       <dl class="facts">
         {tools.map(([name, description]) => <div><dt><code>{name}</code></dt><dd>{description}</dd></div>)}
+      </dl>
+      <h2>Interactive music tool actions (page-scoped)</h2>
+      <p>When an agent visits a music tool page, these additional tools register automatically and unregister when leaving the page.</p>
+      <dl class="facts">
+        {pageTools.map(([name, description]) => <div><dt><code>{name}</code></dt><dd>{description}</dd></div>)}
       </dl>
       <h2>Example workflow</h2>
       <ol>

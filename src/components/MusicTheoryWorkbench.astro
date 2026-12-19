@@ -206,6 +206,87 @@ const progressionOptions = theory.progressionLibrary.slice(0, 18);
       await navigator.clipboard.writeText(value); set('[data-theory-status]', 'Copied');
     }));
     updateScale(); updateChord(); updateProgression(); updatePalette();
+
+    void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
+      const switchTab = (tab) => {
+        const target = root.querySelector(`[data-theory-tab="${tab}"]`);
+        if (target) target.click();
+      };
+      registerPageWebMcpTools([
+        {
+          name: 'theory_workbench_set_view',
+          description: 'Drive the interactive Music Theory Workbench UI: switch tabs (scale, chord, progression, palette, circle), set inputs and read the rendered output.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              tab: { type: 'string', enum: ['scale', 'chord', 'progression', 'palette', 'circle'] },
+              scaleRoot: { type: 'string' },
+              scaleName: { type: 'string' },
+              chordRoot: { type: 'string' },
+              chordType: { type: 'string' },
+              progressionKey: { type: 'string', description: 'e.g. "C major" or "A minor".' },
+              progressionRoman: { type: 'string', description: 'e.g. "I-V-vi-IV".' },
+              paletteName: { type: 'string' },
+            },
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            if (input.tab) switchTab(input.tab);
+            const setSelect = (selector, value) => {
+              if (!value) return;
+              const select = root.querySelector(selector);
+              if (!select) return;
+              const match = [...select.options].find((opt) => opt.value.toLowerCase() === value.toLowerCase() || opt.textContent.toLowerCase().includes(value.toLowerCase()));
+              if (match) select.value = match.value;
+            };
+            setSelect('[data-scale-root]', input.scaleRoot);
+            setSelect('[data-scale-name]', input.scaleName);
+            setSelect('[data-chord-root]', input.chordRoot);
+            setSelect('[data-chord-type]', input.chordType);
+            setSelect('[data-progression-key]', input.progressionKey);
+            setSelect('[data-progression-name]', input.progressionRoman);
+            setSelect('[data-palette-name]', input.paletteName);
+            updateScale(); updateChord(); updateProgression(); updatePalette();
+            return {
+              scale: { title: root.querySelector('[data-scale-title]')?.textContent, notes: root.querySelector('[data-scale-notes]')?.textContent },
+              chord: { title: root.querySelector('[data-chord-title]')?.textContent, notes: root.querySelector('[data-chord-notes]')?.textContent },
+              progression: { title: root.querySelector('[data-progression-title]')?.textContent, chords: root.querySelector('[data-progression-chords]')?.textContent },
+              palette: { title: root.querySelector('[data-palette-title]')?.textContent, scales: root.querySelector('[data-palette-scales]')?.textContent },
+            };
+          },
+        },
+        {
+          name: 'theory_workbench_audio',
+          description: 'Configure and control the progression player on the Music Theory page (play, stop, download WAV or MIDI).',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              action: { type: 'string', enum: ['play', 'stop', 'wav', 'midi'] },
+              instrument: { type: 'string', enum: ['keys', 'synth', 'organ', 'pad', 'pluck'] },
+              bpm: { type: 'integer', minimum: 40, maximum: 220 },
+              beatsPerChord: { type: 'integer', enum: [1, 2, 4, 8] },
+              register: { type: 'integer', enum: [-12, 0, 12] },
+              voicing: { type: 'string', enum: ['voice-led', 'root', 'first', 'second'] },
+              repeats: { type: 'integer', enum: [1, 2, 4] },
+            },
+            required: ['action'],
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            switchTab('progression');
+            if (input.instrument) root.querySelector('[data-audio-instrument]').value = input.instrument;
+            if (input.bpm) root.querySelector('[data-audio-tempo]').value = String(input.bpm);
+            if (input.beatsPerChord) root.querySelector('[data-audio-beats]').value = String(input.beatsPerChord);
+            if (input.register !== undefined) root.querySelector('[data-audio-register]').value = String(input.register);
+            if (input.voicing) root.querySelector('[data-audio-voicing]').value = input.voicing;
+            if (input.repeats) root.querySelector('[data-audio-repeats]').value = String(input.repeats);
+            const button = root.querySelector(`[data-audio-action="${input.action}"]`);
+            if (button && !button.disabled) button.click();
+            return { action: input.action, status: root.querySelector('[data-audio-status]')?.textContent };
+          },
+        },
+      ]);
+    });
   })();
 </script>
 

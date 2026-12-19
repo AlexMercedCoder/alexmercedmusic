@@ -1,0 +1,942 @@
+---
+const roots = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+const chordTypes = [
+  ['maj', 'Major'],
+  ['min', 'Minor'],
+  ['dim', 'Diminished'],
+  ['aug', 'Augmented'],
+  ['sus2', 'Sus2'],
+  ['sus4', 'Sus4'],
+  ['5', 'Power (5)'],
+  ['6', 'Major 6'],
+  ['m6', 'Minor 6'],
+  ['7', 'Dominant 7'],
+  ['maj7', 'Major 7'],
+  ['min7', 'Minor 7'],
+  ['m7b5', 'Half-dim 7 (m7b5)'],
+  ['dim7', 'Diminished 7'],
+  ['add9', 'Add9'],
+  ['madd9', 'Minor add9'],
+  ['9', 'Dominant 9'],
+  ['maj9', 'Major 9'],
+  ['min9', 'Minor 9'],
+];
+const modes = [
+  ['major', 'Major (Ionian)'],
+  ['minor', 'Natural Minor (Aeolian)'],
+  ['dorian', 'Dorian'],
+  ['phrygian', 'Phrygian'],
+  ['lydian', 'Lydian'],
+  ['mixolydian', 'Mixolydian'],
+  ['harmonic-minor', 'Harmonic Minor'],
+];
+const instruments = [
+  ['keys', 'Electric keys'],
+  ['piano', 'Warm piano'],
+  ['synth', 'Analog synth'],
+  ['pad', 'Slow pad'],
+  ['organ', 'Organ'],
+  ['pluck', 'Plucked strings'],
+];
+const defaultChords = [
+  { root: 'C', type: 'maj' },
+  { root: 'G', type: 'maj' },
+  { root: 'A', type: 'min' },
+  { root: 'F', type: 'maj' },
+  { root: 'D', type: 'min7' },
+  { root: 'G', type: '7' },
+  { root: 'E', type: 'min7' },
+  { root: 'A', type: 'min7' },
+];
+---
+
+<div class="sample-tool" data-chord-maker data-audio-state="idle">
+  <div class="tool-bar">
+    <button type="button" class="tool-primary" data-chord-action="start">Start audio</button>
+    <button type="button" data-chord-action="play">Play</button>
+    <button type="button" data-chord-action="stop" disabled>Stop</button>
+    <label class="inline">Chords
+      <select data-chord-length>
+        <option value="4" selected>4 chords</option>
+        <option value="8">8 chords</option>
+      </select>
+    </label>
+    <label class="inline">BPM<input data-chord-bpm type="number" min="40" max="240" step="1" value="100" inputmode="numeric" /></label>
+    <label class="inline">Beats / chord
+      <select data-chord-beats>
+        <option value="1">1 beat</option>
+        <option value="2">2 beats</option>
+        <option value="4" selected>4 beats (1 bar)</option>
+        <option value="8">8 beats (2 bars)</option>
+      </select>
+    </label>
+    <span class="tool-status" data-chord-status aria-live="polite">Audio is off. Press Start audio, Play or a chord audition button to begin.</span>
+  </div>
+
+  <section class="library" aria-labelledby="chord-library-title">
+    <div class="library-head">
+      <h2 id="chord-library-title">My progressions</h2>
+      <p>Saved in this browser only. Each save keeps your chords, tempo, voicing, instrument and playback settings.</p>
+    </div>
+    <div class="library-row">
+      <label class="inline grow">Name<input data-chord-name type="text" maxlength="60" placeholder="Untitled progression" autocomplete="off" /></label>
+      <button type="button" class="tool-primary" data-chord-action="save">Save</button>
+      <button type="button" data-chord-action="new">Reset default</button>
+      <label class="inline grow">Saved progressions<select data-chord-library><option value="">No saved progressions yet</option></select></label>
+      <button type="button" data-chord-action="load">Load</button>
+      <button type="button" data-chord-action="remove">Delete</button>
+    </div>
+    <div class="library-row">
+      <button type="button" data-chord-action="backup">Download library backup</button>
+      <label class="file-button">Import backup<input type="file" accept="application/json,.json" data-chord-import /></label>
+      <p class="library-status" data-chord-library-status aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="rack" aria-labelledby="chord-gen-title">
+    <div class="rack-head">
+      <h2 id="chord-gen-title">Random generator and sound</h2>
+      <p>Generate a diatonic progression in any key and mode, or shape the playback instrument and voicing.</p>
+    </div>
+    <div class="controls-grid">
+      <fieldset class="osc">
+        <legend>Random progression in key</legend>
+        <label>Key<select data-gen-key>{roots.map((root) => <option value={root}>{root}</option>)}</select></label>
+        <label>Mode<select data-gen-mode>{modes.map(([id, label]) => <option value={id}>{label}</option>)}</select></label>
+        <label>Chord color
+          <select data-gen-flavor>
+            <option value="triads">Triads (clean)</option>
+            <option value="mixed" selected>Mixed (triads, 7ths, add9)</option>
+            <option value="sevenths">7th chords (lush)</option>
+          </select>
+        </label>
+        <button type="button" class="tool-primary" data-chord-action="randomize">Generate random progression</button>
+      </fieldset>
+
+      <fieldset class="osc">
+        <legend>Playback voice</legend>
+        <label>Sound<select data-chord-instrument>{instruments.map(([id, label]) => <option value={id}>{label}</option>)}</select></label>
+        <label>Voicing
+          <select data-chord-voicing>
+            <option value="voice-led" selected>Smooth voice leading</option>
+            <option value="root">Root position</option>
+            <option value="first">First inversion</option>
+            <option value="second">Second inversion</option>
+          </select>
+        </label>
+        <label>Register
+          <select data-chord-register>
+            <option value="-12">Low</option>
+            <option value="0" selected>Middle</option>
+            <option value="12">High</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" data-chord-bass checked /> Include octave bass root</label>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="sequencer" aria-labelledby="chord-slots-title">
+    <div class="rack-head">
+      <h2 id="chord-slots-title">Chord slots</h2>
+      <div class="slot-transport">
+        <button type="button" class="tool-primary" data-chord-action="play">Play</button>
+        <button type="button" data-chord-action="stop" disabled>Stop</button>
+        <button type="button" data-chord-action="copy">Copy chord symbols</button>
+      </div>
+    </div>
+    <div class="chord-grid" data-chord-grid>
+      {defaultChords.map((chord, index) => (
+        <fieldset class="chord-slot" data-slot={index} hidden={index >= 4}>
+          <legend>Chord {index + 1}</legend>
+          <div class="chord-slot__head">
+            <strong class="chord-symbol" data-slot-symbol>{chord.root}{chord.type === 'maj' ? '' : chord.type === 'min' ? 'm' : chord.type}</strong>
+            <button type="button" class="slot-audition" data-slot-audition={index} aria-label={`Audition chord ${index + 1}`}>Hear</button>
+          </div>
+          <p class="chord-notes" data-slot-notes></p>
+          <label>Root
+            <select data-slot-root={index}>
+              {roots.map((root) => <option value={root} selected={root === chord.root}>{root}</option>)}
+            </select>
+          </label>
+          <label>Chord type
+            <select data-slot-type={index}>
+              {chordTypes.map(([id, label]) => <option value={id} selected={id === chord.type}>{label}</option>)}
+            </select>
+          </label>
+        </fieldset>
+      ))}
+    </div>
+    <p class="roll-summary" data-chord-summary aria-live="polite"></p>
+  </section>
+
+  <section class="export" aria-labelledby="chord-export-title">
+    <div>
+      <h2 id="chord-export-title">Export</h2>
+      <p>Download the progression played 3 times as WAV or MP3, or export a Standard MIDI File for your DAW.</p>
+    </div>
+    <div class="export-row">
+      <label class="inline">Audio repeats
+        <select data-chord-repeats>
+          <option value="1">1x</option>
+          <option value="2">2x</option>
+          <option value="3" selected>3x (default)</option>
+          <option value="4">4x</option>
+          <option value="6">6x</option>
+        </select>
+      </label>
+      <button type="button" class="tool-primary" data-chord-action="wav">Download WAV (3x)</button>
+      <button type="button" class="tool-primary" data-chord-action="mp3">Download MP3 (3x)</button>
+      <button type="button" data-chord-action="midi">Download MIDI</button>
+    </div>
+    <p class="export-result" data-chord-export aria-live="polite"></p>
+  </section>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-chord-maker]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const STORE = 'amm-chord-progression-maker';
+    const LIBRARY = 'amm-chord-library';
+    const $ = (selector) => root.querySelector(selector);
+    const status = $('[data-chord-status]');
+    const summary = $('[data-chord-summary]');
+    const exportResult = $('[data-chord-export]');
+    const nameInput = $('[data-chord-name]');
+    const librarySelect = $('[data-chord-library]');
+    const libraryStatus = $('[data-chord-library-status]');
+    const lib = import('/scripts/chord-audio.js');
+    const mcpLib = import('/scripts/webmcp-helper.js');
+
+    const defaultSlots = [
+      { root: 'C', type: 'maj' },
+      { root: 'G', type: 'maj' },
+      { root: 'A', type: 'min' },
+      { root: 'F', type: 'maj' },
+      { root: 'D', type: 'min7' },
+      { root: 'G', type: '7' },
+      { root: 'E', type: 'min7' },
+      { root: 'A', type: 'min7' },
+    ];
+
+    const state = {
+      length: 4,
+      bpm: 100,
+      beatsPerChord: 4,
+      instrument: 'keys',
+      voicing: 'voice-led',
+      register: 0,
+      includeBass: true,
+      repeats: 3,
+      genKey: 'C',
+      genMode: 'major',
+      genFlavor: 'mixed',
+      chords: defaultSlots.map((item) => ({ ...item })),
+      playing: false,
+    };
+
+    const slotElements = [...root.querySelectorAll('[data-slot]')];
+    let audioContext;
+    let activeBufferSource;
+    let highlightTimer;
+    let activeSlot = -1;
+    let cachedAudio;
+
+    const getAudioModule = async () => {
+      cachedAudio ??= await lib;
+      return cachedAudio;
+    };
+
+    const wakeAudio = () => {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioContext = window.__ammChordAudioContext ||= new AudioContextClass({ latencyHint: 'interactive' });
+      if (audioContext.state !== 'running') audioContext.resume();
+      const silence = audioContext.createBufferSource();
+      silence.buffer = audioContext.createBuffer(1, 1, audioContext.sampleRate);
+      silence.connect(audioContext.destination);
+      silence.start(0);
+    };
+
+    const ensureAudio = async () => {
+      wakeAudio();
+      const audio = await getAudioModule();
+      if (audioContext.state !== 'running') await audioContext.resume();
+      root.dataset.audioState = audioContext.state;
+      $('[data-chord-action="start"]').textContent = 'Audio on';
+      return audio;
+    };
+
+    const activeChords = () => state.chords.slice(0, state.length);
+
+    const setHighlight = (index) => {
+      if (activeSlot >= 0 && slotElements[activeSlot]) slotElements[activeSlot].classList.remove('is-now');
+      activeSlot = index;
+      if (index >= 0 && slotElements[index]) slotElements[index].classList.add('is-now');
+      root.dataset.playSlot = String(index);
+    };
+
+    const setTransportButtons = (isPlaying) => {
+      root.querySelectorAll('[data-chord-action="play"]').forEach((button) => { button.disabled = isPlaying; });
+      root.querySelectorAll('[data-chord-action="stop"]').forEach((button) => { button.disabled = !isPlaying; });
+    };
+
+    const updateExportLabels = () => {
+      $('[data-chord-action="wav"]').textContent = `Download WAV (${state.repeats}x)`;
+      $('[data-chord-action="mp3"]').textContent = `Download MP3 (${state.repeats}x)`;
+    };
+
+    const renderSlots = async () => {
+      const audio = await getAudioModule();
+      slotElements.forEach((slotEl, index) => {
+        slotEl.hidden = index >= state.length;
+        const item = state.chords[index];
+        const rootSelect = slotEl.querySelector('[data-slot-root]');
+        const typeSelect = slotEl.querySelector('[data-slot-type]');
+        if (rootSelect.value !== item.root) rootSelect.value = item.root;
+        if (typeSelect.value !== item.type) typeSelect.value = item.type;
+        const symbol = audio.chordSymbol(item.root, item.type);
+        const notes = audio.chordNoteNames(item.root, item.type);
+        slotEl.querySelector('[data-slot-symbol]').textContent = symbol;
+        slotEl.querySelector('[data-slot-notes]').textContent = notes.join(' - ');
+      });
+      $('[data-chord-length]').value = String(state.length);
+      $('[data-chord-bpm]').value = String(state.bpm);
+      $('[data-chord-beats]').value = String(state.beatsPerChord);
+      $('[data-chord-instrument]').value = state.instrument;
+      $('[data-chord-voicing]').value = state.voicing;
+      $('[data-chord-register]').value = String(state.register);
+      $('[data-chord-bass]').checked = state.includeBass;
+      $('[data-chord-repeats]').value = String(state.repeats);
+      $('[data-gen-key]').value = state.genKey;
+      $('[data-gen-mode]').value = state.genMode;
+      $('[data-gen-flavor]').value = state.genFlavor;
+      updateExportLabels();
+
+      const symbols = activeChords().map((item) => audio.chordSymbol(item.root, item.type));
+      const loopDur = audio.progressionSeconds({ chordCount: state.length, bpm: state.bpm, beatsPerChord: state.beatsPerChord, repeats: 1 });
+      const exportDur = loopDur * state.repeats;
+      summary.textContent = `Progression (${state.length} chords): ${symbols.join(' | ')} (${loopDur.toFixed(1)} s per pass, ${exportDur.toFixed(1)} s at ${state.repeats}x).`;
+      root.dataset.chordCount = String(state.length);
+      root.dataset.progression = symbols.join(' ');
+    };
+
+    const snapshot = () => ({
+      length: state.length,
+      bpm: state.bpm,
+      beatsPerChord: state.beatsPerChord,
+      instrument: state.instrument,
+      voicing: state.voicing,
+      register: state.register,
+      includeBass: state.includeBass,
+      repeats: state.repeats,
+      genKey: state.genKey,
+      genMode: state.genMode,
+      genFlavor: state.genFlavor,
+      chords: state.chords.map((item) => ({ root: item.root, type: item.type })),
+    });
+
+    const persist = () => {
+      try { localStorage.setItem(STORE, JSON.stringify({ ...snapshot(), name: nameInput.value })); } catch {}
+    };
+
+    const applySnapshot = async (data) => {
+      const audio = await getAudioModule();
+      if (!data || typeof data !== 'object') return;
+      state.length = Number(data.length) === 8 ? 8 : 4;
+      state.bpm = Math.max(40, Math.min(240, Math.round(Number(data.bpm)) || 100));
+      state.beatsPerChord = [1, 2, 4, 8].includes(Number(data.beatsPerChord)) ? Number(data.beatsPerChord) : 4;
+      if (audio.CHORD_INSTRUMENTS[data.instrument]) state.instrument = data.instrument;
+      if (['voice-led', 'root', 'first', 'second'].includes(data.voicing)) state.voicing = data.voicing;
+      if ([-12, 0, 12].includes(Number(data.register))) state.register = Number(data.register);
+      if (typeof data.includeBass === 'boolean') state.includeBass = data.includeBass;
+      if ([1, 2, 3, 4, 6].includes(Number(data.repeats))) state.repeats = Number(data.repeats);
+      if (typeof data.genKey === 'string') state.genKey = audio.normalizeRoot(data.genKey);
+      if (typeof data.genMode === 'string') state.genMode = data.genMode;
+      if (['triads', 'mixed', 'sevenths'].includes(data.genFlavor)) state.genFlavor = data.genFlavor;
+      if (Array.isArray(data.chords) && data.chords.length) {
+        for (let index = 0; index < 8; index += 1) {
+          const incoming = data.chords[index];
+          if (incoming && typeof incoming === 'object') {
+            state.chords[index] = {
+              root: audio.normalizeRoot(incoming.root),
+              type: audio.normalizeChordType(incoming.type),
+            };
+          }
+        }
+      }
+      await renderSlots();
+    };
+
+    const stop = () => {
+      if (highlightTimer) { clearInterval(highlightTimer); highlightTimer = undefined; }
+      if (activeBufferSource) {
+        try { activeBufferSource.stop(); activeBufferSource.disconnect(); } catch {}
+        activeBufferSource = undefined;
+      }
+      state.playing = false;
+      setHighlight(-1);
+      setTransportButtons(false);
+      status.textContent = 'Stopped.';
+    };
+
+    const play = async () => {
+      stop();
+      const audio = await ensureAudio();
+      const plan = audio.buildVoicedProgression({
+        chords: activeChords(),
+        voicing: state.voicing,
+        register: state.register,
+        includeBass: state.includeBass,
+      });
+      const chordSeconds = (60 / state.bpm) * state.beatsPerChord;
+      status.textContent = 'Preparing playback...';
+      const rendered = await audio.renderChordProgression({
+        plan,
+        bpm: state.bpm,
+        beatsPerChord: state.beatsPerChord,
+        repeats: 1,
+        instrument: state.instrument,
+        sampleRate: audioContext.sampleRate,
+      });
+      const loopFrames = Math.round(state.length * chordSeconds * audioContext.sampleRate);
+      const buffer = audioContext.createBuffer(rendered.channels.length, loopFrames, audioContext.sampleRate);
+      rendered.channels.forEach((channel, chIndex) => {
+        const out = buffer.getChannelData(chIndex);
+        out.set(channel.subarray(0, Math.min(loopFrames, channel.length)));
+        for (let index = loopFrames; index < channel.length; index += 1) {
+          out[(index - loopFrames) % loopFrames] += channel[index];
+        }
+      });
+      const source = audioContext.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      source.connect(audioContext.destination);
+      const startedAt = audioContext.currentTime + 0.04;
+      source.start(startedAt);
+      activeBufferSource = source;
+      state.playing = true;
+      setTransportButtons(true);
+      setHighlight(0);
+      highlightTimer = window.setInterval(() => {
+        if (!state.playing) return;
+        const elapsed = Math.max(0, audioContext.currentTime - startedAt);
+        const slot = Math.floor(elapsed / chordSeconds) % state.length;
+        if (slot !== activeSlot) setHighlight(slot);
+      }, 60);
+      status.textContent = `Playing ${state.length} chords at ${state.bpm} BPM (${state.instrument}).`;
+    };
+
+    const auditionSlot = async (index) => {
+      const audio = await ensureAudio();
+      const plan = audio.buildVoicedProgression({
+        chords: activeChords(),
+        voicing: state.voicing,
+        register: state.register,
+        includeBass: state.includeBass,
+      });
+      const notes = plan[index];
+      if (!notes) return;
+      audio.auditionChordNotes(audioContext, notes, { instrument: state.instrument, duration: 1.25 });
+      const symbol = audio.chordSymbol(state.chords[index].root, state.chords[index].type);
+      status.textContent = `Auditioned Chord ${index + 1}: ${symbol}.`;
+    };
+
+    const randomize = async (overrides = {}) => {
+      const audio = await getAudioModule();
+      if (overrides.key) state.genKey = audio.normalizeRoot(overrides.key);
+      if (overrides.mode) state.genMode = overrides.mode;
+      if (overrides.length === 4 || overrides.length === 8) state.length = overrides.length;
+      if (['triads', 'mixed', 'sevenths'].includes(overrides.flavor)) state.genFlavor = overrides.flavor;
+      const generated = audio.generateRandomProgression({
+        key: state.genKey,
+        mode: state.genMode,
+        length: state.length,
+        flavor: state.genFlavor,
+      });
+      generated.forEach((item, index) => {
+        state.chords[index] = { root: item.root, type: item.type };
+      });
+      await renderSlots();
+      persist();
+      status.textContent = `Generated ${state.length} chords in ${state.genKey} ${state.genMode}: ${generated.map((item) => item.symbol).join(' | ')}.`;
+      return generated;
+    };
+
+    // ---- library --------------------------------------------------------
+    const isProgression = (item) => item && typeof item.name === 'string' && Array.isArray(item.chords) && item.chords.length >= 4;
+    const readLibrary = () => {
+      try {
+        const data = JSON.parse(localStorage.getItem(LIBRARY) || '[]');
+        return Array.isArray(data) ? data.filter(isProgression) : [];
+      } catch { return []; }
+    };
+    const writeLibrary = (items) => {
+      try { localStorage.setItem(LIBRARY, JSON.stringify(items)); return true; }
+      catch { libraryStatus.textContent = 'This browser would not store the library. Download a backup instead.'; return false; }
+    };
+    const renderLibrary = (selectedId = librarySelect.value) => {
+      const items = readLibrary().sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+      librarySelect.replaceChildren(...(items.length
+        ? items.map((item) => new Option(`${item.name} (${item.length || 4} chords, ${item.bpm || 100} BPM)`, item.id))
+        : [new Option('No saved progressions yet', '')]));
+      if (items.some((item) => item.id === selectedId)) librarySelect.value = selectedId;
+      librarySelect.disabled = !items.length;
+      $('[data-chord-action="load"]').disabled = !items.length;
+      $('[data-chord-action="remove"]').disabled = !items.length;
+      root.dataset.libraryCount = String(items.length);
+    };
+    const saveToLibrary = (customName) => {
+      const name = String(customName ?? nameInput.value).trim().slice(0, 60) || `Progression ${new Date().toLocaleString()}`;
+      nameInput.value = name;
+      const items = readLibrary();
+      const existing = items.find((item) => item.name.toLowerCase() === name.toLowerCase());
+      const entry = { ...snapshot(), id: existing?.id ?? `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, name, savedAt: Date.now() };
+      const next = existing ? items.map((item) => (item === existing ? entry : item)) : [...items, entry];
+      if (!writeLibrary(next)) return null;
+      renderLibrary(entry.id);
+      persist();
+      libraryStatus.textContent = `${existing ? 'Updated' : 'Saved'} "${name}" (${entry.length} chords).`;
+      return entry;
+    };
+    const loadFromLibrary = async () => {
+      const item = readLibrary().find((candidate) => candidate.id === librarySelect.value);
+      if (!item) return;
+      stop();
+      await applySnapshot(item);
+      nameInput.value = item.name;
+      persist();
+      libraryStatus.textContent = `Loaded "${item.name}".`;
+    };
+
+    const exportAudio = async (format) => {
+      const audio = await getAudioModule();
+      const plan = audio.buildVoicedProgression({
+        chords: activeChords(),
+        voicing: state.voicing,
+        register: state.register,
+        includeBass: state.includeBass,
+      });
+      exportResult.textContent = format === 'mp3' ? 'Rendering audio and encoding MP3...' : 'Rendering WAV...';
+      const started = performance.now();
+      const rendered = await audio.renderChordProgression({
+        plan,
+        bpm: state.bpm,
+        beatsPerChord: state.beatsPerChord,
+        repeats: state.repeats,
+        instrument: state.instrument,
+      });
+      const slug = `${state.length}chords-${state.bpm}bpm-${state.repeats}x`;
+      if (format === 'mp3') {
+        const mp3 = await audio.encodeMp3FromChannels(rendered.channels, rendered.sampleRate, 192);
+        const fileName = `chord-progression-${slug}.mp3`;
+        audio.downloadBytes(mp3, fileName, 'audio/mpeg');
+        root.dataset.lastRender = JSON.stringify({ format: 'mp3', bytes: mp3.length, duration: rendered.duration, repeats: state.repeats, ms: Math.round(performance.now() - started) });
+        exportResult.textContent = `Saved ${fileName}: ${state.repeats}x playback, ${rendered.duration.toFixed(1)} s, 192 kbps stereo MP3 (${Math.round(mp3.length / 1024)} KB).`;
+        return { fileName, format: 'mp3', bytes: mp3.length, durationSeconds: Number(rendered.duration.toFixed(2)), repeats: state.repeats };
+      }
+      const wav = audio.encodeWavFromChannels(rendered.channels, rendered.sampleRate);
+      const fileName = `chord-progression-${slug}.wav`;
+      audio.downloadBytes(wav, fileName, 'audio/wav');
+      root.dataset.lastRender = JSON.stringify({ format: 'wav', bytes: wav.length, duration: rendered.duration, repeats: state.repeats, ms: Math.round(performance.now() - started) });
+      exportResult.textContent = `Saved ${fileName}: ${state.repeats}x playback, ${rendered.duration.toFixed(1)} s, 44.1 kHz 16-bit stereo WAV (${Math.round(wav.length / 1024)} KB).`;
+      return { fileName, format: 'wav', bytes: wav.length, durationSeconds: Number(rendered.duration.toFixed(2)), repeats: state.repeats };
+    };
+
+    const exportMidiFile = async () => {
+      const audio = await getAudioModule();
+      const plan = audio.buildVoicedProgression({
+        chords: activeChords(),
+        voicing: state.voicing,
+        register: state.register,
+        includeBass: state.includeBass,
+      });
+      const midi = audio.encodeChordMidi({
+        plan,
+        bpm: state.bpm,
+        beatsPerChord: state.beatsPerChord,
+        repeats: 1,
+        instrument: state.instrument,
+        name: nameInput.value.trim() || 'Chord Progression',
+      });
+      const fileName = `chord-progression-${state.length}chords-${state.bpm}bpm.mid`;
+      audio.downloadBytes(midi, fileName, 'audio/midi');
+      exportResult.textContent = `Saved ${fileName}: ${state.length} chords at ${state.bpm} BPM (${state.beatsPerChord} beats per chord).`;
+      return { fileName, format: 'midi', bytes: midi.length, chords: state.length, bpm: state.bpm };
+    };
+
+    // ---- event wiring ---------------------------------------------------
+    root.querySelectorAll('[data-slot-root]').forEach((select) => select.addEventListener('change', async () => {
+      const index = Number(select.dataset.slotRoot);
+      state.chords[index].root = select.value;
+      await renderSlots();
+      persist();
+      if (audioContext && !state.playing) void auditionSlot(index);
+    }));
+    root.querySelectorAll('[data-slot-type]').forEach((select) => select.addEventListener('change', async () => {
+      const index = Number(select.dataset.slotType);
+      state.chords[index].type = select.value;
+      await renderSlots();
+      persist();
+      if (audioContext && !state.playing) void auditionSlot(index);
+    }));
+    root.querySelectorAll('[data-slot-audition]').forEach((button) => button.addEventListener('click', () => {
+      void auditionSlot(Number(button.dataset.slotAudition));
+    }));
+
+    $('[data-chord-length]').addEventListener('change', async (event) => {
+      if (state.playing) stop();
+      state.length = Number(event.target.value) === 8 ? 8 : 4;
+      await renderSlots();
+      persist();
+    });
+    $('[data-chord-bpm]').addEventListener('change', async (event) => {
+      state.bpm = Math.max(40, Math.min(240, Math.round(Number(event.target.value)) || 100));
+      event.target.value = String(state.bpm);
+      await renderSlots();
+      persist();
+      if (state.playing) void play();
+    });
+    $('[data-chord-beats]').addEventListener('change', async (event) => {
+      state.beatsPerChord = Number(event.target.value);
+      await renderSlots();
+      persist();
+      if (state.playing) void play();
+    });
+    $('[data-chord-instrument]').addEventListener('change', async (event) => {
+      state.instrument = event.target.value;
+      persist();
+      if (state.playing) void play();
+    });
+    $('[data-chord-voicing]').addEventListener('change', async (event) => {
+      state.voicing = event.target.value;
+      persist();
+      if (state.playing) void play();
+    });
+    $('[data-chord-register]').addEventListener('change', async (event) => {
+      state.register = Number(event.target.value);
+      persist();
+      if (state.playing) void play();
+    });
+    $('[data-chord-bass]').addEventListener('change', async (event) => {
+      state.includeBass = event.target.checked;
+      persist();
+      if (state.playing) void play();
+    });
+    $('[data-chord-repeats]').addEventListener('change', async (event) => {
+      state.repeats = Number(event.target.value);
+      await renderSlots();
+      persist();
+    });
+    $('[data-gen-key]').addEventListener('change', (event) => { state.genKey = event.target.value; persist(); });
+    $('[data-gen-mode]').addEventListener('change', (event) => { state.genMode = event.target.value; persist(); });
+    $('[data-gen-flavor]').addEventListener('change', (event) => { state.genFlavor = event.target.value; persist(); });
+    nameInput.addEventListener('change', () => persist());
+    nameInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        saveToLibrary();
+      }
+    });
+
+    $('[data-chord-import]').addEventListener('change', async (event) => {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        const incoming = (Array.isArray(data) ? data : data.progressions ?? []).filter(isProgression);
+        if (!incoming.length) throw new Error('no progressions');
+        const items = readLibrary();
+        let added = 0;
+        for (const item of incoming) {
+          const entry = { ...item, id: item.id || `c${Date.now().toString(36)}${added}`, name: item.name.slice(0, 60), savedAt: Number(item.savedAt) || Date.now() };
+          const match = items.findIndex((existing) => existing.id === entry.id || existing.name.toLowerCase() === entry.name.toLowerCase());
+          if (match < 0) { items.push(entry); added += 1; }
+          else if (entry.savedAt >= (items[match].savedAt || 0)) items[match] = { ...entry, id: items[match].id };
+        }
+        if (!writeLibrary(items)) return;
+        renderLibrary();
+        libraryStatus.textContent = `Imported ${incoming.length} ${incoming.length === 1 ? 'progression' : 'progressions'} (${added} new).`;
+      } catch {
+        libraryStatus.textContent = 'That file is not a Chord Progression Maker library backup.';
+      }
+    });
+
+    const actions = {
+      start: async () => { await ensureAudio(); status.textContent = `Audio on (${audioContext.state}, ${audioContext.sampleRate} Hz).`; },
+      play,
+      stop,
+      randomize: () => randomize(),
+      copy: async () => {
+        const audio = await getAudioModule();
+        const text = activeChords().map((item) => audio.chordSymbol(item.root, item.type)).join(' - ');
+        try {
+          await navigator.clipboard.writeText(text);
+          status.textContent = `Copied: ${text}`;
+        } catch {
+          status.textContent = `Chords: ${text}`;
+        }
+      },
+      save: () => saveToLibrary(),
+      load: () => loadFromLibrary(),
+      new: async () => {
+        stop();
+        state.chords = defaultSlots.map((item) => ({ ...item }));
+        state.length = 4;
+        state.bpm = 100;
+        state.beatsPerChord = 4;
+        nameInput.value = '';
+        await renderSlots();
+        persist();
+        libraryStatus.textContent = 'Reset to the default 4-chord progression.';
+      },
+      remove: () => {
+        const item = readLibrary().find((candidate) => candidate.id === librarySelect.value);
+        if (!item) return;
+        const button = $('[data-chord-action="remove"]');
+        if (button.dataset.confirm !== item.id) {
+          button.dataset.confirm = item.id;
+          button.textContent = `Delete "${item.name.slice(0, 20)}"?`;
+          setTimeout(() => { button.dataset.confirm = ''; button.textContent = 'Delete'; }, 3000);
+          return;
+        }
+        button.dataset.confirm = '';
+        button.textContent = 'Delete';
+        if (!writeLibrary(readLibrary().filter((candidate) => candidate.id !== item.id))) return;
+        renderLibrary();
+        libraryStatus.textContent = `Deleted "${item.name}".`;
+      },
+      backup: async () => {
+        const items = readLibrary();
+        if (!items.length) { libraryStatus.textContent = 'Save a progression first; the library is empty.'; return; }
+        const audio = await getAudioModule();
+        const json = JSON.stringify({ app: 'Chord Progression Maker', version: 1, exportedAt: new Date().toISOString(), progressions: items }, null, 2);
+        audio.downloadBytes(new TextEncoder().encode(json), `chord-library-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+        libraryStatus.textContent = `Downloaded a backup of ${items.length} ${items.length === 1 ? 'progression' : 'progressions'}.`;
+      },
+      wav: () => exportAudio('wav'),
+      mp3: () => exportAudio('mp3'),
+      midi: () => exportMidiFile(),
+    };
+
+    root.querySelectorAll('[data-chord-action]').forEach((button) => button.addEventListener('click', async () => {
+      try { await actions[button.dataset.chordAction](); }
+      catch (error) { console.warn(error); status.textContent = `Audio error: ${error instanceof Error ? error.message : String(error)}`; }
+    }));
+
+    // ---- init from URL params or localStorage ---------------------------
+    const init = async () => {
+      const audio = await getAudioModule();
+      const params = new URLSearchParams(window.location.search);
+      const urlChords = params.get('chords');
+      if (urlChords) {
+        const parsed = urlChords.split(',').map((token) => {
+          const [rawRoot, rawType] = token.split(':');
+          return { root: audio.normalizeRoot(rawRoot), type: audio.normalizeChordType(rawType || 'maj') };
+        }).slice(0, 8);
+        if (parsed.length) {
+          state.length = parsed.length > 4 ? 8 : 4;
+          parsed.forEach((item, index) => { state.chords[index] = item; });
+        }
+        if (params.get('bpm')) state.bpm = Math.max(40, Math.min(240, Number(params.get('bpm')) || 100));
+        if (params.get('beats') && [1, 2, 4, 8].includes(Number(params.get('beats')))) state.beatsPerChord = Number(params.get('beats'));
+        if (params.get('instrument') && audio.CHORD_INSTRUMENTS[params.get('instrument')]) state.instrument = params.get('instrument');
+      } else {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+          if (saved) {
+            await applySnapshot(saved);
+            if (typeof saved.name === 'string') nameInput.value = saved.name.slice(0, 60);
+          }
+        } catch {}
+      }
+      renderLibrary();
+      await renderSlots();
+
+      // ---- Page-scoped WebMCP tools -------------------------------------
+      const { registerPageWebMcpTools } = await mcpLib;
+      registerPageWebMcpTools([
+        {
+          name: 'chord_maker_get_state',
+          description: 'Read the current Chord Progression Maker state: chord count (4 or 8), chord slots with symbols and note names, tempo, beats per chord, sound, voicing, export repeats and saved library.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
+          execute: async () => {
+            const mod = await getAudioModule();
+            const chords = activeChords().map((item, index) => ({
+              slot: index + 1,
+              root: item.root,
+              type: item.type,
+              symbol: mod.chordSymbol(item.root, item.type),
+              notes: mod.chordNoteNames(item.root, item.type),
+            }));
+            return {
+              ...snapshot(),
+              chords,
+              playing: state.playing,
+              audioState: root.dataset.audioState,
+              savedLibrary: readLibrary().map((item) => ({ id: item.id, name: item.name, length: item.length, bpm: item.bpm })),
+            };
+          },
+        },
+        {
+          name: 'chord_maker_set_progression',
+          description: 'Set a 4- or 8-chord progression and playback settings in the live Chord Progression Maker.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              chords: {
+                type: 'array',
+                minItems: 1,
+                maxItems: 8,
+                items: {
+                  type: 'object',
+                  properties: {
+                    root: { type: 'string', description: 'Root note such as C, Db, D, Eb, E, F, F#, G, Ab, A, Bb, B.' },
+                    type: { type: 'string', description: 'Chord type such as maj, min, dim, aug, sus2, sus4, 5, 6, m6, 7, maj7, min7, m7b5, dim7, add9, madd9, 9, maj9, min9.' },
+                  },
+                  required: ['root', 'type'],
+                },
+              },
+              length: { type: 'integer', enum: [4, 8] },
+              bpm: { type: 'integer', minimum: 40, maximum: 240 },
+              beatsPerChord: { type: 'integer', enum: [1, 2, 4, 8] },
+              instrument: { type: 'string', enum: ['keys', 'piano', 'synth', 'pad', 'organ', 'pluck'] },
+              voicing: { type: 'string', enum: ['voice-led', 'root', 'first', 'second'] },
+              register: { type: 'integer', enum: [-12, 0, 12] },
+              includeBass: { type: 'boolean' },
+              repeats: { type: 'integer', enum: [1, 2, 3, 4, 6] },
+            },
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            const mod = await getAudioModule();
+            if (state.playing) stop();
+            const next = { ...snapshot(), ...input };
+            if (Array.isArray(input.chords) && !input.length) {
+              next.length = input.chords.length > 4 ? 8 : 4;
+            }
+            await applySnapshot(next);
+            persist();
+            const chords = activeChords().map((item, index) => ({
+              slot: index + 1,
+              root: item.root,
+              type: item.type,
+              symbol: mod.chordSymbol(item.root, item.type),
+              notes: mod.chordNoteNames(item.root, item.type),
+            }));
+            return { updated: true, length: state.length, bpm: state.bpm, beatsPerChord: state.beatsPerChord, instrument: state.instrument, repeats: state.repeats, chords };
+          },
+        },
+        {
+          name: 'chord_maker_generate_random',
+          description: 'Generate a random 4- or 8-chord progression in a chosen key and mode and load it into the Chord Progression Maker.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              key: { type: 'string', description: 'Tonic note (C, Db, D, Eb, E, F, F#, G, Ab, A, Bb, B).' },
+              mode: { type: 'string', enum: ['major', 'minor', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'harmonic-minor'] },
+              length: { type: 'integer', enum: [4, 8] },
+              flavor: { type: 'string', enum: ['triads', 'mixed', 'sevenths'] },
+            },
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            const generated = await randomize(input);
+            return { key: state.genKey, mode: state.genMode, length: state.length, flavor: state.genFlavor, chords: generated };
+          },
+        },
+        {
+          name: 'chord_maker_control',
+          description: 'Control playback, chord audition, library saving, or WAV, MP3 (3x default) and MIDI exports in the Chord Progression Maker.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              action: { type: 'string', enum: ['play', 'stop', 'audition_chord', 'export_wav', 'export_mp3', 'export_midi', 'save'] },
+              slot: { type: 'integer', minimum: 1, maximum: 8, description: '1-based chord slot for audition_chord.' },
+              name: { type: 'string', description: 'Optional name when saving to the browser library.' },
+            },
+            required: ['action'],
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            if (input.action === 'play') { await play(); return { playing: true, bpm: state.bpm, chords: state.length }; }
+            if (input.action === 'stop') { stop(); return { playing: false }; }
+            if (input.action === 'audition_chord') {
+              const index = Math.max(0, Math.min(state.length - 1, (Number(input.slot) || 1) - 1));
+              await auditionSlot(index);
+              return { auditionedSlot: index + 1 };
+            }
+            if (input.action === 'export_wav') return exportAudio('wav');
+            if (input.action === 'export_mp3') return exportAudio('mp3');
+            if (input.action === 'export_midi') return exportMidiFile();
+            if (input.action === 'save') {
+              const saved = saveToLibrary(input.name);
+              return saved ? { saved: true, id: saved.id, name: saved.name } : { saved: false, error: 'Could not save to localStorage.' };
+            }
+            return { error: 'Unknown action.' };
+          },
+        },
+      ]);
+    };
+
+    document.addEventListener('astro:before-swap', () => { stop(); }, { once: true });
+    void init();
+  })();
+</script>
+
+<style>
+  .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
+  .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
+  .tool-status { flex:1 1 14rem; color:var(--electronic); font:650 .72rem/1.4 var(--mono); text-align:right; align-self:center; }
+  button { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.55rem .9rem; font:650 .78rem/1.1 var(--sans); cursor:pointer; min-height:2.4rem; }
+  button:hover:not(:disabled) { border-color:var(--acoustic); color:var(--acoustic); }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline:2px solid var(--acoustic); outline-offset:2px; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .tool-primary { background:var(--acoustic); border-color:var(--acoustic); color:var(--night-900); }
+  .tool-primary:hover:not(:disabled) { color:var(--night-900); filter:brightness(1.1); }
+  [data-audio-state="running"] [data-chord-action="start"] { background:transparent; color:var(--electronic); border-color:var(--electronic); }
+  label { display:grid; gap:.35rem; color:var(--ink-faint); font:650 .68rem/1.2 var(--mono); }
+  select, input[type="number"], input[type="text"] { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.5rem .55rem; font:500 max(.85rem, 1em)/1.2 var(--sans); min-height:2.4rem; }
+  input[type="number"] { width:5.5rem; }
+  .check { display:flex; align-items:center; gap:.5rem; color:var(--ink-soft); font-size:.82rem; font-family:var(--sans); }
+  .check input { accent-color:var(--acoustic); width:1.1rem; height:1.1rem; }
+  .rack, .sequencer, .export, .library { padding:1.25rem; border-bottom:1px solid var(--rule); }
+  .library { display:grid; gap:.8rem; }
+  .library-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem 1rem; }
+  .library-head h2, .rack-head h2, .export h2 { margin:0; font-size:1.15rem; color:var(--ink); }
+  .library-head p, .rack-head p { margin:0; color:var(--ink-soft); font-size:.86rem; }
+  .library-row, .slot-transport, .export-row { display:flex; flex-wrap:wrap; align-items:end; gap:.6rem; }
+  .library-row .grow { flex:1 1 12rem; }
+  .library-row input[type="text"], .library-row select { width:100%; min-width:0; }
+  .file-button { display:inline-flex; align-items:center; border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.55rem .9rem; font:650 .78rem/1.1 var(--sans); cursor:pointer; min-height:2.4rem; }
+  .file-button:hover { border-color:var(--acoustic); color:var(--acoustic); }
+  .file-button:focus-within { outline:2px solid var(--acoustic); outline-offset:2px; }
+  .file-button input { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+  .library-status { flex:1 1 14rem; margin:0; color:var(--electronic); font:600 .74rem/1.4 var(--mono); }
+  .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem 1rem; margin-bottom:1rem; }
+  .controls-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.9rem; }
+  .osc { display:grid; gap:.75rem; align-content:start; margin:0; padding:1rem; border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-900); }
+  .osc legend { padding:0 .35rem; color:var(--acoustic); font:700 .72rem/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; }
+  .chord-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:.8rem; }
+  .chord-slot { display:grid; gap:.65rem; align-content:start; margin:0; padding:.9rem; border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-900); transition:border-color .15s ease, box-shadow .15s ease; }
+  .chord-slot[hidden] { display:none; }
+  .chord-slot.is-now { border-color:var(--acoustic); box-shadow:0 0 0 2px color-mix(in srgb, var(--acoustic) 35%, transparent); }
+  .chord-slot legend { padding:0 .35rem; color:var(--ink-faint); font:700 .68rem/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; }
+  .chord-slot__head { display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
+  .chord-symbol { font-size:1.35rem; color:var(--ink); font-family:var(--display, var(--sans)); }
+  .slot-audition { padding:.35rem .7rem; min-height:2rem; font-size:.72rem; }
+  .chord-notes { margin:0; color:var(--electronic); font:600 .76rem/1.3 var(--mono); min-height:1.1em; }
+  .roll-summary, .export p { margin:.8rem 0 0; color:var(--ink-soft); font-size:.88rem; }
+  .export { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:1rem 2rem; align-items:end; border-bottom:0; }
+  .export p { margin-top:.4rem; }
+  .export .export-result { grid-column:1 / -1; color:var(--electronic); font:600 .78rem/1.4 var(--mono); min-height:1.2em; margin:0; }
+  @media (max-width:960px) { .chord-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .export { grid-template-columns:1fr; } }
+  @media (max-width:640px) {
+    .controls-grid, .chord-grid { grid-template-columns:1fr; }
+    .tool-status { text-align:left; flex-basis:100%; }
+    .rack, .sequencer, .export, .library, .tool-bar { padding:1rem; }
+  }
+</style>

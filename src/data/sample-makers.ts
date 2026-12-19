@@ -21,4 +21,18 @@ export const sampleMakers = {
     composition: ['1 to 4 bars of 16 steps in 4/4', '40 to 240 BPM', 'Every step cycles off, on and accent', 'Pattern presets for four on the floor, backbeat, breakbeat and half-time', 'Save loops to a library in this browser, load them later and back the library up as a JSON file'],
     exports: [['WAV', '44.1 kHz, 16-bit stereo, the loop repeated 1 to 10 times']],
   },
+  chords: {
+    title: 'Chord Progression Maker',
+    path: '/chord-progression-maker/',
+    pageUrl: 'https://alexmercedmusic.com/chord-progression-maker/',
+    description: 'Build a 4- or 8-chord progression by picking each root note and chord type or generating random progressions in any key and mode, then play it back and export WAV or MP3 (played 3 times) or MIDI.',
+    summary: 'A 4- or 8-chord progression builder and key/mode randomizer with live Web Audio playback and WAV, MP3 (3x) and MIDI exports.',
+    voice: ['Six synthesized voices: electric keys, warm piano, analog synth, slow pad, organ and plucked strings', 'Smooth voice leading, root position, first inversion or second inversion', 'Low, middle or high register with optional octave bass root'],
+    composition: ['4-chord or 8-chord progression slots', '12 chromatic roots and 19 chord types from triads to 7ths, sus, add9 and 9ths', 'Random generator for any key across 7 modes (Major, Natural Minor, Dorian, Phrygian, Lydian, Mixolydian, Harmonic Minor)', '40 to 240 BPM with 1, 2, 4 or 8 beats per chord', 'Save progressions to a library in this browser, load them later and back the library up as a JSON file'],
+    exports: [
+      ['WAV', '44.1 kHz, 16-bit stereo, rendered offline through the selected sound (3 repeats by default)'],
+      ['MP3', '192 kbps stereo MP3 encoded in the browser (3 repeats by default)'],
+      ['MIDI', 'Standard MIDI File with voiced chord notes, tempo and instrument program'],
+    ],
+  },
 };

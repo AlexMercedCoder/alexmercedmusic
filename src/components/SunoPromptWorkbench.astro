@@ -192,6 +192,58 @@ const meters = [
       status.textContent = `${button.previousElementSibling?.textContent || 'Text'} copied`;
     }));
     updateBuilder(); updateChords(); updateMeter(); updateDiagnosis();
+
+    void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
+      registerPageWebMcpTools([
+        {
+          name: 'suno_workbench_set_view',
+          description: 'Drive the interactive Suno Prompting Workbench UI: switch tabs (builder, chords, meter, diagnose), update fields and return the rendered Style prompt, Exclude list and warnings.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              tab: { type: 'string', enum: ['builder', 'chords', 'meter', 'diagnose'] },
+              fields: {
+                type: 'object',
+                properties: {
+                  genre: { type: 'string' }, key: { type: 'string' }, progression: { type: 'string' },
+                  harmonic: { type: 'string' }, tempo: { type: 'string' }, meter: { type: 'string' },
+                  grouping: { type: 'string' }, vocal: { type: 'string' }, instruments: { type: 'string' },
+                  arrangement: { type: 'string' }, production: { type: 'string' }, ending: { type: 'string' }, exclude: { type: 'string' },
+                },
+                additionalProperties: false,
+              },
+              chordKey: { type: 'string' },
+              chordProgression: { type: 'string', enum: ['pop', 'reflective', 'functional', 'jazz', 'minor', 'minor-cadence', 'mixolydian', 'dorian'] },
+              meterGrouping: { type: 'string' },
+              diagnosis: { type: 'string', enum: ['chorus', 'key', 'meter', 'lyrics', 'crowded', 'drums', 'ending', 'pronunciation'] },
+            },
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            if (input.tab) root.querySelector(`[data-tab="${input.tab}"]`)?.click();
+            if (input.fields && typeof input.fields === 'object') {
+              for (const [key, value] of Object.entries(input.fields)) {
+                const el = root.querySelector(`[data-field="${key}"]`);
+                if (el && value !== undefined) el.value = String(value);
+              }
+            }
+            if (input.chordKey) root.querySelector('[data-chord-key]').value = input.chordKey;
+            if (input.chordProgression) root.querySelector('[data-chord-progression]').value = input.chordProgression;
+            if (input.meterGrouping) root.querySelector('[data-meter-grouping]').value = input.meterGrouping;
+            if (input.diagnosis) root.querySelector('[data-diagnosis]').value = input.diagnosis;
+            updateBuilder(); updateChords(); updateMeter(); updateDiagnosis();
+            return {
+              stylePrompt: root.querySelector('[data-output="style"]')?.textContent || '',
+              exclude: root.querySelector('[data-output="exclude"]')?.textContent || '',
+              warnings: [...root.querySelectorAll('[data-warnings] li')].map((li) => li.textContent),
+              chords: root.querySelector('[data-output="chords"]')?.textContent || '',
+              meterPrompt: root.querySelector('[data-output="meter"]')?.textContent || '',
+              diagnosis: root.querySelector('[data-diagnosis-output]')?.textContent || '',
+            };
+          },
+        },
+      ]);
+    });
   })();
 </script>
 

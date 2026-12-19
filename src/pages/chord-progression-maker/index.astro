@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ChordProgressionMaker from '../../components/ChordProgressionMaker.astro';
+import { sampleMakers } from '../../data/sample-makers';
+import { SITE } from '../../data/catalog-model';
+
+const tool = sampleMakers.chords;
+const faqs = [
+  ['How many chords can I put in a progression?', 'Switch between 4-chord and 8-chord progressions at any time. All 8 slots stay preserved when you switch back to 4 chords, so you can experiment without losing your second half.'],
+  ['Why do WAV and MP3 export 3 repeats by default?', 'A 4- or 8-chord progression played three times gives you an immediate verse or loop reference you can drop straight into a DAW, practice over, or upload as an audio seed. You can also adjust the repeat count before exporting.'],
+  ['What is the difference between WAV, MP3 and MIDI downloads?', 'WAV is uncompressed 44.1 kHz 16-bit stereo audio. MP3 is a compact 192 kbps stereo file encoded right in your browser. MIDI contains only the voiced notes, tempo and instrument program so you can assign any plugin in your DAW.'],
+  ['How does the random progression generator work?', 'Pick a key, one of seven modes (Major, Natural Minor, Dorian, Phrygian, Lydian, Mixolydian or Harmonic Minor) and a chord color (triads, mixed or 7ths). The generator builds diatonic progressions with natural opening and cadential movement.'],
+  ['Does anything get uploaded?', 'No. Playback, offline WAV rendering, MP3 encoding and MIDI export all run locally in your browser. Saved progressions live only in local storage on your device.'],
+  ['Can AI agents use this tool?', 'Yes. The page registers live WebMCP tools so browser agents can read the current progression, set custom chords, generate random progressions in any key and mode, and trigger playback or exports.'],
+];
+const jsonLd = [
+  { '@type': 'TechArticle', '@id': `${tool.pageUrl}#article`, headline: tool.title, description: tool.description, url: tool.pageUrl, datePublished: '2026-12-19', dateModified: '2026-12-19', author: { '@id': 'https://alexmerced.com/#alexmerced' }, publisher: { '@id': 'https://alexmerced.com/#alexmerced' }, about: ['chord progression', 'chord generator', 'music theory', 'MIDI', 'WAV', 'MP3', 'songwriting'], proficiencyLevel: 'Beginner' },
+  { '@type': 'WebApplication', '@id': `${tool.pageUrl}#app`, name: tool.title, url: tool.pageUrl, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any modern web browser', browserRequirements: 'Requires the Web Audio API', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, featureList: [...tool.voice, ...tool.composition, ...tool.exports.map(([format, detail]) => `${format}: ${detail}`)] },
+  { '@type': 'FAQPage', mainEntity: faqs.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: tool.title, item: tool.pageUrl }] },
+];
+---
+
+<Base title={tool.title} description={tool.description} keywords={['chord progression maker', 'chord progression generator', 'online chord builder', 'chord progression to MIDI', 'chord progression WAV MP3 export', 'random chord progression in key', 'Web Audio chord synth']} jsonLd={jsonLd} ogType="article" dateModified="2026-12-19">
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: tool.title }]} />
+  <section class="section section--tight" data-era="acoustic"><div class="shell"><p class="eyebrow">Browser tool · no upload · WebMCP enabled</p><h1>{tool.title}</h1><p class="lede">Build a 4- or 8-chord progression by selecting each root note and chord type, or generate random progressions in any key and mode. Play it back and export WAV or MP3 (3x) or MIDI.</p><div class="btn-row"><a class="btn btn--primary" href="#maker">Open the maker</a><a class="btn" href="/melody-sample-maker/">Melody Sample Maker</a><a class="btn" href="/drum-sample-maker/">Drum Sample Maker</a><a class="btn" href="/music-theory/">Music theory guide</a></div></div></section>
+
+  <section class="section section--tight" id="maker"><div class="shell"><ChordProgressionMaker /></div></section>
+
+  <section class="section section--tight"><div class="shell"><div class="section__head"><p class="eyebrow">How it works</p><h2>From chord symbols to playable audio and MIDI</h2></div><div class="grid grid--3">
+    <article class="card"><h3>Choose or randomize chords</h3><ul class="facts-list">{tool.composition.map((item) => <li>{item}</li>)}</ul></article>
+    <article class="card"><h3>Shape the voicing and sound</h3><ul class="facts-list">{tool.voice.map((item) => <li>{item}</li>)}</ul><p>Smooth voice leading minimizes jumps between adjacent chords so transitions feel natural on keys, pads or synths.</p></article>
+    <article class="card"><h3>Export</h3><ul class="facts-list">{tool.exports.map(([format, detail]) => <li><strong>{format}:</strong> {detail}</li>)}</ul><p>Drop the 3x WAV or MP3 into a practice session or audio seed, or bring the MIDI straight into your DAW.</p></article>
+  </div></div></section>
+
+  <section class="section section--tight"><div class="shell"><div class="section__head"><p class="eyebrow">Common questions</p><h2>Short answers</h2></div><div class="faq-list">{faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
+</Base>
+
+<style>
+  .facts-list { margin:.8rem 0; padding-left:1.1rem; color:var(--ink-soft); font-size:.92rem; display:grid; gap:.3rem; }
+  .faq-list { display:grid; gap:.75rem; max-width:55rem; }.faq-list details { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); }.faq-list summary { cursor:pointer; padding:1rem; color:var(--ink); font-weight:700; }.faq-list p { padding:1rem; margin:0; color:var(--ink-soft); border-top:1px solid var(--rule); }
+</style>
