@@ -197,12 +197,28 @@ export const buildVoicedProgression = ({ chords, voicing = 'voice-led', register
     const rawNotes = type.intervals.map((interval) => baseMidi + interval);
     const upper = voiceChord(rawNotes, voicing, previous);
     previous = upper;
-    if (!includeBass) return upper;
-    let bass = 48 + register + rootIndex;
+    const hasSlash = item.bass && item.bass !== 'auto';
+    if (!includeBass && !hasSlash) return upper;
+    const bassIndex = hasSlash ? ROOTS.indexOf(normalizeRoot(item.bass)) : rootIndex;
+    let bass = 48 + register + bassIndex;
     while (bass >= upper[0]) bass -= 12;
     while (bass < 33) bass += 12;
     return [bass, ...upper];
   });
+};
+
+export const analyzeChordInKey = (root, typeId, key = 'C', mode = 'major') => {
+  const modeSpec = MODE_MAP.get(mode) ?? MODES[0];
+  const keyIndex = ROOTS.indexOf(normalizeRoot(key));
+  const chordIndex = ROOTS.indexOf(normalizeRoot(root));
+  const diff = (chordIndex - keyIndex + 12) % 12;
+  const deg = modeSpec.steps.indexOf(diff);
+  if (deg < 0) return { diatonic: false, roman: 'Borrowed' };
+  const expectedTriad = modeSpec.triads[deg];
+  const expectedSeventh = modeSpec.sevenths[deg];
+  const cleanType = normalizeChordType(typeId);
+  const diatonic = cleanType === expectedTriad || cleanType === expectedSeventh || (expectedTriad === 'maj' && ['add9', 'sus2', 'sus4', '6', '5'].includes(cleanType)) || (expectedTriad === 'min' && ['madd9', 'm6', '5'].includes(cleanType));
+  return { diatonic, roman: modeSpec.numerals[deg] };
 };
 
 const pick = (items, rng) => items[Math.floor(rng() * items.length)];
@@ -323,11 +339,13 @@ export const renderChordProgression = async ({
   beatsPerChord = 4,
   repeats = 3,
   instrument = 'keys',
+  rhythm = 'block',
   sampleRate = SAMPLE_RATE,
 }) => {
   const OfflineContext = globalThis.OfflineAudioContext ?? globalThis.webkitOfflineAudioContext;
   if (!OfflineContext) throw new Error('Offline audio rendering is not supported in this browser.');
-  const chordSeconds = (60 / bpm) * beatsPerChord;
+  const beatSec = 60 / bpm;
+  const chordSeconds = beatSec * beatsPerChord;
   const releaseTail = instrument === 'pad' ? 1.4 : 0.8;
   const totalSeconds = (plan.length * repeats * chordSeconds) + releaseTail;
   if (totalSeconds > 240) throw new Error('This render is longer than four minutes. Raise the tempo or reduce beats per chord.');
@@ -342,10 +360,45 @@ export const renderChordProgression = async ({
   for (let repeat = 0; repeat < repeats; repeat += 1) {
     plan.forEach((notes, chordIndex) => {
       const start = ((repeat * plan.length) + chordIndex) * chordSeconds;
-      notes.forEach((midi, noteIndex) => {
-        const pan = notes.length === 1 ? 0 : ((noteIndex / (notes.length - 1)) * 0.44) - 0.22;
-        scheduleVoice(context, master, midi, start, chordSeconds + releaseTail, instrument, notes.length, pan);
-      });
+      if (rhythm === 'strum') {
+        notes.forEach((midi, noteIndex) => {
+          const pan = notes.length === 1 ? 0 : ((noteIndex / (notes.length - 1)) * 0.44) - 0.22;
+          const off = noteIndex * 0.035;
+          scheduleVoice(context, master, midi, start + off, Math.max(0.2, chordSeconds + releaseTail - off), instrument, notes.length, pan);
+        });
+      } else if (rhythm === 'pulse-8th') {
+        const hits = Math.max(2, beatsPerChord * 2);
+        const step = chordSeconds / hits;
+        for (let h = 0; h < hits; h += 1) {
+          notes.forEach((midi, noteIndex) => {
+            const pan = notes.length === 1 ? 0 : ((noteIndex / (notes.length - 1)) * 0.44) - 0.22;
+            scheduleVoice(context, master, midi, start + h * step, step * 0.85, instrument, notes.length, pan);
+          });
+        }
+      } else if (rhythm === 'syncopated') {
+        const offsets = beatsPerChord >= 4 ? [0, 1.5, 2.5] : [0, beatsPerChord * 0.5];
+        offsets.forEach((bOff, idx) => {
+          const dur = ((offsets[idx + 1] ?? beatsPerChord) - bOff) * beatSec;
+          notes.forEach((midi, noteIndex) => {
+            const pan = notes.length === 1 ? 0 : ((noteIndex / (notes.length - 1)) * 0.44) - 0.22;
+            scheduleVoice(context, master, midi, start + bOff * beatSec, dur + 0.15, instrument, notes.length, pan);
+          });
+        });
+      } else if (rhythm === 'arp-up' || rhythm === 'arp-down') {
+        const seq = rhythm === 'arp-down' ? [...notes].reverse() : notes;
+        const steps = Math.max(4, beatsPerChord * 2);
+        const step = chordSeconds / steps;
+        for (let s = 0; s < steps; s += 1) {
+          const midi = seq[s % seq.length];
+          const pan = s % 2 === 0 ? -0.22 : 0.22;
+          scheduleVoice(context, master, midi, start + s * step, step * 1.2, instrument, 2, pan);
+        }
+      } else {
+        notes.forEach((midi, noteIndex) => {
+          const pan = notes.length === 1 ? 0 : ((noteIndex / (notes.length - 1)) * 0.44) - 0.22;
+          scheduleVoice(context, master, midi, start, chordSeconds + releaseTail, instrument, notes.length, pan);
+        });
+      }
     });
   }
   const buffer = await context.startRendering();

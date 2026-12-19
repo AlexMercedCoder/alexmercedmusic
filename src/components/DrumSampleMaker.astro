@@ -2,8 +2,11 @@
 const instruments = [
   { id: 'kick', label: 'Kick', note: 'Pitched sine with a falling pitch envelope', controls: [['tune', 'Tune', 35, 90, 1, 50, 'Hz'], ['decay', 'Decay', 0.08, 1.2, 0.01, 0.45, 's'], ['punch', 'Punch', 1, 8, 0.1, 5, 'oct']] },
   { id: 'snare', label: 'Snare', note: 'Noise burst over a short tone', controls: [['tune', 'Tune', 120, 320, 1, 190, 'Hz'], ['decay', 'Decay', 0.05, 0.6, 0.01, 0.2, 's'], ['snappy', 'Snappy', 0, 100, 1, 70, '%']] },
-  { id: 'hat', label: 'Hi-hat', note: 'High-passed noise', controls: [['tone', 'Tone', 3000, 14000, 50, 8000, 'Hz'], ['decay', 'Decay', 0.015, 0.5, 0.005, 0.06, 's']] },
+  { id: 'clap', label: 'Clap', note: 'Band-passed layered handclap noise', controls: [['tone', 'Tone', 700, 2600, 25, 1300, 'Hz'], ['decay', 'Decay', 0.06, 0.45, 0.01, 0.18, 's']] },
+  { id: 'hat', label: 'Hi-hat', note: 'Tight high-passed closed hat', controls: [['tone', 'Tone', 3000, 14000, 50, 8000, 'Hz'], ['decay', 'Decay', 0.015, 0.25, 0.005, 0.06, 's']] },
+  { id: 'openhat', label: 'Open hat', note: 'Sustained metallic high-passed hat', controls: [['tone', 'Tone', 2800, 12000, 50, 7200, 'Hz'], ['decay', 'Decay', 0.12, 0.85, 0.01, 0.34, 's']] },
   { id: 'tom', label: 'Tom', note: 'Pitched sine with a gentle drop', controls: [['tune', 'Tune', 60, 320, 1, 120, 'Hz'], ['decay', 'Decay', 0.08, 1, 0.01, 0.35, 's']] },
+  { id: 'perc', label: 'Rim / Perc', note: 'Short woodblock and rim click', controls: [['tune', 'Tune', 300, 1400, 10, 680, 'Hz'], ['decay', 'Decay', 0.02, 0.22, 0.005, 0.07, 's']] },
 ];
 const STEPS = 64;
 ---
@@ -61,6 +64,9 @@ const STEPS = 64;
       <button type="button" class="tool-primary" data-drum-action="play">Play</button>
       <button type="button" data-drum-action="stop" disabled>Stop</button>
       <label class="inline">Loop length<select data-drum-bars>{[1, 2, 3, 4].map((bars) => <option value={bars} selected={bars === 4}>{bars} {bars === 1 ? 'bar' : 'bars'}</option>)}</select></label>
+      <label class="inline">Meter<select data-drum-steps-per-bar><option value="16" selected>4/4 (16 steps)</option><option value="12">3/4 or 6/8 (12 steps)</option><option value="14">7/8 (14 steps)</option><option value="10">5/8 (10 steps)</option></select></label>
+      <label class="inline">Swing <output data-drum-swing-out>0%</output><input data-drum-swing type="range" min="0" max="65" step="1" value="0" /></label>
+      <button type="button" data-drum-action="fill">Randomize last-bar fill</button>
     </div>
     <div class="seq-scroll">
       <div class="seq" style="--bars:4" data-seq>
@@ -89,6 +95,8 @@ const STEPS = 64;
       <label class="inline">Repeat<select data-drum-repeats>{Array.from({ length: 10 }, (_, index) => <option value={index + 1} selected={index === 3}>{index + 1}x ({(index + 1) * 4} bars)</option>)}</select></label>
       <label class="inline">Tail<select data-drum-tail><option value="wrap" selected>Wrap tail to start (clean loop)</option><option value="cut">Cut at the last bar</option><option value="keep">Keep the decay tail</option></select></label>
       <button type="button" class="tool-primary" data-drum-action="wav">Download WAV</button>
+      <button type="button" class="tool-primary" data-drum-action="mp3">Download MP3</button>
+      <button type="button" data-drum-action="midi">Download MIDI</button>
     </div>
     <p class="export-result" data-drum-export aria-live="polite"></p>
   </section>
@@ -100,7 +108,8 @@ const STEPS = 64;
     if (!root || root.dataset.ready) return;
     root.dataset.ready = 'true';
     const STEPS = 64;
-    const ROWS = ['kick', 'snare', 'hat', 'tom'];
+    const ROWS = ['kick', 'snare', 'clap', 'hat', 'openhat', 'tom', 'perc'];
+    const GM_DRUM_NOTES = { kick: 36, snare: 38, clap: 39, hat: 42, openhat: 46, tom: 45, perc: 37 };
     const STORE = 'amm-drum-sample-maker';
     const VELOCITY = [0, 0.72, 1];
     const $ = (selector) => root.querySelector(selector);
@@ -112,8 +121,12 @@ const STEPS = 64;
     const buttons = Object.fromEntries(ROWS.map((row) => [row, [...root.querySelectorAll(`.step[data-row="${row}"]`)]]));
     let bpm = 120;
     let bars = 4;
+    let stepsPerBar = 16;
+    let swing = 0;
     let playing = false;
-    const loopSteps = () => bars * 16;
+    const loopSteps = () => bars * stepsPerBar;
+    const stepIndex = (bar, stepInBar) => bar * 16 + stepInBar;
+    const activeStepAt = (linearStep) => stepIndex(Math.floor(linearStep / stepsPerBar), linearStep % stepsPerBar);
 
     const readKit = () => Object.fromEntries(ROWS.map((row) => {
       const field = root.querySelector(`[data-instrument="${row}"]`);
@@ -159,38 +172,57 @@ const STEPS = 64;
       const snareFilter = new Tone.Filter({ type: 'highpass', frequency: 1200, Q: 0.7 }).connect(snareOut);
       const snareNoiseGain = new Tone.Gain(1).connect(snareFilter);
       const snareNoise = new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.001, decay: kit.snare.decay, sustain: 0, release: 0.03 } }).connect(snareNoiseGain);
+      const clapOut = channel();
+      const clapFilter = new Tone.Filter({ type: 'bandpass', frequency: kit.clap.tone, Q: 1.4 }).connect(clapOut);
+      const clap = new Tone.NoiseSynth({ noise: { type: 'pink' }, envelope: { attack: 0.002, decay: kit.clap.decay, sustain: 0, release: 0.02 } }).connect(clapFilter);
       const hatOut = channel();
       const hatFilter = new Tone.Filter({ type: 'highpass', frequency: kit.hat.tone, Q: 1.2 }).connect(hatOut);
       const hat = new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.001, decay: kit.hat.decay, sustain: 0, release: 0.01 } }).connect(hatFilter);
+      const openhatOut = channel();
+      const openhatFilter = new Tone.Filter({ type: 'highpass', frequency: kit.openhat.tone, Q: 0.9 }).connect(openhatOut);
+      const openhat = new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.002, decay: kit.openhat.decay, sustain: 0, release: 0.05 } }).connect(openhatFilter);
       const tomOut = channel();
       const tom = new Tone.MembraneSynth({ oscillator: { type: 'sine' }, octaves: 2, pitchDecay: 0.08, envelope: { attack: 0.002, decay: kit.tom.decay, sustain: 0, release: 0.05 } }).connect(tomOut);
+      const percOut = channel();
+      const perc = new Tone.Synth({ oscillator: { type: 'triangle' }, envelope: { attack: 0.001, decay: kit.perc.decay, sustain: 0, release: 0.02 } }).connect(percOut);
       let current = kit;
       const apply = (next) => {
         current = next;
         kick.set({ octaves: next.kick.punch, envelope: { decay: next.kick.decay } });
         snareTone.set({ envelope: { decay: next.snare.decay * 0.6 } });
         snareNoise.set({ envelope: { decay: next.snare.decay } });
+        clapFilter.frequency.value = next.clap.tone;
+        clap.set({ envelope: { decay: next.clap.decay } });
         hatFilter.frequency.value = next.hat.tone;
         hat.set({ envelope: { decay: next.hat.decay } });
+        openhatFilter.frequency.value = next.openhat.tone;
+        openhat.set({ envelope: { decay: next.openhat.decay } });
         tom.set({ envelope: { decay: next.tom.decay } });
+        perc.set({ envelope: { decay: next.perc.decay } });
         kickOut.gain.value = next.kick.level / 100;
         snareOut.gain.value = next.snare.level / 100;
         snareNoiseGain.gain.value = 0.25 + (next.snare.snappy / 100) * 1.1;
+        clapOut.gain.value = (next.clap.level / 100) * 0.8;
         hatOut.gain.value = (next.hat.level / 100) * 0.55;
+        openhatOut.gain.value = (next.openhat.level / 100) * 0.5;
         tomOut.gain.value = next.tom.level / 100;
+        percOut.gain.value = (next.perc.level / 100) * 0.7;
       };
       apply(kit);
       const hits = {
         kick: (time, velocity) => kick.triggerAttackRelease(current.kick.tune, current.kick.decay, time, velocity),
         snare: (time, velocity) => { snareTone.triggerAttackRelease(current.snare.tune, current.snare.decay * 0.6, time, velocity * 0.7); snareNoise.triggerAttackRelease(current.snare.decay, time, velocity); },
+        clap: (time, velocity) => clap.triggerAttackRelease(current.clap.decay, time, velocity),
         hat: (time, velocity) => hat.triggerAttackRelease(current.hat.decay, time, velocity),
+        openhat: (time, velocity) => openhat.triggerAttackRelease(current.openhat.decay, time, velocity),
         tom: (time, velocity) => tom.triggerAttackRelease(current.tom.tune, current.tom.decay, time, velocity),
+        perc: (time, velocity) => perc.triggerAttackRelease(current.perc.tune, current.perc.decay, time, velocity),
       };
       return {
         output,
         apply,
         hit: (row, time, velocity) => hits[row](time, velocity),
-        dispose: () => [kick, snareTone, snareFilter, snareNoiseGain, snareNoise, hatFilter, hat, tom, kickOut, snareOut, hatOut, tomOut, limiter, output].forEach((node) => node.dispose()),
+        dispose: () => [kick, snareTone, snareFilter, snareNoiseGain, snareNoise, clapFilter, clap, hatFilter, hat, openhatFilter, openhat, tom, perc, kickOut, snareOut, clapOut, hatOut, openhatOut, tomOut, percOut, limiter, output].forEach((node) => node.dispose()),
       };
     };
     const stepSeconds = () => 60 / bpm / 4;
@@ -217,8 +249,10 @@ const STEPS = 64;
       const draw = Tone.getDraw();
       loopId = transport.scheduleRepeat((time) => {
         const current = step % loopSteps();
-        for (const row of ROWS) if (pattern[row][current]) liveKit.hit(row, time, VELOCITY[pattern[row][current]]);
-        draw.schedule(() => showStep(current), time);
+        const gridIdx = activeStepAt(current);
+        const swingOffset = (current % 2 === 1 && swing > 0) ? (swing / 100) * stepSeconds() * 0.66 : 0;
+        for (const row of ROWS) if (pattern[row][gridIdx]) liveKit.hit(row, time + swingOffset, VELOCITY[pattern[row][gridIdx]]);
+        draw.schedule(() => showStep(gridIdx), time + swingOffset);
         step = (current + 1) % loopSteps();
       }, '16n');
       transport.start('+0.05');
@@ -252,15 +286,22 @@ const STEPS = 64;
     const showBars = () => {
       $('[data-seq]').style.setProperty('--bars', String(bars));
       root.querySelectorAll('.seq [data-bar]').forEach((element) => { element.hidden = Number(element.dataset.bar) >= bars; });
+      root.querySelectorAll('.step').forEach((btn) => { btn.hidden = (Number(btn.dataset.step) % 16) >= stepsPerBar; });
       $('[data-drum-bars]').value = String(bars);
+      if ($('[data-drum-steps-per-bar]')) $('[data-drum-steps-per-bar]').value = String(stepsPerBar);
+      if ($('[data-drum-swing]')) { $('[data-drum-swing]').value = String(swing); $('[data-drum-swing-out]').textContent = `${swing}%`; }
       root.querySelectorAll('[data-drum-repeats] option').forEach((option) => { option.textContent = `${option.value}x (${Number(option.value) * bars} ${Number(option.value) * bars === 1 ? 'bar' : 'bars'})`; });
       root.dataset.bars = String(bars);
     };
     const describe = () => {
-      const counts = ROWS.map((row) => pattern[row].slice(0, loopSteps()).filter(Boolean).length);
+      const counts = ROWS.map((row) => {
+        let count = 0;
+        for (let i = 0; i < loopSteps(); i += 1) if (pattern[row][activeStepAt(i)]) count += 1;
+        return count;
+      });
       const total = counts.reduce((sum, count) => sum + count, 0);
       root.dataset.activeSteps = String(total);
-      summary.textContent = `${total} active ${total === 1 ? 'step' : 'steps'} in ${bars} ${bars === 1 ? 'bar' : 'bars'}: kick ${counts[0]}, snare ${counts[1]}, hi-hat ${counts[2]}, tom ${counts[3]}.`;
+      summary.textContent = `${total} active ${total === 1 ? 'step' : 'steps'} in ${bars} ${bars === 1 ? 'bar' : 'bars'} (${stepsPerBar} steps/bar, ${swing}% swing): kick ${counts[0]}, snare ${counts[1]}, clap ${counts[2]}, hat ${counts[3]}, open hat ${counts[4]}, tom ${counts[5]}, perc ${counts[6]}.`;
     };
     const controlKey = (input) => `${input.closest('[data-instrument]').dataset.instrument}.${input.dataset.param}`;
     const readControls = () => Object.fromEntries([...root.querySelectorAll('[data-param]')].map((input) => [controlKey(input), input.value]));
@@ -278,10 +319,12 @@ const STEPS = 64;
       });
       liveKit?.apply(readKit());
     };
-    const snapshot = () => ({ bpm, bars, pattern: Object.fromEntries(ROWS.map((row) => [row, [...pattern[row]]])), controls: readControls() });
+    const snapshot = () => ({ bpm, bars, stepsPerBar, swing, pattern: Object.fromEntries(ROWS.map((row) => [row, [...pattern[row]]])), controls: readControls() });
     const restore = (data) => {
       bpm = Math.max(40, Math.min(240, Math.round(Number(data.bpm)) || 120));
       bars = [1, 2, 3, 4].includes(Number(data.bars)) ? Number(data.bars) : 4;
+      stepsPerBar = [10, 12, 14, 16].includes(Number(data.stepsPerBar)) ? Number(data.stepsPerBar) : 16;
+      swing = Math.max(0, Math.min(65, Math.round(Number(data.swing)) || 0));
       $('[data-drum-bpm]').value = String(bpm);
       if (Tone) Tone.getTransport().bpm.value = bpm;
       for (const row of ROWS) {
@@ -304,10 +347,10 @@ const STEPS = 64;
       if (pattern[row][step] && liveKit && !playing) liveKit.hit(row, Tone.now(), VELOCITY[pattern[row][step]]);
     }));
     const presets = {
-      four: { kick: [0, 4, 8, 12], snare: [4, 12], hat: [2, 6, 10, 14], tom: [] },
-      backbeat: { kick: [0, 7, 8], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14], tom: [] },
-      break: { kick: [0, 10], snare: [4, 12, 15], hat: [0, 2, 4, 6, 8, 10, 12, 14], tom: [] },
-      halftime: { kick: [0, 3, 11], snare: [8], hat: [0, 2, 4, 6, 8, 10, 12, 14], tom: [] },
+      four: { kick: [0, 4, 8, 12], snare: [4, 12], clap: [4, 12], hat: [2, 6, 10, 14], openhat: [14], tom: [], perc: [] },
+      backbeat: { kick: [0, 7, 8], snare: [4, 12], clap: [], hat: [0, 2, 4, 6, 8, 10, 12, 14], openhat: [14], tom: [], perc: [2, 10] },
+      break: { kick: [0, 10], snare: [4, 12, 15], clap: [], hat: [0, 2, 4, 6, 8, 10, 12, 14], openhat: [6], tom: [], perc: [3, 11] },
+      halftime: { kick: [0, 3, 11], snare: [8], clap: [8], hat: [0, 2, 4, 6, 8, 10, 12, 14], openhat: [14], tom: [], perc: [6] },
     };
     $('[data-drum-preset]').addEventListener('change', (event) => {
       const preset = presets[event.target.value];
@@ -412,6 +455,18 @@ const STEPS = 64;
       save();
       if (playing) status.textContent = `Playing ${bars} ${bars === 1 ? 'bar' : 'bars'} at ${bpm} BPM.`;
     });
+    $('[data-drum-steps-per-bar]')?.addEventListener('change', (event) => {
+      stepsPerBar = Number(event.target.value);
+      showBars();
+      describe();
+      save();
+    });
+    $('[data-drum-swing]')?.addEventListener('input', (event) => {
+      swing = Number(event.target.value);
+      $('[data-drum-swing-out]').textContent = `${swing}%`;
+      describe();
+      save();
+    });
 
     // ---- controls -------------------------------------------------------
     root.querySelectorAll('[data-param]').forEach((input) => input.addEventListener('input', () => {
@@ -464,15 +519,30 @@ const STEPS = 64;
       start: async () => { await engine(); status.textContent = `Audio on (${audioContext.state}, ${audioContext.sampleRate} Hz).`; },
       play,
       stop,
+      fill: () => {
+        const start = (bars - 1) * 16;
+        const fillStart = Math.max(0, stepsPerBar - 6);
+        for (let s = fillStart; s < stepsPerBar; s += 1) {
+          pattern.snare[start + s] = 0;
+          pattern.tom[start + s] = 0;
+          pattern.perc[start + s] = 0;
+          const r = Math.random();
+          if (r < 0.35) pattern.snare[start + s] = s === stepsPerBar - 1 ? 2 : 1;
+          else if (r < 0.72) pattern.tom[start + s] = s >= stepsPerBar - 2 ? 2 : 1;
+          else if (r < 0.88) pattern.perc[start + s] = 1;
+        }
+        refresh();
+        status.textContent = `Generated a random fill on bar ${bars}.`;
+      },
       wav: async () => {
         const repeats = Number($('[data-drum-repeats]').value);
         const mode = $('[data-drum-tail]').value;
-        if (!ROWS.some((row) => pattern[row].slice(0, loopSteps()).some(Boolean))) { exportResult.textContent = 'Turn on some steps before rendering a WAV.'; return; }
+        const steps = loopSteps();
+        if (!ROWS.some((row) => Array.from({ length: steps }, (_, i) => pattern[row][activeStepAt(i)]).some(Boolean))) { exportResult.textContent = 'Turn on some steps before rendering a WAV.'; return; }
         const audio = await engine();
         const kit = readKit();
-        const seconds = audio.loopSeconds({ bpm, bars, repeats });
-        const steps = loopSteps();
         const step = stepSeconds();
+        const seconds = steps * repeats * step;
         exportResult.textContent = 'Rendering...';
         const started = performance.now();
         const result = await audio.renderOffline(Tone, () => {
@@ -480,7 +550,9 @@ const STEPS = 64;
           offline.output.toDestination();
           for (let repeat = 0; repeat < repeats; repeat += 1) {
             for (let index = 0; index < steps; index += 1) {
-              for (const row of ROWS) if (pattern[row][index]) offline.hit(row, (repeat * steps + index) * step, VELOCITY[pattern[row][index]]);
+              const gridIdx = activeStepAt(index);
+              const swingOffset = (index % 2 === 1 && swing > 0) ? (swing / 100) * step * 0.66 : 0;
+              for (const row of ROWS) if (pattern[row][gridIdx]) offline.hit(row, (repeat * steps + index) * step + swingOffset, VELOCITY[pattern[row][gridIdx]]);
             }
           }
         }, { seconds, tail: 1.5, mode });
@@ -489,6 +561,53 @@ const STEPS = 64;
         audio.downloadBytes(wav, name, 'audio/wav');
         root.dataset.lastRender = JSON.stringify({ frames: result.channels[0].length, sampleRate: result.sampleRate, peak: result.levels.peak, rms: result.levels.rms, seconds, bytes: wav.length, bars, repeats, ms: Math.round(performance.now() - started) });
         exportResult.textContent = `Saved ${name}: ${repeats}x the ${bars}-bar loop, ${(result.channels[0].length / result.sampleRate).toFixed(3)} s, peak ${audio.toDbfs(result.levels.peak).toFixed(1)} dBFS.`;
+      },
+      mp3: async () => {
+        const repeats = Number($('[data-drum-repeats]').value);
+        const mode = $('[data-drum-tail]').value;
+        const steps = loopSteps();
+        if (!ROWS.some((row) => Array.from({ length: steps }, (_, i) => pattern[row][activeStepAt(i)]).some(Boolean))) { exportResult.textContent = 'Turn on some steps before rendering an MP3.'; return; }
+        const audio = await engine();
+        const chordLib = await import('/scripts/chord-audio.js');
+        const kit = readKit();
+        const step = stepSeconds();
+        const seconds = steps * repeats * step;
+        exportResult.textContent = 'Rendering audio and encoding MP3...';
+        const result = await audio.renderOffline(Tone, () => {
+          const offline = buildKit(kit);
+          offline.output.toDestination();
+          for (let repeat = 0; repeat < repeats; repeat += 1) {
+            for (let index = 0; index < steps; index += 1) {
+              const gridIdx = activeStepAt(index);
+              const swingOffset = (index % 2 === 1 && swing > 0) ? (swing / 100) * step * 0.66 : 0;
+              for (const row of ROWS) if (pattern[row][gridIdx]) offline.hit(row, (repeat * steps + index) * step + swingOffset, VELOCITY[pattern[row][gridIdx]]);
+            }
+          }
+        }, { seconds, tail: 1.5, mode });
+        const mp3 = await chordLib.encodeMp3FromChannels(result.channels, result.sampleRate, 192);
+        const name = `drum-loop-${bpm}bpm-${repeats * bars}bars.mp3`;
+        audio.downloadBytes(mp3, name, 'audio/mpeg');
+        exportResult.textContent = `Saved ${name}: ${repeats}x the ${bars}-bar loop, 192 kbps stereo MP3 (${Math.round(mp3.length / 1024)} KB).`;
+      },
+      midi: async () => {
+        const steps = loopSteps();
+        const audio = await lib;
+        const stepTicks = 120;
+        const notes = [];
+        for (let index = 0; index < steps; index += 1) {
+          const gridIdx = activeStepAt(index);
+          const swingTicks = (index % 2 === 1 && swing > 0) ? Math.round((swing / 100) * stepTicks * 0.66) : 0;
+          for (const row of ROWS) {
+            if (pattern[row][gridIdx]) {
+              notes.push({ pitch: GM_DRUM_NOTES[row], start: index * stepTicks + swingTicks, duration: 90, velocity: VELOCITY[pattern[row][gridIdx]] });
+            }
+          }
+        }
+        if (!notes.length) { exportResult.textContent = 'Turn on some steps before exporting MIDI.'; return; }
+        const midi = audio.encodeMidi({ notes, bpm, beatsPerBar: Math.round(stepsPerBar / 4) || 4, name: 'Drum Sample Maker', program: 0 });
+        const name = `drum-loop-${bpm}bpm-${bars}bars.mid`;
+        audio.downloadBytes(midi, name, 'audio/midi');
+        exportResult.textContent = `Saved ${name}: ${notes.length} GM drum hits at ${bpm} BPM.`;
       },
     };
     root.querySelectorAll('[data-drum-action]').forEach((button) => button.addEventListener('click', async () => {
@@ -509,7 +628,8 @@ const STEPS = 64;
           execute: async () => ({
             bpm,
             bars,
-            stepsPerBar: 16,
+            stepsPerBar,
+            swing,
             playing,
             audioState: root.dataset.audioState,
             kit: readKit(),
@@ -526,13 +646,19 @@ const STEPS = 64;
               preset: { type: 'string', enum: ['four', 'backbeat', 'break', 'halftime', 'clear'] },
               bpm: { type: 'integer', minimum: 40, maximum: 240 },
               bars: { type: 'integer', minimum: 1, maximum: 4 },
+              stepsPerBar: { type: 'integer', enum: [10, 12, 14, 16] },
+              swing: { type: 'integer', minimum: 0, maximum: 65 },
+              randomizeFill: { type: 'boolean' },
               pattern: {
                 type: 'object',
                 properties: {
                   kick: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
                   snare: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
+                  clap: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
                   hat: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
+                  openhat: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
                   tom: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
+                  perc: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
                 },
                 additionalProperties: false,
               },
@@ -549,11 +675,20 @@ const STEPS = 64;
               bars = Number(input.bars);
               showBars();
             }
+            if ([10, 12, 14, 16].includes(Number(input.stepsPerBar))) {
+              stepsPerBar = Number(input.stepsPerBar);
+              showBars();
+            }
+            if (input.swing !== undefined) {
+              swing = Math.max(0, Math.min(65, Math.round(Number(input.swing)) || 0));
+              showBars();
+            }
             if (input.preset) {
               const select = $('[data-drum-preset]');
               select.value = input.preset;
               select.dispatchEvent(new Event('change'));
             }
+            if (input.randomizeFill) actions.fill();
             if (input.pattern && typeof input.pattern === 'object') {
               for (const row of ROWS) {
                 if (Array.isArray(input.pattern[row])) {
@@ -574,8 +709,8 @@ const STEPS = 64;
           inputSchema: {
             type: 'object',
             properties: {
-              action: { type: 'string', enum: ['play', 'stop', 'audition', 'export_wav', 'save'] },
-              instrument: { type: 'string', enum: ['kick', 'snare', 'hat', 'tom'] },
+              action: { type: 'string', enum: ['play', 'stop', 'audition', 'export_wav', 'export_mp3', 'export_midi', 'fill', 'save'] },
+              instrument: { type: 'string', enum: ['kick', 'snare', 'clap', 'hat', 'openhat', 'tom', 'perc'] },
               repeats: { type: 'integer', minimum: 1, maximum: 10 },
               tail: { type: 'string', enum: ['wrap', 'cut', 'keep'] },
               name: { type: 'string' },
@@ -597,6 +732,20 @@ const STEPS = 64;
               if (['wrap', 'cut', 'keep'].includes(input.tail)) $('[data-drum-tail]').value = input.tail;
               await actions.wav();
               return { exported: 'wav', message: exportResult.textContent };
+            }
+            if (input.action === 'export_mp3') {
+              if (input.repeats >= 1 && input.repeats <= 10) $('[data-drum-repeats]').value = String(input.repeats);
+              if (['wrap', 'cut', 'keep'].includes(input.tail)) $('[data-drum-tail]').value = input.tail;
+              await actions.mp3();
+              return { exported: 'mp3', message: exportResult.textContent };
+            }
+            if (input.action === 'export_midi') {
+              await actions.midi();
+              return { exported: 'midi', message: exportResult.textContent };
+            }
+            if (input.action === 'fill') {
+              actions.fill();
+              return { filled: true, summary: summary.textContent };
             }
             if (input.action === 'save') {
               if (input.name) nameInput.value = String(input.name).slice(0, 60);
@@ -645,7 +794,7 @@ const STEPS = 64;
   .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.4rem 1rem; margin-bottom:1rem; }
   .rack-head h2, .export h2 { margin:0; font-size:1.15rem; color:var(--ink); }
   .rack-head p { margin:0; color:var(--ink-soft); font-size:.88rem; }
-  .kit-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:.8rem; }
+  .kit-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr)); gap:.8rem; }
   .osc { display:grid; gap:.7rem; align-content:start; margin:0; padding:.9rem; border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-900); }
   .osc legend { padding:0 .35rem; color:var(--electronic); font:700 .72rem/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; }
   .hint { margin:0; color:var(--ink-faint); font-size:.78rem; }

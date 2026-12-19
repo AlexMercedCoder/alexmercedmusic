@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import MeterClickMaker from '../../components/MeterClickMaker.astro';
+import { SITE } from '../../data/catalog-model';
+
+const title = 'Odd-Meter & Polyrhythm Click Track Maker';
+const pageUrl = `${SITE}/meter-click-maker/`;
+const description = 'Build additive odd-meter click tracks (5/8, 7/8, 9/8, 11/8, 13/8) and polyrhythms (3:2, 4:3, 5:4, 7:4) in your browser and export WAV, MP3 or MIDI.';
+const faqs = [
+  ['How do additive groupings work?', 'Enter beat group sizes separated by plus signs, such as 2+2+3 for 7/8 or 3+3+3+2 for 11/8. The click accents the first beat of the bar and each group start.'],
+  ['Can I drop the exported click track into a DAW or Suno?', 'Yes. Export a WAV or MP3 click track at your exact BPM to practice odd meters, or export MIDI to use as a guide track in your DAW.'],
+];
+const jsonLd = [
+  { '@type': 'TechArticle', '@id': `${pageUrl}#article`, headline: title, description, url: pageUrl, datePublished: '2026-12-19', dateModified: '2026-12-19', author: { '@id': 'https://alexmerced.com/#alexmerced' }, publisher: { '@id': 'https://alexmerced.com/#alexmerced' } },
+  { '@type': 'WebApplication', '@id': `${pageUrl}#app`, name: title, url: pageUrl, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any modern web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: title, item: pageUrl }] },
+];
+---
+
+<Base title={title} description={description} keywords={['odd meter click track', 'polyrhythm metronome', '7/8 click track generator', '11/8 metronome WAV MP3']} jsonLd={jsonLd} ogType="article" dateModified="2026-12-19">
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: title }]} />
+  <section class="section section--tight" data-era="ai"><div class="shell"><p class="eyebrow">Browser tool · no upload · WebMCP enabled</p><h1>{title}</h1><p class="lede">Hear and export custom additive meters (5/8, 7/8, 9/8, 11/8, 13/8) and polyrhythms (3:2, 4:3, 5:4, 7:4) as WAV, MP3 or MIDI click tracks.</p><div class="btn-row"><a class="btn btn--primary" href="#maker">Open the click maker</a><a class="btn" href="/drum-sample-maker/">Drum Sample Maker</a><a class="btn" href="/suno-prompting-guide/">Suno prompting guide</a></div></div></section>
+  <section class="section section--tight" id="maker"><div class="shell"><MeterClickMaker /></div></section>
+  <section class="section section--tight"><div class="shell"><div class="section__head"><p class="eyebrow">Common questions</p><h2>Short answers</h2></div><div class="faq-list">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+</Base>
+<style>.faq-list { display:grid; gap:.75rem; max-width:55rem; }.faq-list details { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); }.faq-list summary { cursor:pointer; padding:1rem; color:var(--ink); font-weight:700; }.faq-list p { padding:1rem; margin:0; color:var(--ink-soft); border-top:1px solid var(--rule); }</style>

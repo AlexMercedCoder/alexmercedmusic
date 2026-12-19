@@ -1,0 +1,367 @@
+---
+const roots = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+const chordTypes = [['maj', 'Major'], ['min', 'Minor'], ['7', 'Dom 7'], ['maj7', 'Maj 7'], ['min7', 'Min 7'], ['sus2', 'Sus2'], ['sus4', 'Sus4'], ['dim', 'Dim'], ['add9', 'Add9']];
+const defaultChords = [{ root: 'C', type: 'maj' }, { root: 'G', type: 'maj' }, { root: 'A', type: 'min' }, { root: 'F', type: 'maj' }, { root: 'D', type: 'min7' }, { root: 'G', type: '7' }, { root: 'E', type: 'min7' }, { root: 'A', type: 'min7' }];
+---
+
+<div class="sample-tool" data-bass-arp-maker data-audio-state="idle">
+  <div class="tool-bar">
+    <button type="button" class="tool-primary" data-ba-action="play">Play</button>
+    <button type="button" data-ba-action="stop" disabled>Stop</button>
+    <label class="inline">Generator
+      <select data-ba-mode>
+        <option value="bass-root-fifth" selected>Bass: Root and fifth</option>
+        <option value="bass-octave">Bass: Octave disco</option>
+        <option value="bass-walking">Bass: Walking jazz</option>
+        <option value="bass-synth16">Bass: Synthwave 16ths</option>
+        <option value="arp-up">Arp: Ascending</option>
+        <option value="arp-down">Arp: Descending</option>
+        <option value="arp-updown">Arp: Up and down</option>
+        <option value="arp-random">Arp: Random chord tones</option>
+      </select>
+    </label>
+    <label class="inline">Chords
+      <select data-ba-length><option value="4" selected>4 chords</option><option value="8">8 chords</option></select>
+    </label>
+    <label class="inline">BPM<input data-ba-bpm type="number" min="40" max="240" value="110" inputmode="numeric" /></label>
+    <label class="inline">Sound
+      <select data-ba-sound>
+        <option value="sub" selected>Sub / Synth bass</option>
+        <option value="pluck">Pluck lead</option>
+        <option value="keys">Electric keys</option>
+        <option value="saw">Bright saw</option>
+      </select>
+    </label>
+    <span class="tool-status" data-ba-status aria-live="polite">Ready. Choose a pattern and press Play.</span>
+  </div>
+
+  <section class="rack" aria-labelledby="ba-chords-title">
+    <div class="rack-head">
+      <h2 id="ba-chords-title">Chord progression input</h2>
+      <div class="slot-transport">
+        <button type="button" class="tool-primary" data-ba-action="play">Play</button>
+        <button type="button" data-ba-action="stop" disabled>Stop</button>
+        <button type="button" data-ba-action="import-chords">Load from Chord Maker</button>
+      </div>
+    </div>
+    <div class="chord-grid">
+      {defaultChords.map((chord, index) => (
+        <fieldset class="chord-slot" data-ba-slot={index} hidden={index >= 4}>
+          <legend>Bar {index + 1}</legend>
+          <label>Root<select data-ba-root={index}>{roots.map((r) => <option value={r} selected={r === chord.root}>{r}</option>)}</select></label>
+          <label>Type<select data-ba-type={index}>{chordTypes.map(([id, label]) => <option value={id} selected={id === chord.type}>{label}</option>)}</select></label>
+        </fieldset>
+      ))}
+    </div>
+    <p class="roll-summary" data-ba-summary aria-live="polite"></p>
+  </section>
+
+  <section class="export" aria-labelledby="ba-export-title">
+    <div>
+      <h2 id="ba-export-title">Export</h2>
+      <p>Render the generated bassline or arpeggio locally as WAV, MP3 (2 repeats default) or MIDI.</p>
+    </div>
+    <div class="export-row">
+      <label class="inline">Repeats<select data-ba-repeats><option value="1">1x</option><option value="2" selected>2x</option><option value="3">3x</option><option value="4">4x</option></select></label>
+      <button type="button" class="tool-primary" data-ba-action="wav">Download WAV</button>
+      <button type="button" class="tool-primary" data-ba-action="mp3">Download MP3</button>
+      <button type="button" data-ba-action="midi">Download MIDI</button>
+    </div>
+    <p class="export-result" data-ba-export aria-live="polite"></p>
+  </section>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-bass-arp-maker]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const $ = (s) => root.querySelector(s);
+    const status = $('[data-ba-status]');
+    const summary = $('[data-ba-summary]');
+    const exportResult = $('[data-ba-export]');
+    const slots = [...root.querySelectorAll('[data-ba-slot]')];
+    const state = {
+      mode: 'bass-root-fifth',
+      length: 4,
+      bpm: 110,
+      sound: 'sub',
+      repeats: 2,
+      chords: [
+        { root: 'C', type: 'maj' }, { root: 'G', type: 'maj' }, { root: 'A', type: 'min' }, { root: 'F', type: 'maj' },
+        { root: 'D', type: 'min7' }, { root: 'G', type: '7' }, { root: 'E', type: 'min7' }, { root: 'A', type: 'min7' },
+      ],
+      playing: false,
+    };
+    const chordLib = import('/scripts/chord-audio.js');
+    const sampleLib = import('/scripts/sample-audio.js');
+    let audioCtx;
+    let srcNode;
+
+    const buildNotes = (audio) => {
+      const ppq = 480;
+      const barTicks = ppq * 4;
+      const isBass = state.mode.startsWith('bass-');
+      const baseOct = isBass ? 36 : 60;
+      const notes = [];
+      state.chords.slice(0, state.length).forEach((ch, barIdx) => {
+        const rootIdx = audio.ROOTS.indexOf(audio.normalizeRoot(ch.root));
+        const type = audio.getChordType(ch.type);
+        const tones = type.intervals.map((iv) => baseOct + rootIdx + iv);
+        const barStart = barIdx * barTicks;
+        if (state.mode === 'bass-root-fifth') {
+          const fifth = baseOct + rootIdx + 7;
+          [tones[0], fifth, tones[0], fifth].forEach((pitch, beat) => notes.push({ pitch, start: barStart + beat * ppq, duration: Math.round(ppq * 0.85), velocity: beat % 2 === 0 ? 0.9 : 0.72 }));
+        } else if (state.mode === 'bass-octave') {
+          for (let s = 0; s < 8; s += 1) {
+            notes.push({ pitch: s % 2 === 0 ? tones[0] : tones[0] + 12, start: barStart + s * 240, duration: 200, velocity: s % 2 === 0 ? 0.92 : 0.78 });
+          }
+        } else if (state.mode === 'bass-walking') {
+          const nextCh = state.chords[(barIdx + 1) % state.length];
+          const nextRoot = baseOct + audio.ROOTS.indexOf(audio.normalizeRoot(nextCh.root));
+          const approach = nextRoot - 1;
+          const line = [tones[0], tones[1] ?? tones[0] + 4, tones[2] ?? tones[0] + 7, approach];
+          line.forEach((pitch, beat) => notes.push({ pitch, start: barStart + beat * ppq, duration: Math.round(ppq * 0.9), velocity: 0.82 }));
+        } else if (state.mode === 'bass-synth16') {
+          for (let s = 0; s < 16; s += 1) {
+            const pitch = (s === 6 || s === 14) ? tones[0] + 12 : tones[0];
+            notes.push({ pitch, start: barStart + s * 120, duration: 95, velocity: s % 4 === 0 ? 0.95 : 0.68 });
+          }
+        } else {
+          const pool = [...tones, tones[0] + 12];
+          const seq = state.mode === 'arp-down' ? [...pool].reverse()
+            : state.mode === 'arp-updown' ? [...pool, ...pool.slice(1, -1).reverse()]
+            : pool;
+          for (let s = 0; s < 8; s += 1) {
+            const pitch = state.mode === 'arp-random' ? pool[(barIdx * 7 + s * 3) % pool.length] : seq[s % seq.length];
+            notes.push({ pitch, start: barStart + s * 240, duration: 210, velocity: s % 2 === 0 ? 0.82 : 0.66 });
+          }
+        }
+      });
+      return notes;
+    };
+
+    const renderPcm = async (repeats) => {
+      const audio = await chordLib;
+      const notes = buildNotes(audio);
+      const secPerTick = 60 / state.bpm / 480;
+      const loopSec = state.length * 4 * (60 / state.bpm);
+      const totalSec = loopSec * repeats + 0.5;
+      const sr = 44100;
+      const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const ctx = new OC(2, Math.ceil(totalSec * sr), sr);
+      const master = ctx.createGain();
+      master.gain.value = 0.72;
+      master.connect(ctx.destination);
+      const profiles = {
+        sub: { wave: 'triangle', cutoff: 700, att: 0.006, rel: 0.14 },
+        pluck: { wave: 'sawtooth', cutoff: 2600, att: 0.004, rel: 0.18 },
+        keys: { wave: 'sine', cutoff: 3400, att: 0.008, rel: 0.25 },
+        saw: { wave: 'sawtooth', cutoff: 1900, att: 0.01, rel: 0.16 },
+      };
+      const prof = profiles[state.sound] ?? profiles.sub;
+      for (let rep = 0; rep < repeats; rep += 1) {
+        const repOff = rep * loopSec;
+        notes.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+          const start = repOff + n.start * secPerTick;
+          const dur = n.duration * secPerTick;
+          osc.type = prof.wave;
+          osc.frequency.setValueAtTime(440 * (2 ** ((n.pitch - 69) / 12)), start);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(prof.cutoff, start);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(0.45 * n.velocity, start + prof.att);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + dur + prof.rel);
+          osc.connect(filter).connect(gain).connect(master);
+          osc.start(start);
+          osc.stop(start + dur + prof.rel + 0.03);
+        });
+      }
+      const buffer = await ctx.startRendering();
+      return { channels: [buffer.getChannelData(0), buffer.getChannelData(1)], sampleRate: sr, buffer, notes, duration: buffer.duration };
+    };
+
+    const syncUI = async () => {
+      const audio = await chordLib;
+      slots.forEach((el, i) => {
+        el.hidden = i >= state.length;
+        el.querySelector('[data-ba-root]').value = state.chords[i].root;
+        el.querySelector('[data-ba-type]').value = state.chords[i].type;
+      });
+      $('[data-ba-mode]').value = state.mode;
+      $('[data-ba-length]').value = String(state.length);
+      $('[data-ba-bpm]').value = String(state.bpm);
+      $('[data-ba-sound]').value = state.sound;
+      $('[data-ba-repeats]').value = String(state.repeats);
+      const syms = state.chords.slice(0, state.length).map((c) => audio.chordSymbol(c.root, c.type));
+      summary.textContent = `${state.mode} over ${syms.join(' | ')} at ${state.bpm} BPM.`;
+    };
+
+    const stop = () => {
+      if (srcNode) { try { srcNode.stop(); srcNode.disconnect(); } catch {} srcNode = undefined; }
+      state.playing = false;
+      root.querySelectorAll('[data-ba-action="play"]').forEach((b) => { b.disabled = false; });
+      root.querySelectorAll('[data-ba-action="stop"]').forEach((b) => { b.disabled = true; });
+      status.textContent = 'Stopped.';
+    };
+
+    const play = async () => {
+      stop();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx ||= new AC();
+      if (audioCtx.state !== 'running') await audioCtx.resume();
+      root.dataset.audioState = audioCtx.state;
+      status.textContent = 'Rendering loop...';
+      const { buffer } = await renderPcm(1);
+      srcNode = audioCtx.createBufferSource();
+      srcNode.buffer = buffer;
+      srcNode.loop = true;
+      srcNode.loopEnd = state.length * 4 * (60 / state.bpm);
+      srcNode.connect(audioCtx.destination);
+      srcNode.start();
+      state.playing = true;
+      root.querySelectorAll('[data-ba-action="play"]').forEach((b) => { b.disabled = true; });
+      root.querySelectorAll('[data-ba-action="stop"]').forEach((b) => { b.disabled = false; });
+      status.textContent = `Playing ${state.mode} at ${state.bpm} BPM.`;
+    };
+
+    const exportFile = async (kind) => {
+      const audio = await chordLib;
+      const sample = await sampleLib;
+      if (kind === 'midi') {
+        const notes = buildNotes(audio);
+        const midi = sample.encodeMidi({ notes, bpm: state.bpm, beatsPerBar: 4, name: `Bass Arp ${state.mode}`, program: state.mode.startsWith('bass-') ? 38 : 81 });
+        const name = `${state.mode}-${state.bpm}bpm.mid`;
+        audio.downloadBytes(midi, name, 'audio/midi');
+        exportResult.textContent = `Saved ${name}: ${notes.length} notes at ${state.bpm} BPM.`;
+        return { fileName: name, format: 'midi', notes: notes.length };
+      }
+      exportResult.textContent = kind === 'mp3' ? 'Encoding MP3...' : 'Rendering WAV...';
+      const rendered = await renderPcm(state.repeats);
+      if (kind === 'mp3') {
+        const mp3 = await audio.encodeMp3FromChannels(rendered.channels, rendered.sampleRate, 192);
+        const name = `${state.mode}-${state.bpm}bpm-${state.repeats}x.mp3`;
+        audio.downloadBytes(mp3, name, 'audio/mpeg');
+        exportResult.textContent = `Saved ${name}: 192 kbps stereo MP3 (${Math.round(mp3.length / 1024)} KB).`;
+        return { fileName: name, format: 'mp3', bytes: mp3.length };
+      }
+      const wav = audio.encodeWavFromChannels(rendered.channels, rendered.sampleRate);
+      const name = `${state.mode}-${state.bpm}bpm-${state.repeats}x.wav`;
+      audio.downloadBytes(wav, name, 'audio/wav');
+      exportResult.textContent = `Saved ${name}: 44.1 kHz stereo WAV (${Math.round(wav.length / 1024)} KB).`;
+      return { fileName: name, format: 'wav', bytes: wav.length };
+    };
+
+    const importFromChordMaker = async () => {
+      const audio = await chordLib;
+      try {
+        const saved = JSON.parse(localStorage.getItem('amm-chord-progression-maker') || 'null');
+        if (saved?.chords?.length) {
+          state.length = saved.length === 8 ? 8 : 4;
+          if (saved.bpm) state.bpm = saved.bpm;
+          saved.chords.slice(0, 8).forEach((c, i) => { state.chords[i] = { root: audio.normalizeRoot(c.root), type: audio.normalizeChordType(c.type) }; });
+          await syncUI();
+          status.textContent = 'Loaded active progression from Chord Progression Maker.';
+          return true;
+        }
+      } catch {}
+      status.textContent = 'No saved progression found in Chord Progression Maker yet.';
+      return false;
+    };
+
+    $('[data-ba-mode]').addEventListener('change', (e) => { state.mode = e.target.value; void syncUI(); if (state.playing) void play(); });
+    $('[data-ba-length]').addEventListener('change', (e) => { state.length = Number(e.target.value) === 8 ? 8 : 4; void syncUI(); if (state.playing) void play(); });
+    $('[data-ba-bpm]').addEventListener('change', (e) => { state.bpm = Math.max(40, Math.min(240, Number(e.target.value) || 110)); void syncUI(); if (state.playing) void play(); });
+    $('[data-ba-sound]').addEventListener('change', (e) => { state.sound = e.target.value; if (state.playing) void play(); });
+    $('[data-ba-repeats]').addEventListener('change', (e) => { state.repeats = Number(e.target.value); });
+    root.querySelectorAll('[data-ba-root]').forEach((el) => el.addEventListener('change', () => { state.chords[Number(el.dataset.baRoot)].root = el.value; void syncUI(); }));
+    root.querySelectorAll('[data-ba-type]').forEach((el) => el.addEventListener('change', () => { state.chords[Number(el.dataset.baType)].type = el.value; void syncUI(); }));
+    root.querySelectorAll('[data-ba-action]').forEach((btn) => btn.addEventListener('click', () => {
+      const act = btn.dataset.baAction;
+      if (act === 'play') void play();
+      else if (act === 'stop') stop();
+      else if (act === 'import-chords') void importFromChordMaker();
+      else void exportFile(act);
+    }));
+
+    const init = async () => {
+      const audio = await chordLib;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('chords')) {
+        const list = params.get('chords').split(',').slice(0, 8).map((t) => { const [r, ty] = t.split(':'); return { root: audio.normalizeRoot(r), type: audio.normalizeChordType(ty || 'maj') }; });
+        if (list.length) { state.length = list.length > 4 ? 8 : 4; list.forEach((c, i) => { state.chords[i] = c; }); }
+      }
+      if (params.get('bpm')) state.bpm = Math.max(40, Math.min(240, Number(params.get('bpm')) || 110));
+      await syncUI();
+      const { registerPageWebMcpTools } = await import('/scripts/webmcp-helper.js');
+      registerPageWebMcpTools([
+        {
+          name: 'bass_arp_get_state',
+          description: 'Read current Bassline and Arpeggio Generator settings and chord progression.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
+          execute: async () => ({ ...state, chords: state.chords.slice(0, state.length) }),
+        },
+        {
+          name: 'bass_arp_configure',
+          description: 'Configure generator mode (bass or arp), chords, BPM, sound, or import from Chord Maker, and optionally play or export WAV, MP3 or MIDI.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              mode: { type: 'string', enum: ['bass-root-fifth', 'bass-octave', 'bass-walking', 'bass-synth16', 'arp-up', 'arp-down', 'arp-updown', 'arp-random'] },
+              bpm: { type: 'integer', minimum: 40, maximum: 240 },
+              sound: { type: 'string', enum: ['sub', 'pluck', 'keys', 'saw'] },
+              action: { type: 'string', enum: ['play', 'stop', 'import_chords', 'export_wav', 'export_mp3', 'export_midi'] },
+            },
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            if (input.mode) state.mode = input.mode;
+            if (input.bpm) state.bpm = input.bpm;
+            if (input.sound) state.sound = input.sound;
+            await syncUI();
+            if (input.action === 'import_chords') return { imported: await importFromChordMaker() };
+            if (input.action === 'play') { await play(); return { playing: true }; }
+            if (input.action === 'stop') { stop(); return { playing: false }; }
+            if (input.action === 'export_wav') return exportFile('wav');
+            if (input.action === 'export_mp3') return exportFile('mp3');
+            if (input.action === 'export_midi') return exportFile('midi');
+            return { updated: true, mode: state.mode, bpm: state.bpm };
+          },
+        },
+      ]);
+    };
+    document.addEventListener('astro:before-swap', stop, { once: true });
+    void init();
+  })();
+</script>
+
+<style>
+  .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
+  .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
+  .tool-status { flex:1 1 14rem; color:var(--electronic); font:650 .72rem/1.4 var(--mono); text-align:right; align-self:center; }
+  button { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.55rem .9rem; font:650 .78rem/1.1 var(--sans); cursor:pointer; min-height:2.4rem; }
+  button:hover:not(:disabled) { border-color:var(--electronic); color:var(--electronic); }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline:2px solid var(--electronic); outline-offset:2px; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .tool-primary { background:var(--electronic); border-color:var(--electronic); color:var(--night-900); }
+  label { display:grid; gap:.35rem; color:var(--ink-faint); font:650 .68rem/1.2 var(--mono); }
+  select, input[type="number"] { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.5rem .55rem; font:500 .84rem/1.2 var(--sans); min-height:2.4rem; }
+  input[type="number"] { width:5.5rem; }
+  .rack, .export { padding:1.25rem; border-bottom:1px solid var(--rule); }
+  .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem 1rem; margin-bottom:1rem; }
+  .rack-head h2, .export h2 { margin:0; font-size:1.15rem; color:var(--ink); }
+  .slot-transport, .export-row { display:flex; flex-wrap:wrap; align-items:end; gap:.6rem; }
+  .chord-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:.8rem; }
+  .chord-slot { display:grid; gap:.55rem; margin:0; padding:.85rem; border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-900); }
+  .chord-slot[hidden] { display:none; }
+  .chord-slot legend { padding:0 .35rem; color:var(--electronic); font:700 .68rem/1 var(--mono); text-transform:uppercase; }
+  .roll-summary, .export p { margin:.8rem 0 0; color:var(--ink-soft); font-size:.88rem; }
+  .export { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:1rem 2rem; align-items:end; border-bottom:0; }
+  .export .export-result { grid-column:1 / -1; color:var(--electronic); font:600 .78rem/1.4 var(--mono); min-height:1.2em; margin:0; }
+  @media (max-width:860px) { .chord-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .export { grid-template-columns:1fr; } }
+  @media (max-width:560px) { .chord-grid { grid-template-columns:1fr; } .tool-status { text-align:left; flex-basis:100%; } }
+</style>

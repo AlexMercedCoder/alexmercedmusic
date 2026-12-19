@@ -38,6 +38,7 @@ const meters = [
     <button type="button" class="is-active" data-tab="builder" role="tab" aria-selected="true">Prompt builder</button>
     <button type="button" data-tab="chords" role="tab" aria-selected="false">Chord transposer</button>
     <button type="button" data-tab="meter" role="tab" aria-selected="false">Meter visualizer</button>
+    <button type="button" data-tab="lyrics" role="tab" aria-selected="false">Lyric rhythm</button>
     <button type="button" data-tab="diagnose" role="tab" aria-selected="false">Diagnose a result</button>
   </div>
 
@@ -86,11 +87,25 @@ const meters = [
     <div class="control-grid compact-controls">
       <label>Meter<select data-meter-select>{meters.map(([meter, count, grouping]) => <option value={`${meter}|${count}|${grouping}`}>{meter}</option>)}</select></label>
       <label>Grouping<input data-meter-grouping value="1+1+1+1" /></label>
+      <label>BPM<input data-meter-bpm type="number" min="40" max="240" value="112" inputmode="numeric" /></label>
+      <div class="meter-actions">
+        <button type="button" class="meter-play" data-meter-play>Hear this meter</button>
+        <button type="button" data-meter-stop disabled>Stop</button>
+      </div>
     </div>
     <div class="meter-grid" data-meter-grid aria-label="Beat accent visualization"></div>
     <div class="output-card">
       <div class="output-card__head"><strong>Copyable rhythm direction</strong><button type="button" data-copy="meter">Copy</button></div>
       <p data-output="meter"></p>
+    </div>
+  </section>
+
+  <section class="workbench__panel" data-panel="lyrics" role="tabpanel" hidden>
+    <div class="lyric-lab">
+      <label>Draft lyrics with section tags and parenthetical rhythm cues
+        <textarea data-lyric-input rows="8" placeholder="[Verse 1]&#10;(TA-ta-ta, TA-ta-ta, TA-ta)&#10;Walking past the station in the rain&#10;Counting every window on the train&#10;&#10;[Chorus]&#10;Hold the line until the morning comes"></textarea>
+      </label>
+      <div class="lyric-stats" data-lyric-stats aria-live="polite"></div>
     </div>
   </section>
 
@@ -176,6 +191,85 @@ const meters = [
       const [cause, revision] = diagnosis[root.querySelector('[data-diagnosis]').value];
       root.querySelector('[data-diagnosis-output]').innerHTML = `<h3>Likely cause: ${cause}</h3><p>${revision}</p>`;
     };
+    const countSyllables = (line) => {
+      const words = line.toLowerCase().replace(/[^a-z\s'-]/g, ' ').trim().split(/\s+/).filter(Boolean);
+      return words.reduce((sum, word) => {
+        const clean = word.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+        const matches = clean.match(/[aeiouy]{1,2}/g);
+        return sum + Math.max(1, matches ? matches.length : 1);
+      }, 0);
+    };
+    const updateLyrics = () => {
+      const box = root.querySelector('[data-lyric-input]');
+      const out = root.querySelector('[data-lyric-stats]');
+      if (!box || !out) return;
+      const lines = box.value.split('\n');
+      const sections = [];
+      const rows = [];
+      lines.forEach((raw) => {
+        const line = raw.trim();
+        if (!line) return;
+        if (/^\[.+\]$/.test(line)) { sections.push(line); rows.push(`<div class="lyr-row lyr-tag"><strong>${line}</strong><span>section tag</span></div>`); return; }
+        if (/^\(.+\)$/.test(line)) { rows.push(`<div class="lyr-row lyr-cue"><em>${line}</em><span>rhythm / vocal cue</span></div>`); return; }
+        const syl = countSyllables(line);
+        rows.push(`<div class="lyr-row"><span>${line.replace(/</g, '&lt;')}</span><b>${syl} syl</b></div>`);
+      });
+      out.innerHTML = rows.length
+        ? `<p class="muted">Sections detected: ${sections.length ? sections.join(', ') : 'None yet (add [Verse], [Chorus], [Bridge])'}</p><div class="lyr-list">${rows.join('')}</div>`
+        : '<p class="muted">Paste draft lyrics above to check syllable counts per line and section tags.</p>';
+    };
+    let meterCtx;
+    let meterTimer;
+    const stopMeter = () => {
+      if (meterTimer) { clearInterval(meterTimer); meterTimer = undefined; }
+      const playBtn = root.querySelector('[data-meter-play]');
+      const stopBtn = root.querySelector('[data-meter-stop]');
+      if (playBtn) playBtn.disabled = false;
+      if (stopBtn) stopBtn.disabled = true;
+      root.querySelectorAll('[data-meter-grid] span.is-now').forEach((el) => el.classList.remove('is-now'));
+    };
+    const playMeter = () => {
+      stopMeter();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      meterCtx ||= new AC();
+      if (meterCtx.state !== 'running') void meterCtx.resume();
+      const [meter, countStr, defaultGrouping] = root.querySelector('[data-meter-select]').value.split('|');
+      const count = Number(countStr);
+      const grouping = root.querySelector('[data-meter-grouping]').value.trim() || defaultGrouping;
+      const starts = new Set();
+      let pos = 1;
+      grouping.split('+').map(Number).filter(Number.isFinite).forEach((size) => { starts.add(pos); pos += size; });
+      const bpm = Math.max(40, Math.min(240, Number(root.querySelector('[data-meter-bpm]')?.value) || 112));
+      const isEighth = meter.endsWith('/8');
+      const stepMs = Math.round((60000 / bpm) / (isEighth ? 2 : 1));
+      let beat = 0;
+      const tick = () => {
+        const spans = [...root.querySelectorAll('[data-meter-grid] span')];
+        spans.forEach((s, i) => s.classList.toggle('is-now', i === beat));
+        const isAccent = starts.has(beat + 1);
+        const osc = meterCtx.createOscillator();
+        const gain = meterCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(beat === 0 ? 1180 : isAccent ? 880 : 520, meterCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, meterCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(beat === 0 ? 0.35 : isAccent ? 0.24 : 0.12, meterCtx.currentTime + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.0001, meterCtx.currentTime + 0.09);
+        osc.connect(gain).connect(meterCtx.destination);
+        osc.start();
+        osc.stop(meterCtx.currentTime + 0.1);
+        beat = (beat + 1) % count;
+      };
+      tick();
+      meterTimer = window.setInterval(tick, stepMs);
+      root.querySelector('[data-meter-play]').disabled = true;
+      root.querySelector('[data-meter-stop]').disabled = false;
+      status.textContent = `Playing ${meter} (${grouping}) at ${bpm} BPM`;
+    };
+    root.querySelector('[data-meter-play]')?.addEventListener('click', playMeter);
+    root.querySelector('[data-meter-stop]')?.addEventListener('click', () => { stopMeter(); status.textContent = 'Meter stopped'; });
+    root.querySelector('[data-lyric-input]')?.addEventListener('input', updateLyrics);
+    document.addEventListener('astro:before-swap', stopMeter, { once: true });
     root.querySelectorAll('[data-tab]').forEach((button) => button.addEventListener('click', () => {
       root.querySelectorAll('[data-tab]').forEach((item) => { item.classList.toggle('is-active', item === button); item.setAttribute('aria-selected', String(item === button)); });
       root.querySelectorAll('[data-panel]').forEach((panel) => { const active = panel.dataset.panel === button.dataset.tab; panel.classList.toggle('is-active', active); panel.hidden = !active; });
@@ -191,7 +285,7 @@ const meters = [
       await navigator.clipboard.writeText(value);
       status.textContent = `${button.previousElementSibling?.textContent || 'Text'} copied`;
     }));
-    updateBuilder(); updateChords(); updateMeter(); updateDiagnosis();
+    updateBuilder(); updateChords(); updateMeter(); updateDiagnosis(); updateLyrics();
 
     void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
       registerPageWebMcpTools([
@@ -201,7 +295,7 @@ const meters = [
           inputSchema: {
             type: 'object',
             properties: {
-              tab: { type: 'string', enum: ['builder', 'chords', 'meter', 'diagnose'] },
+              tab: { type: 'string', enum: ['builder', 'chords', 'meter', 'lyrics', 'diagnose'] },
               fields: {
                 type: 'object',
                 properties: {
@@ -231,7 +325,7 @@ const meters = [
             if (input.chordProgression) root.querySelector('[data-chord-progression]').value = input.chordProgression;
             if (input.meterGrouping) root.querySelector('[data-meter-grouping]').value = input.meterGrouping;
             if (input.diagnosis) root.querySelector('[data-diagnosis]').value = input.diagnosis;
-            updateBuilder(); updateChords(); updateMeter(); updateDiagnosis();
+            updateBuilder(); updateChords(); updateMeter(); updateDiagnosis(); updateLyrics();
             return {
               stylePrompt: root.querySelector('[data-output="style"]')?.textContent || '',
               exclude: root.querySelector('[data-output="exclude"]')?.textContent || '',
@@ -273,6 +367,18 @@ const meters = [
   .meter-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(4rem, 1fr)); gap:.5rem; margin:1.2rem 0; }
   .meter-grid span { display:grid; place-items:center; gap:.25rem; min-height:5rem; border:1px solid var(--rule); background:var(--night-900); }
   .meter-grid span.is-accent { border-color:var(--ai); background:color-mix(in srgb, var(--ai) 13%, var(--night-900)); }
+  .meter-grid span.is-now { outline:2px solid var(--electronic); outline-offset:1px; }
+  .meter-actions { display:flex; align-items:end; gap:.5rem; }
+  .meter-actions button { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.55rem .9rem; font:650 .78rem/1.1 var(--sans); cursor:pointer; }
+  .meter-actions .meter-play { background:var(--ai); border-color:var(--ai); color:var(--night-900); }
+  .meter-actions button:disabled { opacity:.45; cursor:not-allowed; }
+  .lyric-lab { display:grid; gap:1rem; }
+  .lyric-lab textarea { width:100%; border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.75rem; font:500 .86rem/1.45 var(--mono); resize:vertical; }
+  .lyr-list { display:grid; gap:.35rem; margin-top:.6rem; }
+  .lyr-row { display:flex; justify-content:space-between; gap:1rem; padding:.45rem .7rem; border:1px solid var(--rule-soft); border-radius:.3rem; background:var(--night-900); font-size:.84rem; color:var(--ink-soft); }
+  .lyr-row b { color:var(--electronic); font-family:var(--mono); white-space:nowrap; }
+  .lyr-tag { border-color:var(--ai); color:var(--ai); }
+  .lyr-cue { color:var(--ink-faint); }
   .meter-grid b { color:var(--ink); }
   .meter-grid small { color:var(--ink-faint); font:500 .62rem/1 var(--mono); }
   .diagnosis { margin-top:1rem; padding:1.2rem; border-left:3px solid var(--ai); background:var(--night-900); }

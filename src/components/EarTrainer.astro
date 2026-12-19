@@ -1,0 +1,208 @@
+---
+---
+
+<div class="sample-tool" data-ear-trainer>
+  <div class="tool-bar">
+    <label class="inline">Drill mode
+      <select data-et-mode>
+        <option value="intervals" selected>Intervals</option>
+        <option value="chords">Chord qualities</option>
+        <option value="modes">Scale modes</option>
+        <option value="progressions">Common progressions</option>
+      </select>
+    </label>
+    <button type="button" class="tool-primary" data-et-action="new">New question</button>
+    <button type="button" data-et-action="replay">Replay audio</button>
+    <button type="button" data-et-action="reset">Reset stats</button>
+    <span class="tool-status" data-et-stats aria-live="polite">Score: 0 / 0 · Streak: 0</span>
+  </div>
+
+  <section class="rack" aria-labelledby="et-prompt-title">
+    <div class="rack-head">
+      <h2 id="et-prompt-title">Listen and identify</h2>
+      <p data-et-feedback aria-live="polite">Press New question to hear a prompt.</p>
+    </div>
+    <div class="choice-grid" data-et-choices role="group" aria-label="Answer choices"></div>
+  </section>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-ear-trainer]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const $ = (s) => root.querySelector(s);
+    const STORE = 'amm-ear-trainer-stats';
+    const statsEl = $('[data-et-stats]');
+    const feedbackEl = $('[data-et-feedback]');
+    const choicesEl = $('[data-et-choices]');
+    let audioCtx;
+    let current = null;
+    let answered = false;
+
+    const BANKS = {
+      intervals: [
+        { label: 'Minor 2nd', notes: [0, 1] }, { label: 'Major 2nd', notes: [0, 2] },
+        { label: 'Minor 3rd', notes: [0, 3] }, { label: 'Major 3rd', notes: [0, 4] },
+        { label: 'Perfect 4th', notes: [0, 5] }, { label: 'Tritone', notes: [0, 6] },
+        { label: 'Perfect 5th', notes: [0, 7] }, { label: 'Minor 6th', notes: [0, 8] },
+        { label: 'Major 6th', notes: [0, 9] }, { label: 'Minor 7th', notes: [0, 10] },
+        { label: 'Major 7th', notes: [0, 11] }, { label: 'Octave', notes: [0, 12] },
+      ],
+      chords: [
+        { label: 'Major', notes: [0, 4, 7] }, { label: 'Minor', notes: [0, 3, 7] },
+        { label: 'Diminished', notes: [0, 3, 6] }, { label: 'Augmented', notes: [0, 4, 8] },
+        { label: 'Sus4', notes: [0, 5, 7] }, { label: 'Dominant 7', notes: [0, 4, 7, 10] },
+        { label: 'Major 7', notes: [0, 4, 7, 11] }, { label: 'Minor 7', notes: [0, 3, 7, 10] },
+      ],
+      modes: [
+        { label: 'Major (Ionian)', notes: [0, 2, 4, 5, 7, 9, 11, 12] },
+        { label: 'Dorian', notes: [0, 2, 3, 5, 7, 9, 10, 12] },
+        { label: 'Phrygian', notes: [0, 1, 3, 5, 7, 8, 10, 12] },
+        { label: 'Lydian', notes: [0, 2, 4, 6, 7, 9, 11, 12] },
+        { label: 'Mixolydian', notes: [0, 2, 4, 5, 7, 9, 10, 12] },
+        { label: 'Natural Minor (Aeolian)', notes: [0, 2, 3, 5, 7, 8, 10, 12] },
+      ],
+      progressions: [
+        { label: 'I - IV - V - I', seq: [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7]] },
+        { label: 'I - V - vi - IV', seq: [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]] },
+        { label: 'vi - IV - I - V', seq: [[9, 12, 16], [5, 9, 12], [0, 4, 7], [7, 11, 14]] },
+        { label: 'ii7 - V7 - Imaj7', seq: [[2, 5, 9, 12], [7, 11, 14, 17], [0, 4, 7, 11]] },
+        { label: 'i - VI - III - VII', seq: [[0, 3, 7], [8, 12, 15], [3, 7, 10], [10, 14, 17]] },
+      ],
+    };
+
+    const loadStats = () => { try { return JSON.parse(localStorage.getItem(STORE) || 'null') ?? { correct: 0, total: 0, streak: 0, best: 0 }; } catch { return { correct: 0, total: 0, streak: 0, best: 0 }; } };
+    const saveStats = (s) => { try { localStorage.setItem(STORE, JSON.stringify(s)); } catch {} };
+    let stats = loadStats();
+    const renderStats = () => {
+      const pct = stats.total ? Math.round((stats.correct / stats.total) * 100) : 0;
+      statsEl.textContent = `Score: ${stats.correct}/${stats.total} (${pct}%) · Streak: ${stats.streak} (Best: ${stats.best})`;
+    };
+
+    const playNote = (ctx, midi, start, dur, amp = 0.2) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(440 * (2 ** ((midi - 69) / 12)), start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(amp, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + dur + 0.03);
+    };
+
+    const playCurrent = async () => {
+      if (!current) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx ||= new AC();
+      if (audioCtx.state !== 'running') await audioCtx.resume();
+      const now = audioCtx.currentTime + 0.04;
+      const base = current.base;
+      if (current.mode === 'intervals') {
+        current.item.notes.forEach((off, i) => playNote(audioCtx, base + off, now + i * 0.45, 0.55, 0.24));
+      } else if (current.mode === 'chords') {
+        current.item.notes.forEach((off) => playNote(audioCtx, base + off, now, 1.25, 0.16));
+      } else if (current.mode === 'modes') {
+        current.item.notes.forEach((off, i) => playNote(audioCtx, base + off, now + i * 0.24, 0.32, 0.22));
+      } else {
+        current.item.seq.forEach((chord, cIdx) => {
+          chord.forEach((off) => playNote(audioCtx, base + off, now + cIdx * 0.72, 0.68, 0.14));
+        });
+      }
+    };
+
+    const renderChoices = () => {
+      const mode = $('[data-et-mode]').value;
+      const bank = BANKS[mode];
+      choicesEl.innerHTML = bank.map((item) => `<button type="button" class="choice-btn" data-choice="${item.label}">${item.label}</button>`).join('');
+      choicesEl.querySelectorAll('[data-choice]').forEach((btn) => btn.addEventListener('click', () => {
+        if (!current || answered) return;
+        answered = true;
+        stats.total += 1;
+        const ok = btn.dataset.choice === current.item.label;
+        if (ok) {
+          stats.correct += 1;
+          stats.streak += 1;
+          if (stats.streak > stats.best) stats.best = stats.streak;
+          btn.classList.add('is-right');
+          feedbackEl.textContent = `Correct! That was ${current.item.label}.`;
+        } else {
+          stats.streak = 0;
+          btn.classList.add('is-wrong');
+          choicesEl.querySelector(`[data-choice="${current.item.label}"]`)?.classList.add('is-right');
+          feedbackEl.textContent = `Not quite. The correct answer was ${current.item.label}.`;
+        }
+        saveStats(stats);
+        renderStats();
+      }));
+    };
+
+    const nextQuestion = async () => {
+      const mode = $('[data-et-mode]').value;
+      const bank = BANKS[mode];
+      const item = bank[Math.floor(Math.random() * bank.length)];
+      const base = 55 + Math.floor(Math.random() * 12);
+      current = { mode, item, base };
+      answered = false;
+      renderChoices();
+      feedbackEl.textContent = `Listening (${mode})... select your answer below.`;
+      await playCurrent();
+      return { mode, options: bank.map((b) => b.label) };
+    };
+
+    $('[data-et-mode]').addEventListener('change', () => { current = null; renderChoices(); feedbackEl.textContent = 'Mode changed. Press New question to begin.'; });
+    root.querySelectorAll('[data-et-action]').forEach((btn) => btn.addEventListener('click', () => {
+      const a = btn.dataset.etAction;
+      if (a === 'new') void nextQuestion();
+      else if (a === 'replay') void playCurrent();
+      else if (a === 'reset') { stats = { correct: 0, total: 0, streak: 0, best: 0 }; saveStats(stats); renderStats(); feedbackEl.textContent = 'Stats reset.'; }
+    }));
+    renderChoices();
+    renderStats();
+
+    void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
+      registerPageWebMcpTools([
+        {
+          name: 'ear_trainer_control',
+          description: 'Start a new ear training question in intervals, chords, modes or progressions, replay audio, or read current score and streak stats.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              mode: { type: 'string', enum: ['intervals', 'chords', 'modes', 'progressions'] },
+              action: { type: 'string', enum: ['new_question', 'replay', 'get_stats'] },
+            },
+            required: ['action'],
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            if (input.mode) { $('[data-et-mode]').value = input.mode; renderChoices(); }
+            if (input.action === 'new_question') return nextQuestion();
+            if (input.action === 'replay') { await playCurrent(); return { replayed: true }; }
+            return { stats, mode: $('[data-et-mode]').value };
+          },
+        },
+      ]);
+    });
+  })();
+</script>
+
+<style>
+  .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
+  .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
+  .tool-status { flex:1 1 14rem; color:var(--electronic); font:650 .74rem/1.4 var(--mono); text-align:right; align-self:center; }
+  button { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.55rem .9rem; font:650 .78rem/1.1 var(--sans); cursor:pointer; min-height:2.4rem; }
+  .tool-primary { background:var(--ai); border-color:var(--ai); color:var(--night-900); }
+  label { display:grid; gap:.35rem; color:var(--ink-faint); font:650 .68rem/1.2 var(--mono); }
+  select { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.5rem .55rem; font:500 .84rem/1.2 var(--sans); min-height:2.4rem; }
+  .rack { padding:1.25rem; }
+  .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.5rem 1rem; margin-bottom:1rem; }
+  .rack-head h2 { margin:0; font-size:1.15rem; color:var(--ink); }
+  .rack-head p { margin:0; color:var(--ink-soft); font-size:.9rem; }
+  .choice-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(11rem, 1fr)); gap:.65rem; }
+  .choice-btn { border-radius:var(--radius); padding:.85rem 1rem; background:var(--night-900); text-align:left; }
+  .choice-btn:hover { border-color:var(--ai); color:var(--ai); }
+  .choice-btn.is-right { border-color:var(--electronic); background:color-mix(in srgb, var(--electronic) 22%, var(--night-900)); color:var(--ink); }
+  .choice-btn.is-wrong { border-color:#e06c75; background:color-mix(in srgb, #e06c75 20%, var(--night-900)); color:var(--ink); }
+</style>

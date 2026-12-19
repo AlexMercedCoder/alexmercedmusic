@@ -23,7 +23,21 @@ const progressionOptions = theory.progressionLibrary.slice(0, 18);
       <label>Root<select data-scale-root>{roots.map((root) => <option>{root}</option>)}</select></label>
       <label>Scale<select data-scale-name>{theory.scaleFamilies.map((scale) => <option>{scale.name}</option>)}</select></label>
     </div>
-    <div class="result"><div class="result-head"><strong data-scale-title></strong><button type="button" data-copy-theory="scale">Copy notes</button></div><p class="notes" data-scale-notes></p><dl><div><dt>Formula</dt><dd data-scale-formula></dd></div><div><dt>Common tendency</dt><dd data-scale-tendency></dd></div><div><dt>Songwriting use</dt><dd data-scale-use></dd></div></dl></div>
+    <div class="result">
+      <div class="result-head">
+        <strong data-scale-title></strong>
+        <div class="result-actions">
+          <button type="button" data-play-theory="scale">Play scale</button>
+          <button type="button" data-copy-theory="scale">Copy notes</button>
+        </div>
+      </div>
+      <p class="notes" data-scale-notes></p>
+      <div class="viz-pair">
+        <div class="mini-piano" data-scale-piano aria-label="Piano keyboard highlighting scale notes"></div>
+        <div class="mini-fretboard" data-scale-fretboard aria-label="Guitar fretboard highlighting scale notes"></div>
+      </div>
+      <dl><div><dt>Formula</dt><dd data-scale-formula></dd></div><div><dt>Common tendency</dt><dd data-scale-tendency></dd></div><div><dt>Songwriting use</dt><dd data-scale-use></dd></div></dl>
+    </div>
   </section>
 
   <section class="tool-panel" data-theory-panel="chord" hidden>
@@ -31,7 +45,21 @@ const progressionOptions = theory.progressionLibrary.slice(0, 18);
       <label>Root<select data-chord-root>{roots.map((root) => <option>{root}</option>)}</select></label>
       <label>Chord type<select data-chord-type>{chordTypes.map(([name]) => <option>{name}</option>)}</select></label>
     </div>
-    <div class="result"><div class="result-head"><strong data-chord-title></strong><button type="button" data-copy-theory="chord">Copy notes</button></div><p class="notes" data-chord-notes></p><p data-chord-formula></p></div>
+    <div class="result">
+      <div class="result-head">
+        <strong data-chord-title></strong>
+        <div class="result-actions">
+          <button type="button" data-play-theory="chord">Play chord</button>
+          <button type="button" data-copy-theory="chord">Copy notes</button>
+        </div>
+      </div>
+      <p class="notes" data-chord-notes></p>
+      <div class="viz-pair">
+        <div class="mini-piano" data-chord-piano aria-label="Piano keyboard highlighting chord notes"></div>
+        <div class="mini-fretboard" data-chord-fretboard aria-label="Guitar fretboard highlighting chord notes"></div>
+      </div>
+      <p data-chord-formula></p>
+    </div>
   </section>
 
   <section class="tool-panel" data-theory-panel="progression" hidden>
@@ -39,7 +67,17 @@ const progressionOptions = theory.progressionLibrary.slice(0, 18);
       <label>Key<select data-progression-key>{roots.map((root) => <option>{root} major</option>)}{roots.map((root) => <option>{root} minor</option>)}</select></label>
       <label>Progression<select data-progression-name>{progressionOptions.map(([name, roman]) => <option value={roman}>{name}: {roman}</option>)}</select></label>
     </div>
-    <div class="result"><div class="result-head"><strong data-progression-title></strong><button type="button" data-copy-theory="progression">Copy chords</button></div><p class="notes" data-progression-chords></p><p data-progression-note></p></div>
+    <div class="result">
+      <div class="result-head">
+        <strong data-progression-title></strong>
+        <div class="result-actions">
+          <a class="result-link" data-open-chord-maker href="/chord-progression-maker/">Open in Chord Maker</a>
+          <button type="button" data-copy-theory="progression">Copy chords</button>
+        </div>
+      </div>
+      <p class="notes" data-progression-chords></p>
+      <p data-progression-note></p>
+    </div>
     <div class="audio-lab" data-progression-audio>
       <div class="audio-lab__head"><div><strong>Progression player and downloads</strong><p>Preview synthesized chords, save a WAV for listening, or export MIDI for a DAW. Rendering stays in this browser.</p></div><span data-audio-status aria-live="polite">Ready</span></div>
       <div class="audio-controls">
@@ -61,9 +99,9 @@ const progressionOptions = theory.progressionLibrary.slice(0, 18);
   </section>
 
   <section class="tool-panel" data-theory-panel="circle" hidden>
-    <p class="circle-intro">Move clockwise to add one sharp and move counterclockwise to add one flat. Adjacent keys share six of seven notes, which makes them useful modulation destinations.</p>
+    <p class="circle-intro">Move clockwise to add one sharp and move counterclockwise to add one flat. Adjacent keys share six of seven notes, which makes them useful modulation destinations. Click any key to hear its tonic triad.</p>
     <div class="circle" aria-label="Circle of fifths">
-      {['C', 'G', 'D', 'A', 'E', 'B', 'F-sharp', 'D-flat', 'A-flat', 'E-flat', 'B-flat', 'F'].map((key, index) => <span style={`--i:${index}`}><b>{key}</b><small>{['Am', 'Em', 'Bm', 'F-sharp m', 'C-sharp m', 'G-sharp m', 'E-flat m', 'B-flat m', 'Fm', 'Cm', 'Gm', 'Dm'][index]}</small></span>)}
+      {['C', 'G', 'D', 'A', 'E', 'B', 'F-sharp', 'D-flat', 'A-flat', 'E-flat', 'B-flat', 'F'].map((key, index) => <button type="button" class="circle-key" data-circle-key={key} style={`--i:${index}`}><b>{key}</b><small>{['Am', 'Em', 'Bm', 'F-sharp m', 'C-sharp m', 'G-sharp m', 'E-flat m', 'B-flat m', 'Fm', 'Cm', 'Gm', 'Dm'][index]}</small></button>)}
     </div>
   </section>
 </div>
@@ -89,17 +127,71 @@ const progressionOptions = theory.progressionLibrary.slice(0, 18);
       return names[(rootNames.indexOf(rootName) + offset + 12) % 12];
     };
     const formulaOffsets = (formula) => formula.match(/double-flat 7|flat \d+|sharp \d+|\d+/g)?.map((degree) => intervalMap[degree]).filter((value) => value !== undefined) || [];
+    const pianoLabels = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+    const isBlackKey = (pc) => [1, 3, 6, 8, 10].includes(pc % 12);
+    const renderVisualizers = (pianoSel, fretSel, rootPc, offsets) => {
+      const activePcs = new Set(offsets.map((off) => (rootPc + off) % 12));
+      const piano = root.querySelector(pianoSel);
+      if (piano) {
+        piano.innerHTML = Array.from({ length: 12 }, (_, pc) => {
+          const isRoot = pc === rootPc;
+          const active = activePcs.has(pc);
+          return `<span class="pk ${isBlackKey(pc) ? 'pk--b' : 'pk--w'}${active ? ' is-on' : ''}${isRoot ? ' is-root' : ''}"><span>${pianoLabels[pc]}</span></span>`;
+        }).join('');
+      }
+      const fret = root.querySelector(fretSel);
+      if (fret) {
+        const tuning = [4, 11, 7, 2, 9, 4]; // High E down to Low E
+        const names = ['e', 'B', 'G', 'D', 'A', 'E'];
+        fret.innerHTML = tuning.map((openPc, sIdx) => {
+          const cells = Array.from({ length: 6 }, (_, f) => {
+            const pc = (openPc + f) % 12;
+            const active = activePcs.has(pc);
+            const isRoot = pc === rootPc;
+            return `<span class="fb-cell${active ? ' is-on' : ''}${isRoot ? ' is-root' : ''}">${active ? pianoLabels[pc] : ''}</span>`;
+          }).join('');
+          return `<div class="fb-row"><span class="fb-str">${names[sIdx]}</span>${cells}</div>`;
+        }).join('');
+      }
+    };
+    let quickAudioCtx;
+    const playMidiNotes = (midiList, sequential = false) => {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      quickAudioCtx ||= new AC();
+      if (quickAudioCtx.state !== 'running') void quickAudioCtx.resume();
+      const now = quickAudioCtx.currentTime + 0.02;
+      midiList.forEach((midi, idx) => {
+        const start = sequential ? now + idx * 0.24 : now;
+        const dur = sequential ? 0.34 : 1.1;
+        const osc = quickAudioCtx.createOscillator();
+        const gain = quickAudioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(440 * (2 ** ((midi - 69) / 12)), start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(0.18 / Math.sqrt(sequential ? 1 : midiList.length), start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(gain).connect(quickAudioCtx.destination);
+        osc.start(start);
+        osc.stop(start + dur + 0.03);
+      });
+    };
     const updateScale = () => {
       const rootName = root.querySelector('[data-scale-root]').value;
       const scale = scales.find((item) => item.name === root.querySelector('[data-scale-name]').value);
+      const rootPc = rootNames.indexOf(rootName);
       const result = scale.steps.map((offset) => note(rootName, offset));
       set('[data-scale-title]', `${rootName} ${scale.name}`); set('[data-scale-notes]', result.join(' · ')); set('[data-scale-formula]', scale.formula); set('[data-scale-tendency]', scale.tendency); set('[data-scale-use]', scale.use);
+      renderVisualizers('[data-scale-piano]', '[data-scale-fretboard]', rootPc, scale.steps);
     };
     const updateChord = () => {
       const rootName = root.querySelector('[data-chord-root]').value;
       const chord = chords.find((item) => item[0] === root.querySelector('[data-chord-type]').value);
-      const result = formulaOffsets(chord[1]).map((offset) => note(rootName, offset));
+      const rootPc = rootNames.indexOf(rootName);
+      const offsets = formulaOffsets(chord[1]);
+      const result = offsets.map((offset) => note(rootName, offset));
       set('[data-chord-title]', `${rootName} ${chord[0]}`); set('[data-chord-notes]', result.join(' · ')); set('[data-chord-formula]', `Formula: ${chord[1]}. ${chord[2]}.`);
+      renderVisualizers('[data-chord-piano]', '[data-chord-fretboard]', rootPc, offsets);
     };
     const updateProgression = () => {
       const key = root.querySelector('[data-progression-key]').value;
@@ -108,6 +200,13 @@ const progressionOptions = theory.progressionLibrary.slice(0, 18);
       const map = progressionMaps[roman];
       const result = map ? map.map(([offset, quality, bassOffset]) => quality === 'slash' ? `${note(rootName, offset)}/${note(rootName, bassOffset)}` : `${note(rootName, offset)}${quality}`) : [roman];
       set('[data-progression-title]', `${key}: ${roman}`); set('[data-progression-chords]', result.join(' · ')); set('[data-progression-note]', `${mode === 'minor' ? 'Treat the selected root as minor tonic and verify any raised leading tone.' : 'Use inversions to connect these chords with smaller bass and inner-voice motion.'}`);
+      const link = root.querySelector('[data-open-chord-maker]');
+      if (link && map) {
+        const qualityToType = { '': 'maj', m: 'min', '7': '7', m7: 'min7', maj7: 'maj7', 'm7 flat 5': 'm7b5', slash: 'maj' };
+        const rootPc = rootNames.indexOf(rootName);
+        const param = map.map(([offset, quality]) => `${pianoLabels[(rootPc + offset) % 12]}:${qualityToType[quality] ?? 'maj'}`).join(',');
+        link.href = `/chord-progression-maker/?chords=${encodeURIComponent(param)}`;
+      }
     };
     const updatePalette = () => {
       const palette = palettes.find((item) => item[0] === root.querySelector('[data-palette-name]').value);
@@ -205,6 +304,28 @@ const progressionOptions = theory.progressionLibrary.slice(0, 18);
       const value = root.querySelector(selectors[type])?.textContent || '';
       await navigator.clipboard.writeText(value); set('[data-theory-status]', 'Copied');
     }));
+    root.querySelectorAll('[data-play-theory]').forEach((button) => button.addEventListener('click', () => {
+      if (button.dataset.playTheory === 'scale') {
+        const rootPc = rootNames.indexOf(root.querySelector('[data-scale-root]').value);
+        const scale = scales.find((item) => item.name === root.querySelector('[data-scale-name]').value);
+        playMidiNotes([...scale.steps.map((s) => 60 + rootPc + s), 72 + rootPc], true);
+        set('[data-theory-status]', `Playing ${root.querySelector('[data-scale-title]').textContent}`);
+      } else {
+        const rootPc = rootNames.indexOf(root.querySelector('[data-chord-root]').value);
+        const chord = chords.find((item) => item[0] === root.querySelector('[data-chord-type]').value);
+        const offsets = formulaOffsets(chord[1]);
+        playMidiNotes(offsets.map((s) => 60 + rootPc + s), false);
+        set('[data-theory-status]', `Playing ${root.querySelector('[data-chord-title]').textContent}`);
+      }
+    }));
+    root.querySelectorAll('[data-circle-key]').forEach((button) => button.addEventListener('click', () => {
+      const keyName = button.dataset.circleKey;
+      const rootPc = rootNames.indexOf(keyName);
+      if (rootPc >= 0) {
+        playMidiNotes([60 + rootPc, 64 + rootPc, 67 + rootPc], false);
+        set('[data-theory-status]', `Playing ${keyName} major triad`);
+      }
+    }));
     updateScale(); updateChord(); updateProgression(); updatePalette();
 
     void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
@@ -299,7 +420,21 @@ const progressionOptions = theory.progressionLibrary.slice(0, 18);
   .tool-tabs button.is-active { color:var(--ai); background:color-mix(in srgb, var(--ai) 15%, var(--night-800)); }
   .tool-panel { padding:1.5rem; }.controls { display:grid; grid-template-columns:repeat(2, minmax(0, 18rem)); gap:1rem; margin-bottom:1rem; }
   label { display:grid; gap:.45rem; color:var(--ink-faint); font:650 .7rem/1.2 var(--mono); } select,input { width:100%; border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.72rem; } label>span{color:var(--ink-faint);font-size:.65rem}
-  .result { padding:1.2rem; border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-900); }.result-head { display:flex; justify-content:space-between; gap:1rem; color:var(--ai); }.result button { border:1px solid var(--rule); border-radius:999px; background:transparent; color:var(--ink-soft); padding:.35rem .7rem; cursor:pointer; }
+  .result { padding:1.2rem; border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-900); }.result-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.6rem 1rem; color:var(--ai); }.result-actions{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}.result button,.result-link { border:1px solid var(--rule); border-radius:999px; background:transparent; color:var(--ink-soft); padding:.35rem .75rem; font:650 .74rem/1.1 var(--sans); text-decoration:none; cursor:pointer; }.result button:hover,.result-link:hover{border-color:var(--ai);color:var(--ai)}
+  .viz-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.85rem 0}
+  .mini-piano{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;padding:.5rem;border:1px solid var(--rule-soft);border-radius:.35rem;background:var(--night-800)}
+  .pk{display:flex;align-items:flex-end;justify-content:center;min-height:3.6rem;padding:.2rem .1rem;border-radius:.2rem;font:650 .62rem/1 var(--mono);border:1px solid var(--rule-soft)}
+  .pk--w{background:var(--night-700);color:var(--ink-faint)}.pk--b{background:var(--night-900);color:var(--ink-faint);min-height:2.7rem;align-self:start}
+  .pk.is-on{background:color-mix(in srgb,var(--electronic) 35%,var(--night-800));border-color:var(--electronic);color:var(--ink)}
+  .pk.is-root{background:var(--ai);border-color:var(--ai);color:var(--night-900)}
+  .mini-fretboard{display:grid;gap:2px;padding:.5rem;border:1px solid var(--rule-soft);border-radius:.35rem;background:var(--night-800);font:650 .62rem/1 var(--mono)}
+  .fb-row{display:grid;grid-template-columns:1.2rem repeat(6,minmax(0,1fr));gap:2px;align-items:center}
+  .fb-str{color:var(--ink-faint);text-align:center}.fb-cell{display:flex;align-items:center;justify-content:center;min-height:1.15rem;border:1px solid var(--rule-soft);border-radius:.15rem;color:var(--ink-faint);background:var(--night-900)}
+  .fb-cell.is-on{background:color-mix(in srgb,var(--electronic) 32%,var(--night-900));border-color:var(--electronic);color:var(--ink)}
+  .fb-cell.is-root{background:var(--ai);border-color:var(--ai);color:var(--night-900)}
+  .circle-key{background:transparent;border:1px solid transparent;border-radius:.5rem;cursor:pointer;padding:.25rem}.circle-key:hover{border-color:var(--ai);background:color-mix(in srgb,var(--ai) 12%,var(--night-900))}
+  .circle button { --angle:calc(var(--i) * 30deg); position:absolute; left:50%; top:50%; width:4.6rem; text-align:center; transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-13rem) rotate(calc(-1 * var(--angle))); }
+  @media(max-width:780px){.viz-pair{grid-template-columns:1fr}}
   .notes { color:var(--ink) !important; font:700 clamp(1rem, 3vw, 1.35rem)/1.5 var(--mono); }.result p { color:var(--ink-soft); }.result dl { margin:1rem 0 0; }.result dl div { display:grid; grid-template-columns:10rem 1fr; gap:1rem; padding:.65rem 0; border-top:1px solid var(--rule-soft); }.result dt { color:var(--ink); font-weight:700; }.result dd { color:var(--ink-soft); margin:0; }.caution { border-left:3px solid var(--ai); padding-left:1rem; }
   .circle-intro { max-width:50rem; color:var(--ink-soft); }.circle { position:relative; width:min(34rem, 90vw); aspect-ratio:1; margin:2rem auto; border:1px solid var(--rule); border-radius:50%; background:radial-gradient(circle, var(--night-900) 0 30%, transparent 31%); }.circle span { --angle:calc(var(--i) * 30deg); position:absolute; left:50%; top:50%; width:4.4rem; text-align:center; transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-13rem) rotate(calc(-1 * var(--angle))); }.circle b { display:block; color:var(--ai); }.circle small { color:var(--ink-faint); font:500 .68rem/1 var(--mono); }
   .audio-lab{margin-top:1rem;padding:1.2rem;border:1px solid var(--rule);border-radius:var(--radius);background:color-mix(in srgb,var(--electronic) 7%,var(--night-900))}.audio-lab__head{display:flex;justify-content:space-between;gap:1rem}.audio-lab__head strong{color:var(--ink)}.audio-lab__head p,.audio-note{color:var(--ink-soft);margin:.4rem 0 0}.audio-lab__head span{color:var(--electronic);font:650 .7rem/1.2 var(--mono);text-align:right}.audio-controls{display:grid;grid-template-columns:repeat(3,minmax(9rem,1fr));gap:.8rem;margin-top:1.2rem}.audio-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}.audio-actions button{border:1px solid var(--rule);border-radius:999px;background:var(--night-800);color:var(--ink);padding:.65rem .9rem;cursor:pointer}.audio-actions button:hover:not(:disabled){border-color:var(--electronic);color:var(--electronic)}.audio-actions button.audio-primary{background:var(--electronic);border-color:var(--electronic);color:var(--night-900);font-weight:750}.audio-actions button:disabled{opacity:.45;cursor:not-allowed}.audio-note{font-size:.82rem}

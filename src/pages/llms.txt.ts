@@ -34,6 +34,12 @@ ${publicCatalog.suno.featuredReimaginingAlbums.map((album) => `- [${album.title}
 - [${sampleMakers.chords.title}](${sampleMakers.chords.pageUrl}): ${sampleMakers.chords.summary}
 - [${sampleMakers.melody.title}](${sampleMakers.melody.pageUrl}): ${sampleMakers.melody.summary}
 - [${sampleMakers.drum.title}](${sampleMakers.drum.pageUrl}): ${sampleMakers.drum.summary}
+- [Bassline & Arpeggio Generator](${publicCatalog.site}/bass-arp-maker/): Turn 4- or 8-chord progressions into basslines or arpeggios with WAV, MP3 and MIDI export.
+- [Suno Audio Seed Studio](${publicCatalog.site}/seed-studio/): Combine saved Drum loops, Chord progressions and Melodies into one stereo WAV, MP3 or MIDI seed.
+- [Odd-Meter & Polyrhythm Click Track Maker](${publicCatalog.site}/meter-click-maker/): Additive meters and polyrhythm click tracks with WAV, MP3 and MIDI export.
+- [Song Structure & Tempo Map Planner](${publicCatalog.site}/song-structure-planner/): Map sections, energy curves, timestamps, Suno arrangement prompts and DAW marker MIDI.
+- [Ear Training & Interval Trainer](${publicCatalog.site}/ear-trainer/): Interactive Web Audio drills for intervals, chords, modes and progressions.
+- [Guitar & Piano Chord Voicing Finder](${publicCatalog.site}/voicing-finder/): Reverse chord identifier on interactive piano and 6-string fretboard with MIDI export.
 - [${ethicsOfAiMusic.title}](${publicCatalog.site}${ethicsOfAiMusic.path})
 - [${answeringAiMusicCritics.title}](${publicCatalog.site}${answeringAiMusicCritics.path})
 - [${aiMusicPerspective.title}](${aiMusicPerspective.url})

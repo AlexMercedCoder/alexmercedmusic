@@ -1,0 +1,297 @@
+---
+const meterPresets = [
+  ['5/8|2+3', '5/8 (2+3)'],
+  ['5/8|3+2', '5/8 (3+2)'],
+  ['7/8|2+2+3', '7/8 (2+2+3)'],
+  ['7/8|3+2+2', '7/8 (3+2+2)'],
+  ['9/8|2+2+2+3', '9/8 (2+2+2+3)'],
+  ['11/8|3+3+3+2', '11/8 (3+3+3+2)'],
+  ['13/8|3+3+3+2+2', '13/8 (3+3+3+2+2)'],
+  ['4/4|4', '4/4 (straight)'],
+];
+---
+
+<div class="sample-tool" data-meter-maker data-audio-state="idle">
+  <div class="tool-bar">
+    <button type="button" class="tool-primary" data-mm-action="play">Play click</button>
+    <button type="button" data-mm-action="stop" disabled>Stop</button>
+    <label class="inline">Preset
+      <select data-mm-preset>{meterPresets.map(([v, label]) => <option value={v} selected={v === '7/8|2+2+3'}>{label}</option>)}</select>
+    </label>
+    <label class="inline">Grouping<input data-mm-grouping type="text" value="2+2+3" /></label>
+    <label class="inline">Polyrhythm
+      <select data-mm-poly>
+        <option value="none" selected>None (additive meter)</option>
+        <option value="3:2">3 against 2</option>
+        <option value="4:3">4 against 3</option>
+        <option value="5:4">5 against 4</option>
+        <option value="7:4">7 against 4</option>
+      </select>
+    </label>
+    <label class="inline">BPM<input data-mm-bpm type="number" min="40" max="260" value="120" inputmode="numeric" /></label>
+    <span class="tool-status" data-mm-status aria-live="polite">Ready. Press Play click to hear the accents.</span>
+  </div>
+
+  <section class="rack" aria-labelledby="mm-grid-title">
+    <div class="rack-head">
+      <h2 id="mm-grid-title">Accent pattern</h2>
+      <div class="slot-transport">
+        <button type="button" class="tool-primary" data-mm-action="play">Play click</button>
+        <button type="button" data-mm-action="stop" disabled>Stop</button>
+      </div>
+    </div>
+    <div class="pulse-grid" data-mm-grid aria-live="off"></div>
+    <p class="roll-summary" data-mm-summary aria-live="polite"></p>
+  </section>
+
+  <section class="export" aria-labelledby="mm-export-title">
+    <div>
+      <h2 id="mm-export-title">Export click track</h2>
+      <p>Download a practice or reference click track as WAV, MP3 or MIDI.</p>
+    </div>
+    <div class="export-row">
+      <label class="inline">Bars<select data-mm-bars><option value="4">4 bars</option><option value="8" selected>8 bars</option><option value="16">16 bars</option><option value="32">32 bars</option></select></label>
+      <button type="button" class="tool-primary" data-mm-action="wav">Download WAV</button>
+      <button type="button" class="tool-primary" data-mm-action="mp3">Download MP3</button>
+      <button type="button" data-mm-action="midi">Download MIDI</button>
+    </div>
+    <p class="export-result" data-mm-export aria-live="polite"></p>
+  </section>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-meter-maker]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const $ = (s) => root.querySelector(s);
+    const status = $('[data-mm-status]');
+    const summary = $('[data-mm-summary]');
+    const grid = $('[data-mm-grid]');
+    const exportResult = $('[data-mm-export]');
+    let audioCtx;
+    let timer;
+    let playing = false;
+
+    const getSpec = () => {
+      const poly = $('[data-mm-poly]').value;
+      const bpm = Math.max(40, Math.min(260, Number($('[data-mm-bpm]').value) || 120));
+      const bars = Number($('[data-mm-bars]').value) || 8;
+      if (poly !== 'none') {
+        const [a, b] = poly.split(':').map(Number);
+        const total = a * b;
+        const hits = [];
+        for (let i = 0; i < total; i += 1) {
+          hits.push({ idx: i, accentA: i % b === 0, accentB: i % a === 0 });
+        }
+        return { poly, a, b, total, hits, bpm, bars, stepSec: (60 / bpm) / a };
+      }
+      const groups = $('[data-mm-grouping]').value.split('+').map(Number).filter((n) => Number.isInteger(n) && n > 0);
+      const safeGroups = groups.length ? groups : [2, 2, 3];
+      const total = safeGroups.reduce((s, n) => s + n, 0);
+      const starts = new Set();
+      let pos = 0;
+      safeGroups.forEach((g) => { starts.add(pos); pos += g; });
+      const hits = Array.from({ length: total }, (_, idx) => ({ idx, accentA: idx === 0, accentB: starts.has(idx) }));
+      return { poly: 'none', groups: safeGroups, total, hits, bpm, bars, stepSec: (60 / bpm) / 2 };
+    };
+
+    const renderGrid = () => {
+      const spec = getSpec();
+      grid.innerHTML = spec.hits.map((h) => {
+        const cls = h.accentA && h.accentB ? 'is-both' : h.accentA ? 'is-a' : h.accentB ? 'is-b' : '';
+        const label = spec.poly === 'none' ? (h.accentA ? '1 (down)' : h.accentB ? 'group' : 'pulse') : (h.accentA && h.accentB ? 'both' : h.accentA ? `${spec.a}` : h.accentB ? `${spec.b}` : '.');
+        return `<span class="pulse ${cls}" data-pulse="${h.idx}"><b>${h.idx + 1}</b><small>${label}</small></span>`;
+      }).join('');
+      summary.textContent = spec.poly === 'none'
+        ? `Additive meter: ${spec.total}/8 grouped ${spec.groups.join('+')} at ${spec.bpm} BPM.`
+        : `Polyrhythm ${spec.poly} (${spec.total} subdivision grid) at ${spec.bpm} BPM.`;
+    };
+
+    const triggerClick = (ctx, dest, time, freq, amp) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, time);
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime(amp, time + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.07);
+      osc.connect(gain).connect(dest);
+      osc.start(time);
+      osc.stop(time + 0.08);
+    };
+
+    const stop = () => {
+      if (timer) { clearInterval(timer); timer = undefined; }
+      playing = false;
+      root.querySelectorAll('[data-mm-action="play"]').forEach((b) => { b.disabled = false; });
+      root.querySelectorAll('[data-mm-action="stop"]').forEach((b) => { b.disabled = true; });
+      grid.querySelectorAll('.is-now').forEach((el) => el.classList.remove('is-now'));
+      status.textContent = 'Stopped.';
+    };
+
+    const play = async () => {
+      stop();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx ||= new AC();
+      if (audioCtx.state !== 'running') await audioCtx.resume();
+      root.dataset.audioState = audioCtx.state;
+      const spec = getSpec();
+      let step = 0;
+      const cells = [...grid.querySelectorAll('.pulse')];
+      const tick = () => {
+        cells.forEach((c, i) => c.classList.toggle('is-now', i === step));
+        const h = spec.hits[step];
+        const now = audioCtx.currentTime + 0.005;
+        if (spec.poly === 'none') {
+          triggerClick(audioCtx, audioCtx.destination, now, h.accentA ? 1240 : h.accentB ? 880 : 520, h.accentA ? 0.35 : h.accentB ? 0.25 : 0.12);
+        } else {
+          if (h.accentA) triggerClick(audioCtx, audioCtx.destination, now, 1080, 0.3);
+          if (h.accentB) triggerClick(audioCtx, audioCtx.destination, now, 620, 0.28);
+        }
+        step = (step + 1) % spec.total;
+      };
+      tick();
+      timer = window.setInterval(tick, Math.round(spec.stepSec * 1000));
+      playing = true;
+      root.querySelectorAll('[data-mm-action="play"]').forEach((b) => { b.disabled = true; });
+      root.querySelectorAll('[data-mm-action="stop"]').forEach((b) => { b.disabled = false; });
+      status.textContent = `Playing ${summary.textContent}`;
+    };
+
+    const exportClick = async (format) => {
+      const spec = getSpec();
+      const chordLib = await import('/scripts/chord-audio.js');
+      const sampleLib = await import('/scripts/sample-audio.js');
+      if (format === 'midi') {
+        const stepTicks = spec.poly === 'none' ? 240 : Math.round(480 / spec.a);
+        const notes = [];
+        for (let bar = 0; bar < spec.bars; bar += 1) {
+          spec.hits.forEach((h) => {
+            const start = (bar * spec.total + h.idx) * stepTicks;
+            if (spec.poly === 'none') {
+              notes.push({ pitch: h.accentA ? 76 : h.accentB ? 77 : 37, start, duration: 80, velocity: h.accentA ? 1 : h.accentB ? 0.8 : 0.45 });
+            } else {
+              if (h.accentA) notes.push({ pitch: 76, start, duration: 80, velocity: 0.9 });
+              if (h.accentB) notes.push({ pitch: 77, start, duration: 80, velocity: 0.85 });
+            }
+          });
+        }
+        const midi = sampleLib.encodeMidi({ notes, bpm: spec.bpm, beatsPerBar: 4, name: 'Odd Meter Click', program: 115 });
+        const name = `meter-click-${spec.bpm}bpm-${spec.bars}bars.mid`;
+        chordLib.downloadBytes(midi, name, 'audio/midi');
+        exportResult.textContent = `Saved ${name}: ${notes.length} click events.`;
+        return { fileName: name, format: 'midi' };
+      }
+      exportResult.textContent = format === 'mp3' ? 'Encoding MP3...' : 'Rendering WAV...';
+      const sr = 44100;
+      const totalSec = spec.bars * spec.total * spec.stepSec + 0.15;
+      const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const ctx = new OC(2, Math.ceil(totalSec * sr), sr);
+      for (let bar = 0; bar < spec.bars; bar += 1) {
+        spec.hits.forEach((h) => {
+          const t = (bar * spec.total + h.idx) * spec.stepSec;
+          if (spec.poly === 'none') {
+            triggerClick(ctx, ctx.destination, t, h.accentA ? 1240 : h.accentB ? 880 : 520, h.accentA ? 0.35 : h.accentB ? 0.25 : 0.12);
+          } else {
+            if (h.accentA) triggerClick(ctx, ctx.destination, t, 1080, 0.3);
+            if (h.accentB) triggerClick(ctx, ctx.destination, t, 620, 0.28);
+          }
+        });
+      }
+      const buf = await ctx.startRendering();
+      const ch = [buf.getChannelData(0), buf.getChannelData(1)];
+      if (format === 'mp3') {
+        const mp3 = await chordLib.encodeMp3FromChannels(ch, sr, 192);
+        const name = `meter-click-${spec.bpm}bpm-${spec.bars}bars.mp3`;
+        chordLib.downloadBytes(mp3, name, 'audio/mpeg');
+        exportResult.textContent = `Saved ${name}: 192 kbps stereo MP3 (${Math.round(mp3.length / 1024)} KB).`;
+        return { fileName: name, format: 'mp3', bytes: mp3.length };
+      }
+      const wav = chordLib.encodeWavFromChannels(ch, sr);
+      const name = `meter-click-${spec.bpm}bpm-${spec.bars}bars.wav`;
+      chordLib.downloadBytes(wav, name, 'audio/wav');
+      exportResult.textContent = `Saved ${name}: 44.1 kHz stereo WAV (${Math.round(wav.length / 1024)} KB).`;
+      return { fileName: name, format: 'wav', bytes: wav.length };
+    };
+
+    $('[data-mm-preset]').addEventListener('change', (e) => {
+      const [, grouping] = e.target.value.split('|');
+      $('[data-mm-grouping]').value = grouping;
+      $('[data-mm-poly]').value = 'none';
+      renderGrid();
+      if (playing) void play();
+    });
+    $('[data-mm-grouping]').addEventListener('input', renderGrid);
+    $('[data-mm-poly]').addEventListener('change', () => { renderGrid(); if (playing) void play(); });
+    $('[data-mm-bpm]').addEventListener('change', () => { renderGrid(); if (playing) void play(); });
+    root.querySelectorAll('[data-mm-action]').forEach((b) => b.addEventListener('click', () => {
+      const a = b.dataset.mmAction;
+      if (a === 'play') void play();
+      else if (a === 'stop') stop();
+      else void exportClick(a);
+    }));
+    renderGrid();
+    document.addEventListener('astro:before-swap', stop, { once: true });
+
+    void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
+      registerPageWebMcpTools([
+        {
+          name: 'meter_maker_configure',
+          description: 'Configure additive odd meters or polyrhythms (e.g. 2+2+3 or 4:3) at a BPM, play or stop the click track, or export WAV, MP3 or MIDI.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              grouping: { type: 'string', description: 'Additive grouping like 2+2+3 or 3+3+3+2.' },
+              polyrhythm: { type: 'string', enum: ['none', '3:2', '4:3', '5:4', '7:4'] },
+              bpm: { type: 'integer', minimum: 40, maximum: 260 },
+              bars: { type: 'integer', enum: [4, 8, 16, 32] },
+              action: { type: 'string', enum: ['play', 'stop', 'export_wav', 'export_mp3', 'export_midi'] },
+            },
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            if (input.grouping) $('[data-mm-grouping]').value = input.grouping;
+            if (input.polyrhythm) $('[data-mm-poly]').value = input.polyrhythm;
+            if (input.bpm) $('[data-mm-bpm]').value = String(input.bpm);
+            if (input.bars) $('[data-mm-bars]').value = String(input.bars);
+            renderGrid();
+            if (input.action === 'play') { await play(); return { playing: true, summary: summary.textContent }; }
+            if (input.action === 'stop') { stop(); return { playing: false }; }
+            if (input.action === 'export_wav') return exportClick('wav');
+            if (input.action === 'export_mp3') return exportClick('mp3');
+            if (input.action === 'export_midi') return exportClick('midi');
+            return { updated: true, summary: summary.textContent };
+          },
+        },
+      ]);
+    });
+  })();
+</script>
+
+<style>
+  .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
+  .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
+  .tool-status { flex:1 1 14rem; color:var(--ai); font:650 .72rem/1.4 var(--mono); text-align:right; align-self:center; }
+  button { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.55rem .9rem; font:650 .78rem/1.1 var(--sans); cursor:pointer; min-height:2.4rem; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .tool-primary { background:var(--ai); border-color:var(--ai); color:var(--night-900); }
+  label { display:grid; gap:.35rem; color:var(--ink-faint); font:650 .68rem/1.2 var(--mono); }
+  select, input { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.5rem .55rem; font:500 .84rem/1.2 var(--sans); min-height:2.4rem; }
+  input[type="number"] { width:5.5rem; }
+  .rack, .export { padding:1.25rem; border-bottom:1px solid var(--rule); }
+  .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem 1rem; margin-bottom:1rem; }
+  .rack-head h2, .export h2 { margin:0; font-size:1.15rem; color:var(--ink); }
+  .slot-transport, .export-row { display:flex; flex-wrap:wrap; align-items:end; gap:.6rem; }
+  .pulse-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(3.4rem, 1fr)); gap:.45rem; }
+  .pulse { display:grid; place-items:center; gap:.2rem; min-height:4.2rem; border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); }
+  .pulse.is-a, .pulse.is-both { border-color:var(--ai); background:color-mix(in srgb, var(--ai) 18%, var(--night-900)); }
+  .pulse.is-b { border-color:var(--electronic); background:color-mix(in srgb, var(--electronic) 15%, var(--night-900)); }
+  .pulse.is-now { outline:2px solid var(--acoustic); outline-offset:1px; }
+  .pulse b { color:var(--ink); }
+  .pulse small { color:var(--ink-faint); font:600 .62rem/1 var(--mono); }
+  .roll-summary, .export p { margin:.8rem 0 0; color:var(--ink-soft); font-size:.88rem; }
+  .export { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:1rem 2rem; align-items:end; border-bottom:0; }
+  .export .export-result { grid-column:1 / -1; color:var(--electronic); font:600 .78rem/1.4 var(--mono); min-height:1.2em; margin:0; }
+  @media (max-width:760px) { .export { grid-template-columns:1fr; } .tool-status { text-align:left; flex-basis:100%; } }
+</style>

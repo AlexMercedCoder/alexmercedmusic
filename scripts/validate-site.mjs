@@ -396,7 +396,7 @@ assert.ok(promptingPage.includes('Midwest emo') && promptingPage.includes('Gamel
 for (const id of ['owned-audio', 'album-consistency', 'vocal-production', 'suno-sounds', 'finishing']) {
   assert.ok(promptingPage.includes(`id="${id}"`), `The prompting guide is missing its ${id} section.`);
 }
-assert.equal((promptingPage.match(/<button[^>]+data-tab=/g) ?? []).length, 4, 'The prompting workbench must render four interactive tabs.');
+assert.equal((promptingPage.match(/<button[^>]+data-tab=/g) ?? []).length, 5, 'The prompting workbench must render five interactive tabs.');
 for (const marker of ['data-suno-workbench', 'data-output="style"', 'data-output="chords"', 'data-meter-grid', 'data-diagnosis-output']) {
   assert.ok(promptingPage.includes(marker), `The prompting workbench is missing ${marker}.`);
 }
@@ -520,10 +520,25 @@ for (const [slug, marker, actions] of [
   assert.ok(sitemap.includes(`<loc>https://alexmercedmusic.com/${slug}/</loc>`), `/${slug}/ is missing from the sitemap.`);
   assert.ok(read('dist/llms.txt').includes(`/${slug}/`) && read('dist/llms-full.txt').includes(`/${slug}/`), `/${slug}/ is missing from llms.txt.`);
 }
-assert.equal((read('dist/drum-sample-maker/index.html').match(/<button[^>]+class="step/g) ?? []).length, 256, 'The drum sequencer must render 4 rows of 64 steps.');
+assert.equal((read('dist/drum-sample-maker/index.html').match(/<button[^>]+class="step/g) ?? []).length, 448, 'The drum sequencer must render 7 rows of 64 steps.');
 assert.ok(/data-drum-bars[^>]*>(?:<option[^>]*>[^<]*<\/option>){4}<\/select>/.test(read('dist/drum-sample-maker/index.html')), 'The drum sequencer needs a 1 to 4 bar length control.');
 assert.ok(read('public/scripts/sample-audio.js').includes("clockSource = 'timeout'"), 'sample-audio.js must fall back to the timeout clock when a CSP blocks Tone worker clock.');
-for (const path of ['src/pages/melody-sample-maker/index.astro', 'src/pages/drum-sample-maker/index.astro', 'src/pages/chord-progression-maker/index.astro', 'src/components/MelodySampleMaker.astro', 'src/components/DrumSampleMaker.astro', 'src/components/ChordProgressionMaker.astro', 'src/data/sample-makers.ts', 'public/scripts/sample-audio.js', 'public/scripts/chord-audio.js', 'public/scripts/webmcp-helper.js']) {
+for (const [slug, marker] of [
+  ['bass-arp-maker', 'data-bass-arp-maker'],
+  ['seed-studio', 'data-seed-studio'],
+  ['meter-click-maker', 'data-meter-maker'],
+  ['song-structure-planner', 'data-structure-planner'],
+  ['ear-trainer', 'data-ear-trainer'],
+  ['voicing-finder', 'data-voicing-finder'],
+]) {
+  const html = read(`dist/${slug}/index.html`);
+  assert.ok(html.includes('TechArticle') && html.includes('FAQPage') && html.includes('BreadcrumbList') && html.includes('WebApplication'), `/${slug}/ is missing structured data.`);
+  assert.ok(html.includes(marker) && html.includes('class="breadcrumbs'), `/${slug}/ is missing its tool or breadcrumbs.`);
+  assert.ok(homepage.includes(`href="/${slug}/"`), `/${slug}/ is missing from the navigation.`);
+  assert.ok(sitemap.includes(`<loc>https://alexmercedmusic.com/${slug}/</loc>`), `/${slug}/ is missing from the sitemap.`);
+  assert.ok(read('dist/llms.txt').includes(`/${slug}/`) && read('dist/llms-full.txt').includes(`/${slug}/`), `/${slug}/ is missing from llms.txt.`);
+}
+for (const path of ['src/pages/melody-sample-maker/index.astro', 'src/pages/drum-sample-maker/index.astro', 'src/pages/chord-progression-maker/index.astro', 'src/pages/bass-arp-maker/index.astro', 'src/pages/seed-studio/index.astro', 'src/pages/meter-click-maker/index.astro', 'src/pages/song-structure-planner/index.astro', 'src/pages/ear-trainer/index.astro', 'src/pages/voicing-finder/index.astro', 'src/components/MelodySampleMaker.astro', 'src/components/DrumSampleMaker.astro', 'src/components/ChordProgressionMaker.astro', 'src/components/BassArpMaker.astro', 'src/components/SeedStudio.astro', 'src/components/MeterClickMaker.astro', 'src/components/SongStructurePlanner.astro', 'src/components/EarTrainer.astro', 'src/components/VoicingFinder.astro', 'src/data/sample-makers.ts', 'public/scripts/sample-audio.js', 'public/scripts/chord-audio.js', 'public/scripts/webmcp-helper.js']) {
   const source = read(path);
   assert.ok(!source.includes('—'), `${path} contains an em dash.`);
   assert.ok(!/\b(delv(?:e|es|ing)|unlock(?:s|ed|ing)?|tapestry|game-changer|seamless(?:ly)?|revolutioni[sz]e|embark)\b/i.test(source), `${path} contains an AI writing cliche.`);
@@ -539,6 +554,12 @@ for (const [componentPath, toolNames] of [
   ['src/components/ChordProgressionMaker.astro', ['chord_maker_get_state', 'chord_maker_set_progression', 'chord_maker_generate_random', 'chord_maker_control']],
   ['src/components/MusicTheoryWorkbench.astro', ['theory_workbench_set_view', 'theory_workbench_audio']],
   ['src/components/SunoPromptWorkbench.astro', ['suno_workbench_set_view']],
+  ['src/components/BassArpMaker.astro', ['bass_arp_get_state', 'bass_arp_configure']],
+  ['src/components/SeedStudio.astro', ['seed_studio_control']],
+  ['src/components/MeterClickMaker.astro', ['meter_maker_configure']],
+  ['src/components/SongStructurePlanner.astro', ['structure_planner_get_plan', 'structure_planner_set_plan']],
+  ['src/components/EarTrainer.astro', ['ear_trainer_control']],
+  ['src/components/VoicingFinder.astro', ['voicing_finder_identify']],
 ]) {
   const componentSource = read(componentPath);
   for (const toolName of toolNames) assert.ok(componentSource.includes(`'${toolName}'`), `${componentPath} is missing WebMCP tool ${toolName}.`);

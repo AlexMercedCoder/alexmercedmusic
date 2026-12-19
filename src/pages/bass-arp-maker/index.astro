@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import BassArpMaker from '../../components/BassArpMaker.astro';
+import { SITE } from '../../data/catalog-model';
+
+const title = 'Bassline & Arpeggio Generator';
+const pageUrl = `${SITE}/bass-arp-maker/`;
+const description = 'Turn any 4- or 8-chord progression into a rhythmic bassline or arpeggio pattern in your browser, play it back, and export WAV, MP3 or MIDI.';
+const faqs = [
+  ['Can I import chords from the Chord Progression Maker?', 'Yes. Click Load from Chord Maker to pull your active progression straight from browser storage, or use the Send to Bass and Arp button on the Chord Progression Maker page.'],
+  ['Which bass and arpeggio patterns are included?', 'Four bass styles (root-fifth, octave disco, walking jazz, synthwave 16ths) and four arpeggiator modes (ascending, descending, up-and-down, random chord tones).'],
+  ['Does anything get uploaded?', 'No. All audio synthesis, MP3 encoding and MIDI generation run locally in your browser.'],
+];
+const jsonLd = [
+  { '@type': 'TechArticle', '@id': `${pageUrl}#article`, headline: title, description, url: pageUrl, datePublished: '2026-12-19', dateModified: '2026-12-19', author: { '@id': 'https://alexmerced.com/#alexmerced' }, publisher: { '@id': 'https://alexmerced.com/#alexmerced' } },
+  { '@type': 'WebApplication', '@id': `${pageUrl}#app`, name: title, url: pageUrl, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any modern web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: title, item: pageUrl }] },
+];
+---
+
+<Base title={title} description={description} keywords={['bassline generator', 'arpeggio generator', 'chord to bass MIDI', 'online arpeggiator', 'WAV MP3 bass loop']} jsonLd={jsonLd} ogType="article" dateModified="2026-12-19">
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: title }]} />
+  <section class="section section--tight" data-era="electronic"><div class="shell"><p class="eyebrow">Browser tool · no upload · WebMCP enabled</p><h1>{title}</h1><p class="lede">Turn any 4- or 8-chord progression into a walking bassline, synthwave 16th-note groove or cascading arpeggio. Export WAV, MP3 or MIDI.</p><div class="btn-row"><a class="btn btn--primary" href="#maker">Open the generator</a><a class="btn" href="/chord-progression-maker/">Chord Progression Maker</a><a class="btn" href="/seed-studio/">Seed Studio</a></div></div></section>
+  <section class="section section--tight" id="maker"><div class="shell"><BassArpMaker /></div></section>
+  <section class="section section--tight"><div class="shell"><div class="section__head"><p class="eyebrow">Common questions</p><h2>Short answers</h2></div><div class="faq-list">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+</Base>
+<style>.faq-list { display:grid; gap:.75rem; max-width:55rem; }.faq-list details { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); }.faq-list summary { cursor:pointer; padding:1rem; color:var(--ink); font-weight:700; }.faq-list p { padding:1rem; margin:0; color:var(--ink-soft); border-top:1px solid var(--rule); }</style>

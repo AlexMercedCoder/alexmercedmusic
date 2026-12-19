@@ -40,7 +40,22 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
   </section>
 
   <section class="rack" aria-labelledby="melody-voice-title">
-    <div class="rack-head"><h2 id="melody-voice-title">3xOsc voice</h2><button type="button" data-melody-action="audition">Audition C4</button></div>
+    <div class="rack-head">
+      <h2 id="melody-voice-title">3xOsc voice</h2>
+      <div class="roll-tools">
+        <label class="inline">Voice preset
+          <select data-melody-voice-preset>
+            <option value="">Choose preset</option>
+            <option value="lead">Saw lead</option>
+            <option value="sub">Sub bass</option>
+            <option value="pad">Warm pad</option>
+            <option value="pluck">Short pluck</option>
+            <option value="chip">Chiptune square</option>
+          </select>
+        </label>
+        <button type="button" data-melody-action="audition">Audition C4</button>
+      </div>
+    </div>
     <div class="osc-grid">
       {oscillators.map((osc, index) => (
         <fieldset class="osc" data-osc={index}>
@@ -72,6 +87,12 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
         <div class="roll-transport" role="group" aria-label="Playback"><button type="button" class="tool-primary" data-melody-action="play">Play</button><button type="button" data-melody-action="stop" disabled>Stop</button></div>
         <div class="seg" role="group" aria-label="Edit tool"><button type="button" aria-pressed="true" data-melody-tool="draw">Draw</button><button type="button" aria-pressed="false" data-melody-tool="erase">Erase</button><button type="button" aria-pressed="false" data-melody-tool="pan">Scroll</button></div>
         <label class="inline">Snap<select data-melody-snap>{snaps.map(([value, label]) => <option value={value} selected={value === '240'}>{label}</option>)}</select></label>
+        <label class="inline">Scale key<select data-melody-scale-key><option value="">Off</option>{['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'].map((k) => <option value={k}>{k}</option>)}</select></label>
+        <label class="inline">Mode<select data-melody-scale-mode><option value="major">Major</option><option value="minor">Minor</option><option value="dorian">Dorian</option><option value="phrygian">Phrygian</option><option value="lydian">Lydian</option><option value="mixolydian">Mixolydian</option><option value="pentatonic">Pentatonic</option></select></label>
+        <label class="check"><input type="checkbox" data-melody-scale-snap /> Snap to scale</label>
+        <label class="inline">Velocity<input data-melody-velocity type="range" min="10" max="100" value="80" aria-label="Selected note velocity" /></label>
+        <button type="button" data-melody-action="undo" disabled>Undo</button>
+        <button type="button" data-melody-action="redo" disabled>Redo</button>
         <label class="inline">Zoom<input data-melody-zoom type="range" min="6" max="160" value="48" aria-label="Horizontal zoom" /></label>
         <label class="inline">Rows<input data-melody-rows type="range" min="8" max="26" value="14" aria-label="Row height" /></label>
         <label class="check"><input type="checkbox" data-melody-follow checked /> Follow</label>
@@ -96,6 +117,7 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
     <div class="export-row">
       <label class="inline">WAV tail<select data-melody-tail><option value="wrap" selected>Wrap tail to start (clean loop)</option><option value="cut">Cut at the last bar</option><option value="keep">Keep the release tail</option></select></label>
       <button type="button" class="tool-primary" data-melody-action="wav">Download WAV</button>
+      <button type="button" class="tool-primary" data-melody-action="mp3">Download MP3</button>
       <button type="button" data-melody-action="midi">Download MIDI</button>
     </div>
     <p class="export-result" data-melody-export aria-live="polite"></p>
@@ -126,7 +148,57 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
     const lib = import('/scripts/sample-audio.js');
     const cutoffHz = (value) => Math.round(40 * Math.pow(18000 / 40, value / 1000));
 
-    const state = { bpm: 120, beatsPerBar: 4, bars: 8, snap: 240, zoom: 48, rowHeight: 14, tool: 'draw', follow: true, notes: [], selected: null, nextId: 1, defaultLength: 480, startTick: 0, playing: false };
+    const state = { bpm: 120, beatsPerBar: 4, bars: 8, snap: 240, zoom: 48, rowHeight: 14, tool: 'draw', follow: true, scaleKey: '', scaleMode: 'major', scaleSnap: false, notes: [], selected: null, nextId: 1, defaultLength: 480, startTick: 0, playing: false };
+    const SCALE_ROOTS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+    const SCALE_STEPS = {
+      major: [0, 2, 4, 5, 7, 9, 11],
+      minor: [0, 2, 3, 5, 7, 8, 10],
+      dorian: [0, 2, 3, 5, 7, 9, 10],
+      phrygian: [0, 1, 3, 5, 7, 8, 10],
+      lydian: [0, 2, 4, 6, 7, 9, 11],
+      mixolydian: [0, 2, 4, 5, 7, 9, 10],
+      pentatonic: [0, 2, 4, 7, 9],
+    };
+    const isPitchInScale = (pitch) => {
+      if (!state.scaleKey) return false;
+      const rootIdx = SCALE_ROOTS.indexOf(state.scaleKey);
+      if (rootIdx < 0) return false;
+      const steps = SCALE_STEPS[state.scaleMode] ?? SCALE_STEPS.major;
+      return steps.includes(((pitch % 12) - rootIdx + 12) % 12);
+    };
+    const snapPitchToScale = (pitch) => {
+      if (!state.scaleSnap || !state.scaleKey || isPitchInScale(pitch)) return pitch;
+      for (let delta = 1; delta <= 6; delta += 1) {
+        if (pitch + delta <= HIGH && isPitchInScale(pitch + delta)) return pitch + delta;
+        if (pitch - delta >= LOW && isPitchInScale(pitch - delta)) return pitch - delta;
+      }
+      return pitch;
+    };
+    const undoStack = [];
+    const redoStack = [];
+    let suppressHistory = false;
+    const updateHistoryButtons = () => {
+      const undoBtn = $('[data-melody-action="undo"]');
+      const redoBtn = $('[data-melody-action="redo"]');
+      if (undoBtn) undoBtn.disabled = undoStack.length <= 1;
+      if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    };
+    const pushHistory = () => {
+      if (suppressHistory) return;
+      const serialized = JSON.stringify(state.notes.map(({ pitch, start, duration, velocity }) => ({ pitch, start, duration, velocity })));
+      if (undoStack.at(-1) === serialized) return;
+      undoStack.push(serialized);
+      if (undoStack.length > 50) undoStack.shift();
+      redoStack.length = 0;
+      updateHistoryButtons();
+    };
+    const VOICE_PRESETS = {
+      lead: { 'osc0.wave': 'sawtooth', 'osc0.level': '80', 'osc0.coarse': '0', 'osc0.fine': '0', 'osc0.octave': '0', 'osc1.wave': 'square', 'osc1.level': '45', 'osc1.coarse': '0', 'osc1.fine': '7', 'osc1.octave': '-1', 'osc2.wave': 'sine', 'osc2.level': '35', 'osc2.coarse': '7', 'osc2.fine': '-5', 'osc2.octave': '0', attack: '0.01', decay: '0.25', sustain: '60', release: '0.35', cutoff: '660', resonance: '1.4', volume: '72' },
+      sub: { 'osc0.wave': 'sine', 'osc0.level': '95', 'osc0.coarse': '0', 'osc0.fine': '0', 'osc0.octave': '-1', 'osc1.wave': 'triangle', 'osc1.level': '40', 'osc1.coarse': '0', 'osc1.fine': '0', 'osc1.octave': '-1', 'osc2.wave': 'sine', 'osc2.level': '0', 'osc2.coarse': '0', 'osc2.fine': '0', 'osc2.octave': '0', attack: '0.008', decay: '0.2', sustain: '85', release: '0.25', cutoff: '340', resonance: '0.8', volume: '82' },
+      pad: { 'osc0.wave': 'sawtooth', 'osc0.level': '65', 'osc0.coarse': '0', 'osc0.fine': '-9', 'osc0.octave': '0', 'osc1.wave': 'sawtooth', 'osc1.level': '65', 'osc1.coarse': '0', 'osc1.fine': '9', 'osc1.octave': '0', 'osc2.wave': 'triangle', 'osc2.level': '50', 'osc2.coarse': '0', 'osc2.fine': '0', 'osc2.octave': '-1', attack: '0.45', decay: '0.6', sustain: '75', release: '1.2', cutoff: '460', resonance: '1.1', volume: '65' },
+      pluck: { 'osc0.wave': 'triangle', 'osc0.level': '85', 'osc0.coarse': '0', 'osc0.fine': '0', 'osc0.octave': '0', 'osc1.wave': 'sawtooth', 'osc1.level': '45', 'osc1.coarse': '0', 'osc1.fine': '4', 'osc1.octave': '1', 'osc2.wave': 'sine', 'osc2.level': '25', 'osc2.coarse': '0', 'osc2.fine': '0', 'osc2.octave': '0', attack: '0.004', decay: '0.28', sustain: '8', release: '0.22', cutoff: '620', resonance: '2.2', volume: '75' },
+      chip: { 'osc0.wave': 'square', 'osc0.level': '85', 'osc0.coarse': '0', 'osc0.fine': '0', 'osc0.octave': '0', 'osc1.wave': 'square', 'osc1.level': '35', 'osc1.coarse': '12', 'osc1.fine': '0', 'osc1.octave': '0', 'osc2.wave': 'triangle', 'osc2.level': '45', 'osc2.coarse': '0', 'osc2.fine': '0', 'osc2.octave': '-1', attack: '0.002', decay: '0.15', sustain: '70', release: '0.08', cutoff: '880', resonance: '0.7', volume: '68' },
+    };
     const readVoice = () => ({
       osc: [...root.querySelectorAll('[data-osc]')].map((field) => ({
         wave: field.querySelector('[data-param="wave"]').value,
@@ -276,6 +348,7 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
     };
     const notesChanged = () => {
       if (state.playing) buildPart();
+      pushHistory();
       describe();
       save();
       draw();
@@ -335,6 +408,7 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
       for (let pitch = firstRow; pitch <= lastRow; pitch += 1) {
         const y = pitchY(pitch) - top;
         if (isBlack(pitch)) { g.fillStyle = palette.black; g.fillRect(0, y, width, state.rowHeight); }
+        if (isPitchInScale(pitch)) { g.fillStyle = 'rgba(79, 196, 184, 0.085)'; g.fillRect(0, y, width, state.rowHeight); }
         g.fillStyle = pitch % 12 === 0 ? palette.rule : palette.soft;
         g.fillRect(0, y + state.rowHeight - 1, width, 1);
       }
@@ -437,7 +511,7 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
       } else {
         const start = snapFloor(xTick(position.x));
         if (start >= songTicks()) return;
-        const note = { id: state.nextId++, pitch: clampPitch(yPitch(position.y)), start, duration: Math.min(state.defaultLength, songTicks() - start), velocity: 0.8 };
+        const note = { id: state.nextId++, pitch: snapPitchToScale(clampPitch(yPitch(position.y))), start, duration: Math.min(state.defaultLength, songTicks() - start), velocity: Number($('[data-melody-velocity]')?.value || 80) / 100 };
         state.notes.push(note);
         state.selected = note.id;
         drag = { note, mode: 'move', grab: xTick(position.x) - start, moved: true };
@@ -457,7 +531,7 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
       const note = drag.note;
       if (drag.mode === 'move') {
         const start = Math.max(0, Math.min(songTicks() - note.duration, snapFloor(xTick(position.x) - drag.grab + state.snap / 2)));
-        const pitch = clampPitch(yPitch(position.y));
+        const pitch = snapPitchToScale(clampPitch(yPitch(position.y)));
         if (pitch !== note.pitch) audition(pitch);
         if (start !== note.start || pitch !== note.pitch) { note.start = start; note.pitch = pitch; drag.moved = true; draw(); }
       } else {
@@ -476,6 +550,12 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
       setZoom(state.zoom * (event.deltaY < 0 ? 1.15 : 1 / 1.15), event.clientX - viewport.getBoundingClientRect().left);
     }, { passive: false });
     viewport.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
+        event.preventDefault();
+        if (event.shiftKey) actions.redo(); else actions.undo();
+        return;
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'y') { event.preventDefault(); actions.redo(); return; }
       if (event.key === ' ') { event.preventDefault(); state.playing ? stop() : play(); return; }
       const note = state.notes.find((item) => item.id === state.selected);
       if (!note) return;
@@ -509,6 +589,7 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
     };
     const describe = () => {
       const selected = state.notes.find((item) => item.id === state.selected);
+      if (selected && $('[data-melody-velocity]')) $('[data-melody-velocity]').value = String(Math.round(selected.velocity * 100));
       const barTicks = PPQ * state.beatsPerBar;
       const where = (note) => `${noteName(note.pitch)} at bar ${Math.floor(note.start / barTicks) + 1}, beat ${((note.start % barTicks) / PPQ + 1).toFixed(2).replace(/\.00$/, '')}`;
       root.dataset.noteCount = String(state.notes.length);
@@ -673,6 +754,23 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
       state.notes.forEach((note) => { note.duration = Math.min(note.duration, songTicks() - note.start); });
     };
     $('[data-melody-snap]').addEventListener('change', (event) => { state.snap = Number(event.target.value); state.defaultLength = Math.max(state.snap, state.defaultLength); draw(); });
+    $('[data-melody-scale-key]')?.addEventListener('change', (event) => { state.scaleKey = event.target.value; draw(); });
+    $('[data-melody-scale-mode]')?.addEventListener('change', (event) => { state.scaleMode = event.target.value; draw(); });
+    $('[data-melody-scale-snap]')?.addEventListener('change', (event) => { state.scaleSnap = event.target.checked; });
+    $('[data-melody-velocity]')?.addEventListener('input', (event) => {
+      const selected = state.notes.find((item) => item.id === state.selected);
+      if (!selected) return;
+      selected.velocity = Math.max(0.1, Math.min(1, Number(event.target.value) / 100));
+      notesChanged();
+    });
+    $('[data-melody-voice-preset]')?.addEventListener('change', (event) => {
+      const preset = VOICE_PRESETS[event.target.value];
+      if (!preset) return;
+      applyControls(preset);
+      save();
+      status.textContent = `Loaded ${event.target.selectedOptions[0].textContent} voice preset.`;
+      event.target.value = '';
+    });
     $('[data-melody-zoom]').addEventListener('input', (event) => setZoom(Number(event.target.value)));
     $('[data-melody-rows]').addEventListener('input', (event) => {
       const centre = (viewport.scrollTop + viewport.clientHeight / 2) / state.rowHeight;
@@ -726,6 +824,29 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
       start: async () => { await engine(); status.textContent = `Audio on (${audioContext.state}, ${audioContext.sampleRate} Hz).`; },
       play,
       stop,
+      undo: () => {
+        if (undoStack.length <= 1) return;
+        redoStack.push(undoStack.pop());
+        suppressHistory = true;
+        state.notes = cleanNotes(JSON.parse(undoStack.at(-1)), songTicks());
+        state.nextId = state.notes.length + 1;
+        state.selected = null;
+        notesChanged();
+        suppressHistory = false;
+        updateHistoryButtons();
+      },
+      redo: () => {
+        if (!redoStack.length) return;
+        const next = redoStack.pop();
+        undoStack.push(next);
+        suppressHistory = true;
+        state.notes = cleanNotes(JSON.parse(next), songTicks());
+        state.nextId = state.notes.length + 1;
+        state.selected = null;
+        notesChanged();
+        suppressHistory = false;
+        updateHistoryButtons();
+      },
       audition: async () => { await engine(); audition(60); },
       demo: () => {
         stop();
@@ -767,6 +888,25 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
         root.dataset.lastRender = JSON.stringify({ frames: result.channels[0].length, sampleRate: result.sampleRate, peak: result.levels.peak, rms: result.levels.rms, seconds, bytes: wav.length, notes: state.notes.length, voices: voiceCount(), ms: Math.round(performance.now() - started) });
         exportResult.textContent = `Saved ${name}: ${(result.channels[0].length / result.sampleRate).toFixed(3)} s, 44.1 kHz 16-bit stereo, peak ${audio.toDbfs(result.levels.peak).toFixed(1)} dBFS.`;
       },
+      mp3: async () => {
+        if (!state.notes.length) { exportResult.textContent = 'Add notes before rendering an MP3.'; return; }
+        const audio = await engine();
+        const chordLib = await import('/scripts/chord-audio.js');
+        const voice = readVoice();
+        const seconds = audio.loopSeconds({ bpm: state.bpm, bars: state.bars, beatsPerBar: state.beatsPerBar });
+        const mode = $('[data-melody-tail]').value;
+        const secondsPerTick = 60 / state.bpm / PPQ;
+        exportResult.textContent = 'Rendering audio and encoding MP3...';
+        const result = await audio.renderOffline(Tone, () => {
+          const offline = buildVoice(voice, true);
+          offline.output.toDestination();
+          for (const note of [...state.notes].sort((a, b) => a.start - b.start)) offline.trigger(note.pitch, note.duration * secondsPerTick, note.start * secondsPerTick, note.velocity);
+        }, { seconds, tail: voice.release + 0.5, mode });
+        const mp3 = await chordLib.encodeMp3FromChannels(result.channels, result.sampleRate, 192);
+        const name = `melody-sample-${state.bpm}bpm-${state.bars}bars.mp3`;
+        audio.downloadBytes(mp3, name, 'audio/mpeg');
+        exportResult.textContent = `Saved ${name}: ${(result.channels[0].length / result.sampleRate).toFixed(2)} s, 192 kbps stereo MP3 (${Math.round(mp3.length / 1024)} KB).`;
+      },
       midi: async () => {
         if (!state.notes.length) { exportResult.textContent = 'Add notes before exporting MIDI.'; return; }
         const audio = await lib;
@@ -784,6 +924,20 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
     document.addEventListener('astro:before-swap', () => { stop(); liveVoice?.dispose(); liveVoice = undefined; }, { once: true });
     new ResizeObserver(draw).observe(viewport);
     state.zoom = Number($('[data-melody-zoom]').value);
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('key') && SCALE_ROOTS.includes(params.get('key'))) {
+      state.scaleKey = params.get('key');
+      if ($('[data-melody-scale-key]')) $('[data-melody-scale-key]').value = state.scaleKey;
+    }
+    if (params.get('mode') && SCALE_STEPS[params.get('mode')]) {
+      state.scaleMode = params.get('mode');
+      if ($('[data-melody-scale-mode]')) $('[data-melody-scale-mode]').value = state.scaleMode;
+    }
+    if (params.get('bpm')) {
+      state.bpm = Math.max(40, Math.min(240, Number(params.get('bpm')) || 120));
+      $('[data-melody-bpm]').value = String(state.bpm);
+    }
+    pushHistory();
     layout();
     viewport.scrollTop = pitchY(76);
     describe();
@@ -817,6 +971,10 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
               bpm: { type: 'integer', minimum: 40, maximum: 240 },
               beatsPerBar: { type: 'integer', enum: [3, 4, 5, 7] },
               bars: { type: 'integer', enum: [1, 2, 4, 8, 16, 32, 64, 96, 128, 160] },
+              voicePreset: { type: 'string', enum: ['lead', 'sub', 'pad', 'pluck', 'chip'] },
+              scaleKey: { type: 'string' },
+              scaleMode: { type: 'string', enum: ['major', 'minor', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'pentatonic'] },
+              scaleSnap: { type: 'boolean' },
               loadDemo: { type: 'boolean', description: 'Load the built-in demo phrase.' },
               clearNotes: { type: 'boolean', description: 'Clear all notes.' },
               notes: {
@@ -849,6 +1007,10 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
               state.bars = Number(input.bars);
               $('[data-melody-bars]').value = String(state.bars);
             }
+            if (input.voicePreset && VOICE_PRESETS[input.voicePreset]) applyControls(VOICE_PRESETS[input.voicePreset]);
+            if (typeof input.scaleKey === 'string') { state.scaleKey = SCALE_ROOTS.includes(input.scaleKey) ? input.scaleKey : ''; if ($('[data-melody-scale-key]')) $('[data-melody-scale-key]').value = state.scaleKey; }
+            if (input.scaleMode && SCALE_STEPS[input.scaleMode]) { state.scaleMode = input.scaleMode; if ($('[data-melody-scale-mode]')) $('[data-melody-scale-mode]').value = state.scaleMode; }
+            if (typeof input.scaleSnap === 'boolean') { state.scaleSnap = input.scaleSnap; if ($('[data-melody-scale-snap]')) $('[data-melody-scale-snap]').checked = state.scaleSnap; }
             if (input.clearNotes) {
               state.notes = [];
               state.selected = null;
@@ -871,7 +1033,7 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
           inputSchema: {
             type: 'object',
             properties: {
-              action: { type: 'string', enum: ['play', 'stop', 'audition', 'export_wav', 'export_midi', 'save'] },
+              action: { type: 'string', enum: ['play', 'stop', 'audition', 'export_wav', 'export_mp3', 'export_midi', 'undo', 'redo', 'save'] },
               name: { type: 'string', description: 'Optional name when saving to browser storage.' },
             },
             required: ['action'],
@@ -882,7 +1044,10 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
             if (input.action === 'stop') { stop(); return { playing: false }; }
             if (input.action === 'audition') { await actions.audition(); return { auditioned: 'C4' }; }
             if (input.action === 'export_wav') { await actions.wav(); return { exported: 'wav', message: exportResult.textContent }; }
+            if (input.action === 'export_mp3') { await actions.mp3(); return { exported: 'mp3', message: exportResult.textContent }; }
             if (input.action === 'export_midi') { await actions.midi(); return { exported: 'midi', message: exportResult.textContent }; }
+            if (input.action === 'undo') { actions.undo(); return { undone: true, noteCount: state.notes.length }; }
+            if (input.action === 'redo') { actions.redo(); return { redone: true, noteCount: state.notes.length }; }
             if (input.action === 'save') {
               if (input.name) nameInput.value = String(input.name).slice(0, 60);
               saveToLibrary();

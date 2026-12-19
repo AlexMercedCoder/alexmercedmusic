@@ -1,0 +1,348 @@
+---
+---
+
+<div class="sample-tool" data-seed-studio data-audio-state="idle">
+  <div class="tool-bar">
+    <button type="button" class="tool-primary" data-ss-action="play">Play mix</button>
+    <button type="button" data-ss-action="stop" disabled>Stop</button>
+    <label class="inline">Shared BPM<input data-ss-bpm type="number" min="40" max="240" value="110" inputmode="numeric" /></label>
+    <label class="inline">Repeats<select data-ss-repeats><option value="1">1x (4 bars)</option><option value="2" selected>2x (8 bars)</option><option value="3">3x (12 bars)</option><option value="4">4x (16 bars)</option></select></label>
+    <button type="button" data-ss-action="refresh">Refresh saved libraries</button>
+    <span class="tool-status" data-ss-status aria-live="polite">Ready. Layer drums, chords and melody into one seed.</span>
+  </div>
+
+  <section class="rack" aria-labelledby="ss-mixer-title">
+    <div class="rack-head">
+      <h2 id="ss-mixer-title">3-channel seed mixer</h2>
+      <div class="slot-transport">
+        <button type="button" class="tool-primary" data-ss-action="play">Play mix</button>
+        <button type="button" data-ss-action="stop" disabled>Stop</button>
+      </div>
+    </div>
+    <div class="mix-grid">
+      <fieldset class="osc">
+        <legend>Channel 1: Drums</legend>
+        <label>Source<select data-ss-drums><option value="starter">Starter four-on-the-floor</option></select></label>
+        <label>Volume <output data-ss-vol-out="drums">80%</output><input type="range" min="0" max="100" value="80" data-ss-vol="drums" /></label>
+        <label class="check"><input type="checkbox" data-ss-mute="drums" /> Mute drums</label>
+      </fieldset>
+      <fieldset class="osc">
+        <legend>Channel 2: Chords</legend>
+        <label>Source<select data-ss-chords><option value="starter">Starter C - G - Am - F</option></select></label>
+        <label>Volume <output data-ss-vol-out="chords">75%</output><input type="range" min="0" max="100" value="75" data-ss-vol="chords" /></label>
+        <label class="check"><input type="checkbox" data-ss-mute="chords" /> Mute chords</label>
+      </fieldset>
+      <fieldset class="osc">
+        <legend>Channel 3: Melody</legend>
+        <label>Source<select data-ss-melody><option value="starter">Starter pentatonic hook</option></select></label>
+        <label>Volume <output data-ss-vol-out="melody">70%</output><input type="range" min="0" max="100" value="70" data-ss-vol="melody" /></label>
+        <label class="check"><input type="checkbox" data-ss-mute="melody" /> Mute melody</label>
+      </fieldset>
+    </div>
+    <p class="roll-summary" data-ss-summary aria-live="polite"></p>
+  </section>
+
+  <section class="export" aria-labelledby="ss-export-title">
+    <div>
+      <h2 id="ss-export-title">Export combined seed</h2>
+      <p>Render all unmuted layers together as one stereo WAV, MP3 or combined MIDI file.</p>
+    </div>
+    <div class="export-row">
+      <button type="button" class="tool-primary" data-ss-action="wav">Download WAV</button>
+      <button type="button" class="tool-primary" data-ss-action="mp3">Download MP3</button>
+      <button type="button" data-ss-action="midi">Download MIDI</button>
+    </div>
+    <p class="export-result" data-ss-export aria-live="polite"></p>
+  </section>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-seed-studio]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const $ = (s) => root.querySelector(s);
+    const status = $('[data-ss-status]');
+    const summary = $('[data-ss-summary]');
+    const exportResult = $('[data-ss-export]');
+    let audioCtx;
+    let srcNode;
+    let playing = false;
+
+    const readJson = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; } catch { return fallback; } };
+
+    const getSources = () => {
+      const drums = [];
+      const activeDrum = readJson('amm-drum-sample-maker', null);
+      if (activeDrum?.pattern) drums.push({ id: 'active', label: `Active Drum Maker (${activeDrum.bpm || 120} BPM)`, data: activeDrum });
+      for (const item of readJson('amm-drum-library', [])) drums.push({ id: `lib:${item.id}`, label: `Saved: ${item.name}`, data: item });
+      drums.push({ id: 'starter', label: 'Starter four-on-the-floor', data: { bars: 1, pattern: { kick: [2,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], snare: [0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0], hat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0] } } });
+
+      const chords = [];
+      const activeChord = readJson('amm-chord-progression-maker', null);
+      if (activeChord?.chords) chords.push({ id: 'active', label: `Active Chord Maker (${activeChord.length || 4} chords)`, data: activeChord });
+      for (const item of readJson('amm-chord-library', [])) chords.push({ id: `lib:${item.id}`, label: `Saved: ${item.name}`, data: item });
+      chords.push({ id: 'starter', label: 'Starter C - G - Am - F', data: { length: 4, chords: [{ root: 'C', type: 'maj' }, { root: 'G', type: 'maj' }, { root: 'A', type: 'min' }, { root: 'F', type: 'maj' }] } });
+
+      const melodies = [];
+      const activeMel = readJson('amm-melody-sample-maker', null);
+      if (activeMel?.notes?.length) melodies.push({ id: 'active', label: `Active Melody Maker (${activeMel.notes.length} notes)`, data: activeMel });
+      for (const item of readJson('amm-melody-library', [])) melodies.push({ id: `lib:${item.id}`, label: `Saved: ${item.name}`, data: item });
+      melodies.push({ id: 'starter', label: 'Starter pentatonic hook', data: { notes: [{ pitch: 64, start: 0, duration: 480, velocity: 0.8 }, { pitch: 67, start: 480, duration: 480, velocity: 0.8 }, { pitch: 69, start: 960, duration: 960, velocity: 0.85 }, { pitch: 67, start: 1920, duration: 480, velocity: 0.8 }, { pitch: 64, start: 2400, duration: 480, velocity: 0.78 }, { pitch: 62, start: 2880, duration: 960, velocity: 0.8 }, { pitch: 60, start: 3840, duration: 960, velocity: 0.82 }, { pitch: 64, start: 4800, duration: 960, velocity: 0.8 }, { pitch: 67, start: 5760, duration: 1920, velocity: 0.85 }] } });
+
+      return { drums, chords, melodies };
+    };
+
+    const populateLibraries = () => {
+      const src = getSources();
+      const fill = (sel, list) => {
+        const el = $(sel);
+        const prev = el.value;
+        el.replaceChildren(...list.map((item) => new Option(item.label, item.id)));
+        if (list.some((item) => item.id === prev)) el.value = prev;
+      };
+      fill('[data-ss-drums]', src.drums);
+      fill('[data-ss-chords]', src.chords);
+      fill('[data-ss-melody]', src.melodies);
+      summary.textContent = `Loaded ${src.drums.length} drum, ${src.chords.length} chord and ${src.melodies.length} melody sources from browser storage.`;
+    };
+
+    const renderMix = async (repeats) => {
+      const chordAudio = await import('/scripts/chord-audio.js');
+      const bpm = Math.max(40, Math.min(240, Number($('[data-ss-bpm]').value) || 110));
+      const src = getSources();
+      const drumEntry = src.drums.find((d) => d.id === $('[data-ss-drums]').value) ?? src.drums[0];
+      const chordEntry = src.chords.find((c) => c.id === $('[data-ss-chords]').value) ?? src.chords[0];
+      const melEntry = src.melodies.find((m) => m.id === $('[data-ss-melody]').value) ?? src.melodies[0];
+
+      const volD = $('[data-ss-mute="drums"]').checked ? 0 : Number($('[data-ss-vol="drums"]').value) / 100;
+      const volC = $('[data-ss-mute="chords"]').checked ? 0 : Number($('[data-ss-vol="chords"]').value) / 100;
+      const volM = $('[data-ss-mute="melody"]').checked ? 0 : Number($('[data-ss-vol="melody"]').value) / 100;
+
+      const bars = 4;
+      const beatSec = 60 / bpm;
+      const loopSec = bars * 4 * beatSec;
+      const totalSec = loopSec * repeats + 0.6;
+      const sr = 44100;
+      const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const ctx = new OC(2, Math.ceil(totalSec * sr), sr);
+      const master = ctx.createGain();
+      master.gain.value = 0.72;
+      master.connect(ctx.destination);
+
+      const allMidiNotes = [];
+      const chordList = (chordEntry.data.chords || []).slice(0, 4);
+      const chordPlan = chordAudio.buildVoicedProgression({ chords: chordList.length ? chordList : [{ root: 'C', type: 'maj' }], voicing: 'voice-led', register: 0, includeBass: true });
+
+      const scheduleTone = (midi, start, dur, amp, wave, cutoff) => {
+        const osc = ctx.createOscillator();
+        const flt = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(440 * (2 ** ((midi - 69) / 12)), start);
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(cutoff, start);
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.linearRampToValueAtTime(amp, start + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(flt).connect(g).connect(master);
+        osc.start(start);
+        osc.stop(start + dur + 0.03);
+      };
+
+      const scheduleKick = (t, amp) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.frequency.setValueAtTime(140, t);
+        osc.frequency.exponentialRampToValueAtTime(45, t + 0.09);
+        g.gain.setValueAtTime(amp, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+        osc.connect(g).connect(master);
+        osc.start(t);
+        osc.stop(t + 0.26);
+      };
+      const scheduleNoise = (t, dur, freq, amp) => {
+        const len = Math.floor(sr * dur);
+        const buf = ctx.createBuffer(1, len, sr);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i += 1) d[i] = Math.random() * 2 - 1;
+        const srcN = ctx.createBufferSource();
+        srcN.buffer = buf;
+        const flt = ctx.createBiquadFilter();
+        flt.type = 'highpass';
+        flt.frequency.value = freq;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(amp, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        srcN.connect(flt).connect(g).connect(master);
+        srcN.start(t);
+      };
+
+      const stepSec = beatSec / 4;
+      for (let rep = 0; rep < repeats; rep += 1) {
+        const repOff = rep * loopSec;
+        if (volD > 0) {
+          const pat = drumEntry.data.pattern || {};
+          for (let s = 0; s < 64; s += 1) {
+            const t = repOff + s * stepSec;
+            const k = (pat.kick || [])[s % (pat.kick?.length || 16)] || 0;
+            const sn = (pat.snare || [])[s % (pat.snare?.length || 16)] || 0;
+            const h = (pat.hat || [])[s % (pat.hat?.length || 16)] || 0;
+            if (k) { scheduleKick(t, 0.45 * volD * (k === 2 ? 1 : 0.75)); if (rep === 0) allMidiNotes.push({ pitch: 36, start: s * 120, duration: 90, velocity: 0.85 }); }
+            if (sn) { scheduleNoise(t, 0.14, 1400, 0.28 * volD * (sn === 2 ? 1 : 0.72)); if (rep === 0) allMidiNotes.push({ pitch: 38, start: s * 120, duration: 90, velocity: 0.8 }); }
+            if (h) { scheduleNoise(t, 0.05, 7000, 0.14 * volD * (h === 2 ? 1 : 0.7)); if (rep === 0) allMidiNotes.push({ pitch: 42, start: s * 120, duration: 60, velocity: 0.65 }); }
+          }
+        }
+        if (volC > 0) {
+          chordPlan.forEach((notes, idx) => {
+            const start = repOff + idx * 4 * beatSec;
+            notes.forEach((midi) => {
+              scheduleTone(midi, start, 4 * beatSec + 0.2, (0.22 * volC) / Math.sqrt(notes.length), 'triangle', 2600);
+              if (rep === 0) allMidiNotes.push({ pitch: midi, start: idx * 1920, duration: 1920, velocity: 0.7 });
+            });
+          });
+        }
+        if (volM > 0) {
+          const melNotes = (melEntry.data.notes || []).filter((n) => n.start < 4 * 4 * 480);
+          melNotes.forEach((n) => {
+            const start = repOff + (n.start / 480) * beatSec;
+            const dur = Math.max(0.08, (n.duration / 480) * beatSec);
+            scheduleTone(n.pitch, start, dur + 0.12, 0.28 * volM * (n.velocity ?? 0.8), 'sawtooth', 2200);
+            if (rep === 0) allMidiNotes.push({ pitch: n.pitch, start: n.start, duration: n.duration, velocity: n.velocity ?? 0.8 });
+          });
+        }
+      }
+
+      const buffer = await ctx.startRendering();
+      return { channels: [buffer.getChannelData(0), buffer.getChannelData(1)], sampleRate: sr, buffer, bpm, allMidiNotes };
+    };
+
+    const stop = () => {
+      if (srcNode) { try { srcNode.stop(); srcNode.disconnect(); } catch {} srcNode = undefined; }
+      playing = false;
+      root.querySelectorAll('[data-ss-action="play"]').forEach((b) => { b.disabled = false; });
+      root.querySelectorAll('[data-ss-action="stop"]').forEach((b) => { b.disabled = true; });
+      status.textContent = 'Stopped.';
+    };
+
+    const play = async () => {
+      stop();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx ||= new AC();
+      if (audioCtx.state !== 'running') await audioCtx.resume();
+      root.dataset.audioState = audioCtx.state;
+      status.textContent = 'Rendering 3-channel mix...';
+      const { buffer, bpm } = await renderMix(1);
+      srcNode = audioCtx.createBufferSource();
+      srcNode.buffer = buffer;
+      srcNode.loop = true;
+      srcNode.loopEnd = 4 * 4 * (60 / bpm);
+      srcNode.connect(audioCtx.destination);
+      srcNode.start();
+      playing = true;
+      root.querySelectorAll('[data-ss-action="play"]').forEach((b) => { b.disabled = true; });
+      root.querySelectorAll('[data-ss-action="stop"]').forEach((b) => { b.disabled = false; });
+      status.textContent = `Playing 3-channel seed mix at ${bpm} BPM.`;
+    };
+
+    const exportMix = async (kind) => {
+      const chordAudio = await import('/scripts/chord-audio.js');
+      const sample = await import('/scripts/sample-audio.js');
+      const repeats = Number($('[data-ss-repeats]').value) || 2;
+      exportResult.textContent = kind === 'mp3' ? 'Rendering mix and encoding MP3...' : kind === 'wav' ? 'Rendering stereo WAV...' : 'Building MIDI...';
+      const rendered = await renderMix(repeats);
+      if (kind === 'midi') {
+        const midi = sample.encodeMidi({ notes: rendered.allMidiNotes, bpm: rendered.bpm, beatsPerBar: 4, name: 'Seed Studio Mix' });
+        const name = `seed-studio-${rendered.bpm}bpm.mid`;
+        chordAudio.downloadBytes(midi, name, 'audio/midi');
+        exportResult.textContent = `Saved ${name}: ${rendered.allMidiNotes.length} combined note events.`;
+        return { fileName: name, format: 'midi' };
+      }
+      if (kind === 'mp3') {
+        const mp3 = await chordAudio.encodeMp3FromChannels(rendered.channels, rendered.sampleRate, 192);
+        const name = `seed-studio-${rendered.bpm}bpm-${repeats}x.mp3`;
+        chordAudio.downloadBytes(mp3, name, 'audio/mpeg');
+        exportResult.textContent = `Saved ${name}: 192 kbps stereo MP3 (${Math.round(mp3.length / 1024)} KB).`;
+        return { fileName: name, format: 'mp3', bytes: mp3.length };
+      }
+      const wav = chordAudio.encodeWavFromChannels(rendered.channels, rendered.sampleRate);
+      const name = `seed-studio-${rendered.bpm}bpm-${repeats}x.wav`;
+      chordAudio.downloadBytes(wav, name, 'audio/wav');
+      exportResult.textContent = `Saved ${name}: 44.1 kHz stereo WAV (${Math.round(wav.length / 1024)} KB).`;
+      return { fileName: name, format: 'wav', bytes: wav.length };
+    };
+
+    root.querySelectorAll('[data-ss-vol]').forEach((input) => input.addEventListener('input', () => {
+      root.querySelector(`[data-ss-vol-out="${input.dataset.ssVol}"]`).textContent = `${input.value}%`;
+    }));
+    root.querySelectorAll('[data-ss-action]').forEach((btn) => btn.addEventListener('click', () => {
+      const a = btn.dataset.ssAction;
+      if (a === 'play') void play();
+      else if (a === 'stop') stop();
+      else if (a === 'refresh') populateLibraries();
+      else void exportMix(a);
+    }));
+    populateLibraries();
+    document.addEventListener('astro:before-swap', stop, { once: true });
+
+    void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
+      registerPageWebMcpTools([
+        {
+          name: 'seed_studio_control',
+          description: 'Configure shared BPM, repeats, channel volumes/mutes in Seed Studio and play, stop or export combined WAV, MP3 or MIDI.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              bpm: { type: 'integer', minimum: 40, maximum: 240 },
+              repeats: { type: 'integer', enum: [1, 2, 3, 4] },
+              muteDrums: { type: 'boolean' },
+              muteChords: { type: 'boolean' },
+              muteMelody: { type: 'boolean' },
+              action: { type: 'string', enum: ['play', 'stop', 'refresh', 'export_wav', 'export_mp3', 'export_midi'] },
+            },
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            if (input.bpm) $('[data-ss-bpm]').value = String(input.bpm);
+            if (input.repeats) $('[data-ss-repeats]').value = String(input.repeats);
+            if (typeof input.muteDrums === 'boolean') $('[data-ss-mute="drums"]').checked = input.muteDrums;
+            if (typeof input.muteChords === 'boolean') $('[data-ss-mute="chords"]').checked = input.muteChords;
+            if (typeof input.muteMelody === 'boolean') $('[data-ss-mute="melody"]').checked = input.muteMelody;
+            if (input.action === 'refresh') { populateLibraries(); return { refreshed: true, summary: summary.textContent }; }
+            if (input.action === 'play') { await play(); return { playing: true }; }
+            if (input.action === 'stop') { stop(); return { playing: false }; }
+            if (input.action === 'export_wav') return exportMix('wav');
+            if (input.action === 'export_mp3') return exportMix('mp3');
+            if (input.action === 'export_midi') return exportMix('midi');
+            return { updated: true };
+          },
+        },
+      ]);
+    });
+  })();
+</script>
+
+<style>
+  .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
+  .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
+  .tool-status { flex:1 1 14rem; color:var(--electronic); font:650 .72rem/1.4 var(--mono); text-align:right; align-self:center; }
+  button { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.55rem .9rem; font:650 .78rem/1.1 var(--sans); cursor:pointer; min-height:2.4rem; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .tool-primary { background:var(--electronic); border-color:var(--electronic); color:var(--night-900); }
+  label { display:grid; gap:.35rem; color:var(--ink-faint); font:650 .68rem/1.2 var(--mono); }
+  label output { color:var(--ink-soft); float:right; }
+  select, input[type="number"] { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.5rem .55rem; font:500 .84rem/1.2 var(--sans); min-height:2.4rem; }
+  input[type="range"] { width:100%; accent-color:var(--electronic); }
+  .check { display:flex; align-items:center; gap:.5rem; color:var(--ink-soft); font-family:var(--sans); font-size:.82rem; }
+  .rack, .export { padding:1.25rem; border-bottom:1px solid var(--rule); }
+  .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem 1rem; margin-bottom:1rem; }
+  .rack-head h2, .export h2 { margin:0; font-size:1.15rem; color:var(--ink); }
+  .slot-transport, .export-row { display:flex; flex-wrap:wrap; align-items:end; gap:.6rem; }
+  .mix-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.9rem; }
+  .osc { display:grid; gap:.75rem; margin:0; padding:1rem; border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-900); }
+  .osc legend { padding:0 .35rem; color:var(--electronic); font:700 .72rem/1 var(--mono); text-transform:uppercase; }
+  .roll-summary, .export p { margin:.8rem 0 0; color:var(--ink-soft); font-size:.88rem; }
+  .export { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:1rem 2rem; align-items:end; border-bottom:0; }
+  .export .export-result { grid-column:1 / -1; color:var(--electronic); font:600 .78rem/1.4 var(--mono); min-height:1.2em; margin:0; }
+  @media (max-width:860px) { .mix-grid, .export { grid-template-columns:1fr; } }
+</style>

@@ -1,0 +1,213 @@
+---
+---
+
+<div class="sample-tool" data-structure-planner>
+  <div class="tool-bar">
+    <label class="inline">Song title<input data-sp-title type="text" value="Untitled Arrangement" /></label>
+    <label class="inline">BPM<input data-sp-bpm type="number" min="40" max="240" value="112" inputmode="numeric" /></label>
+    <label class="inline">Beats / bar<select data-sp-meter><option value="3">3/4</option><option value="4" selected>4/4</option><option value="5">5/4</option><option value="6">6/8</option></select></label>
+    <label class="inline">Key<input data-sp-key type="text" value="D minor" /></label>
+    <button type="button" class="tool-primary" data-sp-add>Add section</button>
+    <span class="tool-status" data-sp-status aria-live="polite">Ready.</span>
+  </div>
+
+  <section class="rack" aria-labelledby="sp-timeline-title">
+    <div class="rack-head">
+      <h2 id="sp-timeline-title">Arrangement timeline</h2>
+      <p data-sp-totals>0 bars · 0:00</p>
+    </div>
+    <div class="energy-bar" data-sp-energy aria-label="Song energy curve"></div>
+    <div class="section-list" data-sp-list></div>
+  </section>
+
+  <section class="export" aria-labelledby="sp-export-title">
+    <div class="prompt-box">
+      <h2 id="sp-export-title">Suno arrangement prompt and DAW export</h2>
+      <p class="prompt-out" data-sp-prompt></p>
+    </div>
+    <div class="export-row">
+      <button type="button" data-sp-copy>Copy arrangement prompt</button>
+      <button type="button" class="tool-primary" data-sp-midi>Download DAW marker MIDI</button>
+    </div>
+  </section>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-structure-planner]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const $ = (s) => root.querySelector(s);
+    const listEl = $('[data-sp-list]');
+    const energyEl = $('[data-sp-energy]');
+    const totalsEl = $('[data-sp-totals]');
+    const promptEl = $('[data-sp-prompt]');
+    const status = $('[data-sp-status]');
+
+    let sections = [
+      { name: 'Intro', bars: 4, energy: 2, note: 'Sparse guitar and pad' },
+      { name: 'Verse 1', bars: 8, energy: 4, note: 'Intimate vocal, light pulse' },
+      { name: 'Pre-Chorus', bars: 4, energy: 6, note: 'Rising bass and snare build' },
+      { name: 'Chorus 1', bars: 8, energy: 9, note: 'Full band lift and wide harmony' },
+      { name: 'Verse 2', bars: 8, energy: 5, note: 'Tighter groove, added texture' },
+      { name: 'Chorus 2', bars: 8, energy: 9, note: 'Full band with counter-melody' },
+      { name: 'Bridge', bars: 8, energy: 7, note: 'Harmonic shift and dynamic drop' },
+      { name: 'Final Chorus', bars: 8, energy: 10, note: 'Peak energy and vocal harmonies' },
+      { name: 'Outro', bars: 4, energy: 3, note: 'Clean resolved ending' },
+    ];
+
+    const formatTime = (sec) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
+
+    const render = () => {
+      const bpm = Math.max(40, Math.min(240, Number($('[data-sp-bpm]').value) || 112));
+      const meter = Number($('[data-sp-meter]').value) || 4;
+      const key = $('[data-sp-key]').value.trim() || 'D minor';
+      const secPerBar = (60 / bpm) * meter;
+      const totalBars = sections.reduce((s, item) => s + item.bars, 0);
+      const totalSec = totalBars * secPerBar;
+      totalsEl.textContent = `${sections.length} sections · ${totalBars} bars · ${formatTime(totalSec)} at ${bpm} BPM`;
+
+      energyEl.innerHTML = sections.map((sec) => {
+        const pct = Math.max(12, sec.energy * 10);
+        return `<div class="ebar" style="flex:${sec.bars};height:${pct}%" title="${sec.name}: ${sec.bars} bars, energy ${sec.energy}/10"><span>${sec.name}</span></div>`;
+      }).join('');
+
+      let barCursor = 1;
+      listEl.innerHTML = sections.map((sec, idx) => {
+        const startBar = barCursor;
+        const startTime = formatTime((startBar - 1) * secPerBar);
+        barCursor += sec.bars;
+        return `<div class="sec-row" data-idx="${idx}">
+          <span class="sec-pos">Bar ${startBar} (${startTime})</span>
+          <input type="text" data-k="name" value="${sec.name.replace(/"/g, '&quot;')}" aria-label="Section name" />
+          <label class="inline-num">Bars<input type="number" min="1" max="64" data-k="bars" value="${sec.bars}" /></label>
+          <label class="inline-num">Energy<input type="range" min="1" max="10" data-k="energy" value="${sec.energy}" /></label>
+          <input type="text" data-k="note" value="${sec.note.replace(/"/g, '&quot;')}" placeholder="Arrangement note" aria-label="Arrangement note" />
+          <button type="button" data-del="${idx}" aria-label="Remove section">Remove</button>
+        </div>`;
+      }).join('');
+
+      listEl.querySelectorAll('.sec-row').forEach((row) => {
+        const idx = Number(row.dataset.idx);
+        row.querySelectorAll('[data-k]').forEach((input) => input.addEventListener('change', () => {
+          const k = input.dataset.k;
+          sections[idx][k] = (k === 'bars' || k === 'energy') ? Math.max(1, Number(input.value) || 4) : input.value;
+          render();
+        }));
+        row.querySelector('[data-del]').addEventListener('click', () => {
+          if (sections.length <= 1) return;
+          sections.splice(idx, 1);
+          render();
+        });
+      });
+
+      const clause = sections.map((s) => `${s.name} (${s.bars} bars, energy ${s.energy}/10${s.note ? `, ${s.note}` : ''})`).join(' -> ');
+      promptEl.textContent = `${key}, ${bpm} BPM, ${meter}/4, total ${formatTime(totalSec)}: ${clause}.`;
+    };
+
+    const exportMidi = async () => {
+      const sample = await import('/scripts/sample-audio.js');
+      const bpm = Math.max(40, Math.min(240, Number($('[data-sp-bpm]').value) || 112));
+      const meter = Number($('[data-sp-meter]').value) || 4;
+      const barTicks = 480 * meter;
+      let cursor = 0;
+      const notes = sections.map((sec) => {
+        const note = { pitch: 48 + Math.min(24, sec.energy * 2), start: cursor, duration: 480, velocity: sec.energy / 10 };
+        cursor += sec.bars * barTicks;
+        return note;
+      });
+      const midi = sample.encodeMidi({ notes, bpm, beatsPerBar: meter, name: $('[data-sp-title]').value.trim() || 'Song Structure', program: 0 });
+      sample.downloadBytes(midi, `song-structure-${bpm}bpm.mid`, 'audio/midi');
+      status.textContent = `Downloaded song-structure-${bpm}bpm.mid (${sections.length} section markers).`;
+    };
+
+    $('[data-sp-add]').addEventListener('click', () => { sections.push({ name: 'Section', bars: 8, energy: 6, note: '' }); render(); });
+    $('[data-sp-bpm]').addEventListener('change', render);
+    $('[data-sp-meter]').addEventListener('change', render);
+    $('[data-sp-key]').addEventListener('input', render);
+    $('[data-sp-copy]').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(promptEl.textContent); status.textContent = 'Copied arrangement prompt.'; } catch {}
+    });
+    $('[data-sp-midi]').addEventListener('click', () => void exportMidi());
+    render();
+
+    void import('/scripts/webmcp-helper.js').then(({ registerPageWebMcpTools }) => {
+      registerPageWebMcpTools([
+        {
+          name: 'structure_planner_get_plan',
+          description: 'Read the current song structure sections, bar counts, total runtime and generated Suno arrangement prompt.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
+          execute: async () => ({
+            title: $('[data-sp-title]').value,
+            bpm: Number($('[data-sp-bpm]').value),
+            meter: Number($('[data-sp-meter]').value),
+            key: $('[data-sp-key]').value,
+            totals: totalsEl.textContent,
+            sections,
+            arrangementPrompt: promptEl.textContent,
+          }),
+        },
+        {
+          name: 'structure_planner_set_plan',
+          description: 'Set song sections, BPM, meter and key in the Song Structure Planner and optionally export a DAW marker MIDI file.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              bpm: { type: 'integer', minimum: 40, maximum: 240 },
+              meter: { type: 'integer', enum: [3, 4, 5, 6] },
+              key: { type: 'string' },
+              sections: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: { name: { type: 'string' }, bars: { type: 'integer', minimum: 1, maximum: 64 }, energy: { type: 'integer', minimum: 1, maximum: 10 }, note: { type: 'string' } },
+                  required: ['name', 'bars'],
+                },
+              },
+              exportMidi: { type: 'boolean' },
+            },
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            if (input.bpm) $('[data-sp-bpm]').value = String(input.bpm);
+            if (input.meter) $('[data-sp-meter]').value = String(input.meter);
+            if (input.key) $('[data-sp-key]').value = input.key;
+            if (Array.isArray(input.sections) && input.sections.length) {
+              sections = input.sections.map((s) => ({ name: String(s.name), bars: Number(s.bars) || 8, energy: Number(s.energy) || 5, note: String(s.note || '') }));
+            }
+            render();
+            if (input.exportMidi) await exportMidi();
+            return { totals: totalsEl.textContent, arrangementPrompt: promptEl.textContent };
+          },
+        },
+      ]);
+    });
+  })();
+</script>
+
+<style>
+  .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
+  .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
+  .tool-status { flex:1 1 12rem; color:var(--electronic); font:650 .72rem/1.4 var(--mono); text-align:right; align-self:center; }
+  button { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.55rem .9rem; font:650 .78rem/1.1 var(--sans); cursor:pointer; min-height:2.3rem; }
+  .tool-primary { background:var(--acoustic); border-color:var(--acoustic); color:var(--night-900); }
+  label { display:grid; gap:.35rem; color:var(--ink-faint); font:650 .68rem/1.2 var(--mono); }
+  select, input { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.45rem .55rem; font:500 .82rem/1.2 var(--sans); min-height:2.2rem; }
+  input[type="number"] { width:4.8rem; }
+  .rack, .export { padding:1.25rem; border-bottom:1px solid var(--rule); }
+  .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.5rem 1rem; margin-bottom:1rem; }
+  .rack-head h2, .export h2 { margin:0; font-size:1.15rem; color:var(--ink); }
+  .rack-head p { margin:0; color:var(--electronic); font:650 .82rem/1 var(--mono); }
+  .energy-bar { display:flex; align-items:end; gap:.35rem; height:7.5rem; padding:.6rem; border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-900); margin-bottom:1rem; }
+  .ebar { background:color-mix(in srgb, var(--acoustic) 55%, var(--night-800)); border:1px solid var(--acoustic); border-radius:.25rem .25rem 0 0; display:flex; align-items:flex-end; justify-content:center; padding:.25rem; min-width:0; overflow:hidden; }
+  .ebar span { font:650 .65rem/1 var(--mono); color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .section-list { display:grid; gap:.55rem; }
+  .sec-row { display:grid; grid-template-columns:8.5rem minmax(8rem, 1fr) auto auto minmax(10rem, 1.5fr) auto; gap:.5rem; align-items:center; padding:.65rem; border:1px solid var(--rule-soft); border-radius:.35rem; background:var(--night-900); }
+  .sec-pos { color:var(--ink-faint); font:650 .72rem/1.2 var(--mono); }
+  .inline-num { display:flex; align-items:center; gap:.35rem; }
+  .export { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:1rem 2rem; align-items:end; border-bottom:0; }
+  .prompt-out { margin:.5rem 0 0; color:var(--ink-soft); font:500 .84rem/1.5 var(--mono); }
+  .export-row { display:flex; flex-wrap:wrap; gap:.6rem; }
+  @media (max-width:920px) { .sec-row { grid-template-columns:1fr 1fr; } .export { grid-template-columns:1fr; } }
+</style>
