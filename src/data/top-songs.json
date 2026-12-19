@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "windowDays": 90,
-  "asOf": "2026-12-16T23:04:56.394Z",
+  "asOf": "2026-12-19T02:10:11.964Z",
   "items": [
     {
       "song": "i-choose-you-in-the-ordinary",
@@ -17,6 +17,14 @@
       "views": 8,
       "plays": 7,
       "listens": 1,
+      "downloads": 0
+    },
+    {
+      "song": "untamed-syntax",
+      "total": 12,
+      "views": 4,
+      "plays": 8,
+      "listens": 0,
       "downloads": 0
     },
     {
@@ -44,7 +52,7 @@
       "downloads": 0
     },
     {
-      "song": "untamed-syntax",
+      "song": "the-universe-won-t-mind",
       "total": 6,
       "views": 3,
       "plays": 3,
@@ -92,10 +100,26 @@
       "downloads": 0
     },
     {
+      "song": "sewing-my-name-on-the-flag",
+      "total": 5,
+      "views": 5,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "stay-till-the-morning",
       "total": 4,
       "views": 2,
       "plays": 2,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "hold-in-there",
+      "total": 4,
+      "views": 3,
+      "plays": 1,
       "listens": 0,
       "downloads": 0
     },
@@ -116,7 +140,23 @@
       "downloads": 0
     },
     {
+      "song": "choosing-myself",
+      "total": 4,
+      "views": 4,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "how-i-tried",
+      "total": 4,
+      "views": 4,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "king-of-unclaimed-kingdoms",
       "total": 4,
       "views": 4,
       "plays": 0,
@@ -141,14 +181,6 @@
     },
     {
       "song": "room-between-the-notes",
-      "total": 4,
-      "views": 4,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "sewing-my-name-on-the-flag",
       "total": 4,
       "views": 4,
       "plays": 0,
@@ -204,14 +236,6 @@
       "downloads": 0
     },
     {
-      "song": "hold-in-there",
-      "total": 3,
-      "views": 2,
-      "plays": 1,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
       "song": "miles-away",
       "total": 3,
       "views": 2,
@@ -236,7 +260,23 @@
       "downloads": 0
     },
     {
+      "song": "a-place-feels-bare",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "a-second-skin",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "a-small-and-steady-burn",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -252,7 +292,23 @@
       "downloads": 0
     },
     {
+      "song": "abracadabra",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "after-the-storm",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "alex-merced-power-ballad-of-love-and-frustration",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -284,7 +340,31 @@
       "downloads": 0
     },
     {
+      "song": "behind-this-little-wall",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "beneath-this-roof",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "bless-you-let-go",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "board-by-board",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -300,7 +380,7 @@
       "downloads": 0
     },
     {
-      "song": "characters-on-the-4-train",
+      "song": "break-the-barrier",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -308,7 +388,23 @@
       "downloads": 0
     },
     {
-      "song": "choosing-myself",
+      "song": "build-it-in",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "cassette-rewind",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "characters-on-the-4-train",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -333,6 +429,14 @@
     },
     {
       "song": "epic-hip-hop-orchestra",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "every-parting-home",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -372,7 +476,23 @@
       "downloads": 0
     },
     {
+      "song": "glad-to-be-this-way",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "glasses-on-your-head",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "going-twice",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -412,14 +532,6 @@
       "downloads": 0
     },
     {
-      "song": "king-of-unclaimed-kingdoms",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
       "song": "leave-some-space",
       "total": 3,
       "views": 3,
@@ -429,6 +541,22 @@
     },
     {
       "song": "leave-the-porch-light-on",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "line-by-line",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "live-it-loud",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -484,6 +612,14 @@
       "downloads": 0
     },
     {
+      "song": "more-than-time-will-let-me",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "move-too-fast",
       "total": 3,
       "views": 3,
@@ -500,7 +636,23 @@
       "downloads": 0
     },
     {
+      "song": "not-your-copy",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "notice-the-quiet-ones",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "one-more-step-alternate-version",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -580,6 +732,14 @@
       "downloads": 0
     },
     {
+      "song": "solemn-thoughts",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "something-s-missing-generated-1273u2",
       "total": 3,
       "views": 3,
@@ -593,6 +753,14 @@
       "views": 2,
       "plays": 0,
       "listens": 1,
+      "downloads": 0
+    },
+    {
+      "song": "still-glad-i-came",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
       "downloads": 0
     },
     {
@@ -632,174 +800,6 @@
       "total": 3,
       "views": 3,
       "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "the-door-beneath-the-floor",
-      "total": 3,
-      "views": 2,
-      "plays": 0,
-      "listens": 1,
-      "downloads": 0
-    },
-    {
-      "song": "the-hole-still-knows-my-name",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "the-kettle-clicks",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "the-ministry-of-yes",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "the-mirror-loves-me-back",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "the-moth-s-map",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "the-one-who-stays-in-here",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "the-place-stays-set",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "the-reset-i-can-t-make",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "the-road-doesn-t-owe-you",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "thousand-strings",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "tomorrow-wears-what-we-did",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "top-floor-steps",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "we-re-more",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "welcome-back",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "when-the-signal-turns",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "with-a-softer-view",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "your-chair-in-the-hall",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "beauty-in-the-wreckage",
-      "total": 2,
-      "views": 1,
-      "plays": 1,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "before-i-know-your-name",
-      "total": 2,
-      "views": 1,
-      "plays": 1,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "if-i-was-ddr-song",
-      "total": 2,
-      "views": 1,
-      "plays": 1,
       "listens": 0,
       "downloads": 0
     }

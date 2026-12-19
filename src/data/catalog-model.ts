@@ -25,7 +25,7 @@ import mp3Matches from './mp3-matches.json';
 
 export const SITE = 'https://alexmercedmusic.com';
 export const CATALOG_SCHEMA_VERSION = '2.2.0';
-export const CATALOG_UPDATED_AT = '2026-12-16';
+export const CATALOG_UPDATED_AT = '2026-12-18';
 
 export type SongKind = 'archive' | 'electronic' | 'reimagined' | 'generated';
 
@@ -491,6 +491,9 @@ const verifiedSunoVideoMatches: Record<string, string> = {
   // These promotional Shorts name the exact published songs.
   'EWJ2JFr_5w4': '489066d2-ca53-4470-b1a9-d310ff71e72c',
   '7urhq1GTjd0': 'a4c925b1-96a1-4479-a764-9f346295b564',
+  // Both 119-second videos match the 118.76-second MP3-backed take, not the later 190-second recording.
+  'g7IcWBAHYN4': '5b6ca9ff-4ebf-4ff2-9acf-d150fe4a6481',
+  'w8aYYCEXXMk': '5b6ca9ff-4ebf-4ff2-9acf-d150fe4a6481',
 };
 const verifiedCatalogVideoMatches: Record<string, string> = {
   // The video title omits the final "d" in Saved; the recording and MP3 use the full title.
