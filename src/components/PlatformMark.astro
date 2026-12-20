@@ -29,6 +29,9 @@ const key = platform.toLowerCase().replaceAll(' ', '');
   {key === 'souna' && (
     <svg viewBox="0 0 24 24"><path d="M4 13v-2m4 5V8m4 11V5m4 11V8m4 5v-2" /></svg>
   )}
+  {key === 'audiomack' && (
+    <svg viewBox="0 0 24 24"><path d="M2 14h2.2l1.6-4.5L8 16l2.4-10L13 18l2.5-8.5L17.4 14H22" /></svg>
+  )}
   {key === 'tiktok' && (
     <svg viewBox="0 0 24 24"><path d="M14 2v12.5a4.5 4.5 0 1 1-4.5-4.5c.4 0 .8.1 1.2.2v3a1.5 1.5 0 1 0 .3 1V2zm0 1c.9 2.8 2.8 4.3 6 4.5v3.1c-2.5-.1-4.5-1.1-6-2.8" /></svg>
   )}
@@ -41,8 +44,8 @@ const key = platform.toLowerCase().replaceAll(' ', '');
   .platform-mark{display:grid;place-items:center;width:2.1rem;height:2.1rem;color:currentColor}
   svg{width:100%;height:100%;overflow:visible}
   path,rect,circle{fill:currentColor}
-  .platform-mark--amazonmusic path,.platform-mark--iheart path:last-child,.platform-mark--souna path,.platform-mark--tiktok path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .platform-mark--souna path{stroke-width:2.1}
+  .platform-mark--amazonmusic path,.platform-mark--iheart path:last-child,.platform-mark--souna path,.platform-mark--audiomack path,.platform-mark--tiktok path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .platform-mark--souna path,.platform-mark--audiomack path{stroke-width:2.1}
   .platform-mark--iheart circle{fill:var(--paper)}
-  .platform-mark--spotify{color:#1ed760}.platform-mark--youtubemusic,.platform-mark--youtubeprofile{color:#ff0033}.platform-mark--amazonmusic{color:#25d1da}.platform-mark--souna{color:var(--ai)}.platform-mark--instagram{color:#a238ff}.platform-mark--iheart{color:#c6002b}.platform-mark--tiktok,.platform-mark--x{color:var(--ink)}
+  .platform-mark--spotify{color:#1ed760}.platform-mark--youtubemusic,.platform-mark--youtubeprofile{color:#ff0033}.platform-mark--amazonmusic{color:#25d1da}.platform-mark--souna{color:var(--ai)}.platform-mark--audiomack{color:#ffa200}.platform-mark--instagram{color:#a238ff}.platform-mark--iheart{color:#c6002b}.platform-mark--tiktok,.platform-mark--x{color:var(--ink)}
 </style>
