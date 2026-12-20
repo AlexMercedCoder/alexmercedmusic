@@ -1,4 +1,5 @@
 ---
+import { sounaProfile } from '../data/souna';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../data/catalog-model';
@@ -50,6 +51,8 @@ const jsonLd = [{
       <p class="eyebrow">Essay by Alex Merced</p>
       <h1>{page.title}</h1>
       <p class="lede">AI is a tool that makes sounds. What matters is what you do with it, what you claim about it, and whose work you take to get there.</p>
+
+      <p><a href={sounaProfile}>Listen to my AI-assisted songs on Souna ↗</a></p>
 
       <nav class="essay__toc" aria-label="Sections in this essay">
         <p class="eyebrow">In this essay</p>

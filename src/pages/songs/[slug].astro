@@ -1,4 +1,5 @@
 ---
+import { sounaProfile } from '../../data/souna';
 import Base from '../../layouts/Base.astro';
 import FeaturedReimaginingAlbums from '../../components/FeaturedReimaginingAlbums.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -132,6 +133,7 @@ const jsonLd = [
         <h2 class="detail__heading">Listen</h2>
         <div class="btn-row">
           {song.links.map((link) => <a class="btn btn--primary" href={link.url}>{link.label} ↗</a>)}
+          {song.era === 'ai' && <a class="btn" href={sounaProfile}>Alex Merced on Souna ↗</a>}
           {playerUrl && <button class="btn" type="button" data-embed-url={playerUrl} data-track-title={song.title}>Play here on {playerName}</button>}
         </div>
         {song.downloads.length > 0 && <>

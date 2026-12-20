@@ -1,0 +1,45 @@
+---
+import { sounaAlbums, sounaProfile, sounaReimaginations } from '../data/souna';
+
+interface Props { reimagined?: boolean }
+const { reimagined = false } = Astro.props;
+---
+
+<aside class="souna" data-era="ai" aria-label="Listen on Souna">
+  <div>
+    <p class="eyebrow">Alex Merced on Souna</p>
+    {reimagined ? (
+      <>
+        <p>Hear just the new arrangements. Pick a collection to play on Souna.</p>
+        <div class="source-links">
+          {sounaReimaginations.map(({ title, url }) => <a href={url}>{title} ↗</a>)}
+        </div>
+      </>
+    ) : (
+      <p>Listen to <em>Creations of Alex Merced</em> or hear how Alex reimagined his early acoustic and electronic recordings with AI.</p>
+    )}
+  </div>
+  <div class="btn-row">
+    <a class="btn btn--primary" href={sounaProfile}>Listen on Souna ↗</a>
+    <a class="btn" href={sounaAlbums}>Browse Souna albums ↗</a>
+  </div>
+</aside>
+
+<style>
+  .souna {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-block: 1.5rem;
+    padding: clamp(1rem, 3vw, 1.6rem);
+    border: 1px solid var(--rule);
+    border-inline-start: 4px solid var(--ai);
+    border-radius: var(--radius);
+    background: var(--night-800);
+  }
+  .souna > div:first-child { flex: 1 1 27rem; }
+  .souna p { margin: 0; }
+  .souna .eyebrow { margin-bottom: .45rem; }
+</style>

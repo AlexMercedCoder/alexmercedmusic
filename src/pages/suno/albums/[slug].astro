@@ -1,4 +1,5 @@
 ---
+import { sounaProfile } from '../../../data/souna';
 import Base from '../../../layouts/Base.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import CoverImage from '../../../components/CoverImage.astro';
@@ -45,7 +46,7 @@ const jsonLd = [{
           {minutes && <div><dt>Runtime</dt><dd>{Math.floor(minutes / 60) ? `${Math.floor(minutes / 60)} hr ${minutes % 60} min` : `${minutes} min`}</dd></div>}
           <div><dt>Source</dt><dd>Public Suno album</dd></div>
         </dl>
-        <div class="btn-row" style="margin-top:1.5rem"><a class="btn btn--primary" href={album.url}>Listen on Suno ↗</a><a class="btn" href="/suno/">All Suno albums</a></div>
+        <div class="btn-row" style="margin-top:1.5rem"><a class="btn btn--primary" href={album.url}>Listen on Suno ↗</a><a class="btn" href={sounaProfile}>Alex Merced on Souna ↗</a><a class="btn" href="/suno/">All Suno albums</a></div>
       </div>
       {album.imageUrl && <CoverImage class="artwork" src={album.imageUrl} widths={[320, 480, 640]} sizes="(max-width: 720px) 92vw, 480px" alt={`Artwork for ${album.name}`} />}
     </div>

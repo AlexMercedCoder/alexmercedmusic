@@ -1,4 +1,5 @@
 ---
+import { sounaProfile } from '../data/souna';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CoverImage from '../components/CoverImage.astro';
@@ -58,7 +59,7 @@ const jsonLd = [{
       <p class="eyebrow">A listening guide</p>
       <h1>Find an album for what is on your mind</h1>
       <p class="lede">Some songs celebrate the strange. Others wrestle with love, the paths we take or the world we want to build. Follow a theme, choose a cover and hear the full album in track order.</p>
-      <div class="btn-row"><a class="btn" href="/suno/">Browse all {sunoAlbums.length} Suno albums</a><a class="btn" href="/stories/">More listening guides</a></div>
+      <div class="btn-row"><a class="btn btn--primary" href={sounaProfile}>Listen on Souna ↗</a><a class="btn" href="/suno/">Browse all {sunoAlbums.length} Suno albums</a><a class="btn" href="/stories/">More listening guides</a></div>
     </div>
   </section>
 

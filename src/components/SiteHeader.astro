@@ -1,4 +1,5 @@
 ---
+import { sounaProfile } from '../data/souna';
 export interface Props { path: string }
 const { path } = Astro.props;
 
@@ -9,6 +10,7 @@ const groups = [
     { href: '/acoustic/', label: 'Acoustic' },
     { href: '/reimagined/', label: 'Reimagined' },
     { href: '/electronic/', label: 'Electronic' },
+    { href: sounaProfile, label: 'Listen on Souna ↗' },
     { href: '/suno/', label: 'Suno albums' },
     { href: '/album-themes/', label: 'Explore by theme' },
   ] },

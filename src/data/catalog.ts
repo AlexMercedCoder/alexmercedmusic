@@ -10,6 +10,7 @@
 
 import albumsData from './albums.json';
 import electronicTracksData from './electronic-tracks.json';
+import { sounaProfile } from './souna';
 import sunoSongsData from './suno-songs.json';
 import sunoCoversData from './suno-covers.json';
 import sunoPlaylistsData from './suno-playlists.json';
@@ -909,6 +910,12 @@ export const platforms: Platform[] = [
     url: 'https://legacy.reverbnation.com/alexmerced',
     era: 'electronic',
     note: 'Filed under Electronica, Electro Pop and Glitch Hop, out of Brooklyn. The profile still lists the featured songs.',
+  },
+  {
+    label: 'Souna, Alex Merced',
+    url: sounaProfile,
+    era: 'ai',
+    note: 'AI-assisted songs, music videos and the Creations of Alex Merced albums.',
   },
   {
     label: 'Suno',

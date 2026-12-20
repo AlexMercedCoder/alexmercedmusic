@@ -1,4 +1,5 @@
 ---
+import { sounaProfile } from '../data/souna';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SunoPromptWorkbench from '../components/SunoPromptWorkbench.astro';
@@ -113,6 +114,7 @@ const jsonLd = [
         <span>Research verified October 30, 2026</span>
       </div>
       <div class="btn-row">
+        <a class="btn" href={sounaProfile}>Hear Alex’s music on Souna ↗</a>
         <a class="btn btn--primary" href="#prompt-architecture">Build a prompt</a>
         <a class="btn" href="#genre-atlas">Browse the sound palette</a>
         <a class="btn" href="/suno/">Browse Alex’s Suno catalog</a>

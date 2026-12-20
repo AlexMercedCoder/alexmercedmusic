@@ -1,4 +1,6 @@
 ---
+import { sounaProfile } from '../data/souna';
+import SounaFeature from '../components/SounaFeature.astro';
 import Base from '../layouts/Base.astro';
 import PlatformMark from '../components/PlatformMark.astro';
 import FeaturedReimaginingAlbums from '../components/FeaturedReimaginingAlbums.astro';
@@ -88,6 +90,7 @@ const jsonLd = [
         <div style="margin-top:1.6rem">
           <a class="btn btn--primary" href="/reimagined/">Compare every original and reimagining</a>
           <div class="btn-row" style="margin-top:.8rem">
+            <a class="btn btn--primary" data-era="ai" href={sounaProfile}>Listen on Souna ↗</a>
             <a class="btn" href="/songs/">Explore every song</a>
             <a class="btn" href="/top-songs/">Top 100 songs</a>
             <a class="btn" href="/videos/">Browse music videos</a>
@@ -266,6 +269,7 @@ const jsonLd = [
 
   <section class="section" data-era="ai">
     <div class="shell">
+      <SounaFeature />
       <div class="section__head"><p class="eyebrow">Recently published</p><h2>Latest Suno songs</h2><p>Hear the newest songs on Suno and explore their lyrics and details.</p></div>
       <div class="grid grid--3">
         {recentSuno.map((song) => (

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "validatedAt": "2026-12-19T18:30:41.370Z",
-  "sourceSha256": "c7d2e1929596ab94eea04d3ced87f2339b7fe495ab839557b9f38057b596c026",
-  "catalogSha256": "995bb2939799c8d8857ae5f6fde12f6c31171144998ab23d72df372894bd856a",
+  "validatedAt": "2026-12-20T00:11:04.777Z",
+  "sourceSha256": "cdccc0c7fc3c231b6df834a7416e290e5ab70d6e03e213f1b300281f7fe07f4d",
+  "catalogSha256": "417e9640969901fa198ae0a71562e4212d584727c8a69d557a762503303ae3de",
   "counts": {
     "songs": 4504,
     "acoustic": 50,

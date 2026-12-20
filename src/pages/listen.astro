@@ -1,4 +1,5 @@
 ---
+import SounaFeature from '../components/SounaFeature.astro';
 import Base from '../layouts/Base.astro';
 import FeaturedReimaginingAlbums from '../components/FeaturedReimaginingAlbums.astro';
 import { platforms, sunoAlbums } from '../data/catalog';
@@ -23,7 +24,7 @@ const jsonLd = distributedReleases.map((release) => ({
 
 <Base
   title="Where to listen"
-  description="Listen to Alex Merced on Spotify, YouTube, SoundCloud, ReverbNation and Suno, and follow the music on Instagram, TikTok and X."
+  description="Listen to Alex Merced on Spotify, YouTube, SoundCloud, ReverbNation, Souna and Suno, and follow the music on Instagram, TikTok and X."
   keywords={['Alex Merced music links', 'Spotify', 'SoundCloud', 'ReverbNation', 'Suno', 'YouTube', 'TikTok', 'X']}
   jsonLd={jsonLd}
 >
@@ -35,6 +36,7 @@ const jsonLd = distributedReleases.map((release) => ({
         The music lives across several platforms. Start with an artist profile or collection,
         then use the song pages here to find recordings, videos and alternate versions together.
       </p>
+      <SounaFeature />
     </div>
   </section>
 

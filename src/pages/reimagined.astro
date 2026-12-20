@@ -1,4 +1,5 @@
 ---
+import SounaFeature from '../components/SounaFeature.astro';
 import Base from '../layouts/Base.astro';
 import FeaturedReimaginingAlbums from '../components/FeaturedReimaginingAlbums.astro';
 import { acousticTracks, allReimagined, electronicReimagined, electronicTracks, featuredReimaginingAlbums, reimagined, reimaginedPlaylist, sunoSongs, sunoStyle } from '../data/catalog';
@@ -48,6 +49,7 @@ const jsonLd = featuredReimaginingAlbums.map((album, albumIndex) => {
         recordings with new arrangements. The electronic volume does the same for eleven
         tracks Alex produced in FL Studio.
       </p>
+      <SounaFeature reimagined />
       <p class="lede" style="margin-top:1rem">
         Each featured album sequences an original recording followed by two Suno reimaginings.
         Every source and both new versions are linked below. The earlier

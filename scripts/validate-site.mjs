@@ -354,6 +354,15 @@ const songsPage = read('dist/songs/index.html');
 assert.equal(catalog.platforms.find((platform) => platform.label === 'YouTube, Alex Merced Music')?.stat, `${catalog.videos.length} cataloged uploads`);
 assert.ok(!read('dist/listen/index.html').includes('none of it has been consolidated'), 'The listening page must describe the song pages accurately.');
 assert.ok(!read('dist/stories/from-guitar-to-fl-studio/index.html').includes('274-track'), 'The electronic story must not hard-code an old track count.');
+const sounaUrl = 'https://www.souna.app/artist/alexmerced';
+assert.ok(catalog.platforms.some((platform) => platform.url === sounaUrl && platform.era === 'ai'));
+for (const page of ['index', 'listen/index', 'suno/index', 'reimagined/index']) {
+  const html = read(`dist/${page}.html`);
+  const feature = html.match(/<aside class="souna"[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? '';
+  assert.ok(feature.includes(`href="${sounaUrl}"`), `Missing Souna listening button on ${page}`);
+  assert.ok(feature.includes(`href="${sounaUrl}/albums"`), `Missing Souna discography on ${page}`);
+}
+assert.equal(new Set(read('dist/reimagined/index.html').match(/https:\/\/www\.souna\.app\/album\/[a-f0-9-]+/g)).size, 3);
 const tiktokUrl = 'https://www.tiktok.com/@alexmercedmusic';
 const xUrl = 'https://x.com/alexmercedmusic';
 assert.ok(catalog.platforms.some((platform) => platform.label === 'TikTok' && platform.url === tiktokUrl));
