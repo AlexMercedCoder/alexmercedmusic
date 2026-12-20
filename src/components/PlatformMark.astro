@@ -23,17 +23,11 @@ const key = platform.toLowerCase().replaceAll(' ', '');
   {key === 'amazonmusic' && (
     <svg viewBox="0 0 24 24"><path d="M6.2 8.2v7.2M6.2 10.6c1.6-1.7 3.4-.8 3.4 1.1v3.7m0-4.8c1.6-1.7 3.4-.8 3.4 1.1v3.7m2.3-7.2v7.2M4.5 18c4.2 2.5 10.2 2.5 14.5-.3m-2.1-.7c1-.4 2.2-.5 2.6 0 .3.5 0 1.5-.6 2.3" /></svg>
   )}
-  {key === 'tidal' && (
-    <svg viewBox="0 0 24 24"><path d="M12.01 3.99 8.01 8 4 3.99 0 8l4 4 4.01-4 4 4-4 4 4 4.01 4.01-4.01-4.01-4 4.01-4zm4.03 4.01 3.98-3.98L24 8l-3.98 3.98z" /></svg>
-  )}
-  {key === 'deezer' && (
-    <svg viewBox="0 0 24 24"><rect x="1" y="14" width="3" height="7"/><rect x="5.7" y="11" width="3" height="10"/><rect x="10.5" y="7" width="3" height="14"/><rect x="15.2" y="3" width="3" height="18"/><rect x="20" y="9" width="3" height="12"/></svg>
-  )}
   {key === 'iheart' && (
     <svg viewBox="0 0 24 24"><path d="M12 21 3.7 13.2A6 6 0 0 1 12 4.6a6 6 0 0 1 8.3 8.6z"/><circle cx="12" cy="11" r="2.1"/><path d="M8.8 7.4a5 5 0 0 0 0 7.2m6.4-7.2a5 5 0 0 1 0 7.2" /></svg>
   )}
-  {key === 'boomplay' && (
-    <svg viewBox="0 0 24 24"><path d="M7 3h6.7a4 4 0 0 1 0 8H7m0 0h7.3a5 5 0 0 1 0 10H7z"/><path d="m10 14 5 2.5-5 2.5z" /></svg>
+  {key === 'souna' && (
+    <svg viewBox="0 0 24 24"><path d="M4 13v-2m4 5V8m4 11V5m4 11V8m4 5v-2" /></svg>
   )}
   {key === 'tiktok' && (
     <svg viewBox="0 0 24 24"><path d="M14 2v12.5a4.5 4.5 0 1 1-4.5-4.5c.4 0 .8.1 1.2.2v3a1.5 1.5 0 1 0 .3 1V2zm0 1c.9 2.8 2.8 4.3 6 4.5v3.1c-2.5-.1-4.5-1.1-6-2.8" /></svg>
@@ -47,7 +41,8 @@ const key = platform.toLowerCase().replaceAll(' ', '');
   .platform-mark{display:grid;place-items:center;width:2.1rem;height:2.1rem;color:currentColor}
   svg{width:100%;height:100%;overflow:visible}
   path,rect,circle{fill:currentColor}
-  .platform-mark--amazonmusic path,.platform-mark--iheart path:last-child,.platform-mark--boomplay path:first-child,.platform-mark--tiktok path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .platform-mark--amazonmusic path,.platform-mark--iheart path:last-child,.platform-mark--souna path,.platform-mark--tiktok path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .platform-mark--souna path{stroke-width:2.1}
   .platform-mark--iheart circle{fill:var(--paper)}
-  .platform-mark--spotify{color:#1ed760}.platform-mark--youtubemusic,.platform-mark--youtubeprofile{color:#ff0033}.platform-mark--amazonmusic{color:#25d1da}.platform-mark--tidal{color:var(--ink)}.platform-mark--deezer,.platform-mark--instagram{color:#a238ff}.platform-mark--iheart{color:#c6002b}.platform-mark--boomplay{color:#2764ff}.platform-mark--tiktok,.platform-mark--x{color:var(--ink)}
+  .platform-mark--spotify{color:#1ed760}.platform-mark--youtubemusic,.platform-mark--youtubeprofile{color:#ff0033}.platform-mark--amazonmusic{color:#25d1da}.platform-mark--souna{color:var(--ai)}.platform-mark--instagram{color:#a238ff}.platform-mark--iheart{color:#c6002b}.platform-mark--tiktok,.platform-mark--x{color:var(--ink)}
 </style>

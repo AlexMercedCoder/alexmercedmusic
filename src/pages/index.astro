@@ -7,7 +7,7 @@ import FeaturedReimaginingAlbums from '../components/FeaturedReimaginingAlbums.a
 import CoverImage from '../components/CoverImage.astro';
 import {
   acousticTracks, acousticPlaylist, allReimagined, featuredReimaginingAlbums, reimaginedPlaylist,
-  albums, distributedReleases, electronicStats, electronicRuntime, electronicTracks, sunoAlbums, sunoSongs, sunoPublishedCount, platforms,
+  albums, electronicStats, electronicRuntime, electronicTracks, sunoAlbums, sunoSongs, sunoPublishedCount, platforms,
 } from '../data/catalog';
 import { SITE, songByPrimaryUrl, videos } from '../data/catalog-model';
 
@@ -18,16 +18,17 @@ const detailUrl = (url?: string) => url ? songByPrimaryUrl.get(url)?.pageUrl.rep
 const recentSuno = sunoSongs.slice(0, 6);
 const recentAlbums = sunoAlbums.slice(0, 6);
 const recentVideos = videos.slice(0, 3);
-const distributedAlbum = distributedReleases.find((release) => release.title === 'Songs for your Consideration');
-const homepagePlatforms = (distributedAlbum?.links ?? []).map((link) => ({
-  ...link,
-  url: link.label === 'Spotify' ? 'https://open.spotify.com/artist/7saFKAusZMQg0PnHcO8zm6' : link.url,
-})).concat([
+const homepagePlatforms = [
+  { label: 'Spotify', url: 'https://open.spotify.com/artist/7saFKAusZMQg0PnHcO8zm6' },
+  { label: 'YouTube Music', url: 'https://music.youtube.com/channel/UCLdz_NhkdI_ZD6EFca5n1og' },
+  { label: 'Amazon Music', url: 'https://music.amazon.com/artists/B00KX1397M/alex-merced' },
+  { label: 'iHeart', url: 'https://www.iheart.com/artist/alex-merced-31814384/' },
+  { label: 'Souna', url: sounaProfile },
   { label: 'TikTok', url: 'https://www.tiktok.com/@alexmercedmusic' },
   { label: 'X', url: 'https://x.com/alexmercedmusic' },
   { label: 'YouTube Profile', url: 'https://www.youtube.com/@alexmercedmusic' },
   { label: 'Instagram', url: 'https://www.instagram.com/alexmercedmusic' },
-]);
+];
 
 const jsonLd = [
   {
