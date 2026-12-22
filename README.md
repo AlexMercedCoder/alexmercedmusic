@@ -13,7 +13,7 @@ Part of the Alex Merced network of sites.
 - SEO surfaces: canonical tags, unique social artwork, Open Graph, JSON-LD
   (`WebSite`, `Person`, `MusicGroup`, `MusicRecording`, `MusicPlaylist`,
   `MusicAlbum`, `VideoObject`), sitemap, RSS/JSON feeds, and `llms.txt`
-- Thirty-one read-only WebMCP tools so an agent can query albums, poll for new publications, use the prompting guide and navigate the catalog
+- Read-only WebMCP tools so an agent can query albums, poll for new publications, use the prompting guide and navigate the catalog
 - Stable canonical pages for every song and album, connected with JSON-LD
 - Versioned machine-readable catalog at `/catalog.json`, with a JSON Schema, compact summary and lightweight song index
 - Search and filtering across the complete catalogue at `/songs/`
@@ -38,6 +38,8 @@ Output lands in `dist/`. `npm run check` runs `tsc --noEmit`.
 relationship, sitemap entry, social image, feed, and WebMCP registration.
 
 ## Refresh source metadata
+
+For a complete repeatable update, see [the catalog update runbook](docs/catalog-update.md).
 
 ```
 npm run sync:suno -- --write
@@ -78,8 +80,8 @@ checksum, size and URL in `src/data/mp3-uploads.json`. It can be rerun safely
 after an interruption. `match:mp3` connects uniquely identifiable files to
 song pages in `src/data/mp3-matches.json` and reports files needing a manual
 match. If the song catalog changed, build it before running `match:mp3` so
-`dist/catalog.json` is current. The `/downloads/` page lists every uploaded
-file, including recordings without a verified song-page match. Push the tested
+`dist/catalog.json` is current. The `/downloads/` page lists each distinct uploaded
+recording, including recordings without a verified song-page match. Push the tested
 source changes to GitHub to let the connected Netlify site deploy them.
 
 The local `local-index/website-songs.csv` lists every website song page with
