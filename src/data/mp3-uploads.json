@@ -346,6 +346,14 @@
       "uploadedAt": "2026-12-10T04:55:35.189Z"
     },
     {
+      "sourcePath": "Alex Merced - After the Moment's Done.mp3",
+      "sha256": "bcb4e825c6e47121cdc6697578eef7200bd67595da56a514d6866423830b6317",
+      "sizeBytes": 4756987,
+      "objectKey": "tracks/alex-merced-after-the-moment-s-done-bcb4e825c6e47121.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-after-the-moment-s-done-bcb4e825c6e47121.mp3",
+      "uploadedAt": "2026-12-23T03:46:44.909Z"
+    },
+    {
       "sourcePath": "Alex Merced - Am I the Problem.mp3",
       "sha256": "4448c35590293885504fced0e12b0255a09be70d56ab08e8bb8e303956a83b0e",
       "sizeBytes": 5213545,
@@ -418,12 +426,28 @@
       "uploadedAt": "2026-12-22T05:06:09.067Z"
     },
     {
+      "sourcePath": "Alex Merced - Carnival in My Head.mp3",
+      "sha256": "90291264918b6d90821ec4b6e8069e07b745c52da7e63eb4db2629d1e72a7caa",
+      "sizeBytes": 5906121,
+      "objectKey": "tracks/alex-merced-carnival-in-my-head-90291264918b6d90.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-carnival-in-my-head-90291264918b6d90.mp3",
+      "uploadedAt": "2026-12-23T03:46:45.418Z"
+    },
+    {
       "sourcePath": "Alex Merced - Crooked Crown.mp3",
       "sha256": "efdd0cbb777ad272d35dab9853dfd22d9de584a8b454f268b891a762d5b7a954",
       "sizeBytes": 4637854,
       "objectKey": "tracks/alex-merced-crooked-crown-efdd0cbb777ad272.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-crooked-crown-efdd0cbb777ad272.mp3",
       "uploadedAt": "2026-11-24T14:38:28.071Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Different Kind of Young.mp3",
+      "sha256": "8133a849e01917d8c9ea52f8745b0fe3974139d51188704b339176df6380c19c",
+      "sizeBytes": 5348880,
+      "objectKey": "tracks/alex-merced-different-kind-of-young-8133a849e01917d8.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-different-kind-of-young-8133a849e01917d8.mp3",
+      "uploadedAt": "2026-12-23T03:46:45.156Z"
     },
     {
       "sourcePath": "Alex Merced - Earlier.mp3",
@@ -552,6 +576,14 @@
       "objectKey": "tracks/alex-merced-happy-holidays-606c3b68df338c15.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-happy-holidays-606c3b68df338c15.mp3",
       "uploadedAt": "2026-11-26T15:58:59.112Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Hate Eats the Hands.mp3",
+      "sha256": "a94d9d1afd0da2224f7f9bb0d5059bdc7f01f1ea403e3b1ac850b143ea91eb2a",
+      "sizeBytes": 6243040,
+      "objectKey": "tracks/alex-merced-hate-eats-the-hands-a94d9d1afd0da222.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-hate-eats-the-hands-a94d9d1afd0da222.mp3",
+      "uploadedAt": "2026-12-23T03:46:45.555Z"
     },
     {
       "sourcePath": "Alex Merced - Hero Until Morning.mp3",
@@ -688,6 +720,14 @@
       "objectKey": "tracks/alex-merced-kindness-takes-root-7d5ee517f36b31e3.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-kindness-takes-root-7d5ee517f36b31e3.mp3",
       "uploadedAt": "2026-12-04T14:16:43.103Z"
+    },
+    {
+      "sourcePath": "Alex Merced - Kindness Wins (pretty version).mp3",
+      "sha256": "60040bc5d13c542e065ff7088160ccdb7cf05e3a5daae4e7a7b673d7b21747e8",
+      "sizeBytes": 5359842,
+      "objectKey": "tracks/alex-merced-kindness-wins-pretty-version-60040bc5d13c542e.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/alex-merced-kindness-wins-pretty-version-60040bc5d13c542e.mp3",
+      "uploadedAt": "2026-12-23T03:46:47.295Z"
     },
     {
       "sourcePath": "Alex Merced - Least Wanted (Reflective Version).mp3",
@@ -3276,5 +3316,5 @@
   ],
   "bucket": "alexmercedmusic-mp3",
   "baseUrl": "https://mp3.alexmercedcloud.com",
-  "updatedAt": "2026-12-22T05:06:15.969Z"
+  "updatedAt": "2026-12-23T03:46:47.295Z"
 }

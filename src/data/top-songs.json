@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "windowDays": 90,
-  "asOf": "2026-12-22T05:12:30.117Z",
+  "asOf": "2026-12-23T03:53:23.805Z",
   "items": [
     {
       "song": "i-choose-you-in-the-ordinary",
@@ -116,6 +116,14 @@
       "downloads": 0
     },
     {
+      "song": "soul-on-the-tongue",
+      "total": 5,
+      "views": 4,
+      "plays": 0,
+      "listens": 1,
+      "downloads": 0
+    },
+    {
       "song": "spend-me-here",
       "total": 5,
       "views": 5,
@@ -164,6 +172,14 @@
       "downloads": 0
     },
     {
+      "song": "abracadabra",
+      "total": 4,
+      "views": 4,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "before-you-speak",
       "total": 4,
       "views": 4,
@@ -181,6 +197,14 @@
     },
     {
       "song": "generosity-and-applause",
+      "total": 4,
+      "views": 4,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "glad-to-be-this-way",
       "total": 4,
       "views": 4,
       "plays": 0,
@@ -252,14 +276,6 @@
       "downloads": 0
     },
     {
-      "song": "soul-on-the-tongue",
-      "total": 4,
-      "views": 3,
-      "plays": 0,
-      "listens": 1,
-      "downloads": 0
-    },
-    {
       "song": "the-one-who-stays-in-here",
       "total": 4,
       "views": 4,
@@ -316,6 +332,14 @@
       "downloads": 0
     },
     {
+      "song": "stay-you",
+      "total": 3,
+      "views": 2,
+      "plays": 1,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "the-longest-night-winter-solstice",
       "total": 3,
       "views": 2,
@@ -365,14 +389,6 @@
     },
     {
       "song": "a-thousand-lives",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "abracadabra",
       "total": 3,
       "views": 3,
       "plays": 0,
@@ -612,14 +628,6 @@
       "downloads": 0
     },
     {
-      "song": "glad-to-be-this-way",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
       "song": "glasses-on-your-head",
       "total": 3,
       "views": 3,
@@ -789,14 +797,6 @@
     },
     {
       "song": "move-too-fast",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "negotiations-with-myself-alternate-version",
       "total": 3,
       "views": 3,
       "plays": 0,
