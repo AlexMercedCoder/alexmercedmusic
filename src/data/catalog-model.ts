@@ -25,7 +25,7 @@ import mp3Matches from './mp3-matches.json';
 
 export const SITE = 'https://alexmercedmusic.com';
 export const CATALOG_SCHEMA_VERSION = '2.2.0';
-export const CATALOG_UPDATED_AT = '2026-12-22';
+export const CATALOG_UPDATED_AT = '2026-12-24';
 
 export type SongKind = 'archive' | 'electronic' | 'reimagined' | 'generated';
 
@@ -423,6 +423,7 @@ const normalizeVideoTitle = (value: string) => value
   .replace(/\s*\|\s*alex merced(?:\s*\(promo\))?\s*$/i, '')
   .replace(/^.*\bchapter\s+\d+\s*[:–-]\s*/i, '')
   .replace(/\s*\(promo\)\s*$/i, '')
+  .replace(/\s*[-–:]\s*anime\s+music\s+video\s*$/i, '')
   .replace(/\s*[-–:]\s*sing\s+a\s*long\s+visualizer(?:\s*#\d+)?\s*$/i, '')
   .replace(/\s*\((?:9x16|16x9) version\)\s*$/i, '')
   .replace(/(?:\s+#[\p{L}\p{N}_]+)+\s*$/u, '')
@@ -496,6 +497,11 @@ const verifiedSunoVideoMatches: Record<string, string> = {
   // Both 119-second videos match the 118.76-second MP3-backed take, not the later 190-second recording.
   'g7IcWBAHYN4': '5b6ca9ff-4ebf-4ff2-9acf-d150fe4a6481',
   'w8aYYCEXXMk': '5b6ca9ff-4ebf-4ff2-9acf-d150fe4a6481',
+  // The new 119-second Short matches the same 118.76-second A Little Warmth recording.
+  'WviZawIJQZI': '5b6ca9ff-4ebf-4ff2-9acf-d150fe4a6481',
+  // The video runtimes match these MP3-backed recordings despite shortened titles.
+  'Cj_MN7Bx34A': 'dd91a271-7edc-4f99-8c96-6c2d9339c25d',
+  'EJb_xuj_jCg': '9224c9f3-7434-4b77-88cb-194909018727',
 };
 const verifiedCatalogVideoMatches: Record<string, string> = {
   // The video title omits the final "d" in Saved; the recording and MP3 use the full title.
