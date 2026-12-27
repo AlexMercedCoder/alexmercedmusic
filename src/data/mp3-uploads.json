@@ -34,6 +34,14 @@
       "uploadedAt": "2026-10-29T13:28:13.019Z"
     },
     {
+      "sourcePath": "A Very Polite Apocalypse.mp3",
+      "sha256": "d786541c17947331fc7edac256d178c7ed940aa08084d0874ba01d303f3ecddb",
+      "sizeBytes": 6698761,
+      "objectKey": "tracks/a-very-polite-apocalypse-d786541c17947331.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/a-very-polite-apocalypse-d786541c17947331.mp3",
+      "uploadedAt": "2026-12-27T05:06:11.199Z"
+    },
+    {
       "sourcePath": "Acoustic1/Alex Merced - But Youre Still Sleeping.mp3",
       "sha256": "6fdecee134bb6751478cd326e9c5a3b7559a3e43542737873814bf234e57a79c",
       "sizeBytes": 3262416,
@@ -1194,12 +1202,28 @@
       "uploadedAt": "2026-10-19T21:56:38.576Z"
     },
     {
+      "sourcePath": "All The Wrong Places.mp3",
+      "sha256": "07ea57903cfd5b1c2dd5e2ac23a9fc4f7d7f32e016794fc9d030afbc07d91842",
+      "sizeBytes": 5583394,
+      "objectKey": "tracks/all-the-wrong-places-07ea57903cfd5b1c.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/all-the-wrong-places-07ea57903cfd5b1c.mp3",
+      "uploadedAt": "2026-12-27T05:06:13.922Z"
+    },
+    {
       "sourcePath": "Ambition Habit.mp3",
       "sha256": "58569094274afc25e675795473b1fc17a853c46c48d8c514e577859a98d6a735",
       "sizeBytes": 5258955,
       "objectKey": "tracks/ambition-habit-58569094274afc25.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/ambition-habit-58569094274afc25.mp3",
       "uploadedAt": "2026-10-19T21:56:40.144Z"
+    },
+    {
+      "sourcePath": "Ask, and the Far Line Starts Receding.mp3",
+      "sha256": "34dde3882cb59ee5db843559a2abf5704213a3e68d68105c3b962b8097d0424b",
+      "sizeBytes": 6234261,
+      "objectKey": "tracks/ask-and-the-far-line-starts-receding-34dde3882cb59ee5.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/ask-and-the-far-line-starts-receding-34dde3882cb59ee5.mp3",
+      "uploadedAt": "2026-12-27T05:06:13.092Z"
     },
     {
       "sourcePath": "Banana Every Day.mp3",
@@ -1234,6 +1258,14 @@
       "uploadedAt": "2026-10-26T14:56:38.412Z"
     },
     {
+      "sourcePath": "Before the Lights Come Up.mp3",
+      "sha256": "53777ff7da71e7e6b875cdca141601697b05737b7cf4fe3e2051e5582da56c5a",
+      "sizeBytes": 5806682,
+      "objectKey": "tracks/before-the-lights-come-up-53777ff7da71e7e6.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/before-the-lights-come-up-53777ff7da71e7e6.mp3",
+      "uploadedAt": "2026-12-27T05:06:12.120Z"
+    },
+    {
       "sourcePath": "Best Garden on the Street.mp3",
       "sha256": "4011dd6eb7474b8004c233f6b5b75eb5204f74fceecc678282520ddfe192689b",
       "sizeBytes": 5715214,
@@ -1256,6 +1288,14 @@
       "objectKey": "tracks/better-parts-037922b0412f41d6.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/better-parts-037922b0412f41d6.mp3",
       "uploadedAt": "2026-10-19T21:56:43.528Z"
+    },
+    {
+      "sourcePath": "Better World By Us.mp3",
+      "sha256": "e035a26b679540e7b073ad1b0acb33df6471dc5c5473a369d827732496c77bb4",
+      "sizeBytes": 3566997,
+      "objectKey": "tracks/better-world-by-us-e035a26b679540e7.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/better-world-by-us-e035a26b679540e7.mp3",
+      "uploadedAt": "2026-12-27T05:06:18.220Z"
     },
     {
       "sourcePath": "BG MuSic (1).mp3",
@@ -1618,6 +1658,22 @@
       "uploadedAt": "2026-10-19T21:57:13.491Z"
     },
     {
+      "sourcePath": "Every Answer Wears a Gentle Face.mp3",
+      "sha256": "e4b74068d6b4506be55bfd90a7862a267594b5bd0a8b8ef4d6709f52de9f9339",
+      "sizeBytes": 5502227,
+      "objectKey": "tracks/every-answer-wears-a-gentle-face-e4b74068d6b4506b.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/every-answer-wears-a-gentle-face-e4b74068d6b4506b.mp3",
+      "uploadedAt": "2026-12-27T05:06:19.142Z"
+    },
+    {
+      "sourcePath": "Everybody's Home.mp3",
+      "sha256": "497c19d7c0ce1c6818b85223b1c0a6a1111a16f1b2f496940b9dc25f85464949",
+      "sizeBytes": 5528115,
+      "objectKey": "tracks/everybody-s-home-497c19d7c0ce1c68.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/everybody-s-home-497c19d7c0ce1c68.mp3",
+      "uploadedAt": "2026-12-27T05:06:22.354Z"
+    },
+    {
       "sourcePath": "Exactly Like This.mp3",
       "sha256": "b8c7d0389acc8dfb1374a752fd626c24a81857fcaca0968b21fbf001b3924ae1",
       "sizeBytes": 6227036,
@@ -1632,6 +1688,14 @@
       "objectKey": "tracks/eyes-of-the-world-abf5ac67f5f50667.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/eyes-of-the-world-abf5ac67f5f50667.mp3",
       "uploadedAt": "2026-10-19T21:57:14.499Z"
+    },
+    {
+      "sourcePath": "Facing Both Suns.mp3",
+      "sha256": "78bdc43d98debe69558da18ad672e6b1d56094d1e7a8c2a4a9533b5ef6df0e5f",
+      "sizeBytes": 6491634,
+      "objectKey": "tracks/facing-both-suns-78bdc43d98debe69.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/facing-both-suns-78bdc43d98debe69.mp3",
+      "uploadedAt": "2026-12-27T05:06:20.952Z"
     },
     {
       "sourcePath": "Finding the me that once Was.mp3",
@@ -1770,6 +1834,14 @@
       "uploadedAt": "2026-10-19T21:57:26.173Z"
     },
     {
+      "sourcePath": "Grateful I Have You.mp3",
+      "sha256": "e5cd9ac3964e0abcf9b11976c7670b22f3bd0aa9341679802d40c491c08addbb",
+      "sizeBytes": 5427959,
+      "objectKey": "tracks/grateful-i-have-you-e5cd9ac3964e0abc.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/grateful-i-have-you-e5cd9ac3964e0abc.mp3",
+      "uploadedAt": "2026-12-27T05:06:25.437Z"
+    },
+    {
       "sourcePath": "Gray Child.mp3",
       "sha256": "3445af5cb61c76e845574ff304af29542fde56ef1c47064cade76bb0caee8bac",
       "sizeBytes": 5965548,
@@ -1840,6 +1912,14 @@
       "objectKey": "tracks/hold-the-in-between-1bc4c38fa5fc3e96.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/hold-the-in-between-1bc4c38fa5fc3e96.mp3",
       "uploadedAt": "2026-10-29T23:07:52.207Z"
+    },
+    {
+      "sourcePath": "Hooked on Being Wanted.mp3",
+      "sha256": "531e86297bf4d8a2e23604c8dc329953d98caa3dd4e0a864b363ff663f56ecc2",
+      "sizeBytes": 5952085,
+      "objectKey": "tracks/hooked-on-being-wanted-531e86297bf4d8a2.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/hooked-on-being-wanted-531e86297bf4d8a2.mp3",
+      "uploadedAt": "2026-12-27T05:06:28.154Z"
     },
     {
       "sourcePath": "Hope Was In The Room.mp3",
@@ -2114,6 +2194,14 @@
       "uploadedAt": "2026-10-29T23:07:56.378Z"
     },
     {
+      "sourcePath": "Make It Kinder.mp3",
+      "sha256": "5e07d612f00f076319b2f98a22a183578763754c0f8e282b1ac59897a86d2374",
+      "sizeBytes": 3543458,
+      "objectKey": "tracks/make-it-kinder-5e07d612f00f0763.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/make-it-kinder-5e07d612f00f0763.mp3",
+      "uploadedAt": "2026-12-27T05:06:28.012Z"
+    },
+    {
       "sourcePath": "Make Room Where You Stand.mp3",
       "sha256": "d36a1ad453cbf36d42ac5f5c039b03eec31b77e7a70e4b6754c2c547c1cbc016",
       "sizeBytes": 6135428,
@@ -2192,6 +2280,22 @@
       "objectKey": "tracks/more-than-the-alarm-cf70091b604317cd.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/more-than-the-alarm-cf70091b604317cd.mp3",
       "uploadedAt": "2026-10-29T23:07:56.153Z"
+    },
+    {
+      "sourcePath": "More Than Your Worst Day.mp3",
+      "sha256": "f6495760845e2a00604692f4fbe1b23854a464e799c23a4a87b734d6fe061df3",
+      "sizeBytes": 4673553,
+      "objectKey": "tracks/more-than-your-worst-day-f6495760845e2a00.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/more-than-your-worst-day-f6495760845e2a00.mp3",
+      "uploadedAt": "2026-12-27T05:06:31.066Z"
+    },
+    {
+      "sourcePath": "Museum of Unfinished Doors.mp3",
+      "sha256": "5945930b0cee8af9aac979ae0f34480c87f68c177a9e44ee721baf2eae8d0cb7",
+      "sizeBytes": 6659091,
+      "objectKey": "tracks/museum-of-unfinished-doors-5945930b0cee8af9.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/museum-of-unfinished-doors-5945930b0cee8af9.mp3",
+      "uploadedAt": "2026-12-27T05:06:32.977Z"
     },
     {
       "sourcePath": "My Heart Stopped (Alex AI Voice Cover).mp3",
@@ -2650,6 +2754,14 @@
       "uploadedAt": "2026-10-26T14:56:38.437Z"
     },
     {
+      "sourcePath": "The Force That Saves.mp3",
+      "sha256": "5bc138531b040c1e09844f67f24e17a4651b9f4b8f49c0679d8b2f0ad466867a",
+      "sizeBytes": 5433532,
+      "objectKey": "tracks/the-force-that-saves-5bc138531b040c1e.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/the-force-that-saves-5bc138531b040c1e.mp3",
+      "uploadedAt": "2026-12-27T05:06:34.465Z"
+    },
+    {
       "sourcePath": "THE HOLE STILL KNOWS MY NAME (5m52 version).mp3",
       "sha256": "57e3d557eb0d98618978cc94a1fcae02ee3c62b98439e6fb24d2a95b15d7d9b1",
       "sizeBytes": 8968073,
@@ -2938,6 +3050,14 @@
       "uploadedAt": "2026-10-19T21:58:50.798Z"
     },
     {
+      "sourcePath": "What You've Learned Is a Starting Line.mp3",
+      "sha256": "dd70c2b1ade80cdf4cbde32140fdca0ccc45bfd1da1f6c3980f42311920d0394",
+      "sizeBytes": 5305236,
+      "objectKey": "tracks/what-you-ve-learned-is-a-starting-line-dd70c2b1ade80cdf.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/what-you-ve-learned-is-a-starting-line-dd70c2b1ade80cdf.mp3",
+      "uploadedAt": "2026-12-27T05:06:34.006Z"
+    },
+    {
       "sourcePath": "What's Left of Me.mp3",
       "sha256": "640c4acf641b431d6adc3fa746b09e8410cba448cb08ad37cdf8b0d2cdf37b16",
       "sizeBytes": 5750696,
@@ -2986,6 +3106,14 @@
       "uploadedAt": "2026-10-25T16:32:15.997Z"
     },
     {
+      "sourcePath": "Would I Stay When No One Could Applaud.mp3",
+      "sha256": "8143f37baa422de754e57df4437b918a1704a697b373a7f38bc7a5fd842bb198",
+      "sizeBytes": 5537303,
+      "objectKey": "tracks/would-i-stay-when-no-one-could-applaud-8143f37baa422de7.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/would-i-stay-when-no-one-could-applaud-8143f37baa422de7.mp3",
+      "uploadedAt": "2026-12-27T05:06:37.151Z"
+    },
+    {
       "sourcePath": "Wrong Road Home.mp3",
       "sha256": "ebddb415c591027b9737afa3e0223fabf2fbd5abf343b551385a4399b9e7dc87",
       "sizeBytes": 4549356,
@@ -3016,6 +3144,14 @@
       "objectKey": "tracks/you-lean-i-catch-2ce845c1e7c7987c.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/you-lean-i-catch-2ce845c1e7c7987c.mp3",
       "uploadedAt": "2026-11-14T05:27:53.545Z"
+    },
+    {
+      "sourcePath": "Your Coat by My Door.mp3",
+      "sha256": "bb86f15f235c8638a2785223a4a3c92440c3ba120020bef0bce7f8e18eea486b",
+      "sizeBytes": 4821961,
+      "objectKey": "tracks/your-coat-by-my-door-bb86f15f235c8638.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/your-coat-by-my-door-bb86f15f235c8638.mp3",
+      "uploadedAt": "2026-12-27T05:06:37.779Z"
     },
     {
       "sourcePath": "YOUR NAME IS ALREADY TALKING.mp3",
@@ -3332,5 +3468,5 @@
   ],
   "bucket": "alexmercedmusic-mp3",
   "baseUrl": "https://mp3.alexmercedcloud.com",
-  "updatedAt": "2026-12-24T05:47:53.278Z"
+  "updatedAt": "2026-12-27T05:06:37.779Z"
 }
