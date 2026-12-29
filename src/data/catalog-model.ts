@@ -25,7 +25,7 @@ import mp3Matches from './mp3-matches.json';
 
 export const SITE = 'https://alexmercedmusic.com';
 export const CATALOG_SCHEMA_VERSION = '2.2.0';
-export const CATALOG_UPDATED_AT = '2026-12-27';
+export const CATALOG_UPDATED_AT = '2026-12-29';
 
 export type SongKind = 'archive' | 'electronic' | 'reimagined' | 'generated';
 
@@ -463,6 +463,7 @@ const sourceSongByYoutubeId = new Map(baseSongs.flatMap((song) => song.links
     return id ? [[id, song] as const] : [];
   })));
 const verifiedSunoVideoMatches: Record<string, string> = {
+  '7AQ7QCBXbn4': 'c04d2b05-e061-400f-907f-d0b277439e08',
   // The 207-second video matches the 206-second recording, not the earlier 192-second take.
   'XCImllQFatQ': '3da1614c-ea97-4d64-afef-e17d9f5db1b1',
   // The 122-second Short matches this Suno take, not the earlier 120-second version.

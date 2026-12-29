@@ -1226,6 +1226,14 @@
       "uploadedAt": "2026-12-27T05:06:13.092Z"
     },
     {
+      "sourcePath": "Back To Empty.mp3",
+      "sha256": "ca484cd833f29510dc5b4ec57ec079a9072d18c2d4cd6669b3150d1b8a6e9b2e",
+      "sizeBytes": 5494294,
+      "objectKey": "tracks/back-to-empty-ca484cd833f29510.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/back-to-empty-ca484cd833f29510.mp3",
+      "uploadedAt": "2026-12-29T21:08:11.373Z"
+    },
+    {
       "sourcePath": "Banana Every Day.mp3",
       "sha256": "448a21e6580ba630b21349653f83a836973923a0c1721c223ba23ffc4df3ca34",
       "sizeBytes": 4961169,
@@ -2114,6 +2122,14 @@
       "uploadedAt": "2026-10-19T21:57:42.273Z"
     },
     {
+      "sourcePath": "Leave the Salt Inside the Wound.mp3",
+      "sha256": "316c8d6ca4afd00af15fd01d1360302b7378542901552e30f4d41e1da0b14680",
+      "sizeBytes": 5748652,
+      "objectKey": "tracks/leave-the-salt-inside-the-wound-316c8d6ca4afd00a.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/leave-the-salt-inside-the-wound-316c8d6ca4afd00a.mp3",
+      "uploadedAt": "2026-12-29T21:08:12.093Z"
+    },
+    {
       "sourcePath": "Left Unspent.mp3",
       "sha256": "b529e2054a3b01be5b70e3a0639ca6704f32f68193c96b45865d31fe91b7f8d7",
       "sizeBytes": 4986962,
@@ -2794,6 +2810,14 @@
       "uploadedAt": "2026-10-19T21:58:29.156Z"
     },
     {
+      "sourcePath": "The Lamp Left Burning.mp3",
+      "sha256": "1f5377e66686b40c0203bf38e1acbf818eea2bbfdf3184ed43b0a197ce749d0b",
+      "sizeBytes": 6159405,
+      "objectKey": "tracks/the-lamp-left-burning-1f5377e66686b40c.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/the-lamp-left-burning-1f5377e66686b40c.mp3",
+      "uploadedAt": "2026-12-29T21:08:11.178Z"
+    },
+    {
       "sourcePath": "THE LONG WAY HOME.mp3",
       "sha256": "ba2ffbef29f602dec3b7bbe6a7e2e6c2d2ab97dced1e3f9638208e884f117382",
       "sizeBytes": 7371076,
@@ -2904,6 +2928,22 @@
       "objectKey": "tracks/three-discs-to-save-the-world-df3d4b308c73622f.mp3",
       "url": "https://mp3.alexmercedcloud.com/tracks/three-discs-to-save-the-world-df3d4b308c73622f.mp3",
       "uploadedAt": "2026-10-19T21:58:40.425Z"
+    },
+    {
+      "sourcePath": "Three Roots in One Dark Window.mp3",
+      "sha256": "637d7d67020c8bd4fb075cb8169b1eb2cf07e48f0348203101af11b514b9c4db",
+      "sizeBytes": 5187255,
+      "objectKey": "tracks/three-roots-in-one-dark-window-637d7d67020c8bd4.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/three-roots-in-one-dark-window-637d7d67020c8bd4.mp3",
+      "uploadedAt": "2026-12-29T21:08:11.278Z"
+    },
+    {
+      "sourcePath": "Threshold in My Kindness.mp3",
+      "sha256": "8407cfd801c26981cffdfdeff924ba728aa36ba0cb86d9514f2696ea05f79c41",
+      "sizeBytes": 5094303,
+      "objectKey": "tracks/threshold-in-my-kindness-8407cfd801c26981.mp3",
+      "url": "https://mp3.alexmercedcloud.com/tracks/threshold-in-my-kindness-8407cfd801c26981.mp3",
+      "uploadedAt": "2026-12-29T21:08:17.107Z"
     },
     {
       "sourcePath": "Through the Darkness (AI Alex Voice Cover).mp3",
@@ -3468,5 +3508,5 @@
   ],
   "bucket": "alexmercedmusic-mp3",
   "baseUrl": "https://mp3.alexmercedcloud.com",
-  "updatedAt": "2026-12-27T05:06:37.779Z"
+  "updatedAt": "2026-12-29T21:08:17.107Z"
 }

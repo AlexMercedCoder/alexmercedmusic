@@ -1,5 +1,2077 @@
 [
   {
+    "id": "e06671e8-a0b3-45b1-95e9-b00224076a09",
+    "name": "What Outlives The Stars",
+    "resourceType": "album",
+    "url": "https://suno.com/album/e06671e8-a0b3-45b1-95e9-b00224076a09",
+    "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg",
+    "songCount": 50,
+    "durationSeconds": 11081.52,
+    "description": "What Outlives the Stars is a 50-song collection exploring compassion, forgiveness, self-acceptance and the fleeting beauty of existence through personal reflection and imaginative science fiction. Blending melodic progressive rock, math rock, IDM, post-hardcore and experimental electronica, the album celebrates the possibility that even when civilizations disappear and stars burn out, the meaning we create through love and kindness remains worth pursuing.",
+    "trackIds": [
+      "4c98e02f-98c9-4ba0-84d9-1d9405128ef1",
+      "6a887a16-d6e5-495e-8cca-fdddfc5e448d",
+      "4ee9f65e-8b08-48c9-a3d0-34733d292291",
+      "8d674ff3-06c2-4b5c-82f8-23802dc9be31",
+      "24dd262a-b3bc-464a-871a-e48cca36cfe4",
+      "6e44a44f-4a51-4949-b7d6-db833e46ec26",
+      "2288d792-a376-47d3-8662-87c5244f7d0c",
+      "353ed545-c39f-4ea3-a8d3-a7354490be84",
+      "bcb8d8a5-20c7-4c57-8631-8293c416de9e",
+      "a4710526-d7c3-495b-a692-0429aed26ecb",
+      "afdaa64b-ea4a-4de9-a625-e5fa231922fa",
+      "74577424-5ae7-48ec-a269-f57da714eb53",
+      "36e3b8e5-7544-4467-9150-1be723322fde",
+      "cff43ae6-f4e3-47ea-af83-01372030974e",
+      "f9c13929-e9fd-4f3d-ab9c-f59f2076466f",
+      "5b979e14-8e23-4612-b59d-d6d9aea0b75b",
+      "d715dee7-458b-49e2-aee8-8188720c49fe",
+      "56b63a27-a2d4-4d20-b0b5-02bb72a97278",
+      "11061c9b-e5fb-4975-909a-fd5c374b69c3",
+      "32c9bcef-abb2-4b45-b6a7-e40a10896229",
+      "d03366f8-2f6f-4d78-b1fe-c6176c9adb31",
+      "ff19dbf3-b370-4d3d-ae76-ea457dde9fa2",
+      "2b24aacd-5e65-49cb-81b6-102a94407517",
+      "4a351634-b748-47aa-affe-71ea206ed4ee",
+      "9389a606-7f37-48d1-bfb3-2bcc069dc54b",
+      "57256e71-2b1f-421c-b75c-78b6ac6ab415",
+      "64662c47-b3a6-489b-adde-cdf78242e453",
+      "9257f046-4c25-407f-9795-9de0e76f875e",
+      "6e426b7c-d41f-480f-a1ca-a4e02e8539e5",
+      "bdc84abc-914c-4658-a8cd-a45c4e64d868",
+      "eeb67f70-63c5-4c5c-8b23-249ee9401791",
+      "e96e45bc-7e0d-4501-b5a6-cdf261de49c7",
+      "e876259a-72c6-471a-88fa-e00f4cc35665",
+      "70a564c8-7ef9-46a6-8793-cd392061e1c4",
+      "28d21c4b-97b6-45ce-85a5-41ca1b0772d0",
+      "e3332e5b-4443-4589-a2c7-ef4464432f67",
+      "5e1a90ca-edfa-4bac-a91e-58a95971e0e3",
+      "833195d0-a9e4-4f74-9582-3bc1c952eeb6",
+      "b97c53e9-1be3-4501-9617-c1f02704b688",
+      "14894a8b-7671-4008-a93f-877a2cccc554",
+      "3007ab5b-6c7d-4323-9aa5-388eb7f22f16",
+      "8fce682e-c04a-4b9f-9aae-f99c1b61fc7d",
+      "12fba2ab-e59c-4a34-ad43-8c9cdf6bcb00",
+      "4fe5207f-b325-4af5-8ff3-e105f93941ea",
+      "e7075315-a8b3-4375-932e-8e1f15bafe0f",
+      "438336fb-9cec-4a8e-b117-c45ed1098b60",
+      "1c59fcae-47ab-4d59-bace-52fef3226b9c",
+      "e8666835-fe9b-4e76-9322-f92b618971c6",
+      "3e1308ed-a4ba-4ea5-b3e9-a763290b679b",
+      "8c69c96a-c1ca-451b-8482-7cc79cb3ee9c"
+    ],
+    "tracks": [
+      {
+        "id": "4c98e02f-98c9-4ba0-84d9-1d9405128ef1",
+        "title": "Still Becoming",
+        "url": "https://suno.com/song/4c98e02f-98c9-4ba0-84d9-1d9405128ef1",
+        "createdAt": "2026-12-29T14:23:54.333Z",
+        "durationSeconds": 212.4,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "6a887a16-d6e5-495e-8cca-fdddfc5e448d",
+        "title": "Still in the Work",
+        "url": "https://suno.com/song/6a887a16-d6e5-495e-8cca-fdddfc5e448d",
+        "createdAt": "2026-12-29T14:23:54.333Z",
+        "durationSeconds": 212.4,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "4ee9f65e-8b08-48c9-a3d0-34733d292291",
+        "title": "Fertile Ground",
+        "url": "https://suno.com/song/4ee9f65e-8b08-48c9-a3d0-34733d292291",
+        "createdAt": "2026-12-29T14:31:16.635Z",
+        "durationSeconds": 254.36,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "8d674ff3-06c2-4b5c-82f8-23802dc9be31",
+        "title": "Root by Root",
+        "url": "https://suno.com/song/8d674ff3-06c2-4b5c-82f8-23802dc9be31",
+        "createdAt": "2026-12-29T14:31:16.635Z",
+        "durationSeconds": 239.6,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "24dd262a-b3bc-464a-871a-e48cca36cfe4",
+        "title": "Gentler Claim",
+        "url": "https://suno.com/song/24dd262a-b3bc-464a-871a-e48cca36cfe4",
+        "createdAt": "2026-12-29T14:33:09.251Z",
+        "durationSeconds": 205.96,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "6e44a44f-4a51-4949-b7d6-db833e46ec26",
+        "title": "No One Left to Burn",
+        "url": "https://suno.com/song/6e44a44f-4a51-4949-b7d6-db833e46ec26",
+        "createdAt": "2026-12-29T14:33:09.250Z",
+        "durationSeconds": 230.8,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "2288d792-a376-47d3-8662-87c5244f7d0c",
+        "title": "Keepers of the Seed Vault",
+        "url": "https://suno.com/song/2288d792-a376-47d3-8662-87c5244f7d0c",
+        "createdAt": "2026-12-29T14:36:12.901Z",
+        "durationSeconds": 222,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "353ed545-c39f-4ea3-a8d3-a7354490be84",
+        "title": "The Night Observatory",
+        "url": "https://suno.com/song/353ed545-c39f-4ea3-a8d3-a7354490be84",
+        "createdAt": "2026-12-29T14:36:12.901Z",
+        "durationSeconds": 247.2,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "bcb8d8a5-20c7-4c57-8631-8293c416de9e",
+        "title": "Hands That Answered Hands",
+        "url": "https://suno.com/song/bcb8d8a5-20c7-4c57-8631-8293c416de9e",
+        "createdAt": "2026-12-29T14:38:41.096Z",
+        "durationSeconds": 188.8,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "a4710526-d7c3-495b-a692-0429aed26ecb",
+        "title": "Rough Hands",
+        "url": "https://suno.com/song/a4710526-d7c3-495b-a692-0429aed26ecb",
+        "createdAt": "2026-12-29T14:38:41.096Z",
+        "durationSeconds": 210.72,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "afdaa64b-ea4a-4de9-a625-e5fa231922fa",
+        "title": "A Dozen Tired Hearts",
+        "url": "https://suno.com/song/afdaa64b-ea4a-4de9-a625-e5fa231922fa",
+        "createdAt": "2026-12-29T14:40:46.233Z",
+        "durationSeconds": 243.56,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "74577424-5ae7-48ec-a269-f57da714eb53",
+        "title": "Meal by Meal",
+        "url": "https://suno.com/song/74577424-5ae7-48ec-a269-f57da714eb53",
+        "createdAt": "2026-12-29T14:40:46.233Z",
+        "durationSeconds": 219.6,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "36e3b8e5-7544-4467-9150-1be723322fde",
+        "title": "My Gate Stays Mine",
+        "url": "https://suno.com/song/36e3b8e5-7544-4467-9150-1be723322fde",
+        "createdAt": "2026-12-29T14:51:50.737Z",
+        "durationSeconds": 224.4,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "cff43ae6-f4e3-47ea-af83-01372030974e",
+        "title": "Lantern in a Lighthouse Tower",
+        "url": "https://suno.com/song/cff43ae6-f4e3-47ea-af83-01372030974e",
+        "createdAt": "2026-12-29T14:51:50.737Z",
+        "durationSeconds": 192.96,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "f9c13929-e9fd-4f3d-ab9c-f59f2076466f",
+        "title": "Threshold in My Kindness",
+        "url": "https://suno.com/song/f9c13929-e9fd-4f3d-ab9c-f59f2076466f",
+        "createdAt": "2026-12-29T16:11:18.359Z",
+        "durationSeconds": 217.16,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "5b979e14-8e23-4612-b59d-d6d9aea0b75b",
+        "title": "Door Unlatched",
+        "url": "https://suno.com/song/5b979e14-8e23-4612-b59d-d6d9aea0b75b",
+        "createdAt": "2026-12-29T16:11:18.359Z",
+        "durationSeconds": 213.56,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "d715dee7-458b-49e2-aee8-8188720c49fe",
+        "title": "Thread by Thread",
+        "url": "https://suno.com/song/d715dee7-458b-49e2-aee8-8188720c49fe",
+        "createdAt": "2026-12-29T16:17:17.537Z",
+        "durationSeconds": 241.96,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "56b63a27-a2d4-4d20-b0b5-02bb72a97278",
+        "title": "One Careful Flame",
+        "url": "https://suno.com/song/56b63a27-a2d4-4d20-b0b5-02bb72a97278",
+        "createdAt": "2026-12-29T16:17:17.537Z",
+        "durationSeconds": 298.8,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "11061c9b-e5fb-4975-909a-fd5c374b69c3",
+        "title": "Two Chirs Sharing One Breath",
+        "url": "https://suno.com/song/11061c9b-e5fb-4975-909a-fd5c374b69c3",
+        "createdAt": "2026-12-29T16:19:13.607Z",
+        "durationSeconds": 239.08,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "32c9bcef-abb2-4b45-b6a7-e40a10896229",
+        "title": "Two Bells, One Tower",
+        "url": "https://suno.com/song/32c9bcef-abb2-4b45-b6a7-e40a10896229",
+        "createdAt": "2026-12-29T16:19:13.607Z",
+        "durationSeconds": 287.44,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "d03366f8-2f6f-4d78-b1fe-c6176c9adb31",
+        "title": "Pass the Lantern",
+        "url": "https://suno.com/song/d03366f8-2f6f-4d78-b1fe-c6176c9adb31",
+        "createdAt": "2026-12-29T16:23:41.371Z",
+        "durationSeconds": 223.96,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "ff19dbf3-b370-4d3d-ae76-ea457dde9fa2",
+        "title": "The Kindness Travels On",
+        "url": "https://suno.com/song/ff19dbf3-b370-4d3d-ae76-ea457dde9fa2",
+        "createdAt": "2026-12-29T16:23:41.371Z",
+        "durationSeconds": 257.88,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "2b24aacd-5e65-49cb-81b6-102a94407517",
+        "title": "Warmth in Someone's Hands",
+        "url": "https://suno.com/song/2b24aacd-5e65-49cb-81b6-102a94407517",
+        "createdAt": "2026-12-29T16:21:45.682Z",
+        "durationSeconds": 258.32,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "4a351634-b748-47aa-affe-71ea206ed4ee",
+        "title": "Mercy in My Keeping",
+        "url": "https://suno.com/song/4a351634-b748-47aa-affe-71ea206ed4ee",
+        "createdAt": "2026-12-29T16:21:45.682Z",
+        "durationSeconds": 249.56,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "9389a606-7f37-48d1-bfb3-2bcc069dc54b",
+        "title": "Refuse The Inheritance",
+        "url": "https://suno.com/song/9389a606-7f37-48d1-bfb3-2bcc069dc54b",
+        "createdAt": "2026-12-29T16:26:53.322Z",
+        "durationSeconds": 273.96,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "57256e71-2b1f-421c-b75c-78b6ac6ab415",
+        "title": "Mercy Engine",
+        "url": "https://suno.com/song/57256e71-2b1f-421c-b75c-78b6ac6ab415",
+        "createdAt": "2026-12-29T16:26:53.322Z",
+        "durationSeconds": 271.2,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "64662c47-b3a6-489b-adde-cdf78242e453",
+        "title": "The Last Wound Ends With Us",
+        "url": "https://suno.com/song/64662c47-b3a6-489b-adde-cdf78242e453",
+        "createdAt": "2026-12-29T16:29:44.367Z",
+        "durationSeconds": 236,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "9257f046-4c25-407f-9795-9de0e76f875e",
+        "title": "Stop the Tally at Zero",
+        "url": "https://suno.com/song/9257f046-4c25-407f-9795-9de0e76f875e",
+        "createdAt": "2026-12-29T16:29:44.367Z",
+        "durationSeconds": 180.8,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "6e426b7c-d41f-480f-a1ca-a4e02e8539e5",
+        "title": "The Council In",
+        "url": "https://suno.com/song/6e426b7c-d41f-480f-a1ca-a4e02e8539e5",
+        "createdAt": "2026-12-29T16:32:15.638Z",
+        "durationSeconds": 229.96,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "bdc84abc-914c-4658-a8cd-a45c4e64d868",
+        "title": "The Council Breathes",
+        "url": "https://suno.com/song/bdc84abc-914c-4658-a8cd-a45c4e64d868",
+        "createdAt": "2026-12-29T16:32:15.638Z",
+        "durationSeconds": 198.76,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "eeb67f70-63c5-4c5c-8b23-249ee9401791",
+        "title": "Country Under My Tongue",
+        "url": "https://suno.com/song/eeb67f70-63c5-4c5c-8b23-249ee9401791",
+        "createdAt": "2026-12-29T16:34:03.022Z",
+        "durationSeconds": 186.76,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "e96e45bc-7e0d-4501-b5a6-cdf261de49c7",
+        "title": "Under My Ribs",
+        "url": "https://suno.com/song/e96e45bc-7e0d-4501-b5a6-cdf261de49c7",
+        "createdAt": "2026-12-29T16:34:03.022Z",
+        "durationSeconds": 202.36,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "e876259a-72c6-471a-88fa-e00f4cc35665",
+        "title": "The Other Half-Life",
+        "url": "https://suno.com/song/e876259a-72c6-471a-88fa-e00f4cc35665",
+        "createdAt": "2026-12-29T16:36:32.261Z",
+        "durationSeconds": 211.8,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "70a564c8-7ef9-46a6-8793-cd392061e1c4",
+        "title": "The Table Stays Warm",
+        "url": "https://suno.com/song/70a564c8-7ef9-46a6-8793-cd392061e1c4",
+        "createdAt": "2026-12-29T16:36:32.261Z",
+        "durationSeconds": 200.6,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "28d21c4b-97b6-45ce-85a5-41ca1b0772d0",
+        "title": "Vanished Observatory",
+        "url": "https://suno.com/song/28d21c4b-97b6-45ce-85a5-41ca1b0772d0",
+        "createdAt": "2026-12-29T16:38:23.739Z",
+        "durationSeconds": 179.6,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "e3332e5b-4443-4589-a2c7-ef4464432f67",
+        "title": "The File Remains",
+        "url": "https://suno.com/song/e3332e5b-4443-4589-a2c7-ef4464432f67",
+        "createdAt": "2026-12-29T16:38:23.739Z",
+        "durationSeconds": 196,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "5e1a90ca-edfa-4bac-a91e-58a95971e0e3",
+        "title": "If I Can Lose You",
+        "url": "https://suno.com/song/5e1a90ca-edfa-4bac-a91e-58a95971e0e3",
+        "createdAt": "2026-12-29T16:40:54.711Z",
+        "durationSeconds": 241,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "833195d0-a9e4-4f74-9582-3bc1c952eeb6",
+        "title": "The Fragile Hour",
+        "url": "https://suno.com/song/833195d0-a9e4-4f74-9582-3bc1c952eeb6",
+        "createdAt": "2026-12-29T16:40:54.711Z",
+        "durationSeconds": 257.16,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "b97c53e9-1be3-4501-9617-c1f02704b688",
+        "title": "Brief, Warm Harbor",
+        "url": "https://suno.com/song/b97c53e9-1be3-4501-9617-c1f02704b688",
+        "createdAt": "2026-12-29T16:42:15.054Z",
+        "durationSeconds": 242.36,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "14894a8b-7671-4008-a93f-877a2cccc554",
+        "title": "One Heartbeat",
+        "url": "https://suno.com/song/14894a8b-7671-4008-a93f-877a2cccc554",
+        "createdAt": "2026-12-29T16:42:15.054Z",
+        "durationSeconds": 213.2,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "3007ab5b-6c7d-4323-9aa5-388eb7f22f16",
+        "title": "Leave the Salt Inside the Wound",
+        "url": "https://suno.com/song/3007ab5b-6c7d-4323-9aa5-388eb7f22f16",
+        "createdAt": "2026-12-29T16:55:52.440Z",
+        "durationSeconds": 232,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "8fce682e-c04a-4b9f-9aae-f99c1b61fc7d",
+        "title": "Leave the Scar Where It Can",
+        "url": "https://suno.com/song/8fce682e-c04a-4b9f-9aae-f99c1b61fc7d",
+        "createdAt": "2026-12-29T16:55:52.440Z",
+        "durationSeconds": 220,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "12fba2ab-e59c-4a34-ad43-8c9cdf6bcb00",
+        "title": "A Life Was Here",
+        "url": "https://suno.com/song/12fba2ab-e59c-4a34-ad43-8c9cdf6bcb00",
+        "createdAt": "2026-12-29T17:08:05.600Z",
+        "durationSeconds": 201.6,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "4fe5207f-b325-4af5-8ff3-e105f93941ea",
+        "title": "One More Name",
+        "url": "https://suno.com/song/4fe5207f-b325-4af5-8ff3-e105f93941ea",
+        "createdAt": "2026-12-29T17:08:05.600Z",
+        "durationSeconds": 202.4,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "e7075315-a8b3-4375-932e-8e1f15bafe0f",
+        "title": "Leave the Scar in the Sentence",
+        "url": "https://suno.com/song/e7075315-a8b3-4375-932e-8e1f15bafe0f",
+        "createdAt": "2026-12-29T16:50:14.453Z",
+        "durationSeconds": 231.96,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "438336fb-9cec-4a8e-b117-c45ed1098b60",
+        "title": "Leave the Ache Inside",
+        "url": "https://suno.com/song/438336fb-9cec-4a8e-b117-c45ed1098b60",
+        "createdAt": "2026-12-29T16:50:14.453Z",
+        "durationSeconds": 227.2,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "1c59fcae-47ab-4d59-bace-52fef3226b9c",
+        "title": "Spending Their Final Names",
+        "url": "https://suno.com/song/1c59fcae-47ab-4d59-bace-52fef3226b9c",
+        "createdAt": "2026-12-29T17:25:11.672Z",
+        "durationSeconds": 174,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "e8666835-fe9b-4e76-9322-f92b618971c6",
+        "title": "Mara and Eli",
+        "url": "https://suno.com/song/e8666835-fe9b-4e76-9322-f92b618971c6",
+        "createdAt": "2026-12-29T17:25:11.672Z",
+        "durationSeconds": 97.2,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "3e1308ed-a4ba-4ea5-b3e9-a763290b679b",
+        "title": "This Pulse Is Mine",
+        "url": "https://suno.com/song/3e1308ed-a4ba-4ea5-b3e9-a763290b679b",
+        "createdAt": "2026-12-29T17:30:10.590Z",
+        "durationSeconds": 186.36,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      },
+      {
+        "id": "8c69c96a-c1ca-451b-8482-7cc79cb3ee9c",
+        "title": "Unfinished Skin",
+        "url": "https://suno.com/song/8c69c96a-c1ca-451b-8482-7cc79cb3ee9c",
+        "createdAt": "2026-12-29T17:30:10.590Z",
+        "durationSeconds": 194.8,
+        "imageUrl": "https://cdn2.suno.ai/image_b40de9ac-7b4e-4355-a80a-43e939fd4b89.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "fff6172f-a049-4fbb-b281-8d9ddba1c86d",
+    "name": "Eternity Is A Lonely Place",
+    "resourceType": "album",
+    "url": "https://suno.com/album/fff6172f-a049-4fbb-b281-8d9ddba1c86d",
+    "imageUrl": "https://cdn2.suno.ai/image_925fd7b2-7d4d-4eb0-b4ce-485c506fedc2.jpeg",
+    "songCount": 10,
+    "durationSeconds": 1691.76,
+    "description": "Soren Ash becomes the first human to achieve biological immortality. Fascinated by the possibilities of an endless existence, he dreams of witnessing humanity's greatest discoveries, experiencing countless adventures and accumulating knowledge beyond what any ordinary person could achieve.\nHowever, as decades become centuries, Soren watches his wife, children, friends and entire generations grow old and disappear. Cities transform, languages evolve and the world he once knew becomes ancient history.\nUnable to endure the pain of repeatedly losing those he loves, Soren gradually withdraws from humanity. His immortality, once his greatest blessing, becomes an existence defined by isolation.\nCenturies later, an unexpected encounter with a young musician reminds him that the people he loved continue to influence a world they never lived to see. Soren discovers that a relationship does not lose its significance simply because it cannot last forever.\nHis journey culminates in accepting that even an immortal man must learn to live one day at a time.",
+    "trackIds": [
+      "b6687c60-cc10-481b-a6f1-f88846f4e326",
+      "f53a01d1-6343-4ef9-8b87-3d3069a2ade0",
+      "f09b0b4d-0b5b-45c7-9e36-a1c93af2830f",
+      "160a045a-aab6-43f6-a52b-ad5fdeb07b37",
+      "fe0cae1b-637a-4f12-9650-364b7c766ab3",
+      "764231d2-ec54-4619-aaef-ad7aa5544d9e",
+      "658832de-517a-4f45-b111-a47612459b19",
+      "2996289e-ede4-4857-b0ce-69fca353d9ef",
+      "e346028c-b216-4638-91d7-8768bb1b9653",
+      "a1a4ea8d-6bb3-44e1-a3a7-88e01c83ecfb"
+    ],
+    "tracks": [
+      {
+        "id": "b6687c60-cc10-481b-a6f1-f88846f4e326",
+        "title": "Diverging Heartbeats",
+        "url": "https://suno.com/song/b6687c60-cc10-481b-a6f1-f88846f4e326",
+        "createdAt": "2026-12-29T02:16:25.769Z",
+        "durationSeconds": 177.16,
+        "imageUrl": "https://cdn2.suno.ai/image_925fd7b2-7d4d-4eb0-b4ce-485c506fedc2.jpeg"
+      },
+      {
+        "id": "f53a01d1-6343-4ef9-8b87-3d3069a2ade0",
+        "title": "You Grew Older Without Me",
+        "url": "https://suno.com/song/f53a01d1-6343-4ef9-8b87-3d3069a2ade0",
+        "createdAt": "2026-12-29T02:17:45.862Z",
+        "durationSeconds": 208,
+        "imageUrl": "https://cdn2.suno.ai/image_925fd7b2-7d4d-4eb0-b4ce-485c506fedc2.jpeg"
+      },
+      {
+        "id": "f09b0b4d-0b5b-45c7-9e36-a1c93af2830f",
+        "title": "The Last of My Generation",
+        "url": "https://suno.com/song/f09b0b4d-0b5b-45c7-9e36-a1c93af2830f",
+        "createdAt": "2026-12-29T02:18:21.269Z",
+        "durationSeconds": 173.6,
+        "imageUrl": "https://cdn2.suno.ai/image_925fd7b2-7d4d-4eb0-b4ce-485c506fedc2.jpeg"
+      },
+      {
+        "id": "160a045a-aab6-43f6-a52b-ad5fdeb07b37",
+        "title": "Everybody Is a Season",
+        "url": "https://suno.com/song/160a045a-aab6-43f6-a52b-ad5fdeb07b37",
+        "createdAt": "2026-12-29T02:19:13.393Z",
+        "durationSeconds": 179.16,
+        "imageUrl": "https://cdn2.suno.ai/image_925fd7b2-7d4d-4eb0-b4ce-485c506fedc2.jpeg"
+      },
+      {
+        "id": "fe0cae1b-637a-4f12-9650-364b7c766ab3",
+        "title": "One Hundred Years of Silence",
+        "url": "https://suno.com/song/fe0cae1b-637a-4f12-9650-364b7c766ab3",
+        "createdAt": "2026-12-29T02:19:49.517Z",
+        "durationSeconds": 183.2,
+        "imageUrl": "https://cdn2.suno.ai/image_925fd7b2-7d4d-4eb0-b4ce-485c506fedc2.jpeg"
+      },
+      {
+        "id": "764231d2-ec54-4619-aaef-ad7aa5544d9e",
+        "title": "Hello Again, My Love",
+        "url": "https://suno.com/song/764231d2-ec54-4619-aaef-ad7aa5544d9e",
+        "createdAt": "2026-12-29T02:21:01.304Z",
+        "durationSeconds": 173.2,
+        "imageUrl": "https://cdn2.suno.ai/image_925fd7b2-7d4d-4eb0-b4ce-485c506fedc2.jpeg"
+      },
+      {
+        "id": "658832de-517a-4f45-b111-a47612459b19",
+        "title": "The Future Has New Names",
+        "url": "https://suno.com/song/658832de-517a-4f45-b111-a47612459b19",
+        "createdAt": "2026-12-29T02:21:49.441Z",
+        "durationSeconds": 167,
+        "imageUrl": "https://cdn2.suno.ai/image_925fd7b2-7d4d-4eb0-b4ce-485c506fedc2.jpeg"
+      },
+      {
+        "id": "2996289e-ede4-4857-b0ce-69fca353d9ef",
+        "title": "Temporary Does Not Mean Small",
+        "url": "https://suno.com/song/2996289e-ede4-4857-b0ce-69fca353d9ef",
+        "createdAt": "2026-12-29T02:22:37.225Z",
+        "durationSeconds": 196.8,
+        "imageUrl": "https://cdn2.suno.ai/image_925fd7b2-7d4d-4eb0-b4ce-485c506fedc2.jpeg"
+      },
+      {
+        "id": "e346028c-b216-4638-91d7-8768bb1b9653",
+        "title": "I Will Love Again",
+        "url": "https://suno.com/song/e346028c-b216-4638-91d7-8768bb1b9653",
+        "createdAt": "2026-12-29T02:28:42.515Z",
+        "durationSeconds": 193.6,
+        "imageUrl": "https://cdn2.suno.ai/image_925fd7b2-7d4d-4eb0-b4ce-485c506fedc2.jpeg"
+      },
+      {
+        "id": "a1a4ea8d-6bb3-44e1-a3a7-88e01c83ecfb",
+        "title": "Forever, Starting Now",
+        "url": "https://suno.com/song/a1a4ea8d-6bb3-44e1-a3a7-88e01c83ecfb",
+        "createdAt": "2026-12-29T02:30:41.321Z",
+        "durationSeconds": 217.2,
+        "imageUrl": "https://cdn2.suno.ai/image_925fd7b2-7d4d-4eb0-b4ce-485c506fedc2.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "b166ff48-faba-471b-9022-879ee05279f6",
+    "name": "The Man Who Outlived Desire",
+    "resourceType": "album",
+    "url": "https://suno.com/album/b166ff48-faba-471b-9022-879ee05279f6",
+    "imageUrl": "https://cdn2.suno.ai/image_ff128639-2de7-449a-ba58-8a54088fc0cb.jpeg",
+    "songCount": 10,
+    "durationSeconds": 1621.88,
+    "description": "Emmett Vane spends his life believing happiness exists just beyond his next accomplishment, romantic experience, possession or indulgence.\nWhen he encounters a mysterious entity known as the Giver, he receives the extraordinary ability to instantly manifest anything he desires. Wealth, recognition, luxury and experiences that once seemed unattainable become effortlessly accessible.\nInitially intoxicated by his newfound power, Emmett gradually discovers that every pleasure loses its significance when satisfaction becomes immediate. Without anticipation, uncertainty or effort, his desires begin disappearing altogether.\nSurrounded by everything he once dreamed of, he becomes increasingly disconnected from the people he loves and the person he used to be. His journey becomes a search for something the Giver cannot provide: a genuine reason to want tomorrow.\nThe album explores ambition, indulgence, hedonic adaptation, the value of struggle and the delicate balance between appreciating what we have and remaining excited about what life might become.",
+    "trackIds": [
+      "72d9ecdc-823f-47a9-bae2-c6482eaa15e8",
+      "4de5c965-a6f1-4f22-bf24-2cc0666b7f1f",
+      "28f001a9-f5e6-449c-b127-1e3c02f9b947",
+      "b78cf11c-f56d-44c7-b406-0653e19216a0",
+      "deceac8c-712c-45eb-bed1-fad47146aae2",
+      "b607217b-3abe-42f2-bf21-04def6c4db0e",
+      "edca6313-f45f-4fd0-981e-8ead1ecaa3fd",
+      "d57194d8-c5a7-4a90-96e7-f71af4cee494",
+      "06c89118-ef83-4deb-ae27-ec8819ff24dc",
+      "489c1102-c3d2-4f10-9ca8-ffa1623f5d24"
+    ],
+    "tracks": [
+      {
+        "id": "72d9ecdc-823f-47a9-bae2-c6482eaa15e8",
+        "title": "Tomorrow I'll Be Happy",
+        "url": "https://suno.com/song/72d9ecdc-823f-47a9-bae2-c6482eaa15e8",
+        "createdAt": "2026-12-28T23:55:17.173Z",
+        "durationSeconds": 167.2,
+        "imageUrl": "https://cdn2.suno.ai/image_ff128639-2de7-449a-ba58-8a54088fc0cb.jpeg"
+      },
+      {
+        "id": "4de5c965-a6f1-4f22-bf24-2cc0666b7f1f",
+        "title": "As You Wish",
+        "url": "https://suno.com/song/4de5c965-a6f1-4f22-bf24-2cc0666b7f1f",
+        "createdAt": "2026-12-28T23:59:05.230Z",
+        "durationSeconds": 191.96,
+        "imageUrl": "https://cdn2.suno.ai/image_ff128639-2de7-449a-ba58-8a54088fc0cb.jpeg"
+      },
+      {
+        "id": "28f001a9-f5e6-449c-b127-1e3c02f9b947",
+        "title": "Victory Without a Battle",
+        "url": "https://suno.com/song/28f001a9-f5e6-449c-b127-1e3c02f9b947",
+        "createdAt": "2026-12-29T00:00:23.392Z",
+        "durationSeconds": 170.8,
+        "imageUrl": "https://cdn2.suno.ai/image_ff128639-2de7-449a-ba58-8a54088fc0cb.jpeg"
+      },
+      {
+        "id": "b78cf11c-f56d-44c7-b406-0653e19216a0",
+        "title": "Desire Unrecognized",
+        "url": "https://suno.com/song/b78cf11c-f56d-44c7-b406-0653e19216a0",
+        "createdAt": "2026-12-29T00:04:07.719Z",
+        "durationSeconds": 149.96,
+        "imageUrl": "https://cdn2.suno.ai/image_ff128639-2de7-449a-ba58-8a54088fc0cb.jpeg"
+      },
+      {
+        "id": "deceac8c-712c-45eb-bed1-fad47146aae2",
+        "title": "The Day Nothing Called to Me",
+        "url": "https://suno.com/song/deceac8c-712c-45eb-bed1-fad47146aae2",
+        "createdAt": "2026-12-29T00:05:32.062Z",
+        "durationSeconds": 97.56,
+        "imageUrl": "https://cdn2.suno.ai/image_ff128639-2de7-449a-ba58-8a54088fc0cb.jpeg"
+      },
+      {
+        "id": "b607217b-3abe-42f2-bf21-04def6c4db0e",
+        "title": "Applause Without a Song",
+        "url": "https://suno.com/song/b607217b-3abe-42f2-bf21-04def6c4db0e",
+        "createdAt": "2026-12-29T00:07:15.025Z",
+        "durationSeconds": 174.6,
+        "imageUrl": "https://cdn2.suno.ai/image_ff128639-2de7-449a-ba58-8a54088fc0cb.jpeg"
+      },
+      {
+        "id": "edca6313-f45f-4fd0-981e-8ead1ecaa3fd",
+        "title": "I Want to Want",
+        "url": "https://suno.com/song/edca6313-f45f-4fd0-981e-8ead1ecaa3fd",
+        "createdAt": "2026-12-29T00:08:55.072Z",
+        "durationSeconds": 140.4,
+        "imageUrl": "https://cdn2.suno.ai/image_ff128639-2de7-449a-ba58-8a54088fc0cb.jpeg"
+      },
+      {
+        "id": "d57194d8-c5a7-4a90-96e7-f71af4cee494",
+        "title": "Return the Miracle",
+        "url": "https://suno.com/song/d57194d8-c5a7-4a90-96e7-f71af4cee494",
+        "createdAt": "2026-12-29T00:11:57.502Z",
+        "durationSeconds": 162.2,
+        "imageUrl": "https://cdn2.suno.ai/image_ff128639-2de7-449a-ba58-8a54088fc0cb.jpeg"
+      },
+      {
+        "id": "06c89118-ef83-4deb-ae27-ec8819ff24dc",
+        "title": "The Beautiful Difficulty",
+        "url": "https://suno.com/song/06c89118-ef83-4deb-ae27-ec8819ff24dc",
+        "createdAt": "2026-12-29T00:12:57.602Z",
+        "durationSeconds": 145.2,
+        "imageUrl": "https://cdn2.suno.ai/image_ff128639-2de7-449a-ba58-8a54088fc0cb.jpeg"
+      },
+      {
+        "id": "489c1102-c3d2-4f10-9ca8-ffa1623f5d24",
+        "title": "The Man Who Outlived Desire",
+        "url": "https://suno.com/song/489c1102-c3d2-4f10-9ca8-ffa1623f5d24",
+        "createdAt": "2026-12-29T00:14:49.123Z",
+        "durationSeconds": 222,
+        "imageUrl": "https://cdn2.suno.ai/image_ff128639-2de7-449a-ba58-8a54088fc0cb.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "aab64a4f-09ac-4fd8-8041-4c746c355c02",
+    "name": "The Day The Universe Forgave Us",
+    "resourceType": "album",
+    "url": "https://suno.com/album/aab64a4f-09ac-4fd8-8041-4c746c355c02",
+    "imageUrl": "https://cdn2.suno.ai/image_fa2417c2-c940-41e0-bc8e-d894995d005b.jpeg",
+    "songCount": 10,
+    "durationSeconds": 1739.6399999999999,
+    "description": "Humanity has conquered the stars, established civilizations across galaxies and developed technology capable of extracting seemingly limitless energy from the fabric of existence itself.\nHowever, when the stars begin disappearing, astrophysicist Marek Sol discovers that humanity's greatest invention is destroying an interconnected cosmic consciousness that has existed since the birth of the universe.\nAs existence approaches collapse, the consciousness confronts humanity with the consequences of its ambition, cruelty, indifference and selfishness. Yet it also reveals the extraordinary compassion, creativity and tenderness that humanity has demonstrated throughout its history.\nGiven an opportunity to redeem themselves, humans must decide whether to preserve their civilization at the expense of everything else or surrender their dominance and begin repairing the universe they have wounded.\nThe album explores collective guilt, forgiveness, accountability, empathy and whether our greatest failures must define who we become.",
+    "trackIds": [
+      "58164a61-e686-4377-9bb4-04478b47b13e",
+      "e23415be-16c7-40fa-bc79-5348051099f4",
+      "ff03269d-320b-46c9-ab73-9fdcd2468917",
+      "1e93aa09-7ad8-4cb0-9f0f-fae33a02a63d",
+      "35f547a9-98bd-4477-81d6-6bfc81e485ef",
+      "4b20cbe4-bfb8-4fdc-b127-b185fee99a31",
+      "8193315d-d157-47e2-999a-86033e61fd16",
+      "ef9e93f7-9dbe-4d50-b33c-09ed3f969445",
+      "4a08c714-6206-40ea-98cb-69b6cfd5f526",
+      "d11cab84-ea74-4793-b479-9b3ffed1dd0b"
+    ],
+    "tracks": [
+      {
+        "id": "58164a61-e686-4377-9bb4-04478b47b13e",
+        "title": "We Mistook the Stars for Ours",
+        "url": "https://suno.com/song/58164a61-e686-4377-9bb4-04478b47b13e",
+        "createdAt": "2026-12-28T22:35:26.292Z",
+        "durationSeconds": 184,
+        "imageUrl": "https://cdn2.suno.ai/image_fa2417c2-c940-41e0-bc8e-d894995d005b.jpeg"
+      },
+      {
+        "id": "e23415be-16c7-40fa-bc79-5348051099f4",
+        "title": "The Engine That Ate The Sky",
+        "url": "https://suno.com/song/e23415be-16c7-40fa-bc79-5348051099f4",
+        "createdAt": "2026-12-28T22:36:07.432Z",
+        "durationSeconds": 166,
+        "imageUrl": "https://cdn2.suno.ai/image_fa2417c2-c940-41e0-bc8e-d894995d005b.jpeg"
+      },
+      {
+        "id": "ff03269d-320b-46c9-ab73-9fdcd2468917",
+        "title": "A Voice Between the Galaxies",
+        "url": "https://suno.com/song/ff03269d-320b-46c9-ab73-9fdcd2468917",
+        "createdAt": "2026-12-28T22:39:02.699Z",
+        "durationSeconds": 182,
+        "imageUrl": "https://cdn2.suno.ai/image_fa2417c2-c940-41e0-bc8e-d894995d005b.jpeg"
+      },
+      {
+        "id": "1e93aa09-7ad8-4cb0-9f0f-fae33a02a63d",
+        "title": "The Witness of Everything",
+        "url": "https://suno.com/song/1e93aa09-7ad8-4cb0-9f0f-fae33a02a63d",
+        "createdAt": "2026-12-28T22:39:30.938Z",
+        "durationSeconds": 170.72,
+        "imageUrl": "https://cdn2.suno.ai/image_fa2417c2-c940-41e0-bc8e-d894995d005b.jpeg"
+      },
+      {
+        "id": "35f547a9-98bd-4477-81d6-6bfc81e485ef",
+        "title": "People in the Light",
+        "url": "https://suno.com/song/35f547a9-98bd-4477-81d6-6bfc81e485ef",
+        "createdAt": "2026-12-28T22:42:24.835Z",
+        "durationSeconds": 178,
+        "imageUrl": "https://cdn2.suno.ai/image_fa2417c2-c940-41e0-bc8e-d894995d005b.jpeg"
+      },
+      {
+        "id": "4b20cbe4-bfb8-4fdc-b127-b185fee99a31",
+        "title": "The Trial of a Species",
+        "url": "https://suno.com/song/4b20cbe4-bfb8-4fdc-b127-b185fee99a31",
+        "createdAt": "2026-12-28T22:45:04.469Z",
+        "durationSeconds": 169.96,
+        "imageUrl": "https://cdn2.suno.ai/image_fa2417c2-c940-41e0-bc8e-d894995d005b.jpeg"
+      },
+      {
+        "id": "8193315d-d157-47e2-999a-86033e61fd16",
+        "title": "You May Begin Again",
+        "url": "https://suno.com/song/8193315d-d157-47e2-999a-86033e61fd16",
+        "createdAt": "2026-12-28T22:45:53.916Z",
+        "durationSeconds": 172.36,
+        "imageUrl": "https://cdn2.suno.ai/image_fa2417c2-c940-41e0-bc8e-d894995d005b.jpeg"
+      },
+      {
+        "id": "ef9e93f7-9dbe-4d50-b33c-09ed3f969445",
+        "title": "Give the Stars Back",
+        "url": "https://suno.com/song/ef9e93f7-9dbe-4d50-b33c-09ed3f969445",
+        "createdAt": "2026-12-28T22:49:50.845Z",
+        "durationSeconds": 175.8,
+        "imageUrl": "https://cdn2.suno.ai/image_fa2417c2-c940-41e0-bc8e-d894995d005b.jpeg"
+      },
+      {
+        "id": "4a08c714-6206-40ea-98cb-69b6cfd5f526",
+        "title": "The First Unclaimed Dawn",
+        "url": "https://suno.com/song/4a08c714-6206-40ea-98cb-69b6cfd5f526",
+        "createdAt": "2026-12-28T22:50:36.080Z",
+        "durationSeconds": 147.2,
+        "imageUrl": "https://cdn2.suno.ai/image_fa2417c2-c940-41e0-bc8e-d894995d005b.jpeg"
+      },
+      {
+        "id": "d11cab84-ea74-4793-b479-9b3ffed1dd0b",
+        "title": "The Day the Universe Forgave",
+        "url": "https://suno.com/song/d11cab84-ea74-4793-b479-9b3ffed1dd0b",
+        "createdAt": "2026-12-28T22:52:24.810Z",
+        "durationSeconds": 193.6,
+        "imageUrl": "https://cdn2.suno.ai/image_fa2417c2-c940-41e0-bc8e-d894995d005b.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "d91a0793-dd5f-4725-9c2d-a28156c601c0",
+    "name": "The Mercy of Being Unfinished",
+    "resourceType": "album",
+    "url": "https://suno.com/album/d91a0793-dd5f-4725-9c2d-a28156c601c0",
+    "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg",
+    "songCount": 50,
+    "durationSeconds": 11040.24,
+    "description": "The Mercy of Being Unfinished is a 50-song journey through lost loves, imperfect timing, unlived lives and the struggle to distinguish genuine compassion from the need to feel indispensable. Blending melodic progressive rock, IDM, breakcore, post-hardcore and intimate lo-fi textures, the album explores how gratitude, accountability and self-forgiveness can help us embrace the beauty of an imperfect life.",
+    "trackIds": [
+      "c3fab1d8-95e8-48a3-ad26-389502b3e006",
+      "f36177e3-2546-4618-84d9-a55863d86cfe",
+      "1c5d6759-be69-494c-a2d7-3381265b7c59",
+      "d631a07e-f5b3-420d-83f6-a01a0ec689e4",
+      "76bb8506-de42-4dc0-952a-beef423b380e",
+      "e91e80d8-452c-479f-a8b2-10dde602ed36",
+      "8e4ad6ec-159f-4fd7-bcf7-5d4fde46dea8",
+      "a47db047-191e-4990-afd7-e01265bed541",
+      "10a92151-0cac-42d1-8953-2d998f78e642",
+      "b3b857e6-5563-46c9-9013-245ff87e5c0a",
+      "62d59f32-8baa-4dc5-a9ef-a19e3ba8b720",
+      "4913034d-6952-47a5-a0e8-1d5311e91218",
+      "4a0cab46-4a1c-41aa-bbe0-4cc4249993e3",
+      "41640747-a26f-42d9-8368-ff56a85a89ca",
+      "4da1e1f1-c19b-4ad2-b0e0-c16d4e8ba87b",
+      "7e787994-2de1-4f44-bbf5-f539cef9ae46",
+      "4fffc22d-ae5e-4c01-85d6-7e1e4f1460e0",
+      "303fe246-747d-4ad8-ad07-5e2ae807c4aa",
+      "9960468d-9b34-41f7-ba85-6a90e7264ea0",
+      "73414ea0-071b-48c9-9c98-e67b0c24211e",
+      "2ce4b3ca-121e-45c5-9916-8622f775607c",
+      "f8f462ec-4202-4afb-ae5d-b1bcb09ca8ca",
+      "fb3c8245-c22a-4585-982c-2e893c0964c8",
+      "f84ef024-a303-4763-81eb-c11fc22a3127",
+      "9a5eab6c-4321-46ea-88b1-447c216bae53",
+      "7f708e4a-8f30-46fc-af6f-e4eba2208f96",
+      "b02a08fc-3255-4207-ba6c-6b7c2686116b",
+      "3a4c6560-ca37-4d16-b42b-3bac9db6b649",
+      "fc78f754-1ed5-46f8-b815-236843151b67",
+      "4883246c-e224-4a02-a6b9-43b0d1fc42dc",
+      "a123768d-cc04-4f74-bbee-63234fee66c1",
+      "3c91612e-0157-444b-9493-1a97db6258e4",
+      "2956e51a-028b-4d50-982f-6b3897b8e995",
+      "b24af8fc-91a6-4a76-91af-3f270fe13956",
+      "55e671a2-0d54-44ed-95e9-dc682a09f567",
+      "e17f38e0-e581-459e-b71b-9375603f9e75",
+      "444e316a-2048-4a83-ac34-8466df510014",
+      "32765f41-7fe6-42a6-82ee-ed890eaf5018",
+      "082e66d4-ddf4-41c7-b155-e4c9aa27797f",
+      "a371c921-1458-4086-95ea-9d67a618d272",
+      "abbcb3dc-0ba8-4473-adc2-6dd4f24370a2",
+      "42508b6f-0042-4dee-9a3a-13562d6069b3",
+      "8b09f195-1d58-459e-960b-4c259f5ee713",
+      "2e0f661b-998c-4b07-a843-99f2386bd6f9",
+      "11816641-0888-4faa-9a82-83921043952c",
+      "abd3a2f3-4969-4426-ba87-5b7cfbd747e5",
+      "4f9db1e0-234a-4a0e-a046-99455ed2d6fd",
+      "a9f2657b-d3ae-4200-bed7-efefe2a89e2a",
+      "26c92f17-1896-43c0-87ce-000c4722f379",
+      "62bcaa6d-7dd1-42fb-8651-67a8b61dd549"
+    ],
+    "tracks": [
+      {
+        "id": "c3fab1d8-95e8-48a3-ad26-389502b3e006",
+        "title": "Softer Place to Land",
+        "url": "https://suno.com/song/c3fab1d8-95e8-48a3-ad26-389502b3e006",
+        "createdAt": "2026-12-28T04:23:55.087Z",
+        "durationSeconds": 198.76,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "f36177e3-2546-4618-84d9-a55863d86cfe",
+        "title": "Keep a Place for Me",
+        "url": "https://suno.com/song/f36177e3-2546-4618-84d9-a55863d86cfe",
+        "createdAt": "2026-12-28T04:23:55.087Z",
+        "durationSeconds": 190.24,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "1c5d6759-be69-494c-a2d7-3381265b7c59",
+        "title": "The Theater Beneath the",
+        "url": "https://suno.com/song/1c5d6759-be69-494c-a2d7-3381265b7c59",
+        "createdAt": "2026-12-28T15:05:41.201Z",
+        "durationSeconds": 248.4,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "d631a07e-f5b3-420d-83f6-a01a0ec689e4",
+        "title": "Moth at the Wrong Season's",
+        "url": "https://suno.com/song/d631a07e-f5b3-420d-83f6-a01a0ec689e4",
+        "createdAt": "2026-12-28T15:05:41.201Z",
+        "durationSeconds": 230,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "76bb8506-de42-4dc0-952a-beef423b380e",
+        "title": "The Ghost Unwritten",
+        "url": "https://suno.com/song/76bb8506-de42-4dc0-952a-beef423b380e",
+        "createdAt": "2026-12-28T14:54:12.254Z",
+        "durationSeconds": 218.8,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "e91e80d8-452c-479f-a8b2-10dde602ed36",
+        "title": "The Room We Shared",
+        "url": "https://suno.com/song/e91e80d8-452c-479f-a8b2-10dde602ed36",
+        "createdAt": "2026-12-28T14:54:12.254Z",
+        "durationSeconds": 234.24,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "8e4ad6ec-159f-4fd7-bcf7-5d4fde46dea8",
+        "title": "The Last First Kiss",
+        "url": "https://suno.com/song/8e4ad6ec-159f-4fd7-bcf7-5d4fde46dea8",
+        "createdAt": "2026-12-28T15:09:58.316Z",
+        "durationSeconds": 236,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "a47db047-191e-4990-afd7-e01265bed541",
+        "title": "The First Kiss Is Behind Us",
+        "url": "https://suno.com/song/a47db047-191e-4990-afd7-e01265bed541",
+        "createdAt": "2026-12-28T15:09:58.316Z",
+        "durationSeconds": 201.2,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "10a92151-0cac-42d1-8953-2d998f78e642",
+        "title": "A Light With No Claim",
+        "url": "https://suno.com/song/10a92151-0cac-42d1-8953-2d998f78e642",
+        "createdAt": "2026-12-28T15:19:52.967Z",
+        "durationSeconds": 183.6,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "b3b857e6-5563-46c9-9013-245ff87e5c0a",
+        "title": "A Song in Orbit",
+        "url": "https://suno.com/song/b3b857e6-5563-46c9-9013-245ff87e5c0a",
+        "createdAt": "2026-12-28T15:19:52.967Z",
+        "durationSeconds": 181.6,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "62d59f32-8baa-4dc5-a9ef-a19e3ba8b720",
+        "title": "A Note After the Song",
+        "url": "https://suno.com/song/62d59f32-8baa-4dc5-a9ef-a19e3ba8b720",
+        "createdAt": "2026-12-28T15:16:05.797Z",
+        "durationSeconds": 238.4,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "4913034d-6952-47a5-a0e8-1d5311e91218",
+        "title": "Two Porch Lamps",
+        "url": "https://suno.com/song/4913034d-6952-47a5-a0e8-1d5311e91218",
+        "createdAt": "2026-12-28T15:16:05.797Z",
+        "durationSeconds": 221.56,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "4a0cab46-4a1c-41aa-bbe0-4cc4249993e3",
+        "title": "Somewhere Between Goodbye and",
+        "url": "https://suno.com/song/4a0cab46-4a1c-41aa-bbe0-4cc4249993e3",
+        "createdAt": "2026-12-28T15:21:16.616Z",
+        "durationSeconds": 191.56,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "41640747-a26f-42d9-8368-ff56a85a89ca",
+        "title": "The Lighthouse Lens",
+        "url": "https://suno.com/song/41640747-a26f-42d9-8368-ff56a85a89ca",
+        "createdAt": "2026-12-28T15:21:16.616Z",
+        "durationSeconds": 198.76,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "4da1e1f1-c19b-4ad2-b0e0-c16d4e8ba87b",
+        "title": "The Room Behind My Words",
+        "url": "https://suno.com/song/4da1e1f1-c19b-4ad2-b0e0-c16d4e8ba87b",
+        "createdAt": "2026-12-28T15:33:53.664Z",
+        "durationSeconds": 200.64,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "7e787994-2de1-4f44-bbf5-f539cef9ae46",
+        "title": "Tuning Fork Beneath My Ribs",
+        "url": "https://suno.com/song/7e787994-2de1-4f44-bbf5-f539cef9ae46",
+        "createdAt": "2026-12-28T15:33:53.664Z",
+        "durationSeconds": 198,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "4fffc22d-ae5e-4c01-85d6-7e1e4f1460e0",
+        "title": "Threadbare Sail",
+        "url": "https://suno.com/song/4fffc22d-ae5e-4c01-85d6-7e1e4f1460e0",
+        "createdAt": "2026-12-28T17:44:21.200Z",
+        "durationSeconds": 194.36,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "303fe246-747d-4ad8-ad07-5e2ae807c4aa",
+        "title": "Weathered Heart",
+        "url": "https://suno.com/song/303fe246-747d-4ad8-ad07-5e2ae807c4aa",
+        "createdAt": "2026-12-28T17:44:21.200Z",
+        "durationSeconds": 245.6,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "9960468d-9b34-41f7-ba85-6a90e7264ea0",
+        "title": "Our Beautiful Almost",
+        "url": "https://suno.com/song/9960468d-9b34-41f7-ba85-6a90e7264ea0",
+        "createdAt": "2026-12-28T17:48:17.286Z",
+        "durationSeconds": 242.76,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "73414ea0-071b-48c9-9c98-e67b0c24211e",
+        "title": "The Lamp Alight",
+        "url": "https://suno.com/song/73414ea0-071b-48c9-9c98-e67b0c24211e",
+        "createdAt": "2026-12-28T17:54:26.837Z",
+        "durationSeconds": 190.8,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "2ce4b3ca-121e-45c5-9916-8622f775607c",
+        "title": "I Carry It Gently",
+        "url": "https://suno.com/song/2ce4b3ca-121e-45c5-9916-8622f775607c",
+        "createdAt": "2026-12-28T17:48:17.286Z",
+        "durationSeconds": 206,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "f8f462ec-4202-4afb-ae5d-b1bcb09ca8ca",
+        "title": "Every Window Tend Its Flame",
+        "url": "https://suno.com/song/f8f462ec-4202-4afb-ae5d-b1bcb09ca8ca",
+        "createdAt": "2026-12-28T17:54:26.837Z",
+        "durationSeconds": 206,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "fb3c8245-c22a-4585-982c-2e893c0964c8",
+        "title": "Grateful for the Flame",
+        "url": "https://suno.com/song/fb3c8245-c22a-4585-982c-2e893c0964c8",
+        "createdAt": "2026-12-28T17:50:51.588Z",
+        "durationSeconds": 220.8,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "f84ef024-a303-4763-81eb-c11fc22a3127",
+        "title": "Saint with Hungry Eyes",
+        "url": "https://suno.com/song/f84ef024-a303-4763-81eb-c11fc22a3127",
+        "createdAt": "2026-12-28T17:55:20.283Z",
+        "durationSeconds": 221.6,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "9a5eab6c-4321-46ea-88b1-447c216bae53",
+        "title": "It Didn’t Need a Lifetime",
+        "url": "https://suno.com/song/9a5eab6c-4321-46ea-88b1-447c216bae53",
+        "createdAt": "2026-12-28T17:50:51.588Z",
+        "durationSeconds": 219.96,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "7f708e4a-8f30-46fc-af6f-e4eba2208f96",
+        "title": "Choose Who You Are At All",
+        "url": "https://suno.com/song/7f708e4a-8f30-46fc-af6f-e4eba2208f96",
+        "createdAt": "2026-12-28T17:55:20.283Z",
+        "durationSeconds": 216,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "b02a08fc-3255-4207-ba6c-6b7c2686116b",
+        "title": "I Can’t Mend What I Became",
+        "url": "https://suno.com/song/b02a08fc-3255-4207-ba6c-6b7c2686116b",
+        "createdAt": "2026-12-28T17:58:07.596Z",
+        "durationSeconds": 237.6,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "3a4c6560-ca37-4d16-b42b-3bac9db6b649",
+        "title": "Torn-Up Lifeboat",
+        "url": "https://suno.com/song/3a4c6560-ca37-4d16-b42b-3bac9db6b649",
+        "createdAt": "2026-12-28T17:58:07.596Z",
+        "durationSeconds": 200,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "fc78f754-1ed5-46f8-b815-236843151b67",
+        "title": "I Do the Work",
+        "url": "https://suno.com/song/fc78f754-1ed5-46f8-b815-236843151b67",
+        "createdAt": "2026-12-28T18:01:21.774Z",
+        "durationSeconds": 192.4,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "4883246c-e224-4a02-a6b9-43b0d1fc42dc",
+        "title": "I'm Not Finished",
+        "url": "https://suno.com/song/4883246c-e224-4a02-a6b9-43b0d1fc42dc",
+        "createdAt": "2026-12-28T18:01:21.774Z",
+        "durationSeconds": 197.56,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "a123768d-cc04-4f74-bbee-63234fee66c1",
+        "title": "Forgive the Unfinished Man",
+        "url": "https://suno.com/song/a123768d-cc04-4f74-bbee-63234fee66c1",
+        "createdAt": "2026-12-28T18:03:46.503Z",
+        "durationSeconds": 236,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "3c91612e-0157-444b-9493-1a97db6258e4",
+        "title": "The Unfinished Man",
+        "url": "https://suno.com/song/3c91612e-0157-444b-9493-1a97db6258e4",
+        "createdAt": "2026-12-28T18:03:46.503Z",
+        "durationSeconds": 177.2,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "2956e51a-028b-4d50-982f-6b3897b8e995",
+        "title": "Called It Rescue",
+        "url": "https://suno.com/song/2956e51a-028b-4d50-982f-6b3897b8e995",
+        "createdAt": "2026-12-28T18:54:25.902Z",
+        "durationSeconds": 242,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "b24af8fc-91a6-4a76-91af-3f270fe13956",
+        "title": "Wound Beneath the Bandage",
+        "url": "https://suno.com/song/b24af8fc-91a6-4a76-91af-3f270fe13956",
+        "createdAt": "2026-12-28T18:54:25.902Z",
+        "durationSeconds": 199.16,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "55e671a2-0d54-44ed-95e9-dc682a09f567",
+        "title": "Owning Names",
+        "url": "https://suno.com/song/55e671a2-0d54-44ed-95e9-dc682a09f567",
+        "createdAt": "2026-12-28T19:00:01.113Z",
+        "durationSeconds": 242,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "e17f38e0-e581-459e-b71b-9375603f9e75",
+        "title": "Hearts I Held",
+        "url": "https://suno.com/song/e17f38e0-e581-459e-b71b-9375603f9e75",
+        "createdAt": "2026-12-28T19:00:01.113Z",
+        "durationSeconds": 244.8,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "444e316a-2048-4a83-ac34-8466df510014",
+        "title": "The Harbor Keeps Its Answer",
+        "url": "https://suno.com/song/444e316a-2048-4a83-ac34-8466df510014",
+        "createdAt": "2026-12-28T19:00:25.964Z",
+        "durationSeconds": 234.8,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "32765f41-7fe6-42a6-82ee-ed890eaf5018",
+        "title": "I Lit the Lamp",
+        "url": "https://suno.com/song/32765f41-7fe6-42a6-82ee-ed890eaf5018",
+        "createdAt": "2026-12-28T19:00:25.964Z",
+        "durationSeconds": 195.6,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "082e66d4-ddf4-41c7-b155-e4c9aa27797f",
+        "title": "The Ache I Left Instead",
+        "url": "https://suno.com/song/082e66d4-ddf4-41c7-b155-e4c9aa27797f",
+        "createdAt": "2026-12-28T19:45:37.795Z",
+        "durationSeconds": 286.56,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "a371c921-1458-4086-95ea-9d67a618d272",
+        "title": "The Lantern Goes Out",
+        "url": "https://suno.com/song/a371c921-1458-4086-95ea-9d67a618d272",
+        "createdAt": "2026-12-28T19:45:37.795Z",
+        "durationSeconds": 286.8,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "abbcb3dc-0ba8-4473-adc2-6dd4f24370a2",
+        "title": "Unnamed Care",
+        "url": "https://suno.com/song/abbcb3dc-0ba8-4473-adc2-6dd4f24370a2",
+        "createdAt": "2026-12-28T20:15:10.215Z",
+        "durationSeconds": 241.56,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "42508b6f-0042-4dee-9a3a-13562d6069b3",
+        "title": "The Lamp Left Burning",
+        "url": "https://suno.com/song/42508b6f-0042-4dee-9a3a-13562d6069b3",
+        "createdAt": "2026-12-28T20:15:10.215Z",
+        "durationSeconds": 234.8,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "8b09f195-1d58-459e-960b-4c259f5ee713",
+        "title": "Fierce Little Guard",
+        "url": "https://suno.com/song/8b09f195-1d58-459e-960b-4c259f5ee713",
+        "createdAt": "2026-12-28T20:26:31.036Z",
+        "durationSeconds": 229.96,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "2e0f661b-998c-4b07-a843-99f2386bd6f9",
+        "title": "Rest Your Jaw",
+        "url": "https://suno.com/song/2e0f661b-998c-4b07-a843-99f2386bd6f9",
+        "createdAt": "2026-12-28T20:26:31.036Z",
+        "durationSeconds": 231.96,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "11816641-0888-4faa-9a82-83921043952c",
+        "title": "Borrowed Coat",
+        "url": "https://suno.com/song/11816641-0888-4faa-9a82-83921043952c",
+        "createdAt": "2026-12-28T20:37:25.352Z",
+        "durationSeconds": 192,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "abd3a2f3-4969-4426-ba87-5b7cfbd747e5",
+        "title": "After-Hours Hall",
+        "url": "https://suno.com/song/abd3a2f3-4969-4426-ba87-5b7cfbd747e5",
+        "createdAt": "2026-12-28T20:37:25.352Z",
+        "durationSeconds": 251.16,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "4f9db1e0-234a-4a0e-a046-99455ed2d6fd",
+        "title": "Station of the Selves",
+        "url": "https://suno.com/song/4f9db1e0-234a-4a0e-a046-99455ed2d6fd",
+        "createdAt": "2026-12-28T20:40:57.693Z",
+        "durationSeconds": 221.6,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "a9f2657b-d3ae-4200-bed7-efefe2a89e2a",
+        "title": "Rooms of Green",
+        "url": "https://suno.com/song/a9f2657b-d3ae-4200-bed7-efefe2a89e2a",
+        "createdAt": "2026-12-28T20:40:57.693Z",
+        "durationSeconds": 241.56,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "26c92f17-1896-43c0-87ce-000c4722f379",
+        "title": "Three Roots in One Dark Window",
+        "url": "https://suno.com/song/26c92f17-1896-43c0-87ce-000c4722f379",
+        "createdAt": "2026-12-28T20:42:53.722Z",
+        "durationSeconds": 226.36,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      },
+      {
+        "id": "62bcaa6d-7dd1-42fb-8651-67a8b61dd549",
+        "title": "The Archive After Closing",
+        "url": "https://suno.com/song/62bcaa6d-7dd1-42fb-8651-67a8b61dd549",
+        "createdAt": "2026-12-28T20:42:53.722Z",
+        "durationSeconds": 261.16,
+        "imageUrl": "https://cdn2.suno.ai/image_64c38874-f729-467e-8928-94d153bcde1b.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "ecd4fdfd-6ff2-46ff-be1a-8d6bb8be18fa",
+    "name": "The Kingdom of Unspoken Things",
+    "resourceType": "album",
+    "url": "https://suno.com/album/ecd4fdfd-6ff2-46ff-be1a-8d6bb8be18fa",
+    "imageUrl": "https://cdn2.suno.ai/image_7e7daeaf-9f82-4519-994a-31405fd435b3.jpeg",
+    "songCount": 10,
+    "durationSeconds": 1497.08,
+    "description": "When Orin Vey discovers this mysterious realm, he encounters entire civilizations constructed from abandoned apologies, concealed desires, suppressed anger, forgotten gratitude and declarations of love that never reached their intended recipients.\n\nAs he travels deeper into the kingdom, he discovers that many of its inhabitants were created by his own silence. At its center reigns a mysterious monarch who speaks with Orin's voice and grows more powerful whenever Orin avoids expressing his feelings.\n\nTo return to the living world, Orin must confront the emotions he has spent his life concealing and understand that silence can sometimes cause as much suffering as cruelty. However, he must also learn the difference between expressing his feelings honestly and making others responsible for them.",
+    "trackIds": [
+      "2b27d4d4-5c5a-4c71-b4bb-abfaec86f316",
+      "93ed1f24-57bc-4375-af19-94e3ca12c276",
+      "731c90a5-c7c3-42d2-bacf-7aaf34a71d23",
+      "7316da32-b714-422a-92f4-fc84fa9810d7",
+      "e054bd40-fc1d-41aa-8539-a0db203d4fcf",
+      "2e780137-bdf9-4b7b-abbf-544d97f341e6",
+      "cb4002ce-45ea-4199-be2b-c3246f7f8076",
+      "339ed893-ee91-447c-89c4-66f6e1d2fab4",
+      "75baf5b8-0794-44b2-a854-77bd5bb2d80d",
+      "0b66bcc9-bec9-466c-8383-ca04dba8cc13"
+    ],
+    "tracks": [
+      {
+        "id": "2b27d4d4-5c5a-4c71-b4bb-abfaec86f316",
+        "title": "I Said Nothing",
+        "url": "https://suno.com/song/2b27d4d4-5c5a-4c71-b4bb-abfaec86f316",
+        "createdAt": "2026-12-28T13:35:50.672Z",
+        "durationSeconds": 156,
+        "imageUrl": "https://cdn2.suno.ai/image_7e7daeaf-9f82-4519-994a-31405fd435b3.jpeg"
+      },
+      {
+        "id": "93ed1f24-57bc-4375-af19-94e3ca12c276",
+        "title": "The River of Unfinished",
+        "url": "https://suno.com/song/93ed1f24-57bc-4375-af19-94e3ca12c276",
+        "createdAt": "2026-12-28T13:36:54.466Z",
+        "durationSeconds": 166.4,
+        "imageUrl": "https://cdn2.suno.ai/image_7e7daeaf-9f82-4519-994a-31405fd435b3.jpeg"
+      },
+      {
+        "id": "731c90a5-c7c3-42d2-bacf-7aaf34a71d23",
+        "title": "A Country Made of Almost",
+        "url": "https://suno.com/song/731c90a5-c7c3-42d2-bacf-7aaf34a71d23",
+        "createdAt": "2026-12-28T13:38:14.181Z",
+        "durationSeconds": 111.2,
+        "imageUrl": "https://cdn2.suno.ai/image_7e7daeaf-9f82-4519-994a-31405fd435b3.jpeg"
+      },
+      {
+        "id": "7316da32-b714-422a-92f4-fc84fa9810d7",
+        "title": "Apologies Without a Name",
+        "url": "https://suno.com/song/7316da32-b714-422a-92f4-fc84fa9810d7",
+        "createdAt": "2026-12-28T13:38:48.444Z",
+        "durationSeconds": 118.8,
+        "imageUrl": "https://cdn2.suno.ai/image_7e7daeaf-9f82-4519-994a-31405fd435b3.jpeg"
+      },
+      {
+        "id": "e054bd40-fc1d-41aa-8539-a0db203d4fcf",
+        "title": "The War Beneath the Smile",
+        "url": "https://suno.com/song/e054bd40-fc1d-41aa-8539-a0db203d4fcf",
+        "createdAt": "2026-12-28T13:40:00.522Z",
+        "durationSeconds": 129.6,
+        "imageUrl": "https://cdn2.suno.ai/image_7e7daeaf-9f82-4519-994a-31405fd435b3.jpeg"
+      },
+      {
+        "id": "2e780137-bdf9-4b7b-abbf-544d97f341e6",
+        "title": "The Love That Never Left My",
+        "url": "https://suno.com/song/2e780137-bdf9-4b7b-abbf-544d97f341e6",
+        "createdAt": "2026-12-28T13:41:49.159Z",
+        "durationSeconds": 175.16,
+        "imageUrl": "https://cdn2.suno.ai/image_7e7daeaf-9f82-4519-994a-31405fd435b3.jpeg"
+      },
+      {
+        "id": "cb4002ce-45ea-4199-be2b-c3246f7f8076",
+        "title": "The King With My Voice",
+        "url": "https://suno.com/song/cb4002ce-45ea-4199-be2b-c3246f7f8076",
+        "createdAt": "2026-12-28T13:42:38.967Z",
+        "durationSeconds": 135.96,
+        "imageUrl": "https://cdn2.suno.ai/image_7e7daeaf-9f82-4519-994a-31405fd435b3.jpeg"
+      },
+      {
+        "id": "339ed893-ee91-447c-89c4-66f6e1d2fab4",
+        "title": "The First Word Is No",
+        "url": "https://suno.com/song/339ed893-ee91-447c-89c4-66f6e1d2fab4",
+        "createdAt": "2026-12-28T13:43:34.690Z",
+        "durationSeconds": 172,
+        "imageUrl": "https://cdn2.suno.ai/image_7e7daeaf-9f82-4519-994a-31405fd435b3.jpeg"
+      },
+      {
+        "id": "75baf5b8-0794-44b2-a854-77bd5bb2d80d",
+        "title": "Say It While We Can",
+        "url": "https://suno.com/song/75baf5b8-0794-44b2-a854-77bd5bb2d80d",
+        "createdAt": "2026-12-28T13:44:14.782Z",
+        "durationSeconds": 149.96,
+        "imageUrl": "https://cdn2.suno.ai/image_7e7daeaf-9f82-4519-994a-31405fd435b3.jpeg"
+      },
+      {
+        "id": "0b66bcc9-bec9-466c-8383-ca04dba8cc13",
+        "title": "Kingdom of Unspoken Things",
+        "url": "https://suno.com/song/0b66bcc9-bec9-466c-8383-ca04dba8cc13",
+        "createdAt": "2026-12-28T13:44:54.656Z",
+        "durationSeconds": 182,
+        "imageUrl": "https://cdn2.suno.ai/image_7e7daeaf-9f82-4519-994a-31405fd435b3.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "f7d9a013-4d37-4e83-93d0-4f9ccc6c81e8",
+    "name": "A Thousand Hearts One Lifetime",
+    "resourceType": "album",
+    "url": "https://suno.com/album/f7d9a013-4d37-4e83-93d0-4f9ccc6c81e8",
+    "imageUrl": "https://cdn2.suno.ai/image_1660ee2f-8cde-4c7b-8700-d7f4ac124c13.jpeg",
+    "songCount": 10,
+    "durationSeconds": 1631.68,
+    "description": "Julian Voss discovers an experimental technology called the Continuum, which allows him to experience entire alternate lifetimes within minutes. Each simulation reveals a different version of his existence, including relationships with people he might have loved had circumstances brought them together.\n\nWhat begins as a fascinating exploration of human connection becomes an obsession. Julian accumulates decades of beautiful memories, painful separations and unfinished love stories while scarcely aging in his actual life.\n\nAs these experiences begin to overwhelm him, his relationship with Elena, the woman who shares his real existence, starts to deteriorate. Julian must confront the painful reality that having the capacity to love countless people does not mean having the time, energy or ability to build a life with all of them.",
+    "trackIds": [
+      "a1ba5080-8902-4e88-a664-a98b94ccdcc4",
+      "7e706a00-fed5-45df-be4b-ea0ae71f08ec",
+      "65682208-fba9-4614-98d6-384dcbc77090",
+      "e1ed7039-75de-4ac4-9ba8-94338c2e266e",
+      "f57f1e9d-00cc-41ca-9fce-fdea3f4d8098",
+      "51ee7d01-fdf7-442b-b641-0aa501de5fa1",
+      "cbd430d9-858b-44f3-99ca-9d9e365cbf07",
+      "3c8ecc12-8a16-40a1-98e8-f03687415813",
+      "223b2731-a16f-4a02-ac33-ef09b035ddb5",
+      "0ed354af-f457-4736-9c2c-0fb65f252874"
+    ],
+    "tracks": [
+      {
+        "id": "a1ba5080-8902-4e88-a664-a98b94ccdcc4",
+        "title": "Years Inside a Second",
+        "url": "https://suno.com/song/a1ba5080-8902-4e88-a664-a98b94ccdcc4",
+        "createdAt": "2026-12-28T04:24:44.883Z",
+        "durationSeconds": 166,
+        "imageUrl": "https://cdn2.suno.ai/image_1660ee2f-8cde-4c7b-8700-d7f4ac124c13.jpeg"
+      },
+      {
+        "id": "7e706a00-fed5-45df-be4b-ea0ae71f08ec",
+        "title": "Every Stranger, Every Future",
+        "url": "https://suno.com/song/7e706a00-fed5-45df-be4b-ea0ae71f08ec",
+        "createdAt": "2026-12-28T04:28:37.438Z",
+        "durationSeconds": 172.8,
+        "imageUrl": "https://cdn2.suno.ai/image_1660ee2f-8cde-4c7b-8700-d7f4ac124c13.jpeg"
+      },
+      {
+        "id": "65682208-fba9-4614-98d6-384dcbc77090",
+        "title": "The Woman on the Other Shore",
+        "url": "https://suno.com/song/65682208-fba9-4614-98d6-384dcbc77090",
+        "createdAt": "2026-12-28T04:32:39.308Z",
+        "durationSeconds": 197.08,
+        "imageUrl": "https://cdn2.suno.ai/image_1660ee2f-8cde-4c7b-8700-d7f4ac124c13.jpeg"
+      },
+      {
+        "id": "e1ed7039-75de-4ac4-9ba8-94338c2e266e",
+        "title": "I Came Back Older",
+        "url": "https://suno.com/song/e1ed7039-75de-4ac4-9ba8-94338c2e266e",
+        "createdAt": "2026-12-28T04:35:18.559Z",
+        "durationSeconds": 150.8,
+        "imageUrl": "https://cdn2.suno.ai/image_1660ee2f-8cde-4c7b-8700-d7f4ac124c13.jpeg"
+      },
+      {
+        "id": "f57f1e9d-00cc-41ca-9fce-fdea3f4d8098",
+        "title": "The Weight of a Thousand",
+        "url": "https://suno.com/song/f57f1e9d-00cc-41ca-9fce-fdea3f4d8098",
+        "createdAt": "2026-12-28T04:36:05.017Z",
+        "durationSeconds": 142.8,
+        "imageUrl": "https://cdn2.suno.ai/image_1660ee2f-8cde-4c7b-8700-d7f4ac124c13.jpeg"
+      },
+      {
+        "id": "51ee7d01-fdf7-442b-b641-0aa501de5fa1",
+        "title": "Competing with a Thousand",
+        "url": "https://suno.com/song/51ee7d01-fdf7-442b-b641-0aa501de5fa1",
+        "createdAt": "2026-12-28T04:36:53.071Z",
+        "durationSeconds": 127.2,
+        "imageUrl": "https://cdn2.suno.ai/image_1660ee2f-8cde-4c7b-8700-d7f4ac124c13.jpeg"
+      },
+      {
+        "id": "cbd430d9-858b-44f3-99ca-9d9e365cbf07",
+        "title": "No Life Without Its Losses",
+        "url": "https://suno.com/song/cbd430d9-858b-44f3-99ca-9d9e365cbf07",
+        "createdAt": "2026-12-28T04:44:21.910Z",
+        "durationSeconds": 152,
+        "imageUrl": "https://cdn2.suno.ai/image_1660ee2f-8cde-4c7b-8700-d7f4ac124c13.jpeg"
+      },
+      {
+        "id": "3c8ecc12-8a16-40a1-98e8-f03687415813",
+        "title": "Final Simulation",
+        "url": "https://suno.com/song/3c8ecc12-8a16-40a1-98e8-f03687415813",
+        "createdAt": "2026-12-28T04:46:34.087Z",
+        "durationSeconds": 156.8,
+        "imageUrl": "https://cdn2.suno.ai/image_1660ee2f-8cde-4c7b-8700-d7f4ac124c13.jpeg"
+      },
+      {
+        "id": "223b2731-a16f-4a02-ac33-ef09b035ddb5",
+        "title": "On an Ordinary Tuesday",
+        "url": "https://suno.com/song/223b2731-a16f-4a02-ac33-ef09b035ddb5",
+        "createdAt": "2026-12-28T04:47:22.546Z",
+        "durationSeconds": 175,
+        "imageUrl": "https://cdn2.suno.ai/image_1660ee2f-8cde-4c7b-8700-d7f4ac124c13.jpeg"
+      },
+      {
+        "id": "0ed354af-f457-4736-9c2c-0fb65f252874",
+        "title": "A Thousand Hearts, One",
+        "url": "https://suno.com/song/0ed354af-f457-4736-9c2c-0fb65f252874",
+        "createdAt": "2026-12-28T04:49:32.840Z",
+        "durationSeconds": 191.2,
+        "imageUrl": "https://cdn2.suno.ai/image_1660ee2f-8cde-4c7b-8700-d7f4ac124c13.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "9b3ce599-1c7a-4cf6-b874-502539108fd2",
+    "name": "The Last Beautiful Thing",
+    "resourceType": "album",
+    "url": "https://suno.com/album/9b3ce599-1c7a-4cf6-b874-502539108fd2",
+    "imageUrl": "https://cdn2.suno.ai/image_a8f67f5a-8d48-4468-959e-97d7c88e064b.jpeg",
+    "songCount": 10,
+    "durationSeconds": 1697.48,
+    "description": "Centuries after an environmental catastrophe known as the Long Dusk, humanity survives in a gray, industrial civilization where art, music and imagination are considered unnecessary distractions from survival.\nSilas Vale, an archivist haunted by recordings of the world that came before, discovers evidence of a surviving artifact containing the sights and sounds of a once-thriving Earth. Convinced that it represents the last beautiful thing in existence, he abandons his assigned duties and ventures into the forgotten wastelands.\nHis journey brings him face-to-face with loss, unexpected friendship and the resilience of the human spirit. When the artifact begins to deteriorate, Silas discovers that beauty is not something humanity must recover from its past, but something it possesses the power to create",
+    "trackIds": [
+      "39e1ad1d-a2b9-4ee4-bc01-9bd83776f112",
+      "0adf8359-2f26-44f7-8d5a-973674a9cb27",
+      "754eeff3-4a0e-466b-9f57-60630a615593",
+      "5ca12529-1852-4b55-a3f5-9c174fd72f78",
+      "00e1abfc-4e7b-42d4-ba18-5d5e0cef49e6",
+      "8ff65aea-1b38-489f-a493-e240ad5e0977",
+      "78c3218c-614e-4967-b144-94841c39cae5",
+      "52a5f11c-21f2-4497-989c-2d609f6cdadf",
+      "f31a2ece-1cad-4f4a-a050-8599e3eeddb2",
+      "8e456915-8e29-46fc-ba34-53ba37df1b74"
+    ],
+    "tracks": [
+      {
+        "id": "39e1ad1d-a2b9-4ee4-bc01-9bd83776f112",
+        "title": "After the Color Went Away",
+        "url": "https://suno.com/song/39e1ad1d-a2b9-4ee4-bc01-9bd83776f112",
+        "createdAt": "2026-12-28T02:20:44.688Z",
+        "durationSeconds": 176.4,
+        "imageUrl": "https://cdn2.suno.ai/image_a8f67f5a-8d48-4468-959e-97d7c88e064b.jpeg"
+      },
+      {
+        "id": "0adf8359-2f26-44f7-8d5a-973674a9cb27",
+        "title": "Department of Survival",
+        "url": "https://suno.com/song/0adf8359-2f26-44f7-8d5a-973674a9cb27",
+        "createdAt": "2026-12-28T02:22:05.412Z",
+        "durationSeconds": 149.2,
+        "imageUrl": "https://cdn2.suno.ai/image_a8f67f5a-8d48-4468-959e-97d7c88e064b.jpeg"
+      },
+      {
+        "id": "754eeff3-4a0e-466b-9f57-60630a615593",
+        "title": "Frequency of Blue",
+        "url": "https://suno.com/song/754eeff3-4a0e-466b-9f57-60630a615593",
+        "createdAt": "2026-12-28T02:24:59.303Z",
+        "durationSeconds": 156.36,
+        "imageUrl": "https://cdn2.suno.ai/image_a8f67f5a-8d48-4468-959e-97d7c88e064b.jpeg"
+      },
+      {
+        "id": "5ca12529-1852-4b55-a3f5-9c174fd72f78",
+        "title": "Where the Ocean Used to Be",
+        "url": "https://suno.com/song/5ca12529-1852-4b55-a3f5-9c174fd72f78",
+        "createdAt": "2026-12-28T02:25:53.048Z",
+        "durationSeconds": 195.12,
+        "imageUrl": "https://cdn2.suno.ai/image_a8f67f5a-8d48-4468-959e-97d7c88e064b.jpeg"
+      },
+      {
+        "id": "00e1abfc-4e7b-42d4-ba18-5d5e0cef49e6",
+        "title": "Archive Integrity Declining",
+        "url": "https://suno.com/song/00e1abfc-4e7b-42d4-ba18-5d5e0cef49e6",
+        "createdAt": "2026-12-28T02:27:14.740Z",
+        "durationSeconds": 166,
+        "imageUrl": "https://cdn2.suno.ai/image_a8f67f5a-8d48-4468-959e-97d7c88e064b.jpeg"
+      },
+      {
+        "id": "8ff65aea-1b38-489f-a493-e240ad5e0977",
+        "title": "Someone Else Is Singing",
+        "url": "https://suno.com/song/8ff65aea-1b38-489f-a493-e240ad5e0977",
+        "createdAt": "2026-12-28T02:28:15.024Z",
+        "durationSeconds": 176.4,
+        "imageUrl": "https://cdn2.suno.ai/image_a8f67f5a-8d48-4468-959e-97d7c88e064b.jpeg"
+      },
+      {
+        "id": "78c3218c-614e-4967-b144-94841c39cae5",
+        "title": "The Girl Who Sang It Wrong",
+        "url": "https://suno.com/song/78c3218c-614e-4967-b144-94841c39cae5",
+        "createdAt": "2026-12-28T02:29:48.317Z",
+        "durationSeconds": 169.6,
+        "imageUrl": "https://cdn2.suno.ai/image_a8f67f5a-8d48-4468-959e-97d7c88e064b.jpeg"
+      },
+      {
+        "id": "52a5f11c-21f2-4497-989c-2d609f6cdadf",
+        "title": "Broadcast the Morning",
+        "url": "https://suno.com/song/52a5f11c-21f2-4497-989c-2d609f6cdadf",
+        "createdAt": "2026-12-28T02:30:49.551Z",
+        "durationSeconds": 156,
+        "imageUrl": "https://cdn2.suno.ai/image_a8f67f5a-8d48-4468-959e-97d7c88e064b.jpeg"
+      },
+      {
+        "id": "f31a2ece-1cad-4f4a-a050-8599e3eeddb2",
+        "title": "Something Nobody Needed",
+        "url": "https://suno.com/song/f31a2ece-1cad-4f4a-a050-8599e3eeddb2",
+        "createdAt": "2026-12-28T02:31:29.297Z",
+        "durationSeconds": 154,
+        "imageUrl": "https://cdn2.suno.ai/image_a8f67f5a-8d48-4468-959e-97d7c88e064b.jpeg"
+      },
+      {
+        "id": "8e456915-8e29-46fc-ba34-53ba37df1b74",
+        "title": "We Learned to Paint Again",
+        "url": "https://suno.com/song/8e456915-8e29-46fc-ba34-53ba37df1b74",
+        "createdAt": "2026-12-28T02:32:31.328Z",
+        "durationSeconds": 198.4,
+        "imageUrl": "https://cdn2.suno.ai/image_a8f67f5a-8d48-4468-959e-97d7c88e064b.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "40c3b5a8-79b6-4828-a252-a4ef0d7081e3",
+    "name": "The Creature That Wore My Kindness",
+    "resourceType": "album",
+    "url": "https://suno.com/album/40c3b5a8-79b6-4828-a252-a4ef0d7081e3",
+    "imageUrl": "https://cdn2.suno.ai/image_5a940793-6da4-4d1c-9709-44e8fa376e45.jpeg",
+    "songCount": 10,
+    "durationSeconds": 1434.16,
+    "description": "Adrian Devane has spent his life trying to become someone worthy of love through generosity, compassion and self-sacrifice. However, every kindness that goes unrecognized leaves behind a fragment of resentment. Unknown to Adrian, these fragments are feeding a parasitic entity growing inside him.\nThe creature gradually learns his mannerisms, his desires and his ability to make others feel loved. It begins using kindness as a means of manipulation, turning affection into obligation and generosity into possession.\nAs Adrian watches the people he loves become terrified of the person they once trusted, he discovers that destroying the creature requires confronting the uncomfortable motivations behind his own goodness. He must learn to be kind without demanding love, receive love without needing to possess it, and accept that other people's happiness does not always require his presence.",
+    "trackIds": [
+      "31021ea1-8681-4ff5-9b83-a08a065f099e",
+      "d01b3305-e735-49c1-a695-1e74e3b0d823",
+      "33c86d24-1f94-48fe-9c3a-7d021d89774c",
+      "b3046eba-c7fe-41fa-a7ad-d4bd21e0a97f",
+      "48651aa1-c6b4-4a1b-af56-b2bf44d6c117",
+      "1716be98-8034-4bf7-8369-311fd5a4b3ae",
+      "27c9a68f-eb13-49bd-af74-4489857ea7d5",
+      "7f9f1245-4d74-487e-b947-ff4d4dd28ca2",
+      "17a51af6-5e3f-4a90-96a1-8815ce7e92bb",
+      "0cadb0ae-1000-4224-9a18-cbfde440af11"
+    ],
+    "tracks": [
+      {
+        "id": "31021ea1-8681-4ff5-9b83-a08a065f099e",
+        "title": "The Boy Who Gave Everything",
+        "url": "https://suno.com/song/31021ea1-8681-4ff5-9b83-a08a065f099e",
+        "createdAt": "2026-12-28T00:08:35.452Z",
+        "durationSeconds": 152.6,
+        "imageUrl": "https://cdn2.suno.ai/image_5a940793-6da4-4d1c-9709-44e8fa376e45.jpeg"
+      },
+      {
+        "id": "d01b3305-e735-49c1-a695-1e74e3b0d823",
+        "title": "Beneath the Generosity",
+        "url": "https://suno.com/song/d01b3305-e735-49c1-a695-1e74e3b0d823",
+        "createdAt": "2026-12-28T00:09:42.023Z",
+        "durationSeconds": 167.6,
+        "imageUrl": "https://cdn2.suno.ai/image_5a940793-6da4-4d1c-9709-44e8fa376e45.jpeg"
+      },
+      {
+        "id": "33c86d24-1f94-48fe-9c3a-7d021d89774c",
+        "title": "Rows of Teeth",
+        "url": "https://suno.com/song/33c86d24-1f94-48fe-9c3a-7d021d89774c",
+        "createdAt": "2026-12-28T00:10:49.695Z",
+        "durationSeconds": 121.2,
+        "imageUrl": "https://cdn2.suno.ai/image_5a940793-6da4-4d1c-9709-44e8fa376e45.jpeg"
+      },
+      {
+        "id": "b3046eba-c7fe-41fa-a7ad-d4bd21e0a97f",
+        "title": "The Poison in Its Words",
+        "url": "https://suno.com/song/b3046eba-c7fe-41fa-a7ad-d4bd21e0a97f",
+        "createdAt": "2026-12-28T00:11:51.198Z",
+        "durationSeconds": 150,
+        "imageUrl": "https://cdn2.suno.ai/image_5a940793-6da4-4d1c-9709-44e8fa376e45.jpeg"
+      },
+      {
+        "id": "48651aa1-c6b4-4a1b-af56-b2bf44d6c117",
+        "title": "You Owe Me Your Heart",
+        "url": "https://suno.com/song/48651aa1-c6b4-4a1b-af56-b2bf44d6c117",
+        "createdAt": "2026-12-28T00:15:30.506Z",
+        "durationSeconds": 135.96,
+        "imageUrl": "https://cdn2.suno.ai/image_5a940793-6da4-4d1c-9709-44e8fa376e45.jpeg"
+      },
+      {
+        "id": "1716be98-8034-4bf7-8369-311fd5a4b3ae",
+        "title": "Why Are You Afraid of Me",
+        "url": "https://suno.com/song/1716be98-8034-4bf7-8369-311fd5a4b3ae",
+        "createdAt": "2026-12-28T00:16:16.528Z",
+        "durationSeconds": 141.6,
+        "imageUrl": "https://cdn2.suno.ai/image_5a940793-6da4-4d1c-9709-44e8fa376e45.jpeg"
+      },
+      {
+        "id": "27c9a68f-eb13-49bd-af74-4489857ea7d5",
+        "title": "The Creature That Wore My",
+        "url": "https://suno.com/song/27c9a68f-eb13-49bd-af74-4489857ea7d5",
+        "createdAt": "2026-12-28T00:18:47.617Z",
+        "durationSeconds": 136,
+        "imageUrl": "https://cdn2.suno.ai/image_5a940793-6da4-4d1c-9709-44e8fa376e45.jpeg"
+      },
+      {
+        "id": "7f9f1245-4d74-487e-b947-ff4d4dd28ca2",
+        "title": "I Fed You",
+        "url": "https://suno.com/song/7f9f1245-4d74-487e-b947-ff4d4dd28ca2",
+        "createdAt": "2026-12-28T00:27:27.474Z",
+        "durationSeconds": 135.2,
+        "imageUrl": "https://cdn2.suno.ai/image_5a940793-6da4-4d1c-9709-44e8fa376e45.jpeg"
+      },
+      {
+        "id": "17a51af6-5e3f-4a90-96a1-8815ce7e92bb",
+        "title": "Starve the Beautiful Monster",
+        "url": "https://suno.com/song/17a51af6-5e3f-4a90-96a1-8815ce7e92bb",
+        "createdAt": "2026-12-28T00:31:52.478Z",
+        "durationSeconds": 131.2,
+        "imageUrl": "https://cdn2.suno.ai/image_5a940793-6da4-4d1c-9709-44e8fa376e45.jpeg"
+      },
+      {
+        "id": "0cadb0ae-1000-4224-9a18-cbfde440af11",
+        "title": "Let Love Be Free",
+        "url": "https://suno.com/song/0cadb0ae-1000-4224-9a18-cbfde440af11",
+        "createdAt": "2026-12-28T00:32:43.846Z",
+        "durationSeconds": 162.8,
+        "imageUrl": "https://cdn2.suno.ai/image_5a940793-6da4-4d1c-9709-44e8fa376e45.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "73370b95-cd49-4204-a1a4-368a050eb5fc",
+    "name": "The City Where Nobody Lies",
+    "resourceType": "album",
+    "url": "https://suno.com/album/73370b95-cd49-4204-a1a4-368a050eb5fc",
+    "imageUrl": "https://cdn2.suno.ai/image_d13f0c67-f188-44c1-93b0-05f4e3c1c6ab.jpeg",
+    "songCount": 10,
+    "durationSeconds": 1300.56,
+    "description": "In the futuristic city of Veridian, inventor Elias Renn creates a neurological transmission system that eliminates humanity's ability to deliberately lie. Celebrated as the beginning of a new civilization built upon absolute honesty, his invention initially eradicates fraud, deception and political corruption.\nHowever, as relationships deteriorate, private feelings become public ammunition, and governments exploit compulsory honesty, Veridian descends into hostility and isolation. Elias must confront the uncomfortable truth that honesty without compassion can become another form of cruelty, and that a better society requires not only truth, but empathy, discretion, forgiveness and the freedom to choose how we treat one another.",
+    "trackIds": [
+      "fe640963-929a-4757-953f-3c1a9022f67c",
+      "587de0d1-717b-4157-b6f2-33fa682a53af",
+      "f15366d3-fe37-4a50-81e2-937480d1d70f",
+      "2c1f5d8d-8d01-441e-abdf-72841588b94d",
+      "fee69f50-6d0b-42d7-b5cc-40b01bb29e16",
+      "ffca79c0-c0cc-4771-a188-a8dcbaf3853e",
+      "eda35a7c-29c9-45b6-b927-20561d952c51",
+      "c7302dfb-456b-4302-be6d-e8e2eeec3779",
+      "30bb29bb-04f9-4a3d-a4a0-ae79f4f405c5",
+      "fe0c32b4-161d-4a0c-b15f-b95c5c4837d2"
+    ],
+    "tracks": [
+      {
+        "id": "fe640963-929a-4757-953f-3c1a9022f67c",
+        "title": "A Civilization Built on Lies",
+        "url": "https://suno.com/song/fe640963-929a-4757-953f-3c1a9022f67c",
+        "createdAt": "2026-12-27T23:17:53.337Z",
+        "durationSeconds": 146,
+        "imageUrl": "https://cdn2.suno.ai/image_d13f0c67-f188-44c1-93b0-05f4e3c1c6ab.jpeg"
+      },
+      {
+        "id": "587de0d1-717b-4157-b6f2-33fa682a53af",
+        "title": "Activate the Verity Field",
+        "url": "https://suno.com/song/587de0d1-717b-4157-b6f2-33fa682a53af",
+        "createdAt": "2026-12-27T23:19:03.063Z",
+        "durationSeconds": 129.92,
+        "imageUrl": "https://cdn2.suno.ai/image_d13f0c67-f188-44c1-93b0-05f4e3c1c6ab.jpeg"
+      },
+      {
+        "id": "f15366d3-fe37-4a50-81e2-937480d1d70f",
+        "title": "The First Honest Morning",
+        "url": "https://suno.com/song/f15366d3-fe37-4a50-81e2-937480d1d70f",
+        "createdAt": "2026-12-27T23:22:36.524Z",
+        "durationSeconds": 151.92,
+        "imageUrl": "https://cdn2.suno.ai/image_d13f0c67-f188-44c1-93b0-05f4e3c1c6ab.jpeg"
+      },
+      {
+        "id": "2c1f5d8d-8d01-441e-abdf-72841588b94d",
+        "title": "Hatred Carried On",
+        "url": "https://suno.com/song/2c1f5d8d-8d01-441e-abdf-72841588b94d",
+        "createdAt": "2026-12-27T23:29:57.773Z",
+        "durationSeconds": 136.4,
+        "imageUrl": "https://cdn2.suno.ai/image_d13f0c67-f188-44c1-93b0-05f4e3c1c6ab.jpeg"
+      },
+      {
+        "id": "fee69f50-6d0b-42d7-b5cc-40b01bb29e16",
+        "title": "The Truth According to You",
+        "url": "https://suno.com/song/fee69f50-6d0b-42d7-b5cc-40b01bb29e16",
+        "createdAt": "2026-12-27T23:31:39.746Z",
+        "durationSeconds": 157.92,
+        "imageUrl": "https://cdn2.suno.ai/image_d13f0c67-f188-44c1-93b0-05f4e3c1c6ab.jpeg"
+      },
+      {
+        "id": "ffca79c0-c0cc-4771-a188-a8dcbaf3853e",
+        "title": "Silence is Suspicious",
+        "url": "https://suno.com/song/ffca79c0-c0cc-4771-a188-a8dcbaf3853e",
+        "createdAt": "2026-12-27T23:33:16.507Z",
+        "durationSeconds": 141.6,
+        "imageUrl": "https://cdn2.suno.ai/image_d13f0c67-f188-44c1-93b0-05f4e3c1c6ab.jpeg"
+      },
+      {
+        "id": "eda35a7c-29c9-45b6-b927-20561d952c51",
+        "title": "I Choose You Now",
+        "url": "https://suno.com/song/eda35a7c-29c9-45b6-b927-20561d952c51",
+        "createdAt": "2026-12-27T23:34:56.229Z",
+        "durationSeconds": 126,
+        "imageUrl": "https://cdn2.suno.ai/image_d13f0c67-f188-44c1-93b0-05f4e3c1c6ab.jpeg"
+      },
+      {
+        "id": "c7302dfb-456b-4302-be6d-e8e2eeec3779",
+        "title": "The Kindness of Truth",
+        "url": "https://suno.com/song/c7302dfb-456b-4302-be6d-e8e2eeec3779",
+        "createdAt": "2026-12-27T23:37:44.613Z",
+        "durationSeconds": 136.8,
+        "imageUrl": "https://cdn2.suno.ai/image_d13f0c67-f188-44c1-93b0-05f4e3c1c6ab.jpeg"
+      },
+      {
+        "id": "30bb29bb-04f9-4a3d-a4a0-ae79f4f405c5",
+        "title": "Switch Off The Field",
+        "url": "https://suno.com/song/30bb29bb-04f9-4a3d-a4a0-ae79f4f405c5",
+        "createdAt": "2026-12-27T23:38:53.160Z",
+        "durationSeconds": 141.2,
+        "imageUrl": "https://cdn2.suno.ai/image_d13f0c67-f188-44c1-93b0-05f4e3c1c6ab.jpeg"
+      },
+      {
+        "id": "fe0c32b4-161d-4a0c-b15f-b95c5c4837d2",
+        "title": "The City Where Nobody Lies",
+        "url": "https://suno.com/song/fe0c32b4-161d-4a0c-b15f-b95c5c4837d2",
+        "createdAt": "2026-12-27T23:39:57.347Z",
+        "durationSeconds": 178.8,
+        "imageUrl": "https://cdn2.suno.ai/image_d13f0c67-f188-44c1-93b0-05f4e3c1c6ab.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "3afe23b8-9231-47cc-bfe8-be1c81b37a33",
+    "name": "The God Who Wanted To Be Human",
+    "resourceType": "album",
+    "url": "https://suno.com/album/3afe23b8-9231-47cc-bfe8-be1c81b37a33",
+    "imageUrl": "https://cdn2.suno.ai/image_1197b047-7ecc-4452-bcd6-a3f36d13a6c6.jpeg",
+    "songCount": 10,
+    "durationSeconds": 1688,
+    "description": "Tavren, an immortal celestial being who has witnessed the birth and destruction of countless civilizations, grows fascinated by humanity's ability to find meaning in its brief and imperfect existence. Surrendering his divine powers, he descends to Earth to experience physical sensations, friendship, desire, love and the uncertainty of being mortal.\nWhen he experiences the devastating loss of someone he loves, he questions whether humanity's suffering is worth enduring. Offered the opportunity to reclaim his immortality, Tavren must decide whether an eternity of invulnerability is worth sacrificing the extraordinary privilege of being human.",
+    "trackIds": [
+      "618555d0-1078-43a6-9f57-6925ccbdc6c3",
+      "a5dcf24b-f0b4-4317-b02d-2213c2e4e679",
+      "71f905fb-1b32-4f3e-b30f-3311893547d4",
+      "361952b4-f73d-4bfc-b812-1d48e6a6ec7e",
+      "d0d7fb19-32a3-44bc-a270-c7534527bc10",
+      "7a43b74e-aebb-434d-8219-603cb936a6d5",
+      "ded34bad-6539-4c1b-895a-853cbb6b650d",
+      "562d3feb-0ed2-4965-be8d-5124f82e373a",
+      "a6e82400-0891-4819-a58a-057c5f755928",
+      "20c387e7-3bc1-48e1-b839-43391f0f2b98"
+    ],
+    "tracks": [
+      {
+        "id": "618555d0-1078-43a6-9f57-6925ccbdc6c3",
+        "title": "The Loneliness of Omnipotence",
+        "url": "https://suno.com/song/618555d0-1078-43a6-9f57-6925ccbdc6c3",
+        "createdAt": "2026-12-27T20:23:48.231Z",
+        "durationSeconds": 207.2,
+        "imageUrl": "https://cdn2.suno.ai/image_1197b047-7ecc-4452-bcd6-a3f36d13a6c6.jpeg"
+      },
+      {
+        "id": "a5dcf24b-f0b4-4317-b02d-2213c2e4e679",
+        "title": "Sever the Infinite",
+        "url": "https://suno.com/song/a5dcf24b-f0b4-4317-b02d-2213c2e4e679",
+        "createdAt": "2026-12-27T20:42:02.254Z",
+        "durationSeconds": 150.8,
+        "imageUrl": "https://cdn2.suno.ai/image_1197b047-7ecc-4452-bcd6-a3f36d13a6c6.jpeg"
+      },
+      {
+        "id": "71f905fb-1b32-4f3e-b30f-3311893547d4",
+        "title": "The First Taste of Rain",
+        "url": "https://suno.com/song/71f905fb-1b32-4f3e-b30f-3311893547d4",
+        "createdAt": "2026-12-27T20:56:02.750Z",
+        "durationSeconds": 139.16,
+        "imageUrl": "https://cdn2.suno.ai/image_1197b047-7ecc-4452-bcd6-a3f36d13a6c6.jpeg"
+      },
+      {
+        "id": "361952b4-f73d-4bfc-b812-1d48e6a6ec7e",
+        "title": "The Beauty of Not Knowing",
+        "url": "https://suno.com/song/361952b4-f73d-4bfc-b812-1d48e6a6ec7e",
+        "createdAt": "2026-12-27T20:56:41.715Z",
+        "durationSeconds": 170,
+        "imageUrl": "https://cdn2.suno.ai/image_1197b047-7ecc-4452-bcd6-a3f36d13a6c6.jpeg"
+      },
+      {
+        "id": "d0d7fb19-32a3-44bc-a270-c7534527bc10",
+        "title": "Somebody Who Chose Me",
+        "url": "https://suno.com/song/d0d7fb19-32a3-44bc-a270-c7534527bc10",
+        "createdAt": "2026-12-27T20:57:47.919Z",
+        "durationSeconds": 159.6,
+        "imageUrl": "https://cdn2.suno.ai/image_1197b047-7ecc-4452-bcd6-a3f36d13a6c6.jpeg"
+      },
+      {
+        "id": "7a43b74e-aebb-434d-8219-603cb936a6d5",
+        "title": "A Body Made of Years",
+        "url": "https://suno.com/song/7a43b74e-aebb-434d-8219-603cb936a6d5",
+        "createdAt": "2026-12-27T21:01:04.628Z",
+        "durationSeconds": 175.88,
+        "imageUrl": "https://cdn2.suno.ai/image_1197b047-7ecc-4452-bcd6-a3f36d13a6c6.jpeg"
+      },
+      {
+        "id": "ded34bad-6539-4c1b-895a-853cbb6b650d",
+        "title": "The God Who Couldn't Save You",
+        "url": "https://suno.com/song/ded34bad-6539-4c1b-895a-853cbb6b650d",
+        "createdAt": "2026-12-27T21:16:59.896Z",
+        "durationSeconds": 177.2,
+        "imageUrl": "https://cdn2.suno.ai/image_1197b047-7ecc-4452-bcd6-a3f36d13a6c6.jpeg"
+      },
+      {
+        "id": "562d3feb-0ed2-4965-be8d-5124f82e373a",
+        "title": "Creation Is Not Resurrection",
+        "url": "https://suno.com/song/562d3feb-0ed2-4965-be8d-5124f82e373a",
+        "createdAt": "2026-12-27T21:17:59.918Z",
+        "durationSeconds": 155,
+        "imageUrl": "https://cdn2.suno.ai/image_1197b047-7ecc-4452-bcd6-a3f36d13a6c6.jpeg"
+      },
+      {
+        "id": "a6e82400-0891-4819-a58a-057c5f755928",
+        "title": "Let Me Keep My Sorrow",
+        "url": "https://suno.com/song/a6e82400-0891-4819-a58a-057c5f755928",
+        "createdAt": "2026-12-27T21:19:44.300Z",
+        "durationSeconds": 177.6,
+        "imageUrl": "https://cdn2.suno.ai/image_1197b047-7ecc-4452-bcd6-a3f36d13a6c6.jpeg"
+      },
+      {
+        "id": "20c387e7-3bc1-48e1-b839-43391f0f2b98",
+        "title": "The God Who Wanted to Be",
+        "url": "https://suno.com/song/20c387e7-3bc1-48e1-b839-43391f0f2b98",
+        "createdAt": "2026-12-27T21:20:45.938Z",
+        "durationSeconds": 175.56,
+        "imageUrl": "https://cdn2.suno.ai/image_1197b047-7ecc-4452-bcd6-a3f36d13a6c6.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "a7b209b6-a5e3-40f9-9b3f-cfcc68274407",
+    "name": "The Museum of Impossible Futures",
+    "resourceType": "album",
+    "url": "https://suno.com/album/a7b209b6-a5e3-40f9-9b3f-cfcc68274407",
+    "imageUrl": "https://cdn2.suno.ai/image_9629e8ed-46fe-456a-906e-13b3c49ef4d4.jpeg",
+    "songCount": 10,
+    "durationSeconds": 1661.08,
+    "description": "One evening, a man discovers a mysterious museum containing living exhibits of alternate realities created by the choices he never made. He witnesses former loves that could have endured, dreams that could have been realized, families that might have existed and extraordinary accomplishments that were never his.\nAs he becomes increasingly dissatisfied with his own existence, the museum reveals the tragedies he unknowingly avoided and the beautiful experiences he would have sacrificed by choosing differently. When offered the opportunity to exchange his reality for another, he must decide whether to pursue an imagined perfect existence or embrace the unpredictable beauty of the life he already has.",
+    "trackIds": [
+      "f4d08e49-88cf-45e4-aa80-7cdf4ffd244b",
+      "c519e718-2065-4d57-90d1-d2b71fc42ae6",
+      "6b8280b3-c562-4ae9-9970-5b5655c8f964",
+      "d4e08764-a87a-4754-a28e-7c4204a1f5b6",
+      "b452339c-abae-4bad-8bcd-b8d4d1109467",
+      "2f17c16e-f7fe-43c7-bda5-e1197ffa9d3b",
+      "292b134e-de3b-4973-bb8e-5762b7989e78",
+      "05e21f60-b84a-4f17-b4ed-7f5ccce53725",
+      "4fe0065b-39da-4205-8931-8adccf03843e",
+      "bacaae83-2497-4e2b-b510-1e553f53ed42"
+    ],
+    "tracks": [
+      {
+        "id": "f4d08e49-88cf-45e4-aa80-7cdf4ffd244b",
+        "title": "Museum After Midnight",
+        "url": "https://suno.com/song/f4d08e49-88cf-45e4-aa80-7cdf4ffd244b",
+        "createdAt": "2026-12-27T15:17:45.115Z",
+        "durationSeconds": 146.4,
+        "imageUrl": "https://cdn2.suno.ai/image_9629e8ed-46fe-456a-906e-13b3c49ef4d4.jpeg"
+      },
+      {
+        "id": "c519e718-2065-4d57-90d1-d2b71fc42ae6",
+        "title": "The Answer Was Yes",
+        "url": "https://suno.com/song/c519e718-2065-4d57-90d1-d2b71fc42ae6",
+        "createdAt": "2026-12-27T15:19:44.956Z",
+        "durationSeconds": 171.2,
+        "imageUrl": "https://cdn2.suno.ai/image_9629e8ed-46fe-456a-906e-13b3c49ef4d4.jpeg"
+      },
+      {
+        "id": "6b8280b3-c562-4ae9-9970-5b5655c8f964",
+        "title": "The Song the World Remembered",
+        "url": "https://suno.com/song/6b8280b3-c562-4ae9-9970-5b5655c8f964",
+        "createdAt": "2026-12-27T15:21:11.913Z",
+        "durationSeconds": 127.96,
+        "imageUrl": "https://cdn2.suno.ai/image_9629e8ed-46fe-456a-906e-13b3c49ef4d4.jpeg"
+      },
+      {
+        "id": "d4e08764-a87a-4754-a28e-7c4204a1f5b6",
+        "title": "The Birthday I Never Attended",
+        "url": "https://suno.com/song/d4e08764-a87a-4754-a28e-7c4204a1f5b6",
+        "createdAt": "2026-12-27T15:22:32.602Z",
+        "durationSeconds": 160.8,
+        "imageUrl": "https://cdn2.suno.ai/image_9629e8ed-46fe-456a-906e-13b3c49ef4d4.jpeg"
+      },
+      {
+        "id": "b452339c-abae-4bad-8bcd-b8d4d1109467",
+        "title": "Exhibit of the Unfortunate",
+        "url": "https://suno.com/song/b452339c-abae-4bad-8bcd-b8d4d1109467",
+        "createdAt": "2026-12-27T15:25:00.571Z",
+        "durationSeconds": 186,
+        "imageUrl": "https://cdn2.suno.ai/image_9629e8ed-46fe-456a-906e-13b3c49ef4d4.jpeg"
+      },
+      {
+        "id": "2f17c16e-f7fe-43c7-bda5-e1197ffa9d3b",
+        "title": "Exhibit of the Unfortunate",
+        "url": "https://suno.com/song/2f17c16e-f7fe-43c7-bda5-e1197ffa9d3b",
+        "createdAt": "2026-12-27T15:27:07.702Z",
+        "durationSeconds": 189.56,
+        "imageUrl": "https://cdn2.suno.ai/image_9629e8ed-46fe-456a-906e-13b3c49ef4d4.jpeg"
+      },
+      {
+        "id": "292b134e-de3b-4973-bb8e-5762b7989e78",
+        "title": "The Man Behind the Glass",
+        "url": "https://suno.com/song/292b134e-de3b-4973-bb8e-5762b7989e78",
+        "createdAt": "2026-12-27T15:28:53.715Z",
+        "durationSeconds": 161.96,
+        "imageUrl": "https://cdn2.suno.ai/image_9629e8ed-46fe-456a-906e-13b3c49ef4d4.jpeg"
+      },
+      {
+        "id": "05e21f60-b84a-4f17-b4ed-7f5ccce53725",
+        "title": "The Curator's Bargain",
+        "url": "https://suno.com/song/05e21f60-b84a-4f17-b4ed-7f5ccce53725",
+        "createdAt": "2026-12-27T15:30:51.898Z",
+        "durationSeconds": 166.4,
+        "imageUrl": "https://cdn2.suno.ai/image_9629e8ed-46fe-456a-906e-13b3c49ef4d4.jpeg"
+      },
+      {
+        "id": "4fe0065b-39da-4205-8931-8adccf03843e",
+        "title": "The Empty Exhibition",
+        "url": "https://suno.com/song/4fe0065b-39da-4205-8931-8adccf03843e",
+        "createdAt": "2026-12-27T15:33:06.220Z",
+        "durationSeconds": 180.8,
+        "imageUrl": "https://cdn2.suno.ai/image_9629e8ed-46fe-456a-906e-13b3c49ef4d4.jpeg"
+      },
+      {
+        "id": "bacaae83-2497-4e2b-b510-1e553f53ed42",
+        "title": "The Museum of Impossible Futures",
+        "url": "https://suno.com/song/bacaae83-2497-4e2b-b510-1e553f53ed42",
+        "createdAt": "2026-12-27T15:36:37.961Z",
+        "durationSeconds": 170,
+        "imageUrl": "https://cdn2.suno.ai/image_9629e8ed-46fe-456a-906e-13b3c49ef4d4.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "c5770ccd-f656-4ec7-82bb-006bcd81a1c1",
+    "name": "Every Turn Leads To Me",
+    "resourceType": "album",
+    "url": "https://suno.com/album/c5770ccd-f656-4ec7-82bb-006bcd81a1c1",
+    "imageUrl": "https://cdn2.suno.ai/image_0ade3205-b045-4eb1-9b67-b6d6693a2eca.jpeg",
+    "songCount": 10,
+    "durationSeconds": 1466.68,
+    "description": "A man awakens inside an immense, supernatural labyrinth with no memory of how he arrived. Each winding path confronts him with a different dimension of himself: former loves, unrealized relationships, feelings of inadequacy, uncontrollable impulses, narcissistic desires, genuine compassion and the guilt of hurting those he cherishes.\nAs the labyrinth becomes increasingly hostile, he discovers that every attempt to escape his imperfections brings him deeper into its darkness. His only way out is to embrace the entirety of who he is, accepting his contradictions without surrendering his responsibility to become a better person.",
+    "trackIds": [
+      "b439b10d-f354-4b2c-b451-9b086c760550",
+      "2d34f186-0947-4f01-89d8-507f08a426d6",
+      "546061b9-abcd-4de5-bc15-929c626d646b",
+      "23e0d771-b677-4a43-a3bc-486d7816ab4b",
+      "b510be5e-8de7-441e-8b21-68849dacad5b",
+      "0f65cdc2-7b9c-45f6-bf28-81f1ea59d209",
+      "3f506914-c195-4d9a-8965-28916408ce56",
+      "d27d2127-a17f-41cb-ba58-54c3cdc1a811",
+      "d98e5a58-b429-4f87-bb38-ecc918c9e5d6",
+      "6588d4a2-186b-4913-b63e-33b6013541f4"
+    ],
+    "tracks": [
+      {
+        "id": "b439b10d-f354-4b2c-b451-9b086c760550",
+        "title": "Where the Walls Begin",
+        "url": "https://suno.com/song/b439b10d-f354-4b2c-b451-9b086c760550",
+        "createdAt": "2026-12-27T05:42:14.260Z",
+        "durationSeconds": 139.6,
+        "imageUrl": "https://cdn2.suno.ai/image_0ade3205-b045-4eb1-9b67-b6d6693a2eca.jpeg"
+      },
+      {
+        "id": "2d34f186-0947-4f01-89d8-507f08a426d6",
+        "title": "Garden of Former Lovers",
+        "url": "https://suno.com/song/2d34f186-0947-4f01-89d8-507f08a426d6",
+        "createdAt": "2026-12-27T05:44:29.804Z",
+        "durationSeconds": 131.6,
+        "imageUrl": "https://cdn2.suno.ai/image_0ade3205-b045-4eb1-9b67-b6d6693a2eca.jpeg"
+      },
+      {
+        "id": "546061b9-abcd-4de5-bc15-929c626d646b",
+        "title": "The People We Almost Became",
+        "url": "https://suno.com/song/546061b9-abcd-4de5-bc15-929c626d646b",
+        "createdAt": "2026-12-27T05:46:21.497Z",
+        "durationSeconds": 172.76,
+        "imageUrl": "https://cdn2.suno.ai/image_0ade3205-b045-4eb1-9b67-b6d6693a2eca.jpeg"
+      },
+      {
+        "id": "23e0d771-b677-4a43-a3bc-486d7816ab4b",
+        "title": "The Life I Never Deserved",
+        "url": "https://suno.com/song/23e0d771-b677-4a43-a3bc-486d7816ab4b",
+        "createdAt": "2026-12-27T05:49:13.768Z",
+        "durationSeconds": 132,
+        "imageUrl": "https://cdn2.suno.ai/image_0ade3205-b045-4eb1-9b67-b6d6693a2eca.jpeg"
+      },
+      {
+        "id": "b510be5e-8de7-441e-8b21-68849dacad5b",
+        "title": "Before I Think",
+        "url": "https://suno.com/song/b510be5e-8de7-441e-8b21-68849dacad5b",
+        "createdAt": "2026-12-27T05:50:39.443Z",
+        "durationSeconds": 119.16,
+        "imageUrl": "https://cdn2.suno.ai/image_0ade3205-b045-4eb1-9b67-b6d6693a2eca.jpeg"
+      },
+      {
+        "id": "0f65cdc2-7b9c-45f6-bf28-81f1ea59d209",
+        "title": "The Saint and the Idol",
+        "url": "https://suno.com/song/0f65cdc2-7b9c-45f6-bf28-81f1ea59d209",
+        "createdAt": "2026-12-27T05:52:28.272Z",
+        "durationSeconds": 150.76,
+        "imageUrl": "https://cdn2.suno.ai/image_0ade3205-b045-4eb1-9b67-b6d6693a2eca.jpeg"
+      },
+      {
+        "id": "3f506914-c195-4d9a-8965-28916408ce56",
+        "title": "Statues Applaud",
+        "url": "https://suno.com/song/3f506914-c195-4d9a-8965-28916408ce56",
+        "createdAt": "2026-12-27T05:53:44.707Z",
+        "durationSeconds": 131.6,
+        "imageUrl": "https://cdn2.suno.ai/image_0ade3205-b045-4eb1-9b67-b6d6693a2eca.jpeg"
+      },
+      {
+        "id": "d27d2127-a17f-41cb-ba58-54c3cdc1a811",
+        "title": "The Trial That Never Ends",
+        "url": "https://suno.com/song/d27d2127-a17f-41cb-ba58-54c3cdc1a811",
+        "createdAt": "2026-12-27T05:56:48.325Z",
+        "durationSeconds": 154,
+        "imageUrl": "https://cdn2.suno.ai/image_0ade3205-b045-4eb1-9b67-b6d6693a2eca.jpeg"
+      },
+      {
+        "id": "d98e5a58-b429-4f87-bb38-ecc918c9e5d6",
+        "title": "Enemy Beneath My Skin",
+        "url": "https://suno.com/song/d98e5a58-b429-4f87-bb38-ecc918c9e5d6",
+        "createdAt": "2026-12-27T06:00:58.372Z",
+        "durationSeconds": 152.8,
+        "imageUrl": "https://cdn2.suno.ai/image_0ade3205-b045-4eb1-9b67-b6d6693a2eca.jpeg"
+      },
+      {
+        "id": "6588d4a2-186b-4913-b63e-33b6013541f4",
+        "title": "Every Turn Leads to Me",
+        "url": "https://suno.com/song/6588d4a2-186b-4913-b63e-33b6013541f4",
+        "createdAt": "2026-12-27T06:02:37.967Z",
+        "durationSeconds": 182.4,
+        "imageUrl": "https://cdn2.suno.ai/image_0ade3205-b045-4eb1-9b67-b6d6693a2eca.jpeg"
+      }
+    ]
+  },
+  {
     "id": "707f555e-c119-4821-ad5c-b0b11b0233f1",
     "name": "The Light Beneath the Ruins",
     "resourceType": "album",
