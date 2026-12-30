@@ -1085,7 +1085,7 @@ const defaultChords = [
   .spice-row button { padding:.35rem .65rem; min-height:2rem; font-size:.7rem; }
   .fx-mini { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.4rem .75rem; }
   .fx-mini input[type="range"] { width:100%; accent-color:var(--acoustic); }
-  .vl-graph { margin-top:.8rem; border:1px solid var(--rule-soft); border-radius:.35rem; background:var(--night-900); padding:.25rem; }
+  .vl-graph { margin-top:.8rem; border:1px solid var(--rule-soft); border-radius:.35rem; background:var(--night-900); padding:.25rem; overflow-x:auto; }
   .chord-symbol { font-size:1.35rem; color:var(--ink); font-family:var(--display, var(--sans)); }
   .slot-audition { padding:.35rem .7rem; min-height:2rem; font-size:.72rem; }
   .chord-notes { margin:0; color:var(--electronic); font:600 .76rem/1.3 var(--mono); min-height:1.1em; }
@@ -1095,8 +1095,12 @@ const defaultChords = [
   .export .export-result { grid-column:1 / -1; color:var(--electronic); font:600 .78rem/1.4 var(--mono); min-height:1.2em; margin:0; }
   @media (max-width:960px) { .chord-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .export { grid-template-columns:1fr; } }
   @media (max-width:640px) {
-    .controls-grid, .chord-grid { grid-template-columns:1fr; }
+    .controls-grid, .chord-grid, .fx-mini { grid-template-columns:1fr; }
     .tool-status { text-align:left; flex-basis:100%; }
-    .rack, .sequencer, .export, .library, .tool-bar { padding:1rem; }
+    .rack, .sequencer, .export, .library, .tool-bar { padding:.9rem; }
+    .tool-bar > label, .slot-transport > label { flex:1 1 7.5rem; min-width:0; }
+    .tool-bar select, .tool-bar input[type="number"], .slot-transport select { width:100%; }
+    .export-row > button { flex:1 1 8.5rem; }
+    .slot-audition, .spice-row button { min-height:2.5rem; }
   }
 </style>

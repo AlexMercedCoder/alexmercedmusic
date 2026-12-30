@@ -347,8 +347,8 @@ const meters = [
   .workbench__head h2 { margin-bottom:.6rem; }
   .workbench__head p:last-child { color:var(--ink-soft); margin:0; }
   .workbench__status { font:650 .72rem/1 var(--mono); color:var(--ai) !important; white-space:nowrap; }
-  .workbench__tabs { display:flex; gap:0; overflow:auto; border-block:1px solid var(--rule); }
-  .workbench__tabs button { appearance:none; border:0; border-right:1px solid var(--rule); background:var(--night-700); color:var(--ink-soft); padding:.85rem 1rem; font:650 .74rem/1 var(--mono); white-space:nowrap; cursor:pointer; }
+  .workbench__tabs { display:flex; gap:0; overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; border-block:1px solid var(--rule); }
+  .workbench__tabs button { appearance:none; border:0; border-right:1px solid var(--rule); background:var(--night-700); color:var(--ink-soft); padding:.85rem 1rem; font:650 .74rem/1 var(--mono); white-space:nowrap; cursor:pointer; scroll-snap-align:start; min-height:2.75rem; }
   .workbench__tabs button.is-active { background:color-mix(in srgb, var(--ai) 15%, var(--night-800)); color:var(--ai); }
   .workbench__panel { padding:1.5rem; }
   .control-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:1rem; }
@@ -375,7 +375,7 @@ const meters = [
   .lyric-lab { display:grid; gap:1rem; }
   .lyric-lab textarea { width:100%; border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.75rem; font:500 .86rem/1.45 var(--mono); resize:vertical; }
   .lyr-list { display:grid; gap:.35rem; margin-top:.6rem; }
-  .lyr-row { display:flex; justify-content:space-between; gap:1rem; padding:.45rem .7rem; border:1px solid var(--rule-soft); border-radius:.3rem; background:var(--night-900); font-size:.84rem; color:var(--ink-soft); }
+  .lyr-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem 1rem; padding:.45rem .7rem; border:1px solid var(--rule-soft); border-radius:.3rem; background:var(--night-900); font-size:.84rem; color:var(--ink-soft); }
   .lyr-row b { color:var(--electronic); font-family:var(--mono); white-space:nowrap; }
   .lyr-tag { border-color:var(--ai); color:var(--ai); }
   .lyr-cue { color:var(--ink-faint); }
@@ -385,5 +385,5 @@ const meters = [
   .diagnosis h3 { margin-bottom:.6rem; color:var(--ai); }
   .diagnosis p { color:var(--ink-soft); margin:0; }
   @media (max-width:900px) { .control-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
-  @media (max-width:600px) { .workbench__head { display:block; } .workbench__status { margin-top:1rem !important; } .control-grid, .output-grid { grid-template-columns:1fr; } .span-2 { grid-column:auto; } }
+  @media (max-width:600px) { .workbench__head { display:block; padding:1rem; } .workbench__panel { padding:1rem; } .workbench__status { margin-top:.75rem !important; white-space:normal; } .control-grid, .compact-controls, .output-grid { grid-template-columns:1fr; } .span-2 { grid-column:auto; } }
 </style>

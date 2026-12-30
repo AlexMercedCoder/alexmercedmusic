@@ -363,5 +363,12 @@ const defaultChords = [{ root: 'C', type: 'maj' }, { root: 'G', type: 'maj' }, {
   .export { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:1rem 2rem; align-items:end; border-bottom:0; }
   .export .export-result { grid-column:1 / -1; color:var(--electronic); font:600 .78rem/1.4 var(--mono); min-height:1.2em; margin:0; }
   @media (max-width:860px) { .chord-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .export { grid-template-columns:1fr; } }
-  @media (max-width:560px) { .chord-grid { grid-template-columns:1fr; } .tool-status { text-align:left; flex-basis:100%; } }
+  @media (max-width:560px) {
+    .chord-grid { grid-template-columns:1fr; }
+    .tool-status { text-align:left; flex-basis:100%; }
+    .rack, .export, .tool-bar { padding:.9rem; }
+    .tool-bar > label { flex:1 1 7.5rem; min-width:0; }
+    .tool-bar select, .tool-bar input[type="number"] { width:100%; }
+    .export-row > button { flex:1 1 8.5rem; }
+  }
 </style>

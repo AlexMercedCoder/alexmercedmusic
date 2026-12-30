@@ -111,7 +111,7 @@ const drumRows = [
         <button type="button" data-gb-action="clear-drums">Clear drums</button>
       </div>
     </div>
-    <div class="drum-scroll">
+    <div class="drum-scroll" tabindex="0" role="region" aria-label="4-bar drum step sequencer">
       <div class="drum-grid" data-gb-drum-grid>
         {drumRows.map(([rowId, label]) => (
           <>
@@ -137,8 +137,8 @@ const drumRows = [
         <button type="button" data-gb-action="clear-bass">Clear bass</button>
       </div>
     </div>
-    <p class="roll-hint">Click any cell to add a bass note, click an existing note to remove it. Highlighted rows match the active key and each bar's chord.</p>
-    <div class="roll-wrap">
+    <p class="roll-hint">Click or tap any cell to add a bass note, or tap an existing note to remove it. On touch screens, swipe horizontally to scroll all 4 bars. Highlighted rows match the active key and each bar's chord.</p>
+    <div class="roll-wrap" tabindex="0" role="region" aria-label="Bass line piano roll">
       <canvas class="gb-roll" data-gb-roll="bass" width="960" height="240" aria-label="Bass piano roll"></canvas>
     </div>
   </section>
@@ -153,8 +153,8 @@ const drumRows = [
         <button type="button" data-gb-action="clear-lead">Clear lead</button>
       </div>
     </div>
-    <p class="roll-hint">Click any cell to add a lead note, click an existing note to remove it. Scale and chord tones are highlighted.</p>
-    <div class="roll-wrap">
+    <p class="roll-hint">Click or tap any cell to add a lead note, or tap an existing note to remove it. On touch screens, swipe horizontally to scroll all 4 bars. Scale and chord tones are highlighted.</p>
+    <div class="roll-wrap" tabindex="0" role="region" aria-label="Lead line piano roll">
       <canvas class="gb-roll" data-gb-roll="lead" width="960" height="260" aria-label="Lead piano roll"></canvas>
     </div>
   </section>
@@ -448,16 +448,16 @@ const drumRows = [
       return { fileName: name, format: 'wav', bytes: wav.length };
     };
 
-    // Piano roll pointer interaction
+    // Piano roll pointer interaction (touch-safe: swiping to scroll does not toggle notes)
     const wireRoll = (which) => {
       const cfg = ROLL_CFG[which];
-      cfg.canvas.addEventListener('pointerdown', (e) => {
+      const toggleAt = (clientX, clientY) => {
         if (!mod || !groove) return;
         const rect = cfg.canvas.getBoundingClientRect();
         const scaleX = cfg.canvas.width / rect.width;
         const scaleY = cfg.canvas.height / rect.height;
-        const x = (e.clientX - rect.left) * scaleX;
-        const y = (e.clientY - rect.top) * scaleY;
+        const x = (clientX - rect.left) * scaleX;
+        const y = (clientY - rect.top) * scaleY;
         const keyW = 46;
         if (x < keyW) return;
         const rows = cfg.maxMidi - cfg.minMidi + 1;
@@ -474,7 +474,22 @@ const drumRows = [
           list.push({ pitch, step, length: len, velocity: 0.85 });
         }
         syncUI();
+      };
+      let touchDown = null;
+      cfg.canvas.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch') {
+          touchDown = { id: e.pointerId, x: e.clientX, y: e.clientY };
+          return;
+        }
+        toggleAt(e.clientX, e.clientY);
       });
+      cfg.canvas.addEventListener('pointerup', (e) => {
+        if (!touchDown || e.pointerId !== touchDown.id) return;
+        const dist = Math.hypot(e.clientX - touchDown.x, e.clientY - touchDown.y);
+        touchDown = null;
+        if (dist < 10) toggleAt(e.clientX, e.clientY);
+      });
+      cfg.canvas.addEventListener('pointercancel', () => { touchDown = null; });
     };
     wireRoll('bass');
     wireRoll('lead');
@@ -828,22 +843,32 @@ const drumRows = [
   .chord-head { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; }
   .chord-head strong { font-size:1.25rem; color:var(--ink); }
   .chord-notes { color:var(--electronic); font:600 .7rem/1.2 var(--mono); }
-  .bar-tabs { display:flex; gap:.25rem; }
+  .bar-tabs { display:flex; flex-wrap:wrap; gap:.25rem; }
   .bar-tabs button.is-active { background:color-mix(in srgb, var(--electronic) 22%, var(--night-800)); border-color:var(--electronic); color:var(--electronic); }
-  .drum-scroll { overflow-x:auto; }
+  .drum-scroll { overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; }
   .drum-grid { display:grid; grid-template-columns:6rem minmax(32rem, 1fr); gap:.4rem .6rem; align-items:center; }
-  .drum-label { color:var(--ink); font:700 .74rem/1 var(--mono); }
+  .drum-label { position:sticky; left:0; z-index:2; background:var(--night-800); padding:.2rem .4rem .2rem 0; color:var(--ink); font:700 .74rem/1 var(--mono); }
   .drum-steps { display:grid; grid-template-columns:repeat(16, minmax(1.6rem, 1fr)); gap:.22rem; }
-  .dstep { height:2.1rem; padding:0; min-height:2.1rem; border-radius:.28rem; background:var(--night-900); border-color:var(--rule-soft); }
+  .dstep { height:2.1rem; padding:0; min-height:2.1rem; border-radius:.28rem; background:var(--night-900); border-color:var(--rule-soft); touch-action:manipulation; }
   .dstep--beat { background:var(--night-700); }
   .dstep[data-level="1"] { background:color-mix(in srgb, var(--electronic) 55%, var(--night-800)); border-color:var(--electronic); }
   .dstep[data-level="2"] { background:var(--electronic); border-color:var(--ink); box-shadow:inset 0 0 0 2px var(--night-900); }
   .dstep.is-now { outline:2px solid var(--acoustic); outline-offset:1px; }
-  .roll-wrap { overflow-x:auto; border:1px solid var(--rule); border-radius:var(--radius); background:#080c11; }
-  .gb-roll { display:block; width:100%; min-width:44rem; height:auto; cursor:crosshair; }
+  .roll-wrap { overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; border:1px solid var(--rule); border-radius:var(--radius); background:#080c11; }
+  .gb-roll { display:block; width:100%; min-width:44rem; height:auto; cursor:crosshair; touch-action:pan-x pan-y; }
   .export { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:1rem 2rem; align-items:end; border-bottom:0; }
   .export p { margin:.35rem 0 0; color:var(--ink-soft); font-size:.86rem; }
   .export .export-result { grid-column:1 / -1; color:var(--electronic); font:600 .78rem/1.4 var(--mono); min-height:1.2em; margin:0; }
   @media (max-width:960px) { .mix-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .chord-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .export { grid-template-columns:1fr; } }
-  @media (max-width:560px) { .mix-grid, .chord-grid { grid-template-columns:1fr; } .tool-status { text-align:left; flex-basis:100%; } }
+  @media (max-width:640px) {
+    .rack, .library, .export, .tool-bar { padding:.9rem; }
+    .tool-bar > label, .slot-transport > label { flex:1 1 7.5rem; min-width:0; }
+    .tool-bar select, .tool-bar input[type="number"], .slot-transport select { width:100%; }
+    .tool-status { text-align:left; flex-basis:100%; }
+    .drum-grid { grid-template-columns:4.7rem minmax(36rem, 1fr); gap:.35rem .45rem; }
+    .drum-steps { grid-template-columns:repeat(16, minmax(2rem, 1fr)); gap:.25rem; }
+    .dstep { height:2.6rem; min-height:2.6rem; }
+    .gb-roll { min-width:46rem; }
+  }
+  @media (max-width:560px) { .mix-grid, .chord-grid { grid-template-columns:1fr; } .export-row > button { flex:1 1 8.5rem; } }
 </style>

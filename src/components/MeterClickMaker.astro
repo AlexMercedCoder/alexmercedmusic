@@ -283,7 +283,7 @@ const meterPresets = [
   .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem 1rem; margin-bottom:1rem; }
   .rack-head h2, .export h2 { margin:0; font-size:1.15rem; color:var(--ink); }
   .slot-transport, .export-row { display:flex; flex-wrap:wrap; align-items:end; gap:.6rem; }
-  .pulse-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(3.4rem, 1fr)); gap:.45rem; }
+  .pulse-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 3.2rem), 1fr)); gap:.45rem; }
   .pulse { display:grid; place-items:center; gap:.2rem; min-height:4.2rem; border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); }
   .pulse.is-a, .pulse.is-both { border-color:var(--ai); background:color-mix(in srgb, var(--ai) 18%, var(--night-900)); }
   .pulse.is-b { border-color:var(--electronic); background:color-mix(in srgb, var(--electronic) 15%, var(--night-900)); }
@@ -294,4 +294,10 @@ const meterPresets = [
   .export { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:1rem 2rem; align-items:end; border-bottom:0; }
   .export .export-result { grid-column:1 / -1; color:var(--electronic); font:600 .78rem/1.4 var(--mono); min-height:1.2em; margin:0; }
   @media (max-width:760px) { .export { grid-template-columns:1fr; } .tool-status { text-align:left; flex-basis:100%; } }
+  @media (max-width:600px) {
+    .rack, .export, .tool-bar { padding:.9rem; }
+    .tool-bar > label { flex:1 1 7.5rem; min-width:0; }
+    .tool-bar select, .tool-bar input { width:100%; }
+    .export-row > button { flex:1 1 8.5rem; }
+  }
 </style>

@@ -26,7 +26,7 @@ const noteNames = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', '
       <h2 id="vf-piano-title">Interactive piano (2 octaves)</h2>
       <p data-vf-notes>Selected notes: none</p>
     </div>
-    <div class="vf-piano" data-vf-piano>
+    <div class="vf-piano" data-vf-piano tabindex="0" role="region" aria-label="Interactive two-octave piano keyboard">
       {Array.from({ length: 24 }, (_, idx) => {
         const midi = 48 + idx;
         const pc = midi % 12;
@@ -42,7 +42,7 @@ const noteNames = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', '
       <h2 id="vf-fret-title">6-string guitar fretboard (frets 0 to 7)</h2>
       <p>Click any fret to toggle that pitch in the active voicing.</p>
     </div>
-    <div class="vf-fretboard" data-vf-fretboard>
+    <div class="vf-fretboard" data-vf-fretboard tabindex="0" role="region" aria-label="Six-string guitar fretboard">
       {[
         ['e', 64], ['B', 59], ['G', 55], ['D', 50], ['A', 45], ['E', 40],
       ].map(([strName, openMidi]) => (
@@ -219,13 +219,21 @@ const noteNames = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', '
   .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.5rem 1rem; margin-bottom:1rem; }
   .rack-head h2 { margin:0; font-size:1.15rem; color:var(--ink); }
   .rack-head p { margin:0; color:var(--ink-soft); font-size:.86rem; }
-  .vf-piano { display:grid; grid-template-columns:repeat(24, minmax(1.8rem, 1fr)); gap:2px; overflow-x:auto; padding-bottom:.25rem; }
+  .vf-piano { display:grid; grid-template-columns:repeat(24, minmax(1.8rem, 1fr)); gap:2px; overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; padding-bottom:.25rem; }
   .vf-key { border-radius:.25rem; padding:.35rem .1rem; min-height:5rem; font:650 .64rem/1 var(--mono); display:flex; align-items:flex-end; justify-content:center; }
   .vf-key--w { background:var(--night-700); color:var(--ink-soft); }
   .vf-key--b { background:var(--night-900); color:var(--ink-faint); min-height:3.6rem; align-self:start; }
   .vf-key.is-on, .vf-fret.is-on { background:var(--acoustic); border-color:var(--acoustic); color:var(--night-900); }
-  .vf-fretboard { display:grid; gap:.3rem; overflow-x:auto; }
+  .vf-fretboard { display:grid; gap:.3rem; overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; }
   .vf-row { display:grid; grid-template-columns:2rem repeat(8, minmax(2.5rem, 1fr)); gap:.3rem; align-items:center; }
-  .vf-str { color:var(--ink-faint); font:700 .75rem/1 var(--mono); text-align:center; }
+  .vf-str { position:sticky; left:0; z-index:2; background:var(--night-800); padding:.2rem 0; color:var(--ink-faint); font:700 .75rem/1 var(--mono); text-align:center; }
   .vf-fret { border-radius:.3rem; padding:.4rem; min-height:2.2rem; background:var(--night-900); font:650 .7rem/1 var(--mono); }
+  @media (max-width:600px) {
+    .rack, .tool-bar { padding:.9rem; }
+    .tool-status { text-align:left; flex-basis:100%; }
+    .tool-bar > label { flex:1 1 7.5rem; min-width:0; }
+    .tool-bar select { width:100%; }
+    .vf-piano { grid-template-columns:repeat(24, minmax(2.2rem, 1fr)); }
+    .vf-fret { min-height:2.6rem; }
+  }
 </style>

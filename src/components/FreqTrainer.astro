@@ -150,8 +150,14 @@
   .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.5rem 1rem; margin-bottom:1rem; }
   .rack-head h2 { margin:0; font-size:1.15rem; color:var(--ink); }
   .rack-head p { margin:0; color:var(--ink-soft); font-size:.9rem; }
-  .choice-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr)); gap:.65rem; }
+  .choice-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap:.65rem; }
   .choice-btn { border-radius:var(--radius); padding:.85rem 1rem; background:var(--night-900); text-align:left; }
   .choice-btn.is-right { border-color:var(--electronic); background:color-mix(in srgb, var(--electronic) 22%, var(--night-900)); }
   .choice-btn.is-wrong { border-color:#e06c75; background:color-mix(in srgb, #e06c75 20%, var(--night-900)); }
+  @media (max-width:600px) {
+    .rack, .tool-bar { padding:.9rem; }
+    .tool-status { text-align:left; flex-basis:100%; }
+    .tool-bar > label { flex:1 1 8rem; min-width:0; }
+    .tool-bar select { width:100%; }
+  }
 </style>

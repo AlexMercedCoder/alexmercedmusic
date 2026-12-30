@@ -14,7 +14,7 @@
       <h2 id="bc-table-title">Delay, reverb pre-delay and LFO sync table</h2>
       <p data-bc-summary>120.0 BPM · 500.0 ms per quarter note</p>
     </div>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="bc-table-title">
       <table class="sync-table">
         <thead>
           <tr><th>Note value</th><th>Straight (ms)</th><th>Dotted (ms)</th><th>Triplet (ms)</th><th>Straight LFO (Hz)</th></tr>
@@ -66,7 +66,7 @@
     const render = () => {
       const data = computeTable(bpmInput.value);
       summaryEl.textContent = `${data.bpm} BPM · ${data.quarterMs} ms per quarter note · Reverb pre-delay suggestion: ${(data.quarterMs / 16).toFixed(1)} ms (1/64)`;
-      rowsEl.innerHTML = data.rows.map((r) => `<tr><td>${r.label}</td><td>${r.straightMs} ms</td><td>${r.dottedMs} ms</td><td>${r.tripletMs} ms</td><td>${r.hz} Hz</td></tr>`).join('');
+      rowsEl.innerHTML = data.rows.map((r) => `<tr><th scope="row">${r.label}</th><td>${r.straightMs} ms</td><td>${r.dottedMs} ms</td><td>${r.tripletMs} ms</td><td>${r.hz} Hz</td></tr>`).join('');
       return data;
     };
 
@@ -120,9 +120,27 @@
   .rack-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.5rem 1rem; margin-bottom:1rem; }
   .rack-head h2 { margin:0; font-size:1.15rem; color:var(--ink); }
   .rack-head p { margin:0; color:var(--ink-soft); font:600 .82rem/1.4 var(--mono); }
-  .table-wrap { overflow-x:auto; }
+  .table-wrap { overflow-x:auto; overscroll-behavior-x:contain; container-type:inline-size; }
   .sync-table { width:100%; border-collapse:collapse; font:500 .84rem/1.4 var(--mono); }
-  .sync-table th, .sync-table td { text-align:left; padding:.65rem .75rem; border-bottom:1px solid var(--rule-soft); }
-  .sync-table th { color:var(--ink-faint); font-size:.72rem; text-transform:uppercase; }
-  .sync-table td { color:var(--ink); }
+  .sync-table th, .sync-table :global(th), .sync-table :global(td) { text-align:left; padding:.65rem .75rem; border-bottom:1px solid var(--rule-soft); }
+  .sync-table thead th { color:var(--ink-faint); font-size:.72rem; text-transform:uppercase; }
+  .sync-table :global(tbody th) { color:var(--electronic); font-weight:700; }
+  .sync-table :global(td) { color:var(--ink); }
+  @container (inline-size < 540px) {
+    .sync-table, .sync-table thead, .sync-table tbody, .sync-table :global(tr), .sync-table :global(th), .sync-table :global(td) { display:block; }
+    .sync-table thead { display:none; }
+    .sync-table :global(tr) { margin-bottom:.65rem; border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); overflow:hidden; }
+    .sync-table :global(tbody th) { background:var(--night-700); padding:.55rem .75rem; border-bottom:1px solid var(--rule-soft); }
+    .sync-table :global(td) { display:flex; justify-content:space-between; gap:1rem; padding:.45rem .75rem; }
+    .sync-table :global(td:nth-child(2))::before { content:"Straight"; color:var(--ink-faint); }
+    .sync-table :global(td:nth-child(3))::before { content:"Dotted"; color:var(--ink-faint); }
+    .sync-table :global(td:nth-child(4))::before { content:"Triplet"; color:var(--ink-faint); }
+    .sync-table :global(td:nth-child(5))::before { content:"LFO"; color:var(--ink-faint); }
+  }
+  @media (max-width:600px) {
+    .rack, .tool-bar { padding:.9rem; }
+    .tool-status { text-align:left; flex-basis:100%; }
+    .tool-bar > label { flex:1 1 7rem; min-width:0; }
+    .tool-bar input { width:100%; }
+  }
 </style>

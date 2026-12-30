@@ -1125,7 +1125,7 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
   .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
   .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
   .tool-status { flex:1 1 14rem; color:var(--electronic); font:650 .72rem/1.4 var(--mono); text-align:right; align-self:center; }
-  button { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.55rem .9rem; font:650 .78rem/1.1 var(--sans); cursor:pointer; }
+  button { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.55rem .9rem; font:650 .78rem/1.1 var(--sans); cursor:pointer; min-height:2.4rem; }
   button:hover:not(:disabled) { border-color:var(--ai); color:var(--ai); }
   button:focus-visible, select:focus-visible, input:focus-visible, .roll-viewport:focus-visible { outline:2px solid var(--ai); outline-offset:2px; }
   button:disabled { opacity:.45; cursor:not-allowed; }
@@ -1135,7 +1135,7 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
   label { display:grid; gap:.35rem; color:var(--ink-faint); font:650 .68rem/1.2 var(--mono); }
   label.inline { grid-auto-flow:row; }
   label output { color:var(--ink-soft); float:right; }
-  select, input[type="number"] { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.5rem .55rem; font:500 .82rem/1.2 var(--sans); }
+  select, input[type="number"] { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.5rem .55rem; font:500 .82rem/1.2 var(--sans); min-height:2.4rem; }
   input[type="number"] { width:5.5rem; }
   input[type="range"] { width:100%; accent-color:var(--ai); }
   .check { display:flex; align-items:center; gap:.4rem; align-self:center; }
@@ -1166,7 +1166,7 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
   .seg button:first-child { border-radius:999px 0 0 999px; }
   .seg button:last-child { border-radius:0 999px 999px 0; }
   .seg button[aria-pressed="true"] { background:color-mix(in srgb, var(--ai) 22%, var(--night-800)); color:var(--ai); border-color:var(--ai); position:relative; }
-  .roll { display:grid; grid-template-columns:3.5rem minmax(0, 1fr); grid-template-rows:24px clamp(18rem, 55vh, 34rem); border:1px solid var(--rule); border-radius:var(--radius); overflow:hidden; background:var(--night-900); }
+  .roll { display:grid; grid-template-columns:3.5rem minmax(0, 1fr); grid-template-rows:24px clamp(16rem, 55dvh, 34rem); border:1px solid var(--rule); border-radius:var(--radius); overflow:hidden; background:var(--night-900); }
   .roll-corner { background:var(--night-800); border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); }
   .roll-ruler { display:block; width:100%; height:24px; border-bottom:1px solid var(--rule); cursor:pointer; touch-action:manipulation; }
   .roll-keys { display:block; width:100%; height:100%; cursor:pointer; }
@@ -1184,8 +1184,12 @@ const snaps = [['1920', '1 bar'], ['480', '1/4'], ['240', '1/8'], ['160', '1/8 t
   @media (max-width:560px) {
     .osc-grid { grid-template-columns:1fr; }
     .tool-status { text-align:left; flex-basis:100%; }
-    .rack, .roll-panel, .export, .library, .tool-bar { padding:1rem; }
+    .rack, .roll-panel, .export, .library, .tool-bar { padding:.9rem; }
+    .tool-bar > label, .roll-tools > label { flex:1 1 7.5rem; min-width:0; }
+    .tool-bar select, .tool-bar input[type="number"], .roll-tools select { width:100%; }
+    .seg { flex-wrap:wrap; }
+    .export-row > button { flex:1 1 8.5rem; }
     .roll { grid-template-columns:2.6rem minmax(0, 1fr); }
-    .roll-tools input[type="range"] { width:5.5rem; }
+    .roll-tools input[type="range"] { width:100%; }
   }
 </style>

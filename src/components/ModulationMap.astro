@@ -170,8 +170,14 @@ const roots = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
   .mod-rel { margin:0; color:var(--ink-soft); font-size:.82rem; }
   .mod-bridge { margin:0; color:var(--electronic); font:700 .86rem/1.4 var(--mono); }
   .mod-actions { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.3rem; }
-  .mod-actions button, .mod-link { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.45rem .8rem; font:650 .74rem/1.1 var(--sans); text-decoration:none; cursor:pointer; }
+  .mod-actions button, .mod-link { display:inline-flex; align-items:center; border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.45rem .8rem; font:650 .74rem/1.1 var(--sans); text-decoration:none; cursor:pointer; min-height:2.4rem; }
   .mod-actions button:hover, .mod-link:hover { border-color:var(--acoustic); color:var(--acoustic); }
   @media (max-width:900px) { .mod-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
-  @media (max-width:560px) { .mod-grid { grid-template-columns:1fr; } }
+  @media (max-width:560px) {
+    .mod-grid { grid-template-columns:1fr; }
+    .rack, .tool-bar { padding:.9rem; }
+    .tool-status { text-align:left; flex-basis:100%; }
+    .tool-bar > label { flex:1 1 7.5rem; min-width:0; }
+    .tool-bar select { width:100%; }
+  }
 </style>
