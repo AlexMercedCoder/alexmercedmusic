@@ -1,0 +1,43 @@
+{
+  "name": "Alex Merced Music Groovebox",
+  "short_name": "AM Groovebox",
+  "description": "Zero-upload browser Groovebox and music production toolkit by Alex Merced.",
+  "start_url": "/groovebox/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080c11",
+  "theme_color": "#080c11",
+  "categories": ["music", "entertainment", "utilities"],
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "4-Bar Groovebox",
+      "short_name": "Groovebox",
+      "url": "/groovebox/"
+    },
+    {
+      "name": "Chord Progression Maker",
+      "short_name": "Chords",
+      "url": "/chord-progression-maker/"
+    },
+    {
+      "name": "All Music Tools",
+      "short_name": "Tools",
+      "url": "/tools/"
+    }
+  ]
+}

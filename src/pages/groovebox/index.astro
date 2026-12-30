@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Groovebox from '../../components/Groovebox.astro';
+import { SITE } from '../../data/catalog-model';
+
+const title = '4-Bar Groovebox';
+const pageUrl = `${SITE}/groovebox/`;
+const description = 'All-in-one browser groovebox with a 4-bar chord progression builder, 6-piece drum sequencer, Bass piano roll, Lead piano roll, genre/key random groove generator, and MP3, WAV and 4-track MIDI export.';
+const faqs = [
+  ['How does Random Groove work?', 'Pick a genre (House, Hip-Hop, Synthwave, Drum & Bass, Funk, Lo-Fi, Rock or Chiptune) and a key/mode. The groovebox loads an authentic 4-bar drum beat and tempo for that genre, then generates a matching diatonic chord progression, bassline and lead melody locked to your key.'],
+  ['What tracks are inside the exported MIDI file?', 'Exporting MIDI creates a Standard MIDI File Format 1 with four separate tracks: Drums on Channel 10, Chords on Channel 1, Bass on Channel 2 and Lead on Channel 3.'],
+  ['Does anything get uploaded?', 'No. All synthesis, offline rendering, MP3 encoding and MIDI export happen entirely in your browser.'],
+];
+const jsonLd = [
+  { '@type': 'TechArticle', '@id': `${pageUrl}#article`, headline: title, description, url: pageUrl, datePublished: '2026-12-29', dateModified: '2026-12-29', author: { '@id': 'https://alexmerced.com/#alexmerced' }, publisher: { '@id': 'https://alexmerced.com/#alexmerced' } },
+  { '@type': 'WebApplication', '@id': `${pageUrl}#app`, name: title, url: pageUrl, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any modern web browser', browserRequirements: 'Requires the Web Audio API', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE}/tools/` }, { '@type': 'ListItem', position: 3, name: title, item: pageUrl }] },
+];
+---
+
+<Base title={title} description={description} keywords={['online groovebox', 'browser beat maker', '4-bar groovebox MP3 MIDI', 'random groove generator by key and genre', 'Web Audio DAW']} jsonLd={jsonLd} ogType="article" dateModified="2026-12-29">
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools/' }, { label: title }]} />
+  <section class="section section--tight" data-era="electronic">
+    <div class="shell">
+      <p class="eyebrow">Browser studio · no upload · WebMCP enabled</p>
+      <h1>{title}</h1>
+      <p class="lede">Build a complete 4-bar groove in one place: chord progression, 6-piece drum sequencer, bass piano roll and lead piano roll. Generate instant random grooves by genre and key, then export as MP3, WAV or 4-track MIDI.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#maker">Open the Groovebox</a>
+        <a class="btn" href="/tools/">All music tools</a>
+        <a class="btn" href="/chord-progression-maker/">Chord Maker</a>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight" id="maker"><div class="shell"><Groovebox /></div></section>
+  <section class="section section--tight"><div class="shell"><div class="section__head"><p class="eyebrow">Common questions</p><h2>Short answers</h2></div><div class="faq-list">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+</Base>
+<style>.faq-list { display:grid; gap:.75rem; max-width:55rem; }.faq-list details { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); }.faq-list summary { cursor:pointer; padding:1rem; color:var(--ink); font-weight:700; }.faq-list p { padding:1rem; margin:0; color:var(--ink-soft); border-top:1px solid var(--rule); }</style>

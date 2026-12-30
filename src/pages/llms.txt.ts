@@ -31,7 +31,8 @@ ${publicCatalog.suno.featuredReimaginingAlbums.map((album) => `- [${album.title}
 - [Explore albums by theme](${publicCatalog.site}/album-themes/)
 - [Suno Prompting Field Guide](${publicCatalog.site}/suno-prompting-guide/)
 - [Music Theory for Songwriters and Producers](${publicCatalog.site}/music-theory/)
-- [All Browser Music Tools](${publicCatalog.site}/tools/): Hub for all 18 zero-upload, WebMCP-enabled browser music tools.
+- [All Browser Music Tools](${publicCatalog.site}/tools/): Hub for all 19 zero-upload, WebMCP-enabled browser music tools.
+- [4-Bar Groovebox](${publicCatalog.site}/groovebox/): All-in-one 4-bar chord progression, 6-piece drum sequencer, bass piano roll, lead piano roll, genre/key randomizer and MP3/WAV/MIDI export.
 - [${sampleMakers.chords.title}](${sampleMakers.chords.pageUrl}): ${sampleMakers.chords.summary}
 - [${sampleMakers.melody.title}](${sampleMakers.melody.pageUrl}): ${sampleMakers.melody.summary}
 - [${sampleMakers.drum.title}](${sampleMakers.drum.pageUrl}): ${sampleMakers.drum.summary}

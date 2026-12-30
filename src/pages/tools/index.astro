@@ -5,7 +5,7 @@ import { SITE } from '../../data/catalog-model';
 
 const title = 'Browser Music Tools';
 const pageUrl = `${SITE}/tools/`;
-const description = 'Eighteen free, zero-upload, WebMCP-enabled browser music tools for songwriting, chord progressions, chiptune, Suno audio seeds, ear training and DAW studio math.';
+const description = 'Nineteen free, zero-upload, WebMCP-enabled browser music tools for songwriting, 4-bar groovebox jams, chord progressions, chiptune, Suno audio seeds, ear training and DAW studio math.';
 
 const categories = [
   {
@@ -21,6 +21,7 @@ const categories = [
   {
     name: 'Build loops, beats and Suno seeds',
     items: [
+      { title: '4-Bar Groovebox', href: '/groovebox/', summary: 'All-in-one 4-bar studio: chord progression, 6-piece drum beat, bass piano roll, lead piano roll, genre/key randomizer and MP3/WAV/MIDI export.' },
       { title: 'Melody Sample Maker', href: '/melody-sample-maker/', summary: '3xOsc synth, 160-bar piano roll with scale snap, chord ghost notes, MIDI import, Web MIDI and WAV/MP3/MIDI export.' },
       { title: 'Drum Sample Maker', href: '/drum-sample-maker/', summary: '7-piece synthesized kit, odd meters, swing, probability, ratchets, kit presets and WAV/MP3/MIDI loop export.' },
       { title: 'Suno Audio Seed Studio', href: '/seed-studio/', summary: 'Layer saved Drums, Chords, Melody and Bass into a 4-channel mix, fit ~30s Suno seeds and export WAV, MP3 or Format-1 MIDI.' },
@@ -58,11 +59,12 @@ const jsonLd = [
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: title }]} />
   <section class="section section--tight" data-era="electronic">
     <div class="shell">
-      <p class="eyebrow">18 browser tools · zero upload · WebMCP enabled</p>
+      <p class="eyebrow">19 browser tools · zero upload · WebMCP enabled</p>
       <h1>{title}</h1>
       <p class="lede">Every tool runs locally in your browser using the Web Audio API. Nothing is uploaded, no account is needed, and AI agents can interact with every tool through WebMCP.</p>
       <div class="btn-row">
-        <a class="btn btn--primary" href="/chord-progression-maker/?chords=C:maj7,A:min7,D:min7,G:7&bpm=96">Quick start: Jazz ii-V-I</a>
+        <a class="btn btn--primary" href="/groovebox/">Open 4-Bar Groovebox</a>
+        <a class="btn" href="/chord-progression-maker/?chords=C:maj7,A:min7,D:min7,G:7&bpm=96">Quick start: Jazz ii-V-I</a>
         <a class="btn" href="/chord-progression-maker/?chords=D:min,Bb:maj,F:maj,C:maj&bpm=118">Quick start: Minor anthem</a>
         <a class="btn" href="/seed-studio/">Open Seed Studio</a>
         <a class="btn" href="/webmcp/">WebMCP agent guide</a>

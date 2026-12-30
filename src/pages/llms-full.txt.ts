@@ -75,6 +75,7 @@ ${publicCatalog.videos.map((video) => `### ${video.title}\n\n- ID: ${video.id}\n
 - ${publicCatalog.site}/music-theory/
 - ${publicCatalog.site}/suno-prompting-guide/
 - ${publicCatalog.site}/tools/
+- ${publicCatalog.site}/groovebox/
 - ${publicCatalog.site}/chord-progression-maker/
 - ${publicCatalog.site}/melody-sample-maker/
 - ${publicCatalog.site}/drum-sample-maker/
