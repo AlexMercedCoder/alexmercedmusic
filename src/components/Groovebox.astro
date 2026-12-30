@@ -54,12 +54,31 @@ const drumRows = [
     <span class="tool-status" data-gb-status aria-live="polite">Ready. Space to play, R to randomize, or edit any track below.</span>
   </div>
 
+  <div class="arr-bar" aria-label="Pattern A/B and arrangement chain">
+    <div class="bar-tabs" role="tablist" aria-label="Active pattern slot">
+      <button type="button" role="tab" aria-selected="true" class="is-active" data-gb-pattern="A">Pattern A</button>
+      <button type="button" role="tab" aria-selected="false" data-gb-pattern="B">Pattern B</button>
+    </div>
+    <button type="button" class="mini-btn" data-gb-action="clone-b">Clone A to B (variation)</button>
+    <label class="inline">Arrangement chain
+      <select data-gb-chain>
+        <option value="A">A only (4 bars)</option>
+        <option value="A,B">A-B (8 bars)</option>
+        <option value="A,A,B,A">A-A-B-A (16 bars)</option>
+        <option value="A,B,A,B">A-B-A-B (16 bars)</option>
+      </select>
+    </label>
+    <button type="button" class="mini-btn" data-gb-action="copy-suno-prompt">Copy Suno prompt</button>
+    <a class="tool-link mini-btn" href="/suno-prompting-guide/">Suno Workbench</a>
+  </div>
+
   <section class="rack" aria-labelledby="gb-mixer-title">
     <div class="rack-head">
       <h2 id="gb-mixer-title">4-track live mixer, tone and master FX</h2>
       <div class="slot-transport">
         <button type="button" data-gb-action="midi-in">Connect MIDI keyboard</button>
-        <label class="inline">MIDI target<select data-gb-midi-target><option value="lead" selected>Lead roll</option><option value="bass">Bass roll</option></select></label>
+        <label class="inline">MIDI target<select data-gb-midi-target><option value="lead" selected>Lead roll</option><option value="bass">Bass roll</option><option value="drums">Drums</option></select></label>
+        <label class="file-button">Import .mid<input type="file" accept=".mid,.midi,audio/midi" data-gb-midi-file /></label>
       </div>
     </div>
     <div class="mix-grid">
@@ -118,6 +137,10 @@ const drumRows = [
         <label>Delay <input type="range" min="0" max="100" value="14" data-gb-fx="delay" /></label>
         <label>Tape Sat <input type="range" min="0" max="100" value="14" data-gb-fx="tape" /></label>
         <label>Sidechain <input type="range" min="0" max="100" value="25" data-gb-fx="sidechain" /></label>
+        <div class="tone-row">
+          <label>Width<input type="range" min="0" max="100" value="55" data-gb-fx="width" /></label>
+          <label>Lo-Fi Grit<input type="range" min="0" max="100" value="0" data-gb-fx="grit" /></label>
+        </div>
       </fieldset>
     </div>
   </section>
@@ -153,6 +176,7 @@ const drumRows = [
       <div class="slot-transport">
         <label class="inline">Sound<select data-gb-chord-sound><option value="keys">Electric keys</option><option value="piano">Warm piano</option><option value="pad">Slow pad</option><option value="synth">Analog synth</option><option value="organ">Organ</option><option value="pluck">Pluck</option></select></label>
         <label class="inline">Rhythm<select data-gb-chord-rhythm><option value="block">Block</option><option value="strum">Strum</option><option value="pulse">Quarter pulse</option><option value="syncopated">Syncopated</option></select></label>
+        <button type="button" data-gb-action="reharmonize">Snap bass &amp; lead to chords</button>
         <button type="button" data-gb-action="rand-chords">Randomize chords</button>
       </div>
     </div>
@@ -185,6 +209,7 @@ const drumRows = [
         <button type="button" data-gb-action="clear-drums">Clear drums</button>
       </div>
     </div>
+    <p class="roll-hint">Click steps to cycle Off, Normal, Accent, and 2x Ratchet roll (or Shift-click for instant 2x roll). Edits hot-swap live while playing.</p>
     <div class="drum-scroll" tabindex="0" role="region" aria-label="4-bar drum step sequencer">
       <div class="drum-grid" data-gb-drum-grid>
         {drumRows.map(([rowId, label]) => (
@@ -268,8 +293,9 @@ const drumRows = [
 
   <section class="export" aria-labelledby="gb-export-title">
     <div>
-      <h2 id="gb-export-title">Export groove and stems</h2>
-      <p>Download the full 4-track groove as 192 kbps stereo MP3, 44.1 kHz WAV, 4 separate stem WAVs, or Format-1 multi-track MIDI. Choose "Fit ~30s Suno seed" to auto-size loops for Suno Audio Input.</p>
+      <h2 id="gb-export-title">Export groove, arrangement and stems</h2>
+      <p>Download the active pattern or A/B arrangement chain as 192 kbps stereo MP3, 44.1 kHz WAV, 4 separate stem WAVs, or Format-1 multi-track MIDI. Choose "Fit ~30s Suno seed" to auto-size loops for Suno Audio Input.</p>
+      <p class="suno-preview" data-gb-suno-preview></p>
     </div>
     <div class="export-row">
       <button type="button" class="tool-primary" data-gb-action="play">Play groove</button>
@@ -313,12 +339,17 @@ const drumRows = [
     let mod;
     let fxMod;
     let groove;
+    let patterns = { A: null, B: null };
+    let activePattern = 'A';
     let drumBar = 0;
     let playing = false;
     let playStep = -1;
     let audioCtx;
-    let liveSources = [];
+    let liveSources = {};
     let liveGains = {};
+    let liveStartedAt = 0;
+    let liveLoopSec = 0;
+    let hotSwapTimers = {};
     let analyserNode;
     let vuRaf;
     let playTimer;
@@ -374,7 +405,37 @@ const drumRows = [
       delay: Number($('[data-gb-fx="delay"]').value) / 100,
       tape: Number($('[data-gb-fx="tape"]').value) / 100,
       sidechain: Number($('[data-gb-fx="sidechain"]').value) / 100,
+      width: Number($('[data-gb-fx="width"]').value) / 100,
+      grit: Number($('[data-gb-fx="grit"]').value) / 100,
     });
+
+    const readChain = () => ($('[data-gb-chain]')?.value || 'A').split(',').filter((x) => x === 'A' || x === 'B');
+
+    const scheduleHotSwap = (track) => {
+      if (!playing || !audioCtx || !liveGains[track] || !liveLoopSec) return;
+      if (hotSwapTimers[track]) clearTimeout(hotSwapTimers[track]);
+      hotSwapTimers[track] = window.setTimeout(async () => {
+        if (!playing || !audioCtx || !liveGains[track]) return;
+        const rendered = await mod.renderGrooveSingleLiveStem({ groove, track, fx: readFx(), tone: readTone(), sampleRate: audioCtx.sampleRate });
+        if (!playing || !liveGains[track]) return;
+        const loopFrames = Math.round(liveLoopSec * audioCtx.sampleRate);
+        const buf = audioCtx.createBuffer(2, loopFrames, audioCtx.sampleRate);
+        rendered.channels.forEach((ch, idx) => {
+          const out = buf.getChannelData(idx);
+          out.set(ch.subarray(0, Math.min(loopFrames, ch.length)));
+          for (let i = loopFrames; i < ch.length; i += 1) out[(i - loopFrames) % loopFrames] += ch[i];
+        });
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        src.connect(liveGains[track]);
+        const now = audioCtx.currentTime;
+        const offset = Math.max(0, (now - liveStartedAt) % liveLoopSec);
+        try { liveSources[track]?.stop(now + 0.015); liveSources[track]?.disconnect(); } catch {}
+        src.start(now + 0.01, offset);
+        liveSources[track] = src;
+      }, 140);
+    };
 
     const applyLiveMix = () => {
       if (!playing || !audioCtx) return;
@@ -409,7 +470,8 @@ const drumRows = [
 
     const persist = () => {
       if (!groove) return;
-      try { localStorage.setItem(STORE, JSON.stringify({ groove, mixer: readMixer(), fx: readFx(), tone: readTone(), name: nameInput.value })); } catch {}
+      patterns[activePattern] = groove;
+      try { localStorage.setItem(STORE, JSON.stringify({ groove, patterns, activePattern, chain: $('[data-gb-chain]')?.value || 'A', mixer: readMixer(), fx: readFx(), tone: readTone(), name: nameInput.value })); } catch {}
     };
 
     const renderPadKeys = () => {
@@ -581,6 +643,13 @@ const drumRows = [
         const q = groove.chords.map((c) => `${c.root}:${c.type}`).join(',');
         sendLink.href = `/chord-progression-maker/?chords=${encodeURIComponent(q)}&bpm=${groove.bpm}`;
       }
+      const sunoPreview = $('[data-gb-suno-preview]');
+      if (sunoPreview) sunoPreview.textContent = `Suno style prompt: ${mod.buildSunoPromptFromGroove(groove, readFx())}`;
+      root.querySelectorAll('[data-gb-pattern]').forEach((b) => {
+        const isAct = b.dataset.gbPattern === activePattern;
+        b.classList.toggle('is-active', isAct);
+        b.setAttribute('aria-selected', String(isAct));
+      });
 
       root.querySelectorAll('[data-gb-drum-bar]').forEach((b) => {
         const active = Number(b.dataset.gbDrumBar) === drumBar;
@@ -606,8 +675,10 @@ const drumRows = [
     const stop = () => {
       if (playTimer) { clearInterval(playTimer); playTimer = undefined; }
       if (vuRaf) { cancelAnimationFrame(vuRaf); vuRaf = undefined; }
-      liveSources.forEach((s) => { try { s.stop(); s.disconnect(); } catch {} });
-      liveSources = [];
+      Object.values(hotSwapTimers).forEach((t) => clearTimeout(t));
+      hotSwapTimers = {};
+      Object.values(liveSources).forEach((s) => { try { s.stop(); s.disconnect(); } catch {} });
+      liveSources = {};
       liveGains = {};
       analyserNode = undefined;
       playing = false;
@@ -627,6 +698,7 @@ const drumRows = [
       const stems = await mod.renderGrooveLiveStems({ groove, fx: readFx(), tone: readTone(), sampleRate: ctx.sampleRate });
       const stepSec = 60 / groove.bpm / 4;
       const loopFrames = Math.round(64 * stepSec * ctx.sampleRate);
+      liveLoopSec = 64 * stepSec;
 
       const sumBus = ctx.createGain();
       const comp = ctx.createDynamicsCompressor();
@@ -640,6 +712,7 @@ const drumRows = [
       analyserNode.connect(ctx.destination);
 
       const startedAt = ctx.currentTime + 0.05;
+      liveStartedAt = startedAt;
       for (const name of ['drums', 'chords', 'bass', 'lead']) {
         const rendered = stems[name];
         const buf = ctx.createBuffer(2, loopFrames, ctx.sampleRate);
@@ -654,7 +727,7 @@ const drumRows = [
         const g = ctx.createGain();
         src.connect(g).connect(sumBus);
         src.start(startedAt);
-        liveSources.push(src);
+        liveSources[name] = src;
         liveGains[name] = g;
       }
 
@@ -687,41 +760,47 @@ const drumRows = [
 
     const exportGroove = async (format) => {
       await getMod();
-      const repeats = resolveRepeats();
-      const slug = `groove-${groove.genre}-${groove.key.toLowerCase()}-${groove.mode}-${groove.bpm}bpm`;
+      patterns[activePattern] = groove;
+      const chain = readChain();
+      const pA = patterns.A || groove;
+      const pB = patterns.B || groove;
+      const repeats = chain.length > 1 ? 1 : resolveRepeats();
+      const totalBars = chain.length * repeats * 4;
+      const chainTag = chain.length > 1 ? chain.join('').toLowerCase() : `${repeats}x`;
+      const slug = `groove-${groove.genre}-${groove.key.toLowerCase()}-${groove.mode}-${groove.bpm}bpm-${chainTag}`;
       if (format === 'midi') {
-        const midi = mod.encodeGrooveMidi({ groove, repeats });
-        const name = `${slug}-${repeats}x.mid`;
+        const midi = mod.encodeArrangementMidi({ patternA: pA, patternB: pB, chain, repeats });
+        const name = `${slug}.mid`;
         mod.downloadBytes(midi, name, 'audio/midi');
-        exportEl.textContent = `Saved ${name}: ${repeats * 4} bars, Format-1 4-track MIDI (${midi.length} bytes).`;
+        exportEl.textContent = `Saved ${name}: ${totalBars} bars, Format-1 4-track MIDI (${midi.length} bytes).`;
         return { fileName: name, format: 'midi', bytes: midi.length };
       }
       if (format === 'stems') {
-        exportEl.textContent = `Rendering 4 stems (${repeats * 4} bars)...`;
+        exportEl.textContent = `Rendering 4 stems (${totalBars} bars)...`;
         const files = [];
         for (const track of ['drums', 'chords', 'bass', 'lead']) {
-          const rendered = await mod.renderGrooveStemOffline({ groove, track, fx: readFx(), tone: readTone(), repeats });
+          const rendered = await mod.renderGrooveStemOffline({ groove: pA, patternB: pB, chain, track, fx: readFx(), tone: readTone(), repeats });
           const wav = mod.encodeWavFromChannels(rendered.channels, rendered.sampleRate);
-          const name = `${slug}-${track}-${repeats}x.wav`;
+          const name = `${slug}-${track}.wav`;
           mod.downloadBytes(wav, name, 'audio/wav');
           files.push(name);
         }
         exportEl.textContent = `Downloaded 4 stereo WAV stems: ${files.join(', ')}.`;
-        return { files, format: 'stems', repeats };
+        return { files, format: 'stems', totalBars };
       }
-      exportEl.textContent = `Rendering ${repeats * 4} bars (${format.toUpperCase()})...`;
-      const rendered = await mod.renderGrooveOffline({ groove, mixer: readMixer(), fx: readFx(), tone: readTone(), repeats });
+      exportEl.textContent = `Rendering ${totalBars} bars (${format.toUpperCase()})...`;
+      const rendered = await mod.renderArrangementOffline({ patternA: pA, patternB: pB, chain, mixer: readMixer(), fx: readFx(), tone: readTone(), repeats });
       if (format === 'mp3') {
         const mp3 = await mod.encodeMp3FromChannels(rendered.channels, rendered.sampleRate, 192);
-        const name = `${slug}-${repeats}x.mp3`;
+        const name = `${slug}.mp3`;
         mod.downloadBytes(mp3, name, 'audio/mpeg');
-        exportEl.textContent = `Saved ${name}: ${repeats * 4} bars (~${rendered.duration.toFixed(1)}s), 192 kbps stereo MP3 (${Math.round(mp3.length / 1024)} KB).`;
+        exportEl.textContent = `Saved ${name}: ${totalBars} bars (~${rendered.duration.toFixed(1)}s), 192 kbps stereo MP3 (${Math.round(mp3.length / 1024)} KB).`;
         return { fileName: name, format: 'mp3', bytes: mp3.length };
       }
       const wav = mod.encodeWavFromChannels(rendered.channels, rendered.sampleRate);
-      const name = `${slug}-${repeats}x.wav`;
+      const name = `${slug}.wav`;
       mod.downloadBytes(wav, name, 'audio/wav');
-      exportEl.textContent = `Saved ${name}: ${repeats * 4} bars (~${rendered.duration.toFixed(1)}s), 44.1 kHz stereo WAV (${Math.round(wav.length / 1024)} KB).`;
+      exportEl.textContent = `Saved ${name}: ${totalBars} bars (~${rendered.duration.toFixed(1)}s), 44.1 kHz stereo WAV (${Math.round(wav.length / 1024)} KB).`;
       return { fileName: name, format: 'wav', bytes: wav.length };
     };
 
@@ -771,6 +850,7 @@ const drumRows = [
           list.push({ pitch: c.pitch, step: c.step, length: len, velocity: 0.85 });
           void auditionPitch(c.pitch);
           syncUI();
+          scheduleHotSwap(which);
         }
       });
 
@@ -811,6 +891,7 @@ const drumRows = [
                 void auditionPitch(c.pitch);
               }
               syncUI();
+              scheduleHotSwap(which);
             }
           }
           return;
@@ -822,6 +903,7 @@ const drumRows = [
           }
           drag = null;
           syncUI();
+          scheduleHotSwap(which);
         }
       });
 
@@ -868,8 +950,38 @@ const drumRows = [
       if (playing) void play();
     }));
 
-    root.querySelectorAll('[data-gb-chord-root]').forEach((el) => el.addEventListener('change', () => { pushUndo(); groove.chords[Number(el.dataset.gbChordRoot)].root = el.value; syncUI(); }));
-    root.querySelectorAll('[data-gb-chord-type]').forEach((el) => el.addEventListener('change', () => { pushUndo(); groove.chords[Number(el.dataset.gbChordType)].type = el.value; syncUI(); }));
+    root.querySelectorAll('[data-gb-chord-root]').forEach((el) => el.addEventListener('change', () => { pushUndo(); groove.chords[Number(el.dataset.gbChordRoot)].root = el.value; syncUI(); scheduleHotSwap('chords'); }));
+    root.querySelectorAll('[data-gb-chord-type]').forEach((el) => el.addEventListener('change', () => { pushUndo(); groove.chords[Number(el.dataset.gbChordType)].type = el.value; syncUI(); scheduleHotSwap('chords'); }));
+    root.querySelectorAll('[data-gb-pattern]').forEach((btn) => btn.addEventListener('click', () => {
+      const slot = btn.dataset.gbPattern;
+      if (slot === activePattern) return;
+      patterns[activePattern] = groove;
+      activePattern = slot;
+      patterns[activePattern] ||= clone(patterns.A || groove);
+      groove = patterns[activePattern];
+      syncUI();
+      if (playing) void play();
+      statusEl.textContent = `Switched to Pattern ${activePattern}.`;
+    }));
+    $('[data-gb-midi-file]')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      await getMod();
+      const target = $('[data-gb-midi-target]').value;
+      try {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        const parsed = mod.parseMidiToGrooveTrack(bytes, target);
+        pushUndo();
+        if (target === 'drums') groove.drums = parsed.drums;
+        else groove[target] = parsed.notes;
+        syncUI();
+        scheduleHotSwap(target);
+        statusEl.textContent = `Imported ${parsed.importedCount} MIDI events from ${file.name} into ${target}.`;
+      } catch (err) {
+        statusEl.textContent = `MIDI import error: ${err instanceof Error ? err.message : String(err)}`;
+      }
+      e.target.value = '';
+    });
     root.querySelectorAll('[data-gb-audition-chord]').forEach((btn) => btn.addEventListener('click', async () => {
       await getMod();
       const ctx = await ensureCtx();
@@ -877,17 +989,18 @@ const drumRows = [
       mod.auditionChord(ctx, { chord: groove.chords[idx], sound: groove.chordSound, tone: readTone().chords });
     }));
     root.querySelectorAll('[data-gb-drum-bar]').forEach((b) => b.addEventListener('click', () => { drumBar = Number(b.dataset.gbDrumBar); syncUI(); }));
-    root.querySelectorAll('.dstep').forEach((btn) => btn.addEventListener('click', async () => {
+    root.querySelectorAll('.dstep').forEach((btn) => btn.addEventListener('click', async (e) => {
       pushUndo();
       const row = btn.dataset.row;
       const abs = drumBar * 16 + Number(btn.dataset.substep);
-      const nextVal = (groove.drums[row][abs] + 1) % 3;
+      const nextVal = e.shiftKey ? 3 : ((groove.drums[row][abs] + 1) % 4);
       groove.drums[row][abs] = nextVal;
       if (nextVal > 0 && !playing) {
         const ctx = await ensureCtx();
         mod.auditionDrum(ctx, row, groove.drumKit || '909');
       }
       syncUI();
+      scheduleHotSwap('drums');
     }));
     root.querySelectorAll('[data-gb-drum-pad]').forEach((btn) => btn.addEventListener('pointerdown', async () => {
       await getMod();
@@ -908,6 +1021,7 @@ const drumRows = [
       const cfg = ROLL_CFG[track];
       groove[track] = mod.transformNotes(groove[track], action, { minMidi: cfg.minMidi, maxMidi: cfg.maxMidi });
       syncUI();
+      scheduleHotSwap(track);
       statusEl.textContent = `Applied ${action} to ${track}.`;
     }));
 
@@ -978,7 +1092,40 @@ const drumRows = [
         const gSpec = mod.GENRES[groove.genre] ?? mod.GENRES.house;
         groove.chords = mod.generateRandomProgression({ key: groove.key, mode: groove.mode, length: 4, flavor: gSpec.flavor }).map((c) => ({ root: c.root, type: c.type }));
         syncUI();
+        scheduleHotSwap('chords');
         statusEl.textContent = `Randomized 4-bar chords in ${groove.key} ${groove.mode}.`;
+      },
+      reharmonize: async () => {
+        await getMod();
+        pushUndo();
+        groove = mod.reharmonizeToChords(groove);
+        syncUI();
+        scheduleHotSwap('bass');
+        scheduleHotSwap('lead');
+        statusEl.textContent = 'Snapped bass and lead lines to fit the current 4-bar chords.';
+      },
+      'clone-b': async () => {
+        await getMod();
+        patterns[activePattern] = groove;
+        const srcA = patterns.A || groove;
+        patterns.B = mod.buildPatternBVariation(srcA);
+        activePattern = 'B';
+        groove = patterns.B;
+        if ($('[data-gb-chain]').value === 'A') $('[data-gb-chain]').value = 'A,B';
+        syncUI();
+        if (playing) void play();
+        statusEl.textContent = 'Cloned Pattern A into Pattern B with B-section variation (chain set to A-B).';
+      },
+      'copy-suno-prompt': async () => {
+        await getMod();
+        const prompt = mod.buildSunoPromptFromGroove(groove, readFx());
+        try {
+          await navigator.clipboard.writeText(prompt);
+          statusEl.textContent = 'Copied Suno style prompt to clipboard.';
+        } catch {
+          statusEl.textContent = prompt;
+        }
+        return { prompt };
       },
       'rand-drums': async () => {
         await getMod();
@@ -1117,6 +1264,7 @@ const drumRows = [
         } catch {}
       }
       groove ||= mod.generateRandomGroove({ key: 'C', mode: 'minor', genre: 'house' });
+      patterns.A ||= groove;
       drawVuIdle();
       renderLib();
       syncUI();
@@ -1125,10 +1273,11 @@ const drumRows = [
       registerPageWebMcpTools([
         {
           name: 'groovebox_get_state',
-          description: 'Read the active 4-bar Groovebox state: genre, drum kit, key, mode, BPM, swing, chords, drum hit counts, bass notes, lead notes, track locks, tone and mixer/FX settings.',
+          description: 'Read the active 4-bar Groovebox state: active pattern (A/B), arrangement chain, genre, drum kit, key, mode, BPM, swing, chords, drum hit counts, bass notes, lead notes, track locks, tone, mixer/FX and generated Suno style prompt.',
           inputSchema: { type: 'object', properties: {}, additionalProperties: false },
           annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
           execute: async () => ({
+            activePattern, chain: readChain(),
             genre: groove.genre, drumKit: groove.drumKit || '909', key: groove.key, mode: groove.mode, bpm: groove.bpm, swing: groove.swing,
             chords: groove.chords.map((c, i) => ({ bar: i + 1, root: c.root, type: c.type, symbol: mod.chordSymbol(c.root, c.type) })),
             bassNoteCount: groove.bass.length,
@@ -1139,6 +1288,7 @@ const drumRows = [
             mixer: readMixer(),
             fx: readFx(),
             tone: readTone(),
+            sunoPrompt: mod.buildSunoPromptFromGroove(groove, readFx()),
             playing,
           }),
         },
@@ -1189,18 +1339,22 @@ const drumRows = [
               transposeBass: { type: 'integer', enum: [-12, 0, 12] },
               transposeLead: { type: 'integer', enum: [-12, 0, 12] },
               humanize: { type: 'boolean' },
+              reharmonize: { type: 'boolean' },
               variation: { type: 'string', enum: ['b_section'] },
               reverb: { type: 'integer', minimum: 0, maximum: 100 },
               delay: { type: 'integer', minimum: 0, maximum: 100 },
               tape: { type: 'integer', minimum: 0, maximum: 100 },
               sidechain: { type: 'integer', minimum: 0, maximum: 100 },
+              width: { type: 'integer', minimum: 0, maximum: 100 },
+              grit: { type: 'integer', minimum: 0, maximum: 100 },
             },
             additionalProperties: false,
           },
           execute: async (input) => {
             pushUndo();
             groove = mod.mutateGroove(groove, input);
-            for (const k of ['reverb', 'delay', 'tape', 'sidechain']) {
+            if (input.reharmonize) groove = mod.reharmonizeToChords(groove);
+            for (const k of ['reverb', 'delay', 'tape', 'sidechain', 'width', 'grit']) {
               if (input[k] !== undefined) $(`[data-gb-fx="${k}"]`).value = String(input[k]);
             }
             syncUI();
@@ -1242,12 +1396,12 @@ const drumRows = [
               drums: {
                 type: 'object',
                 properties: {
-                  kick: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
-                  snare: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
-                  clap: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
-                  hat: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
-                  openhat: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
-                  perc: { type: 'array', items: { type: 'integer', enum: [0, 1, 2] }, maxItems: 64 },
+                  kick: { type: 'array', items: { type: 'integer', enum: [0, 1, 2, 3] }, maxItems: 64 },
+                  snare: { type: 'array', items: { type: 'integer', enum: [0, 1, 2, 3] }, maxItems: 64 },
+                  clap: { type: 'array', items: { type: 'integer', enum: [0, 1, 2, 3] }, maxItems: 64 },
+                  hat: { type: 'array', items: { type: 'integer', enum: [0, 1, 2, 3] }, maxItems: 64 },
+                  openhat: { type: 'array', items: { type: 'integer', enum: [0, 1, 2, 3] }, maxItems: 64 },
+                  perc: { type: 'array', items: { type: 'integer', enum: [0, 1, 2, 3] }, maxItems: 64 },
                 },
                 additionalProperties: false,
               },
@@ -1289,7 +1443,7 @@ const drumRows = [
               for (const row of mod.DRUM_ROWS) {
                 if (Array.isArray(input.drums[row])) {
                   const arr = new Array(64).fill(0);
-                  input.drums[row].slice(0, 64).forEach((v, i) => { arr[i] = v ? (v >= 2 ? 2 : 1) : 0; });
+                  input.drums[row].slice(0, 64).forEach((v, i) => { arr[i] = Math.max(0, Math.min(3, Math.round(Number(v) || 0))); });
                   groove.drums[row] = arr;
                 }
               }
@@ -1311,14 +1465,15 @@ const drumRows = [
           inputSchema: {
             type: 'object',
             properties: {
-              action: { type: 'string', enum: ['play', 'stop', 'undo', 'redo', 'new_fill', 'share_link', 'rand_chords', 'rand_drums', 'rand_bass', 'rand_lead', 'export_mp3', 'export_wav', 'export_stems', 'export_midi', 'save'] },
+              action: { type: 'string', enum: ['play', 'stop', 'undo', 'redo', 'new_fill', 'reharmonize', 'clone_b_variation', 'copy_suno_prompt', 'share_link', 'rand_chords', 'rand_drums', 'rand_bass', 'rand_lead', 'export_mp3', 'export_wav', 'export_stems', 'export_midi', 'save'] },
             },
             required: ['action'],
             additionalProperties: false,
           },
           execute: async ({ action }) => {
             const map = {
-              play: 'play', stop: 'stop', undo: 'undo', redo: 'redo', new_fill: 'new-fill', share_link: 'share-link',
+              play: 'play', stop: 'stop', undo: 'undo', redo: 'redo', new_fill: 'new-fill', reharmonize: 'reharmonize',
+              clone_b_variation: 'clone-b', copy_suno_prompt: 'copy-suno-prompt', share_link: 'share-link',
               rand_chords: 'rand-chords', rand_drums: 'rand-drums', rand_bass: 'rand-bass', rand_lead: 'rand-lead',
               export_mp3: 'mp3', export_wav: 'wav', export_stems: 'stems', export_midi: 'midi', save: 'save',
             };
@@ -1336,6 +1491,11 @@ const drumRows = [
 <style>
   .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
   .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.55rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
+  .arr-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem .8rem; padding:.65rem 1.25rem; background:var(--night-900); border-bottom:1px solid var(--rule); }
+  .file-button { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.48rem .85rem; font:650 .76rem/1.1 var(--sans); cursor:pointer; min-height:2.3rem; }
+  .file-button:hover { border-color:var(--electronic); color:var(--electronic); }
+  .file-button input { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+  .suno-preview { margin:.5rem 0 0; padding:.5rem .7rem; border:1px solid var(--rule-soft); border-radius:.3rem; background:var(--night-900); color:var(--ai); font:500 .76rem/1.45 var(--mono); }
   .tool-status { flex:1 1 13rem; color:var(--electronic); font:650 .72rem/1.4 var(--mono); text-align:right; align-self:center; }
   .vu-meter { width:120px; height:28px; border:1px solid var(--rule); border-radius:.3rem; background:#080c11; align-self:center; }
   button, .tool-link { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.48rem .85rem; font:650 .76rem/1.1 var(--sans); text-decoration:none; cursor:pointer; min-height:2.3rem; }
@@ -1389,6 +1549,7 @@ const drumRows = [
   .dstep--beat { background:var(--night-700); }
   .dstep[data-level="1"] { background:color-mix(in srgb, var(--electronic) 55%, var(--night-800)); border-color:var(--electronic); }
   .dstep[data-level="2"] { background:var(--electronic); border-color:var(--ink); box-shadow:inset 0 0 0 2px var(--night-900); }
+  .dstep[data-level="3"] { background:repeating-linear-gradient(90deg, var(--ai) 0 4px, var(--night-900) 4px 6px); border-color:var(--ai); }
   .dstep.is-now { outline:2px solid var(--acoustic); outline-offset:1px; }
   .roll-wrap { overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; border:1px solid var(--rule); border-radius:var(--radius); background:#080c11; }
   .gb-roll { display:block; width:100%; min-width:44rem; height:auto; cursor:crosshair; touch-action:pan-x pan-y; }
