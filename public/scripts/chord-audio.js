@@ -224,6 +224,87 @@ export const analyzeChordInKey = (root, typeId, key = 'C', mode = 'major') => {
 
 const pick = (items, rng) => items[Math.floor(rng() * items.length)];
 
+// 24+ musical 4-bar harmonic templates (0-based scale degrees) across pop, jazz, minor, modal & neo-soul idioms.
+const PROGRESSION_TEMPLATES_4 = [
+  [0, 4, 5, 3], // I-V-vi-IV
+  [5, 3, 0, 4], // vi-IV-I-V
+  [0, 5, 3, 4], // I-vi-IV-V
+  [0, 3, 4, 0], // I-IV-V-I
+  [1, 4, 0, 5], // ii-V-I-vi
+  [2, 5, 1, 4], // iii-vi-ii-V
+  [3, 4, 2, 5], // IV-V-iii-vi
+  [0, 2, 3, 4], // I-iii-IV-V
+  [0, 5, 1, 4], // I-vi-ii-V
+  [3, 0, 4, 5], // IV-I-V-vi
+  [0, 6, 3, 4], // I-VII-IV-V (modal / rock)
+  [0, 6, 5, 4], // Andalusian / descending
+  [0, 5, 2, 6], // i-VI-III-VII
+  [0, 3, 6, 2], // i-iv-VII-III
+  [0, 2, 6, 5], // i-III-VII-VI
+  [0, 3, 5, 4], // i-iv-VI-V
+  [0, 6, 3, 0], // i-VII-IV-i (Dorian / Mixolydian vamp)
+  [0, 1, 0, 6], // i-II-i-VII (Phrygian / Lydian vamp)
+  [3, 2, 1, 0], // IV-iii-ii-I descending
+  [1, 3, 0, 4], // ii-IV-I-V
+  [5, 1, 4, 0], // vi-ii-V-I circle of fifths
+  [0, 4, 1, 3], // I-V-ii-IV
+  [0, 3, 1, 4], // I-IV-ii-V
+  [3, 5, 0, 4], // IV-vi-I-V
+  [0, 4, 2, 5], // I-V-iii-vi
+  [1, 4, 2, 5], // ii-V-iii-vi turnaround
+];
+
+// Functional harmony transition graph (0-based degrees) for open-ended Markov walks.
+const MARKOV_NEXT = {
+  0: [3, 4, 5, 1, 2, 6],
+  1: [4, 3, 6, 0, 5],
+  2: [5, 3, 1, 4, 0],
+  3: [4, 0, 1, 5, 2, 6],
+  4: [0, 5, 3, 2, 1],
+  5: [3, 1, 4, 2, 0, 6],
+  6: [0, 2, 5, 3, 4],
+};
+
+const pickChordColor = ({ triad, seventh, flavor, deg, slotIndex, total, rng }) => {
+  const roll = rng();
+  const isLast = slotIndex === total - 1;
+  if (flavor === 'sevenths') {
+    if (triad === 'maj') {
+      if (roll < 0.5) return seventh;
+      if (roll < 0.72) return deg === 4 || isLast ? '9' : 'maj9';
+      if (roll < 0.88) return 'add9';
+      return '6';
+    }
+    if (triad === 'min') {
+      if (roll < 0.58) return seventh;
+      if (roll < 0.82) return 'min9';
+      return 'm6';
+    }
+    return seventh;
+  }
+  if (flavor === 'triads') {
+    if (triad === 'maj' && roll > 0.76) return pick(['sus2', 'sus4', 'add9'], rng);
+    if (triad === 'min' && roll > 0.84) return 'min7';
+    return triad;
+  }
+  // 'mixed' (default): rich blend of triads, 7ths, 9ths, sus & add9 colors
+  if (triad === 'maj') {
+    if (roll < 0.34) return triad;
+    if (roll < 0.62) return seventh;
+    if (roll < 0.74) return 'add9';
+    if (roll < 0.84) return 'sus2';
+    if (roll < 0.91) return 'sus4';
+    return deg === 4 || isLast ? '9' : 'maj9';
+  }
+  if (triad === 'min') {
+    if (roll < 0.38) return triad;
+    if (roll < 0.76) return seventh;
+    if (roll < 0.9) return 'min9';
+    return 'm6';
+  }
+  return roll < 0.55 ? seventh : triad;
+};
+
 export const generateRandomProgression = ({
   key = 'C',
   mode = 'major',
@@ -237,46 +318,80 @@ export const generateRandomProgression = ({
   const keyIndex = ROOTS.indexOf(cleanKey);
   const table = SHARP_ROOTS.has(cleanKey) ? SHARP_NOTES : FLAT_NOTES;
 
-  // Favor musical scale degrees (avoid starting on diminished degrees).
   const usable = [0, 1, 2, 3, 4, 5, 6].filter((deg) => modeSpec.triads[deg] !== 'dim');
-  const openings = [0, 0, 0, 5, 3].filter((deg) => usable.includes(deg));
+  const usableSet = new Set(usable);
 
-  const chooseDegree = (previous, slotIndex, total) => {
-    if (slotIndex === 0) return pick(openings.length ? openings : usable, rng);
-    if (slotIndex === total - 1) {
-      const cadences = modeSpec.cadenceDegrees.filter((deg) => deg !== previous);
-      return pick(cadences.length ? cadences : usable.filter((deg) => deg !== previous), rng);
+  const buildFour = (isSecondHalf = false, prevDeg = -1) => {
+    // 45% template-based (with optional mutation), 55% functional Markov walk
+    if (rng() < 0.45) {
+      const validTemplates = PROGRESSION_TEMPLATES_4.filter((tpl) => tpl.every((d) => usableSet.has(d)));
+      if (validTemplates.length) {
+        const chosen = [...pick(validTemplates, rng)];
+        // Optional single-slot mutation for even wider variety
+        if (rng() < 0.35) {
+          const mutIdx = 1 + Math.floor(rng() * 3);
+          const avoid = new Set([chosen[mutIdx], chosen[mutIdx - 1], chosen[mutIdx + 1]]);
+          const alts = usable.filter((d) => !avoid.has(d));
+          if (alts.length) chosen[mutIdx] = pick(alts, rng);
+        }
+        return chosen;
+      }
     }
-    if (total === 8 && slotIndex === 4) {
-      return rng() < 0.65 ? 0 : pick(usable.filter((deg) => deg !== previous), rng);
+    const openings = (isSecondHalf ? [0, 3, 5, 1, 2] : [0, 0, 5, 3, 1, 2]).filter((d) => usableSet.has(d) && d !== prevDeg);
+    const seq = [pick(openings.length ? openings : usable, rng)];
+    for (let slot = 1; slot < 4; slot += 1) {
+      const prev = seq[slot - 1];
+      if (slot === 3 && rng() < 0.72) {
+        const cadences = modeSpec.cadenceDegrees.filter((d) => usableSet.has(d) && d !== prev);
+        if (cadences.length) {
+          seq.push(pick(cadences, rng));
+          continue;
+        }
+      }
+      const neighbors = (MARKOV_NEXT[prev] || usable).filter((d) => usableSet.has(d) && d !== prev);
+      seq.push(pick(neighbors.length ? neighbors : usable.filter((d) => d !== prev), rng));
     }
-    if (total === 8 && slotIndex === 3) {
-      const halfCadence = modeSpec.cadenceDegrees.filter((deg) => deg !== previous);
-      return pick(halfCadence.length ? halfCadence : usable.filter((deg) => deg !== previous), rng);
-    }
-    const pool = usable.filter((deg) => deg !== previous);
-    return pick(pool.length ? pool : usable, rng);
+    return seq;
   };
 
-  const degrees = [];
-  for (let index = 0; index < count; index += 1) {
-    degrees.push(chooseDegree(degrees[index - 1], index, count));
-  }
+  const degrees = count === 8
+    ? (() => {
+        const first = buildFour(false);
+        // Half the time vary the first 4 bars into an A-A' pair; half the time generate a contrasting B section
+        if (rng() < 0.5) {
+          const second = [...first];
+          const cadences = modeSpec.cadenceDegrees.filter((d) => usableSet.has(d) && d !== second[2]);
+          if (cadences.length) second[3] = pick(cadences, rng);
+          if (rng() < 0.55) {
+            const alts = usable.filter((d) => d !== second[1] && d !== second[0] && d !== second[2]);
+            if (alts.length) second[2] = pick(alts, rng);
+          }
+          return [...first, ...second];
+        }
+        return [...first, ...buildFour(true, first[3])];
+      })()
+    : buildFour(false);
 
-  return degrees.map((deg) => {
+  return degrees.map((deg, slotIndex) => {
+    const isLast = slotIndex === count - 1;
+    // Occasional modal interchange / secondary dominant color on non-triad flavors
+    if (flavor !== 'triads' && isLast && deg === 4 && mode === 'minor' && rng() < 0.35) {
+      const root = normalizeRoot(table[(keyIndex + 7) % 12]);
+      const type = rng() < 0.6 ? '7' : 'maj';
+      return {
+        root,
+        type,
+        degree: 5,
+        roman: 'V7',
+        symbol: chordSymbol(root, type),
+        notes: chordNoteNames(root, type),
+      };
+    }
     const pitchClass = (keyIndex + modeSpec.steps[deg]) % 12;
     const root = normalizeRoot(table[pitchClass]);
     const triad = modeSpec.triads[deg];
     const seventh = modeSpec.sevenths[deg];
-    let type = triad;
-    if (flavor === 'sevenths') {
-      type = seventh;
-    } else if (flavor === 'mixed') {
-      const roll = rng();
-      if (roll < 0.45) type = seventh;
-      else if (roll < 0.58 && triad === 'maj') type = 'add9';
-      else if (roll < 0.65 && triad === 'maj') type = 'sus2';
-    }
+    const type = pickChordColor({ triad, seventh, flavor, deg, slotIndex, total: count, rng });
     return {
       root,
       type,

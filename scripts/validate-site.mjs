@@ -592,9 +592,27 @@ for (const [componentPath, toolNames] of [
 }
 for (const path of ['dist/manifest.webmanifest', 'dist/sw.js', 'dist/scripts/sample-audio.js', 'dist/scripts/chord-audio.js', 'dist/scripts/groovebox-audio.js', 'dist/scripts/fx-audio.js', 'dist/scripts/midi-input.js', 'dist/scripts/webmcp-helper.js', 'dist/scripts/vendor/tone-15.1.22.js', 'dist/scripts/vendor/tone-15.1.22.LICENSE.txt', 'dist/scripts/vendor/lamejs-1.2.7.js', 'dist/scripts/vendor/lamejs-1.2.7.LICENSE.txt']) assert.ok(existsSync(new URL(path, root)), `Missing ${path}.`);
 const grooveAudio = await import(new URL('../public/scripts/groovebox-audio.js', import.meta.url));
+assert.equal(typeof grooveAudio.generateRandomProgression, 'function', 'groovebox-audio.js must re-export generateRandomProgression.');
 const sampleGroove = grooveAudio.generateRandomGroove({ key: 'D', mode: 'dorian', genre: 'synthwave', rng: () => 0.4 });
 assert.equal(sampleGroove.chords.length, 4);
 assert.ok(sampleGroove.bass.length > 0 && sampleGroove.lead.length > 0, 'Random groove must generate bass and lead notes.');
+const uniqueProgSet = new Set();
+const uniqueDrumSet = new Set();
+const uniqueBassSet = new Set();
+const uniqueLeadSet = new Set();
+for (let i = 0; i < 20; i += 1) {
+  let seed = (i + 1) * 2654435761;
+  const rng = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const g = grooveAudio.generateRandomGroove({ key: 'C', mode: 'minor', genre: 'house', rng });
+  uniqueProgSet.add(g.chords.map((c) => `${c.root}:${c.type}`).join(','));
+  uniqueDrumSet.add(JSON.stringify(g.drums));
+  uniqueBassSet.add(JSON.stringify(g.bass));
+  uniqueLeadSet.add(JSON.stringify(g.lead));
+}
+assert.ok(uniqueProgSet.size >= 12, `Expected rich chord progression variety, got ${uniqueProgSet.size}/20.`);
+assert.ok(uniqueDrumSet.size >= 10, `Expected rich drum pattern variety, got ${uniqueDrumSet.size}/20.`);
+assert.ok(uniqueBassSet.size >= 12, `Expected rich bassline variety, got ${uniqueBassSet.size}/20.`);
+assert.ok(uniqueLeadSet.size >= 12, `Expected rich lead variety, got ${uniqueLeadSet.size}/20.`);
 const grooveMidi = grooveAudio.encodeGrooveMidi({ groove: sampleGroove, repeats: 1 });
 assert.ok(grooveMidi instanceof Uint8Array && grooveMidi[9] === 1 && grooveMidi[11] >= 4, 'Groovebox MIDI must be Format-1 multi-track.');
 const fxAudio = await import(new URL('../public/scripts/fx-audio.js', import.meta.url));
