@@ -264,12 +264,80 @@ export const GENRES = {
   },
 };
 
-export const buildGenreDrums = (genreId = 'house', rng = Math.random) => {
+export const MOODS = {
+  auto: { label: 'Auto (follow genre/key)' },
+  euphoric: { label: 'Euphoric / Bright', modes: ['major', 'lydian', 'mixolydian'], energy: 0.72, spice: 'lush', chordSounds: ['keys', 'pad', 'piano'], leadSounds: ['saw-lead', 'bell-keys'], fx: { sidechain: 0.42, reverb: 0.28, delay: 0.22, grit: 0 } },
+  dark: { label: 'Dark / Brooding', modes: ['minor', 'phrygian', 'harmonic-minor'], energy: 0.62, spice: 'spicy', kits: ['808', 'industrial'], chordSounds: ['pad', 'synth'], bassSounds: ['sub', 'acid'], fx: { sidechain: 0.35, reverb: 0.32, grit: 0.22 } },
+  dreamy: { label: 'Dreamy / Nostalgic', modes: ['dorian', 'lydian', 'major'], energy: 0.35, spice: 'lush', kits: ['lofi', 'acoustic'], chordSounds: ['piano', 'pad', 'keys'], leadSounds: ['bell-keys', 'warm-pluck'], fx: { reverb: 0.48, delay: 0.38, width: 0.8, grit: 0.18 } },
+  bouncy: { label: 'Bouncy / Funky', modes: ['dorian', 'mixolydian', 'minor'], energy: 0.68, spice: 'lush', kits: ['acoustic', '909'], chordSounds: ['keys', 'organ', 'pluck'], bassSounds: ['fm-pluck', 'analog-saw'], fx: { sidechain: 0.3, delay: 0.14, grit: 0.05 } },
+  cinematic: { label: 'Cinematic / Epic', modes: ['minor', 'dorian', 'lydian'], energy: 0.48, spice: 'spicy', kits: ['acoustic', '808'], chordSounds: ['pad', 'piano'], leadSounds: ['warm-pluck', 'saw-lead'], fx: { reverb: 0.55, delay: 0.32, width: 0.85, grit: 0.08 } },
+  aggressive: { label: 'Aggressive / Peak', modes: ['phrygian', 'minor', 'harmonic-minor'], energy: 0.9, spice: 'diatonic', kits: ['industrial', '909'], chordSounds: ['synth', 'pluck'], bassSounds: ['acid', 'analog-saw'], leadSounds: ['saw-lead', 'square-chip'], fx: { sidechain: 0.55, tape: 0.45, grit: 0.28 } },
+};
+
+export const createSeededRng = (seedInput) => {
+  const str = String(seedInput ?? '');
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i += 1) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  let a = h >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+};
+
+export const makeSeedCode = (rng = Math.random) => {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = 'GB-';
+  for (let i = 0; i < 4; i += 1) code += chars[Math.floor(rng() * chars.length)];
+  return code;
+};
+
+export const euclideanPattern = (hits, steps = 16, rotation = 0) => {
+  const k = Math.max(0, Math.min(steps, Math.round(hits)));
+  const out = new Array(steps).fill(0);
+  if (!k) return out;
+  for (let i = 0; i < k; i += 1) {
+    const pos = (Math.floor((i * steps) / k) + rotation) % steps;
+    out[pos] = 1;
+  }
+  return out;
+};
+
+export const buildEuclideanDrums = (energy = 0.55, rng = Math.random) => {
+  const e = Math.max(0, Math.min(1, Number(energy) || 0.55));
+  const pattern = Object.fromEntries(DRUM_ROWS.map((r) => [r, new Array(TOTAL_STEPS).fill(0)]));
+  const kickBar = euclideanPattern(randInt(3, Math.max(3, Math.round(3 + e * 3)), rng), 16, 0);
+  const snareBar = euclideanPattern(2, 16, 4);
+  const hatBar = euclideanPattern(randInt(Math.round(5 + e * 4), Math.round(9 + e * 6), rng), 16, randInt(0, 3, rng));
+  const percBar = euclideanPattern(randInt(2, Math.max(2, Math.round(3 + e * 4)), rng), 16, randInt(1, 5, rng));
+  const openStep = pick([6, 10, 14], rng);
+  for (let bar = 0; bar < 4; bar += 1) {
+    const base = bar * 16;
+    for (let s = 0; s < 16; s += 1) {
+      if (kickBar[s]) pattern.kick[base + s] = s === 0 ? 2 : 1;
+      if (snareBar[s]) pattern.snare[base + s] = 2;
+      if (hatBar[s]) pattern.hat[base + s] = (e > 0.72 && s === 14 && rng() < 0.45) ? 3 : (s % 4 === 0 ? 2 : 1);
+      if (percBar[s]) pattern.perc[base + s] = 1;
+    }
+    if (rng() < 0.65) pattern.openhat[base + openStep] = 1;
+    if (e > 0.5 && rng() < 0.6) pattern.clap[base + 12] = 2;
+  }
+  return applyBar4Fill(pattern, rng);
+};
+
+export const buildGenreDrums = (genreId = 'house', rng = Math.random, { energy = 0.55, drumMode = 'genre' } = {}) => {
+  if (drumMode === 'euclidean') return buildEuclideanDrums(energy, rng);
+  const e = Math.max(0, Math.min(1, Number(energy) ?? 0.55));
   const spec = GENRES[genreId] ?? GENRES.house;
   const barTpl = pick(spec.bars, rng);
   const pattern = Object.fromEntries(DRUM_ROWS.map((r) => [r, new Array(TOTAL_STEPS).fill(0)]));
-  const use16thHats = rng() < 0.3;
-  const addGhostSnare = rng() < 0.55;
+  const use16thHats = rng() < (0.15 + e * 0.55);
+  const addGhostSnare = rng() < (0.3 + e * 0.45);
   const ghostStep = pick([7, 9, 11, 15], rng);
   const bar2ExtraKick = pick([6, 10, 14, 15], rng);
 
@@ -277,65 +345,26 @@ export const buildGenreDrums = (genreId = 'house', rng = Math.random) => {
     const base = bar * 16;
     for (const row of DRUM_ROWS) {
       for (const s of barTpl[row] || []) {
+        if (e < 0.28 && row === 'perc' && rng() < 0.5) continue;
         pattern[row][base + s] = (row === 'kick' && s === 0) || (row === 'snare' && (s === 4 || s === 12)) ? 2 : 1;
       }
     }
     if (use16thHats) {
       for (let s = 0; s < 16; s += 1) {
-        if (!pattern.openhat[base + s] && rng() < 0.82) pattern.hat[base + s] = s % 4 === 0 ? 2 : 1;
+        if (!pattern.openhat[base + s] && rng() < (0.55 + e * 0.35)) {
+          pattern.hat[base + s] = (e > 0.72 && (s === 14 || s === 15) && rng() < 0.35) ? 3 : (s % 4 === 0 ? 2 : 1);
+        }
       }
     }
     if (addGhostSnare && !pattern.snare[base + ghostStep] && rng() < 0.7) {
       pattern.snare[base + ghostStep] = 1;
     }
-    // Bar 2 & 4 rhythmic momentum variations
     if (bar === 1 || bar === 3) {
-      if (rng() < 0.7) pattern.kick[base + bar2ExtraKick] = 1;
-      if (rng() < 0.45) pattern.openhat[base + 14] = 1;
+      if (rng() < (0.45 + e * 0.4)) pattern.kick[base + bar2ExtraKick] = 1;
+      if (rng() < (0.25 + e * 0.4)) pattern.openhat[base + 14] = 1;
     }
   }
-
-  // Choose one of 6 distinct Bar-4 fills
-  const fillBase = 48;
-  const fillStyle = Math.floor(rng() * 6);
-  if (fillStyle === 0) {
-    // Classic tom + snare cascade
-    pattern.perc[fillBase + 12] = 1;
-    pattern.perc[fillBase + 13] = 1;
-    pattern.perc[fillBase + 14] = 2;
-    pattern.snare[fillBase + 15] = 2;
-  } else if (fillStyle === 1) {
-    // 16th-note snare build
-    pattern.snare[fillBase + 12] = 1;
-    pattern.snare[fillBase + 13] = 1;
-    pattern.snare[fillBase + 14] = 2;
-    pattern.snare[fillBase + 15] = 2;
-  } else if (fillStyle === 2) {
-    // Syncopated break (drop hats, punch kick + clap)
-    for (let s = 12; s < 16; s += 1) { pattern.hat[fillBase + s] = 0; pattern.openhat[fillBase + s] = 0; }
-    pattern.kick[fillBase + 12] = 2;
-    pattern.clap[fillBase + 14] = 2;
-    pattern.snare[fillBase + 15] = 2;
-  } else if (fillStyle === 3) {
-    // Double-kick + open hat crash
-    pattern.kick[fillBase + 12] = 2;
-    pattern.kick[fillBase + 13] = 1;
-    pattern.kick[fillBase + 14] = 2;
-    pattern.openhat[fillBase + 14] = 2;
-    pattern.clap[fillBase + 15] = 2;
-  } else if (fillStyle === 4) {
-    // Perc + snare call-response
-    pattern.perc[fillBase + 10] = 2;
-    pattern.snare[fillBase + 12] = 2;
-    pattern.perc[fillBase + 14] = 2;
-    pattern.perc[fillBase + 15] = 1;
-  } else {
-    // Minimalist ghost turnaround
-    pattern.hat[fillBase + 13] = 2;
-    pattern.openhat[fillBase + 14] = 2;
-    pattern.snare[fillBase + 15] = 1;
-  }
-  return pattern;
+  return applyBar4Fill(pattern, rng);
 };
 
 export const scalePitchesInRange = (key, mode, minMidi, maxMidi) => {
@@ -355,15 +384,16 @@ const clampMidi = (m, min, max) => {
   return v;
 };
 
-export const generateBassLine = ({ chords, key = 'C', mode = 'major', genre = 'house', rng = Math.random }) => {
+export const generateBassLine = ({ chords, key = 'C', mode = 'major', genre = 'house', energy = 0.55, kickPattern = null, kickLocked = false, rng = Math.random }) => {
   const scale = scalePitchesInRange(key, mode, 36, 59);
   const spec = GENRES[genre] ?? GENRES.house;
   const allStyles = ['driving-8ths', 'octave-disco', 'acid-16ths', 'syncopated-funk', 'sub-808', 'walking-bass', 'reggae-dub', 'arp-bass', 'gallop', 'melodic-hook'];
-  const style = rng() < 0.78 && spec.bassStyles?.length ? pick(spec.bassStyles, rng) : pick(allStyles, rng);
+  const style = kickLocked && Array.isArray(kickPattern)
+    ? 'kick-locked'
+    : (rng() < 0.78 && spec.bassStyles?.length ? pick(spec.bassStyles, rng) : pick(allStyles, rng));
   const notes = [];
   const barChords = chords.slice(0, 4);
 
-  // Shared rhythmic template for melodic-hook so bars feel cohesive
   const hookRhythm = pick([
     [[0, 3], [3, 3], [6, 2], [10, 2], [12, 2], [14, 2]],
     [[0, 4], [4, 2], [6, 2], [8, 3], [11, 3], [14, 2]],
@@ -371,9 +401,10 @@ export const generateBassLine = ({ chords, key = 'C', mode = 'major', genre = 'h
   ], rng);
 
   barChords.forEach((ch, barIdx) => {
-    const rIdx = ROOTS.indexOf(normalizeRoot(ch.root));
+    const bassRootName = ch.bass && ch.bass !== 'auto' ? ch.bass : ch.root;
+    const rIdx = ROOTS.indexOf(normalizeRoot(bassRootName));
     const nextCh = barChords[(barIdx + 1) % barChords.length];
-    const nextRoot = clampMidi(36 + ROOTS.indexOf(normalizeRoot(nextCh.root)), 36, 47);
+    const nextRoot = clampMidi(36 + ROOTS.indexOf(normalizeRoot(nextCh.bass && nextCh.bass !== 'auto' ? nextCh.bass : nextCh.root)), 36, 47);
     const type = getChordType(ch.type);
     const rootMidi = clampMidi(36 + rIdx, 36, 47);
     const thirdMidi = clampMidi(rootMidi + (type.intervals[1] ?? 4), 36, 57);
@@ -383,7 +414,21 @@ export const generateBassLine = ({ chords, key = 'C', mode = 'major', genre = 'h
     const approach = scale.filter((p) => Math.abs(p - nextRoot) >= 1 && Math.abs(p - nextRoot) <= 2)[0] ?? fifthMidi;
     const barStep = barIdx * 16;
 
-    if (style === 'driving-8ths') {
+    if (style === 'kick-locked') {
+      const kicks = [];
+      for (let s = 0; s < 16; s += 1) if (kickPattern[barStep + s]) kicks.push(s);
+      if (!kicks.length) kicks.push(0, 8);
+      const tones = [rootMidi, rootMidi, fifthMidi, octMidi, thirdMidi];
+      kicks.forEach((s, idx) => {
+        const nextS = kicks[idx + 1] ?? 16;
+        const len = Math.max(1, Math.min(6, nextS - s));
+        const pitch = s === 0 ? rootMidi : (idx === kicks.length - 1 && s >= 12 && rng() < 0.6 ? approach : pick(tones, rng));
+        notes.push({ pitch, step: barStep + s, length: len, velocity: s === 0 ? 0.94 : 0.82 });
+      });
+      if (energy > 0.55 && !kicks.includes(14) && rng() < 0.7) {
+        notes.push({ pitch: approach, step: barStep + 14, length: 2, velocity: 0.74 });
+      }
+    } else if (style === 'driving-8ths') {
       for (let s = 0; s < 16; s += 2) {
         let pitch = rootMidi;
         if (s === 6 || s === 12) pitch = rng() < 0.55 ? fifthMidi : octMidi;
@@ -677,42 +722,127 @@ export const decodeGrooveHash = (encoded) => {
   }
 };
 
-export const generateRandomGroove = ({ key = 'C', mode = 'minor', genre = 'house', rng = Math.random, existingGroove = null, locks = {} } = {}) => {
+export const generateRandomGroove = ({
+  key = 'C',
+  mode = 'minor',
+  genre = 'house',
+  seed = '',
+  energy = 0.55,
+  spice = '',
+  mood = 'auto',
+  drumMode = 'genre',
+  kickLocked = false,
+  hybrid = false,
+  rng = null,
+  existingGroove = null,
+  locks = {},
+} = {}) => {
+  const activeSeed = seed ? String(seed).trim() : (rng ? '' : makeSeedCode());
+  const activeRng = rng ?? createSeededRng(activeSeed || makeSeedCode());
+  const moodSpec = MOODS[mood] && mood !== 'auto' ? MOODS[mood] : null;
+  const effEnergy = Math.max(0, Math.min(1, Number(energy ?? moodSpec?.energy ?? 0.55)));
+  const effMode = moodSpec?.modes && !existingGroove ? pick(moodSpec.modes, activeRng) : mode;
   const cleanKey = normalizeRoot(key);
   const gSpec = GENRES[genre] ?? GENRES.house;
-  const flavor = rng() < 0.7 ? gSpec.flavor : pick(['mixed', 'sevenths', 'triads'], rng);
+  const allGenreIds = Object.keys(GENRES);
+  const bassGenre = hybrid ? pick(allGenreIds.filter((g) => g !== genre), activeRng) : genre;
+  const leadGenre = hybrid ? pick(allGenreIds.filter((g) => g !== genre), activeRng) : genre;
+  const bassSpec = GENRES[bassGenre] ?? gSpec;
+  const leadSpec = GENRES[leadGenre] ?? gSpec;
+
+  const effSpice = spice || moodSpec?.spice || (activeRng() < 0.7 ? (gSpec.flavor === 'triads' ? 'diatonic' : 'lush') : pick(['diatonic', 'lush', 'spicy'], activeRng));
   const chords = locks.chords && existingGroove?.chords?.length === 4
     ? existingGroove.chords.map((c) => ({ ...c }))
-    : generateRandomProgression({ key: cleanKey, mode, length: 4, flavor, rng }).map((c) => ({ root: c.root, type: c.type }));
+    : generateRandomProgression({ key: cleanKey, mode: effMode, length: 4, flavor: gSpec.flavor, spice: effSpice, rng: activeRng }).map((c) => (
+        c.bass ? { root: c.root, type: c.type, bass: c.bass } : { root: c.root, type: c.type }
+      ));
   const drums = locks.drums && existingGroove?.drums
     ? Object.fromEntries(DRUM_ROWS.map((r) => [r, [...(existingGroove.drums[r] || new Array(TOTAL_STEPS).fill(0))]]))
-    : buildGenreDrums(genre, rng);
+    : buildGenreDrums(genre, activeRng, { energy: effEnergy, drumMode });
   const bass = locks.bass && existingGroove?.bass
     ? existingGroove.bass.map((n) => ({ ...n }))
-    : generateBassLine({ chords, key: cleanKey, mode, genre, rng });
+    : generateBassLine({ chords, key: cleanKey, mode: effMode, genre: bassGenre, energy: effEnergy, kickPattern: drums.kick, kickLocked, rng: activeRng });
   const lead = locks.lead && existingGroove?.lead
     ? existingGroove.lead.map((n) => ({ ...n }))
-    : generateLeadLine({ chords, key: cleanKey, mode, genre, rng });
+    : generateLeadLine({ chords, key: cleanKey, mode: effMode, genre: leadGenre, rng: activeRng });
   const bpm = existingGroove && (locks.chords || locks.drums || locks.bass || locks.lead)
     ? existingGroove.bpm
-    : (gSpec.bpmRange ? randInt(gSpec.bpmRange[0], gSpec.bpmRange[1], rng) : gSpec.bpm);
-  const swing = gSpec.swingRange ? randInt(gSpec.swingRange[0], gSpec.swingRange[1], rng) : gSpec.swing;
+    : (gSpec.bpmRange ? randInt(gSpec.bpmRange[0], gSpec.bpmRange[1], activeRng) : gSpec.bpm);
+  const swing = gSpec.swingRange ? randInt(gSpec.swingRange[0], gSpec.swingRange[1], activeRng) : gSpec.swing;
   return {
+    seed: activeSeed,
+    mood,
+    energy: effEnergy,
+    spice: effSpice,
+    drumMode,
+    kickLocked,
+    hybrid,
+    hybridNote: hybrid ? `${genre} drums + ${bassGenre} bass + ${leadGenre} lead` : '',
     key: cleanKey,
-    mode,
+    mode: effMode,
     genre,
     bpm,
     swing,
-    drumKit: locks.drums && existingGroove?.drumKit ? existingGroove.drumKit : (GENRE_DEFAULT_KIT[genre] ?? '909'),
-    chordSound: locks.chords && existingGroove?.chordSound ? existingGroove.chordSound : (gSpec.chordSounds ? pick(gSpec.chordSounds, rng) : gSpec.chordSound),
-    chordRhythm: locks.chords && existingGroove?.chordRhythm ? existingGroove.chordRhythm : (gSpec.chordRhythms ? pick(gSpec.chordRhythms, rng) : gSpec.chordRhythm),
-    bassSound: locks.bass && existingGroove?.bassSound ? existingGroove.bassSound : (gSpec.bassSounds ? pick(gSpec.bassSounds, rng) : gSpec.bassSound),
-    leadSound: locks.lead && existingGroove?.leadSound ? existingGroove.leadSound : (gSpec.leadSounds ? pick(gSpec.leadSounds, rng) : gSpec.leadSound),
+    drumKit: locks.drums && existingGroove?.drumKit ? existingGroove.drumKit : (moodSpec?.kits ? pick(moodSpec.kits, activeRng) : (GENRE_DEFAULT_KIT[genre] ?? '909')),
+    chordSound: locks.chords && existingGroove?.chordSound ? existingGroove.chordSound : (moodSpec?.chordSounds ? pick(moodSpec.chordSounds, activeRng) : pick(gSpec.chordSounds || [gSpec.chordSound], activeRng)),
+    chordRhythm: locks.chords && existingGroove?.chordRhythm ? existingGroove.chordRhythm : pick(gSpec.chordRhythms || [gSpec.chordRhythm], activeRng),
+    bassSound: locks.bass && existingGroove?.bassSound ? existingGroove.bassSound : (moodSpec?.bassSounds ? pick(moodSpec.bassSounds, activeRng) : pick(bassSpec.bassSounds || [bassSpec.bassSound], activeRng)),
+    leadSound: locks.lead && existingGroove?.leadSound ? existingGroove.leadSound : (moodSpec?.leadSounds ? pick(moodSpec.leadSounds, activeRng) : pick(leadSpec.leadSounds || [leadSpec.leadSound], activeRng)),
+    suggestedFx: moodSpec?.fx ?? null,
     chords,
     drums,
     bass,
     lead,
   };
+};
+
+export const evolveGroove = (groove, amount = 0.2, rng = Math.random) => {
+  const amt = Math.max(0.05, Math.min(0.6, Number(amount) || 0.2));
+  const next = {
+    ...groove,
+    seed: makeSeedCode(rng),
+    chords: groove.chords.map((c) => ({ ...c })),
+    drums: Object.fromEntries(DRUM_ROWS.map((r) => [r, [...(groove.drums?.[r] || new Array(TOTAL_STEPS).fill(0))]])),
+    bass: (groove.bass || []).map((n) => ({ ...n })),
+    lead: (groove.lead || []).map((n) => ({ ...n })),
+  };
+  // Mutate 1 chord slot (bars 2-4) with a diatonic neighbor
+  const altProg = generateRandomProgression({ key: next.key, mode: next.mode, length: 4, spice: next.spice || 'lush', rng });
+  const swapIdx = randInt(1, 3, rng);
+  next.chords[swapIdx] = { root: altProg[swapIdx].root, type: altProg[swapIdx].type };
+
+  // Flip a small fraction of hat/perc/kick accents
+  for (const row of ['hat', 'perc', 'openhat']) {
+    for (let s = 0; s < TOTAL_STEPS; s += 1) {
+      if (rng() < amt * 0.35) {
+        next.drums[row][s] = next.drums[row][s] ? 0 : (row === 'hat' && rng() < 0.15 ? 3 : 1);
+      }
+    }
+  }
+  if (rng() < 0.5) next.drums = applyBar4Fill(next.drums, rng);
+
+  // Nudge ~20% of bass & lead notes along the active scale
+  const bassScale = scalePitchesInRange(next.key, next.mode, 36, 59);
+  const leadScale = scalePitchesInRange(next.key, next.mode, 60, 83);
+  const nudge = (notes, scale) => notes.map((n) => {
+    if (rng() > amt || !scale.length) return n;
+    const idx = scale.reduce((best, p, i) => (Math.abs(p - n.pitch) < Math.abs(scale[best] - n.pitch) ? i : best), 0);
+    const nextIdx = Math.max(0, Math.min(scale.length - 1, idx + pick([-2, -1, 1, 2], rng)));
+    return { ...n, pitch: scale[nextIdx] };
+  });
+  next.bass = nudge(next.bass, bassScale);
+  next.lead = nudge(next.lead, leadScale);
+  return next;
+};
+
+export const generateGroovePack = (options = {}, count = 4) => {
+  const total = Math.max(2, Math.min(8, Number(count) || 4));
+  const pack = [];
+  for (let i = 0; i < total; i += 1) {
+    const seed = makeSeedCode();
+    pack.push(generateRandomGroove({ ...options, seed, rng: null }));
+  }
+  return pack;
 };
 
 export const mutateGroove = (groove, mutation = {}, rng = Math.random) => {

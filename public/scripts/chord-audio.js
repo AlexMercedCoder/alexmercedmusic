@@ -310,6 +310,7 @@ export const generateRandomProgression = ({
   mode = 'major',
   length = 4,
   flavor = 'mixed',
+  spice = '',
   rng = Math.random,
 } = {}) => {
   const cleanKey = normalizeRoot(key);
@@ -317,17 +318,17 @@ export const generateRandomProgression = ({
   const count = Number(length) === 8 ? 8 : 4;
   const keyIndex = ROOTS.indexOf(cleanKey);
   const table = SHARP_ROOTS.has(cleanKey) ? SHARP_NOTES : FLAT_NOTES;
+  const effSpice = spice || (flavor === 'triads' ? 'diatonic' : flavor === 'sevenths' ? 'lush' : 'lush');
+  const effFlavor = effSpice === 'diatonic' ? 'triads' : effSpice === 'spicy' ? 'sevenths' : flavor;
 
   const usable = [0, 1, 2, 3, 4, 5, 6].filter((deg) => modeSpec.triads[deg] !== 'dim');
   const usableSet = new Set(usable);
 
   const buildFour = (isSecondHalf = false, prevDeg = -1) => {
-    // 45% template-based (with optional mutation), 55% functional Markov walk
     if (rng() < 0.45) {
       const validTemplates = PROGRESSION_TEMPLATES_4.filter((tpl) => tpl.every((d) => usableSet.has(d)));
       if (validTemplates.length) {
         const chosen = [...pick(validTemplates, rng)];
-        // Optional single-slot mutation for even wider variety
         if (rng() < 0.35) {
           const mutIdx = 1 + Math.floor(rng() * 3);
           const avoid = new Set([chosen[mutIdx], chosen[mutIdx - 1], chosen[mutIdx + 1]]);
@@ -357,7 +358,6 @@ export const generateRandomProgression = ({
   const degrees = count === 8
     ? (() => {
         const first = buildFour(false);
-        // Half the time vary the first 4 bars into an A-A' pair; half the time generate a contrasting B section
         if (rng() < 0.5) {
           const second = [...first];
           const cadences = modeSpec.cadenceDegrees.filter((d) => usableSet.has(d) && d !== second[2]);
@@ -372,26 +372,43 @@ export const generateRandomProgression = ({
       })()
     : buildFour(false);
 
-  return degrees.map((deg, slotIndex) => {
+  const built = degrees.map((deg, slotIndex) => {
     const isLast = slotIndex === count - 1;
-    // Occasional modal interchange / secondary dominant color on non-triad flavors
-    if (flavor !== 'triads' && isLast && deg === 4 && mode === 'minor' && rng() < 0.35) {
+    // Spicy harmonic substitutions: secondary dominants, tritone subs, modal interchange
+    if (effSpice === 'spicy' && slotIndex > 0) {
+      const roll = rng();
+      if (isLast && roll < 0.28) {
+        // Tritone sub (bII7) or V7/I turnaround
+        const semitone = rng() < 0.5 ? 1 : 7;
+        const root = normalizeRoot(table[(keyIndex + semitone) % 12]);
+        const type = rng() < 0.65 ? '7' : '9';
+        return { root, type, degree: semitone === 1 ? 2 : 5, roman: semitone === 1 ? 'bII7' : 'V7', symbol: chordSymbol(root, type), notes: chordNoteNames(root, type) };
+      }
+      if (!isLast && roll < 0.22) {
+        // Modal interchange: bVI, bVII, or borrowed iv
+        const choice = pick([[8, 'maj7', 'bVImaj7'], [10, 'maj', 'bVII'], [5, 'min7', 'iv7']], rng);
+        const root = normalizeRoot(table[(keyIndex + choice[0]) % 12]);
+        return { root, type: choice[1], degree: deg + 1, roman: choice[2], symbol: chordSymbol(root, choice[1]), notes: chordNoteNames(root, choice[1]) };
+      }
+      if (!isLast && roll < 0.34) {
+        // Secondary dominant targeting the next chord (V7/next)
+        const nextDeg = degrees[(slotIndex + 1) % degrees.length];
+        const nextPc = (keyIndex + modeSpec.steps[nextDeg]) % 12;
+        const secDomPc = (nextPc + 7) % 12;
+        const root = normalizeRoot(table[secDomPc]);
+        return { root, type: '7', degree: deg + 1, roman: 'V7/x', symbol: chordSymbol(root, '7'), notes: chordNoteNames(root, '7') };
+      }
+    }
+    if (effFlavor !== 'triads' && isLast && deg === 4 && mode === 'minor' && rng() < 0.35) {
       const root = normalizeRoot(table[(keyIndex + 7) % 12]);
       const type = rng() < 0.6 ? '7' : 'maj';
-      return {
-        root,
-        type,
-        degree: 5,
-        roman: 'V7',
-        symbol: chordSymbol(root, type),
-        notes: chordNoteNames(root, type),
-      };
+      return { root, type, degree: 5, roman: 'V7', symbol: chordSymbol(root, type), notes: chordNoteNames(root, type) };
     }
     const pitchClass = (keyIndex + modeSpec.steps[deg]) % 12;
     const root = normalizeRoot(table[pitchClass]);
     const triad = modeSpec.triads[deg];
     const seventh = modeSpec.sevenths[deg];
-    const type = pickChordColor({ triad, seventh, flavor, deg, slotIndex, total: count, rng });
+    const type = pickChordColor({ triad, seventh, flavor: effFlavor, deg, slotIndex, total: count, rng });
     return {
       root,
       type,
@@ -401,6 +418,27 @@ export const generateRandomProgression = ({
       notes: chordNoteNames(root, type),
     };
   });
+
+  // Occasional slash-chord passing bass when adjacent roots create a smooth stepwise line
+  if (effSpice !== 'diatonic' && rng() < 0.35) {
+    for (let i = 1; i < built.length - 1; i += 1) {
+      const prevPc = ROOTS.indexOf(built[i - 1].root);
+      const nextPc = ROOTS.indexOf(built[i + 1].root);
+      const curPc = ROOTS.indexOf(built[i].root);
+      const chordPcs = getChordType(built[i].type).intervals.map((iv) => (curPc + iv) % 12);
+      // Look for a 3rd or 5th of built[i] that sits 1-2 semitones between prevPc and nextPc
+      const passing = chordPcs.slice(1).find((pc) => {
+        const dPrev = (prevPc - pc + 12) % 12;
+        const dNext = (pc - nextPc + 12) % 12;
+        return (dPrev === 1 || dPrev === 2) && (dNext === 1 || dNext === 2);
+      });
+      if (passing !== undefined) {
+        built[i].bass = normalizeRoot(table[passing]);
+        break;
+      }
+    }
+  }
+  return built;
 };
 
 const scheduleVoice = (context, destination, midi, start, duration, instrument, chordSize, pan) => {

@@ -72,6 +72,41 @@ const drumRows = [
     <a class="tool-link mini-btn" href="/suno-prompting-guide/">Suno Workbench</a>
   </div>
 
+  <div class="rand-bar" aria-label="Guided randomization studio">
+    <label class="inline">Mood
+      <select data-gb-mood>
+        <option value="auto" selected>Auto</option>
+        <option value="euphoric">Euphoric / Bright</option>
+        <option value="dark">Dark / Brooding</option>
+        <option value="dreamy">Dreamy / Nostalgic</option>
+        <option value="bouncy">Bouncy / Funky</option>
+        <option value="cinematic">Cinematic / Epic</option>
+        <option value="aggressive">Aggressive / Peak</option>
+      </select>
+    </label>
+    <label class="inline">Energy <output data-gb-energy-out>55%</output><input type="range" min="0" max="100" value="55" data-gb-energy /></label>
+    <label class="inline">Harmony spice
+      <select data-gb-spice>
+        <option value="lush" selected>Lush (7ths / 9ths)</option>
+        <option value="diatonic">Clean Diatonic</option>
+        <option value="spicy">Spicy (V7 / Borrowed)</option>
+      </select>
+    </label>
+    <label class="inline">Drum engine
+      <select data-gb-drum-mode>
+        <option value="genre" selected>Genre beats</option>
+        <option value="euclidean">Euclidean</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" data-gb-kick-lock /> Kick-lock bass</label>
+    <label class="check"><input type="checkbox" data-gb-hybrid /> Hybrid mashup</label>
+    <label class="inline">Seed<input type="text" data-gb-seed maxlength="16" placeholder="GB-XXXX" autocomplete="off" /></label>
+    <button type="button" class="mini-btn" data-gb-action="load-seed">Load seed</button>
+    <button type="button" class="mini-btn" data-gb-action="evolve">Evolve 20%</button>
+    <button type="button" class="tool-primary mini-btn" data-gb-action="roll-4">Roll 4 ideas</button>
+    <div class="idea-strip" data-gb-ideas hidden role="tablist" aria-label="4-idea audition pack"></div>
+  </div>
+
   <section class="rack" aria-labelledby="gb-mixer-title">
     <div class="rack-head">
       <h2 id="gb-mixer-title">4-track live mixer, tone and master FX</h2>
@@ -357,6 +392,8 @@ const drumRows = [
     let redoStack = [];
     let tapTimes = [];
     let padCursor = 0;
+    let ideaPack = [];
+    let activeIdeaIdx = -1;
 
     const getMod = async () => {
       mod ??= await import('/scripts/groovebox-audio.js');
@@ -408,6 +445,41 @@ const drumRows = [
       width: Number($('[data-gb-fx="width"]').value) / 100,
       grit: Number($('[data-gb-fx="grit"]').value) / 100,
     });
+
+    const readRandOpts = () => ({
+      mood: $('[data-gb-mood]')?.value || 'auto',
+      energy: Number($('[data-gb-energy]')?.value ?? 55) / 100,
+      spice: $('[data-gb-spice]')?.value || 'lush',
+      drumMode: $('[data-gb-drum-mode]')?.value || 'genre',
+      kickLocked: Boolean($('[data-gb-kick-lock]')?.checked),
+      hybrid: Boolean($('[data-gb-hybrid]')?.checked),
+    });
+
+    const renderIdeaStrip = () => {
+      const strip = $('[data-gb-ideas]');
+      if (!strip) return;
+      if (!ideaPack.length) { strip.hidden = true; strip.replaceChildren(); return; }
+      strip.hidden = false;
+      strip.replaceChildren(...ideaPack.map((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.role = 'tab';
+        btn.className = `mini-btn${idx === activeIdeaIdx ? ' is-active' : ''}`;
+        btn.setAttribute('aria-selected', String(idx === activeIdeaIdx));
+        btn.textContent = `Idea ${idx + 1} (${item.seed || idx + 1})`;
+        btn.addEventListener('click', () => {
+          pushUndo();
+          activeIdeaIdx = idx;
+          groove = clone(item);
+          patterns[activePattern] = groove;
+          syncUI();
+          renderIdeaStrip();
+          if (playing) void play();
+          statusEl.textContent = `Loaded Idea ${idx + 1} (${groove.seed}): ${groove.chords.map((c) => mod.chordSymbol(c.root, c.type)).join(' - ')}.`;
+        });
+        return btn;
+      }));
+    };
 
     const readChain = () => ($('[data-gb-chain]')?.value || 'A').split(',').filter((x) => x === 'A' || x === 'B');
 
@@ -624,6 +696,7 @@ const drumRows = [
       $('[data-gb-key]').value = groove.key;
       $('[data-gb-mode]').value = groove.mode;
       $('[data-gb-kit]').value = groove.drumKit || '909';
+      if (groove.seed && $('[data-gb-seed]')) $('[data-gb-seed]').value = groove.seed;
       $('[data-gb-chord-sound]').value = groove.chordSound;
       $('[data-gb-chord-rhythm]').value = groove.chordRhythm;
       $('[data-gb-bass-sound]').value = groove.bassSound;
@@ -934,6 +1007,10 @@ const drumRows = [
     $('[data-gb-bass-sound]').addEventListener('change', (e) => { groove.bassSound = e.target.value; persist(); if (playing) void play(); });
     $('[data-gb-lead-sound]').addEventListener('change', (e) => { groove.leadSound = e.target.value; persist(); if (playing) void play(); });
     $('[data-gb-pad-target]').addEventListener('change', () => renderPadKeys());
+    $('[data-gb-energy]')?.addEventListener('input', (e) => {
+      const out = $('[data-gb-energy-out]');
+      if (out) out.textContent = `${e.target.value}%`;
+    });
 
     // Live mixer controls (instant during playback)
     root.querySelectorAll('[data-gb-vol]').forEach((el) => el.addEventListener('input', () => {
@@ -1069,31 +1146,77 @@ const drumRows = [
         }
         return { url };
       },
-      'randomize-all': async () => {
+      'randomize-all': async (seedOverride = '') => {
         await getMod();
         pushUndo();
         if (playing) stop();
         const locks = readLocks();
+        const opts = readRandOpts();
         groove = mod.generateRandomGroove({
           key: $('[data-gb-key]').value,
           mode: $('[data-gb-mode]').value,
           genre: $('[data-gb-genre]').value,
+          seed: seedOverride,
+          ...opts,
           existingGroove: groove,
           locks,
         });
+        if (groove.suggestedFx) {
+          for (const [k, v] of Object.entries(groove.suggestedFx)) {
+            const el = $(`[data-gb-fx="${k}"]`);
+            if (el) el.value = String(Math.round(v * 100));
+          }
+        }
         syncUI();
         const lockedNames = Object.entries(locks).filter(([, v]) => v).map(([k]) => k);
-        statusEl.textContent = `Generated ${groove.genre} groove in ${groove.key} ${groove.mode} at ${groove.bpm} BPM${lockedNames.length ? ` (kept locked: ${lockedNames.join(', ')})` : ''}.`;
+        const extra = [groove.seed ? `seed ${groove.seed}` : '', groove.hybridNote, lockedNames.length ? `locked: ${lockedNames.join(', ')}` : ''].filter(Boolean).join(' · ');
+        statusEl.textContent = `Generated ${groove.genre} groove in ${groove.key} ${groove.mode} at ${groove.bpm} BPM${extra ? ` (${extra})` : ''}.`;
         return groove;
+      },
+      'load-seed': async () => {
+        const s = ($('[data-gb-seed]')?.value || '').trim();
+        if (!s) { statusEl.textContent = 'Enter a seed code like GB-4829 first.'; return null; }
+        return actions['randomize-all'](s);
+      },
+      evolve: async () => {
+        await getMod();
+        pushUndo();
+        groove = mod.evolveGroove(groove, 0.2);
+        syncUI();
+        if (playing) void play();
+        statusEl.textContent = `Evolved groove by ~20% (new seed ${groove.seed}).`;
+        return groove;
+      },
+      'roll-4': async () => {
+        await getMod();
+        pushUndo();
+        const opts = readRandOpts();
+        ideaPack = mod.generateGroovePack({
+          key: $('[data-gb-key]').value,
+          mode: $('[data-gb-mode]').value,
+          genre: $('[data-gb-genre]').value,
+          ...opts,
+          existingGroove: groove,
+          locks: readLocks(),
+        }, 4);
+        activeIdeaIdx = 0;
+        groove = clone(ideaPack[0]);
+        patterns[activePattern] = groove;
+        syncUI();
+        renderIdeaStrip();
+        if (playing) void play();
+        statusEl.textContent = `Rolled 4 ideas in ${groove.key} ${groove.mode}. Click Idea 1-4 to audition and compare.`;
+        return ideaPack.map((g, i) => ({ idea: i + 1, seed: g.seed, bpm: g.bpm, chords: g.chords.map((c) => mod.chordSymbol(c.root, c.type)) }));
       },
       'rand-chords': async () => {
         await getMod();
         pushUndo();
         const gSpec = mod.GENRES[groove.genre] ?? mod.GENRES.house;
-        groove.chords = mod.generateRandomProgression({ key: groove.key, mode: groove.mode, length: 4, flavor: gSpec.flavor }).map((c) => ({ root: c.root, type: c.type }));
+        const opts = readRandOpts();
+        groove.chords = mod.generateRandomProgression({ key: groove.key, mode: groove.mode, length: 4, flavor: gSpec.flavor, spice: opts.spice }).map((c) => (c.bass ? { root: c.root, type: c.type, bass: c.bass } : { root: c.root, type: c.type }));
         syncUI();
         scheduleHotSwap('chords');
-        statusEl.textContent = `Randomized 4-bar chords in ${groove.key} ${groove.mode}.`;
+        statusEl.textContent = `Randomized 4-bar chords in ${groove.key} ${groove.mode} (${opts.spice}).`;
       },
       reharmonize: async () => {
         await getMod();
@@ -1130,9 +1253,11 @@ const drumRows = [
       'rand-drums': async () => {
         await getMod();
         pushUndo();
-        groove.drums = mod.buildGenreDrums($('[data-gb-genre]').value);
+        const opts = readRandOpts();
+        groove.drums = mod.buildGenreDrums($('[data-gb-genre]').value, Math.random, { energy: opts.energy, drumMode: opts.drumMode });
         syncUI();
-        statusEl.textContent = `Generated new ${$('[data-gb-genre]').value} drum beat.`;
+        scheduleHotSwap('drums');
+        statusEl.textContent = `Generated new ${opts.drumMode === 'euclidean' ? 'Euclidean' : $('[data-gb-genre]').value} drum beat.`;
       },
       'new-fill': async () => {
         await getMod();
@@ -1160,9 +1285,11 @@ const drumRows = [
       'rand-bass': async () => {
         await getMod();
         pushUndo();
-        groove.bass = mod.generateBassLine({ chords: groove.chords, key: groove.key, mode: groove.mode, genre: groove.genre });
+        const opts = readRandOpts();
+        groove.bass = mod.generateBassLine({ chords: groove.chords, key: groove.key, mode: groove.mode, genre: groove.genre, energy: opts.energy, kickPattern: groove.drums?.kick, kickLocked: opts.kickLocked });
         syncUI();
-        statusEl.textContent = `Randomized bassline in ${groove.key} ${groove.mode}.`;
+        scheduleHotSwap('bass');
+        statusEl.textContent = `Randomized ${opts.kickLocked ? 'kick-locked ' : ''}bassline in ${groove.key} ${groove.mode}.`;
       },
       'clear-bass': () => { pushUndo(); groove.bass = []; syncUI(); },
       'rand-lead': async () => {
@@ -1277,13 +1404,15 @@ const drumRows = [
           inputSchema: { type: 'object', properties: {}, additionalProperties: false },
           annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
           execute: async () => ({
-            activePattern, chain: readChain(),
+            activePattern, chain: readChain(), seed: groove.seed || '',
             genre: groove.genre, drumKit: groove.drumKit || '909', key: groove.key, mode: groove.mode, bpm: groove.bpm, swing: groove.swing,
-            chords: groove.chords.map((c, i) => ({ bar: i + 1, root: c.root, type: c.type, symbol: mod.chordSymbol(c.root, c.type) })),
+            chords: groove.chords.map((c, i) => ({ bar: i + 1, root: c.root, type: c.type, bass: c.bass || null, symbol: mod.chordSymbol(c.root, c.type) })),
             bassNoteCount: groove.bass.length,
             leadNoteCount: groove.lead.length,
             drumHits: Object.fromEntries(mod.DRUM_ROWS.map((r) => [r, groove.drums[r].filter(Boolean).length])),
             sounds: { chord: groove.chordSound, chordRhythm: groove.chordRhythm, bass: groove.bassSound, lead: groove.leadSound },
+            randomizer: readRandOpts(),
+            ideasCount: ideaPack.length,
             locks: readLocks(),
             mixer: readMixer(),
             fx: readFx(),
@@ -1294,13 +1423,21 @@ const drumRows = [
         },
         {
           name: 'groovebox_randomize',
-          description: 'Generate a full randomized 4-bar groove in a desired genre, musical key and mode while respecting optional track locks (chords, drums, bass, lead).',
+          description: 'Generate a guided randomized 4-bar groove (or a 4-idea audition pack) using genre, key, mode, mood, energy, harmonic spice, Euclidean drums, kick-locked bass, hybrid mashup, deterministic seed, and optional track locks.',
           inputSchema: {
             type: 'object',
             properties: {
               genre: { type: 'string', enum: ['house', 'hiphop', 'synthwave', 'dnb', 'funk', 'lofi', 'rock', 'chiptune'] },
               key: { type: 'string', enum: ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'] },
               mode: { type: 'string', enum: ['major', 'minor', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'harmonic-minor'] },
+              mood: { type: 'string', enum: ['auto', 'euphoric', 'dark', 'dreamy', 'bouncy', 'cinematic', 'aggressive'] },
+              energy: { type: 'integer', minimum: 0, maximum: 100 },
+              spice: { type: 'string', enum: ['diatonic', 'lush', 'spicy'] },
+              drumMode: { type: 'string', enum: ['genre', 'euclidean'] },
+              kickLocked: { type: 'boolean' },
+              hybrid: { type: 'boolean' },
+              seed: { type: 'string' },
+              rollPack: { type: 'boolean' },
               locks: {
                 type: 'object',
                 properties: { chords: { type: 'boolean' }, drums: { type: 'boolean' }, bass: { type: 'boolean' }, lead: { type: 'boolean' } },
@@ -1313,17 +1450,28 @@ const drumRows = [
             if (input.genre) $('[data-gb-genre]').value = input.genre;
             if (input.key) $('[data-gb-key]').value = input.key;
             if (input.mode) $('[data-gb-mode]').value = input.mode;
+            if (input.mood) $('[data-gb-mood]').value = input.mood;
+            if (input.energy !== undefined) { $('[data-gb-energy]').value = String(input.energy); $('[data-gb-energy-out]').textContent = `${input.energy}%`; }
+            if (input.spice) $('[data-gb-spice]').value = input.spice;
+            if (input.drumMode) $('[data-gb-drum-mode]').value = input.drumMode;
+            if (typeof input.kickLocked === 'boolean') $('[data-gb-kick-lock]').checked = input.kickLocked;
+            if (typeof input.hybrid === 'boolean') $('[data-gb-hybrid]').checked = input.hybrid;
             if (input.locks) {
               for (const k of ['chords', 'drums', 'bass', 'lead']) {
                 if (typeof input.locks[k] === 'boolean') $(`[data-gb-lock="${k}"]`).checked = input.locks[k];
               }
             }
-            await actions['randomize-all']();
+            if (input.rollPack) {
+              const ideas = await actions['roll-4']();
+              return { rolledPack: true, ideas };
+            }
+            await actions['randomize-all'](input.seed || '');
             return {
-              genre: groove.genre, drumKit: groove.drumKit, key: groove.key, mode: groove.mode, bpm: groove.bpm,
+              seed: groove.seed, genre: groove.genre, drumKit: groove.drumKit, key: groove.key, mode: groove.mode, bpm: groove.bpm,
               chords: groove.chords.map((c) => mod.chordSymbol(c.root, c.type)),
               bassNotes: groove.bass.length,
               leadNotes: groove.lead.length,
+              hybridNote: groove.hybridNote || null,
               locks: readLocks(),
             };
           },
@@ -1339,6 +1487,7 @@ const drumRows = [
               transposeBass: { type: 'integer', enum: [-12, 0, 12] },
               transposeLead: { type: 'integer', enum: [-12, 0, 12] },
               humanize: { type: 'boolean' },
+              evolve: { type: 'boolean' },
               reharmonize: { type: 'boolean' },
               variation: { type: 'string', enum: ['b_section'] },
               reverb: { type: 'integer', minimum: 0, maximum: 100 },
@@ -1353,6 +1502,7 @@ const drumRows = [
           execute: async (input) => {
             pushUndo();
             groove = mod.mutateGroove(groove, input);
+            if (input.evolve) groove = mod.evolveGroove(groove, 0.2);
             if (input.reharmonize) groove = mod.reharmonizeToChords(groove);
             for (const k of ['reverb', 'delay', 'tape', 'sidechain', 'width', 'grit']) {
               if (input[k] !== undefined) $(`[data-gb-fx="${k}"]`).value = String(input[k]);
@@ -1465,15 +1615,15 @@ const drumRows = [
           inputSchema: {
             type: 'object',
             properties: {
-              action: { type: 'string', enum: ['play', 'stop', 'undo', 'redo', 'new_fill', 'reharmonize', 'clone_b_variation', 'copy_suno_prompt', 'share_link', 'rand_chords', 'rand_drums', 'rand_bass', 'rand_lead', 'export_mp3', 'export_wav', 'export_stems', 'export_midi', 'save'] },
+              action: { type: 'string', enum: ['play', 'stop', 'undo', 'redo', 'evolve_20', 'roll_4_ideas', 'new_fill', 'reharmonize', 'clone_b_variation', 'copy_suno_prompt', 'share_link', 'rand_chords', 'rand_drums', 'rand_bass', 'rand_lead', 'export_mp3', 'export_wav', 'export_stems', 'export_midi', 'save'] },
             },
             required: ['action'],
             additionalProperties: false,
           },
           execute: async ({ action }) => {
             const map = {
-              play: 'play', stop: 'stop', undo: 'undo', redo: 'redo', new_fill: 'new-fill', reharmonize: 'reharmonize',
-              clone_b_variation: 'clone-b', copy_suno_prompt: 'copy-suno-prompt', share_link: 'share-link',
+              play: 'play', stop: 'stop', undo: 'undo', redo: 'redo', evolve_20: 'evolve', roll_4_ideas: 'roll-4',
+              new_fill: 'new-fill', reharmonize: 'reharmonize', clone_b_variation: 'clone-b', copy_suno_prompt: 'copy-suno-prompt', share_link: 'share-link',
               rand_chords: 'rand-chords', rand_drums: 'rand-drums', rand_bass: 'rand-bass', rand_lead: 'rand-lead',
               export_mp3: 'mp3', export_wav: 'wav', export_stems: 'stems', export_midi: 'midi', save: 'save',
             };
@@ -1492,6 +1642,10 @@ const drumRows = [
   .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
   .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.55rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
   .arr-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem .8rem; padding:.65rem 1.25rem; background:var(--night-900); border-bottom:1px solid var(--rule); }
+  .rand-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.5rem .7rem; padding:.75rem 1.25rem; background:color-mix(in srgb, var(--electronic) 5%, var(--night-800)); border-bottom:1px solid var(--rule); }
+  .rand-bar input[type="text"] { width:6.4rem; text-transform:uppercase; font-family:var(--mono); }
+  .idea-strip { display:flex; flex-wrap:wrap; gap:.35rem; flex-basis:100%; padding-top:.35rem; }
+  .idea-strip button.is-active { background:color-mix(in srgb, var(--electronic) 22%, var(--night-800)); border-color:var(--electronic); color:var(--electronic); }
   .file-button { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.48rem .85rem; font:650 .76rem/1.1 var(--sans); cursor:pointer; min-height:2.3rem; }
   .file-button:hover { border-color:var(--electronic); color:var(--electronic); }
   .file-button input { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
