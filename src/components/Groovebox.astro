@@ -104,7 +104,15 @@ const drumRows = [
     <button type="button" class="mini-btn" data-gb-action="load-seed">Load seed</button>
     <button type="button" class="mini-btn" data-gb-action="evolve">Evolve 20%</button>
     <button type="button" class="tool-primary mini-btn" data-gb-action="roll-4">Roll 4 ideas</button>
+    <div class="oneclick-row" aria-label="One-click randomization actions">
+      <button type="button" class="tool-primary mini-btn" data-gb-action="surprise-play">Surprise me (Play)</button>
+      <button type="button" class="mini-btn" data-gb-action="flip-vibe">Flip vibe (keep chords)</button>
+      <button type="button" class="mini-btn" data-gb-action="flip-harmony">Flip harmony (keep beat)</button>
+      <button type="button" class="mini-btn" data-gb-action="build-drop">Build drop (A to B)</button>
+      <button type="button" class="mini-btn" data-gb-action="auto-mix">Auto-mix</button>
+    </div>
     <div class="idea-strip" data-gb-ideas hidden role="tablist" aria-label="4-idea audition pack"></div>
+    <div class="recent-strip" data-gb-recent hidden aria-label="Recent random rolls"></div>
   </div>
 
   <section class="rack" aria-labelledby="gb-mixer-title">
@@ -394,6 +402,7 @@ const drumRows = [
     let padCursor = 0;
     let ideaPack = [];
     let activeIdeaIdx = -1;
+    let recentRolls = [];
 
     const getMod = async () => {
       mod ??= await import('/scripts/groovebox-audio.js');
@@ -454,6 +463,58 @@ const drumRows = [
       kickLocked: Boolean($('[data-gb-kick-lock]')?.checked),
       hybrid: Boolean($('[data-gb-hybrid]')?.checked),
     });
+
+    const applyAutoMixToUI = (mix) => {
+      if (!mix) return;
+      for (const [k, v] of Object.entries(mix.mixer || {})) {
+        const el = $(`[data-gb-vol="${k}"]`);
+        const out = $(`[data-gb-vol-out="${k}"]`);
+        if (el) el.value = String(v);
+        if (out) out.textContent = `${v}%`;
+      }
+      for (const [k, pair] of Object.entries(mix.tone || {})) {
+        const cEl = $(`[data-gb-cut="${k}"]`);
+        const rEl = $(`[data-gb-rel="${k}"]`);
+        if (cEl) cEl.value = String(pair[0]);
+        if (rEl) rEl.value = String(pair[1]);
+      }
+      for (const [k, v] of Object.entries(mix.fx || {})) {
+        const el = $(`[data-gb-fx="${k}"]`);
+        if (el) el.value = String(v);
+      }
+      applyLiveMix();
+    };
+
+    const renderRecentRolls = () => {
+      const strip = $('[data-gb-recent]');
+      if (!strip) return;
+      if (!recentRolls.length) { strip.hidden = true; strip.replaceChildren(); return; }
+      strip.hidden = false;
+      const lbl = document.createElement('span');
+      lbl.className = 'recent-label';
+      lbl.textContent = 'Recent rolls:';
+      strip.replaceChildren(lbl, ...recentRolls.map((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mini-btn';
+        btn.textContent = `${item.genre} ${item.key} ${item.bpm} (${item.seed || idx + 1})`;
+        btn.addEventListener('click', () => {
+          pushUndo();
+          groove = clone(item);
+          patterns[activePattern] = groove;
+          syncUI();
+          if (playing) void play();
+          statusEl.textContent = `Recalled recent roll ${item.seed || ''} (${item.genre} ${item.key} ${item.mode}).`;
+        });
+        return btn;
+      }));
+    };
+
+    const recordRecentRoll = (g) => {
+      if (!g) return;
+      recentRolls = [clone(g), ...recentRolls.filter((r) => r.seed !== g.seed)].slice(0, 5);
+      renderRecentRolls();
+    };
 
     const renderIdeaStrip = () => {
       const strip = $('[data-gb-ideas]');
@@ -1168,6 +1229,7 @@ const drumRows = [
           }
         }
         syncUI();
+        recordRecentRoll(groove);
         const lockedNames = Object.entries(locks).filter(([, v]) => v).map(([k]) => k);
         const extra = [groove.seed ? `seed ${groove.seed}` : '', groove.hybridNote, lockedNames.length ? `locked: ${lockedNames.join(', ')}` : ''].filter(Boolean).join(' · ');
         statusEl.textContent = `Generated ${groove.genre} groove in ${groove.key} ${groove.mode} at ${groove.bpm} BPM${extra ? ` (${extra})` : ''}.`;
@@ -1183,9 +1245,82 @@ const drumRows = [
         pushUndo();
         groove = mod.evolveGroove(groove, 0.2);
         syncUI();
+        recordRecentRoll(groove);
         if (playing) void play();
         statusEl.textContent = `Evolved groove by ~20% (new seed ${groove.seed}).`;
         return groove;
+      },
+      'surprise-play': async () => {
+        await getMod();
+        pushUndo();
+        const res = mod.generateSurpriseGroove();
+        patterns.A = res.patternA;
+        patterns.B = res.patternB;
+        activePattern = 'A';
+        groove = patterns.A;
+        $('[data-gb-chain]').value = res.chain.join(',');
+        $('[data-gb-mood]').value = groove.mood || 'auto';
+        $('[data-gb-energy]').value = String(Math.round((groove.energy ?? 0.6) * 100));
+        $('[data-gb-energy-out]').textContent = `${$('[data-gb-energy]').value}%`;
+        $('[data-gb-spice]').value = groove.spice || 'lush';
+        $('[data-gb-drum-mode]').value = groove.drumMode || 'genre';
+        $('[data-gb-kick-lock]').checked = Boolean(groove.kickLocked);
+        $('[data-gb-hybrid]').checked = Boolean(groove.hybrid);
+        applyAutoMixToUI(res.autoMix);
+        syncUI();
+        recordRecentRoll(groove);
+        await play();
+        statusEl.textContent = `Surprise! Playing ${groove.genre} (${groove.key} ${groove.mode}, ${groove.bpm} BPM, seed ${groove.seed}) with Pattern A/B and Auto-mix.`;
+        return { seed: groove.seed, genre: groove.genre, key: groove.key, mode: groove.mode, bpm: groove.bpm };
+      },
+      'flip-vibe': async () => {
+        await getMod();
+        pushUndo();
+        const res = mod.flipVibeKeepChords(groove);
+        groove = res.groove;
+        patterns[activePattern] = groove;
+        applyAutoMixToUI(res.autoMix);
+        syncUI();
+        recordRecentRoll(groove);
+        if (playing) void play();
+        statusEl.textContent = `Kept chords, flipped vibe to ${groove.genre} at ${groove.bpm} BPM (seed ${groove.seed}).`;
+        return groove;
+      },
+      'flip-harmony': async () => {
+        await getMod();
+        pushUndo();
+        const res = mod.flipHarmonyKeepBeat(groove);
+        groove = res.groove;
+        patterns[activePattern] = groove;
+        syncUI();
+        recordRecentRoll(groove);
+        if (playing) void play();
+        statusEl.textContent = `Kept drum beat, flipped harmony to ${groove.chords.map((c) => mod.chordSymbol(c.root, c.type)).join(' - ')}.`;
+        return groove;
+      },
+      'build-drop': async () => {
+        await getMod();
+        pushUndo();
+        const res = mod.buildBreakdownAndDrop(groove);
+        patterns.A = res.patternA;
+        patterns.B = res.patternB;
+        activePattern = 'B';
+        groove = patterns.B;
+        $('[data-gb-chain]').value = res.chain.join(',');
+        applyAutoMixToUI(res.autoMix);
+        syncUI();
+        if (playing) void play();
+        statusEl.textContent = 'Built Breakdown (Pattern A) and Peak Drop (Pattern B) with A-B chain and sidechain mix.';
+        return { chain: res.chain, activePattern };
+      },
+      'auto-mix': async () => {
+        await getMod();
+        const mix = mod.computeAutoMix(groove);
+        applyAutoMixToUI(mix);
+        persist();
+        if (playing) void play();
+        statusEl.textContent = `Applied ${groove.genre} auto-mix balance, tone and Master FX.`;
+        return mix;
       },
       'roll-4': async () => {
         await getMod();
@@ -1615,14 +1750,16 @@ const drumRows = [
           inputSchema: {
             type: 'object',
             properties: {
-              action: { type: 'string', enum: ['play', 'stop', 'undo', 'redo', 'evolve_20', 'roll_4_ideas', 'new_fill', 'reharmonize', 'clone_b_variation', 'copy_suno_prompt', 'share_link', 'rand_chords', 'rand_drums', 'rand_bass', 'rand_lead', 'export_mp3', 'export_wav', 'export_stems', 'export_midi', 'save'] },
+              action: { type: 'string', enum: ['play', 'stop', 'undo', 'redo', 'surprise_play', 'flip_vibe', 'flip_harmony', 'build_drop', 'auto_mix', 'evolve_20', 'roll_4_ideas', 'new_fill', 'reharmonize', 'clone_b_variation', 'copy_suno_prompt', 'share_link', 'rand_chords', 'rand_drums', 'rand_bass', 'rand_lead', 'export_mp3', 'export_wav', 'export_stems', 'export_midi', 'save'] },
             },
             required: ['action'],
             additionalProperties: false,
           },
           execute: async ({ action }) => {
             const map = {
-              play: 'play', stop: 'stop', undo: 'undo', redo: 'redo', evolve_20: 'evolve', roll_4_ideas: 'roll-4',
+              play: 'play', stop: 'stop', undo: 'undo', redo: 'redo',
+              surprise_play: 'surprise-play', flip_vibe: 'flip-vibe', flip_harmony: 'flip-harmony', build_drop: 'build-drop', auto_mix: 'auto-mix',
+              evolve_20: 'evolve', roll_4_ideas: 'roll-4',
               new_fill: 'new-fill', reharmonize: 'reharmonize', clone_b_variation: 'clone-b', copy_suno_prompt: 'copy-suno-prompt', share_link: 'share-link',
               rand_chords: 'rand-chords', rand_drums: 'rand-drums', rand_bass: 'rand-bass', rand_lead: 'rand-lead',
               export_mp3: 'mp3', export_wav: 'wav', export_stems: 'stems', export_midi: 'midi', save: 'save',
@@ -1646,6 +1783,8 @@ const drumRows = [
   .rand-bar input[type="text"] { width:6.4rem; text-transform:uppercase; font-family:var(--mono); }
   .idea-strip { display:flex; flex-wrap:wrap; gap:.35rem; flex-basis:100%; padding-top:.35rem; }
   .idea-strip button.is-active { background:color-mix(in srgb, var(--electronic) 22%, var(--night-800)); border-color:var(--electronic); color:var(--electronic); }
+  .oneclick-row, .recent-strip { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; flex-basis:100%; padding-top:.3rem; }
+  .recent-label { color:var(--ink-faint); font:650 .68rem/1 var(--mono); text-transform:uppercase; margin-right:.2rem; }
   .file-button { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.48rem .85rem; font:650 .76rem/1.1 var(--sans); cursor:pointer; min-height:2.3rem; }
   .file-button:hover { border-color:var(--electronic); color:var(--electronic); }
   .file-button input { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }

@@ -845,6 +845,113 @@ export const generateGroovePack = (options = {}, count = 4) => {
   return pack;
 };
 
+export const computeAutoMix = (groove) => {
+  const genre = groove?.genre || 'house';
+  const mood = groove?.mood || 'auto';
+  const presets = {
+    house: { mixer: { drums: 88, chords: 68, bass: 82, lead: 72 }, tone: { chords: [105, 95], bass: [95, 90], lead: [115, 100] }, fx: { reverb: 22, delay: 18, tape: 16, sidechain: 48, width: 68, grit: 0 } },
+    hiphop: { mixer: { drums: 92, chords: 66, bass: 88, lead: 70 }, tone: { chords: [88, 110], bass: [85, 110], lead: [100, 105] }, fx: { reverb: 24, delay: 14, tape: 30, sidechain: 26, width: 55, grit: 16 } },
+    synthwave: { mixer: { drums: 84, chords: 74, bass: 80, lead: 78 }, tone: { chords: [110, 120], bass: [110, 95], lead: [120, 115] }, fx: { reverb: 38, delay: 32, tape: 22, sidechain: 42, width: 78, grit: 6 } },
+    dnb: { mixer: { drums: 94, chords: 64, bass: 88, lead: 72 }, tone: { chords: [105, 115], bass: [90, 95], lead: [115, 95] }, fx: { reverb: 26, delay: 20, tape: 20, sidechain: 35, width: 72, grit: 4 } },
+    funk: { mixer: { drums: 86, chords: 72, bass: 86, lead: 74 }, tone: { chords: [115, 85], bass: [115, 85], lead: [110, 90] }, fx: { reverb: 16, delay: 10, tape: 20, sidechain: 22, width: 62, grit: 4 } },
+    lofi: { mixer: { drums: 78, chords: 76, bass: 78, lead: 68 }, tone: { chords: [72, 125], bass: [75, 115], lead: [82, 120] }, fx: { reverb: 42, delay: 26, tape: 36, sidechain: 18, width: 64, grit: 34 } },
+    rock: { mixer: { drums: 88, chords: 74, bass: 80, lead: 78 }, tone: { chords: [112, 95], bass: [108, 90], lead: [118, 100] }, fx: { reverb: 22, delay: 14, tape: 26, sidechain: 10, width: 60, grit: 8 } },
+    chiptune: { mixer: { drums: 82, chords: 68, bass: 82, lead: 80 }, tone: { chords: [140, 75], bass: [135, 80], lead: [145, 80] }, fx: { reverb: 8, delay: 16, tape: 6, sidechain: 12, width: 45, grit: 12 } },
+  };
+  const base = presets[genre] ?? presets.house;
+  const fx = { ...base.fx };
+  const moodSpec = MOODS[mood];
+  if (moodSpec?.fx) {
+    for (const [k, v] of Object.entries(moodSpec.fx)) fx[k] = Math.round(v * 100);
+  }
+  return { mixer: { ...base.mixer }, tone: { ...base.tone }, fx };
+};
+
+export const generateSurpriseGroove = (rng = Math.random) => {
+  const genre = pick(Object.keys(GENRES), rng);
+  const key = pick(ROOTS, rng);
+  const mode = pick(MODES.map((m) => m.id), rng);
+  const mood = pick(Object.keys(MOODS), rng);
+  const energy = Number((0.35 + rng() * 0.55).toFixed(2));
+  const spice = pick(['diatonic', 'lush', 'spicy'], rng);
+  const drumMode = rng() < 0.28 ? 'euclidean' : 'genre';
+  const kickLocked = rng() < 0.45;
+  const hybrid = rng() < 0.25;
+  const seed = makeSeedCode(rng);
+  const patternA = generateRandomGroove({ key, mode, genre, mood, energy, spice, drumMode, kickLocked, hybrid, seed });
+  const patternB = buildPatternBVariation(patternA, rng);
+  const autoMix = computeAutoMix(patternA);
+  return { patternA, patternB, chain: ['A', 'B'], autoMix };
+};
+
+export const flipVibeKeepChords = (groove, rng = Math.random) => {
+  const otherGenres = Object.keys(GENRES).filter((g) => g !== groove.genre);
+  const genre = pick(otherGenres, rng);
+  const seed = makeSeedCode(rng);
+  const next = generateRandomGroove({
+    key: groove.key,
+    mode: groove.mode,
+    genre,
+    seed,
+    energy: groove.energy ?? 0.6,
+    spice: groove.spice || 'lush',
+    kickLocked: true,
+    existingGroove: groove,
+    locks: { chords: true },
+  });
+  return { groove: next, autoMix: computeAutoMix(next) };
+};
+
+export const flipHarmonyKeepBeat = (groove, rng = Math.random) => {
+  const spice = pick(['diatonic', 'lush', 'spicy'], rng);
+  const seed = makeSeedCode(rng);
+  const next = generateRandomGroove({
+    key: groove.key,
+    mode: groove.mode,
+    genre: groove.genre,
+    seed,
+    energy: groove.energy ?? 0.6,
+    spice,
+    kickLocked: Boolean(groove.kickLocked),
+    existingGroove: groove,
+    locks: { drums: true },
+  });
+  return { groove: next };
+};
+
+export const buildBreakdownAndDrop = (groove, rng = Math.random) => {
+  const patternA = {
+    ...groove,
+    chords: groove.chords.map((c) => ({ ...c })),
+    drums: Object.fromEntries(DRUM_ROWS.map((r) => [r, [...(groove.drums?.[r] || new Array(TOTAL_STEPS).fill(0))]])),
+    bass: (groove.bass || []).filter((n) => n.step % 8 === 0).map((n) => ({ ...n, velocity: Math.max(0.45, (n.velocity ?? 0.8) * 0.78) })),
+    lead: (groove.lead || []).filter((_, i) => i % 2 === 0).map((n) => ({ ...n })),
+  };
+  // Strip kicks in Bars 1-3 for breakdown tension, add rising snare build in Bar 4
+  for (let s = 0; s < 48; s += 1) {
+    patternA.drums.kick[s] = 0;
+    if (s % 4 !== 0) patternA.drums.perc[s] = 0;
+  }
+  for (let s = 48; s < 64; s += 1) {
+    patternA.drums.kick[s] = s % 4 === 0 ? 1 : 0;
+    patternA.drums.snare[s] = s >= 56 ? (s >= 60 ? 3 : 2) : (s % 4 === 0 ? 1 : 0);
+  }
+  // Peak Drop in Pattern B: full drums + ratchet + kick-locked bass + octave-lifted lead
+  const patternB = {
+    ...groove,
+    chords: groove.chords.map((c) => ({ ...c })),
+    drums: Object.fromEntries(DRUM_ROWS.map((r) => [r, [...(groove.drums?.[r] || new Array(TOTAL_STEPS).fill(0))]])),
+    bass: generateBassLine({ chords: groove.chords, key: groove.key, mode: groove.mode, genre: groove.genre, energy: 0.85, kickPattern: groove.drums?.kick, kickLocked: true, rng }),
+    lead: transformNotes(groove.lead || [], 'oct-up', { minMidi: 60, maxMidi: 83, rng }),
+  };
+  patternB.drums.hat[30] = 3;
+  patternB.drums.hat[62] = 3;
+  patternB.drums = applyBar4Fill(patternB.drums, rng);
+  const autoMix = computeAutoMix({ ...patternB, mood: 'euphoric' });
+  autoMix.fx.sidechain = Math.max(autoMix.fx.sidechain, 52);
+  return { patternA, patternB, chain: ['A', 'B'], autoMix };
+};
+
 export const mutateGroove = (groove, mutation = {}, rng = Math.random) => {
   const next = {
     ...groove,
