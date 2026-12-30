@@ -45,6 +45,26 @@ export const GM_DRUMS = { kick: 36, snare: 38, clap: 39, hat: 42, openhat: 46, p
 export const TOTAL_STEPS = 64; // 4 bars x 16 sixteenth notes
 export const STEP_TICKS = PPQ / 4; // 120 ticks per 16th note
 
+export const DRUM_KITS = {
+  '808': { label: 'TR-808 Sub', kickStart: 135, kickEnd: 36, kickDur: 0.38, snareFreq: 1100, snareTone: 175, hatFreq: 7800, clapFreq: 1300, percStart: 210, percEnd: 95 },
+  '909': { label: 'TR-909 Punch', kickStart: 165, kickEnd: 46, kickDur: 0.25, snareFreq: 1550, snareTone: 205, hatFreq: 8600, clapFreq: 1650, percStart: 270, percEnd: 120 },
+  lofi: { label: 'Dusty Lo-Fi', kickStart: 125, kickEnd: 44, kickDur: 0.22, snareFreq: 950, snareTone: 160, hatFreq: 5400, clapFreq: 1100, percStart: 190, percEnd: 105 },
+  acoustic: { label: 'Acoustic Studio', kickStart: 140, kickEnd: 52, kickDur: 0.2, snareFreq: 1800, snareTone: 215, hatFreq: 7200, clapFreq: 1500, percStart: 260, percEnd: 135 },
+  chip8: { label: '8-Bit Chiptune', kickStart: 190, kickEnd: 40, kickDur: 0.16, snareFreq: 2100, snareTone: 260, hatFreq: 9200, clapFreq: 1950, percStart: 360, percEnd: 140 },
+  industrial: { label: 'Industrial Crunch', kickStart: 175, kickEnd: 34, kickDur: 0.3, snareFreq: 1300, snareTone: 150, hatFreq: 6800, clapFreq: 1200, percStart: 310, percEnd: 85 },
+};
+
+const GENRE_DEFAULT_KIT = {
+  house: '909',
+  hiphop: '808',
+  synthwave: '909',
+  dnb: '909',
+  funk: 'acoustic',
+  lofi: 'lofi',
+  rock: 'acoustic',
+  chiptune: 'chip8',
+};
+
 const MODE_MAP = new Map(MODES.map((m) => [m.id, m]));
 const pick = (items, rng) => items[Math.floor(rng() * items.length)];
 const randInt = (min, max, rng) => min + Math.floor(rng() * (max - min + 1));
@@ -574,18 +594,108 @@ export const generateLeadLine = ({ chords, key = 'C', mode = 'major', genre = 'h
   return notes;
 };
 
-export const generateRandomGroove = ({ key = 'C', mode = 'minor', genre = 'house', rng = Math.random } = {}) => {
+export const applyBar4Fill = (drums, rng = Math.random) => {
+  const next = Object.fromEntries(DRUM_ROWS.map((r) => [r, [...(drums?.[r] || new Array(TOTAL_STEPS).fill(0))]]));
+  const fillBase = 48;
+  for (let s = 10; s < 16; s += 1) {
+    next.perc[fillBase + s] = 0;
+    if (s >= 12) {
+      next.snare[fillBase + s] = 0;
+      next.clap[fillBase + s] = 0;
+    }
+  }
+  const fillStyle = Math.floor(rng() * 6);
+  if (fillStyle === 0) {
+    next.perc[fillBase + 12] = 1; next.perc[fillBase + 13] = 1; next.perc[fillBase + 14] = 2; next.snare[fillBase + 15] = 2;
+  } else if (fillStyle === 1) {
+    next.snare[fillBase + 12] = 1; next.snare[fillBase + 13] = 1; next.snare[fillBase + 14] = 2; next.snare[fillBase + 15] = 2;
+  } else if (fillStyle === 2) {
+    for (let s = 12; s < 16; s += 1) { next.hat[fillBase + s] = 0; next.openhat[fillBase + s] = 0; }
+    next.kick[fillBase + 12] = 2; next.clap[fillBase + 14] = 2; next.snare[fillBase + 15] = 2;
+  } else if (fillStyle === 3) {
+    next.kick[fillBase + 12] = 2; next.kick[fillBase + 13] = 1; next.kick[fillBase + 14] = 2; next.openhat[fillBase + 14] = 2; next.clap[fillBase + 15] = 2;
+  } else if (fillStyle === 4) {
+    next.perc[fillBase + 10] = 2; next.snare[fillBase + 12] = 2; next.perc[fillBase + 14] = 2; next.perc[fillBase + 15] = 1;
+  } else {
+    next.hat[fillBase + 13] = 2; next.openhat[fillBase + 14] = 2; next.snare[fillBase + 15] = 1;
+  }
+  return next;
+};
+
+export const transformNotes = (notes = [], action, { minMidi = 36, maxMidi = 83, rng = Math.random } = {}) => {
+  if (action === 'copy-bar1') {
+    const bar1 = notes.filter((n) => n.step >= 0 && n.step < 16);
+    const out = [];
+    for (let b = 0; b < 4; b += 1) {
+      for (const n of bar1) out.push({ ...n, step: b * 16 + n.step });
+    }
+    return out;
+  }
+  return notes.map((n) => {
+    if (action === 'oct-up') return { ...n, pitch: n.pitch + 12 <= maxMidi ? n.pitch + 12 : n.pitch };
+    if (action === 'oct-down') return { ...n, pitch: n.pitch - 12 >= minMidi ? n.pitch - 12 : n.pitch };
+    if (action === 'shift-left') return { ...n, step: (n.step - 2 + TOTAL_STEPS) % TOTAL_STEPS };
+    if (action === 'shift-right') return { ...n, step: (n.step + 2) % TOTAL_STEPS };
+    if (action === 'humanize') {
+      const jitter = (rng() * 0.28) - 0.14;
+      const vel = Math.max(0.35, Math.min(1, Number(((n.velocity ?? 0.8) + jitter).toFixed(2))));
+      return { ...n, velocity: vel };
+    }
+    return { ...n };
+  });
+};
+
+export const sunoSeedRepeats = (bpm = 120) => {
+  const cleanBpm = Math.max(40, Math.min(240, Number(bpm) || 120));
+  const loopSec = 16 * (60 / cleanBpm); // 4 bars = 16 beats
+  const ideal = Math.round(30 / loopSec);
+  return Math.max(1, Math.min(8, ideal));
+};
+
+export const encodeGrooveHash = (groove) => {
+  const json = JSON.stringify(groove);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+
+export const decodeGrooveHash = (encoded) => {
+  try {
+    const clean = String(encoded || '').replace(/^#?gb=/, '').trim();
+    if (!clean) return null;
+    const b64 = clean.replace(/-/g, '+').replace(/_/g, '/');
+    const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+    const bin = atob(b64 + pad);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+    const parsed = JSON.parse(new TextDecoder().decode(bytes));
+    if (!parsed || !Array.isArray(parsed.chords) || parsed.chords.length !== 4) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+};
+
+export const generateRandomGroove = ({ key = 'C', mode = 'minor', genre = 'house', rng = Math.random, existingGroove = null, locks = {} } = {}) => {
   const cleanKey = normalizeRoot(key);
   const gSpec = GENRES[genre] ?? GENRES.house;
   const flavor = rng() < 0.7 ? gSpec.flavor : pick(['mixed', 'sevenths', 'triads'], rng);
-  const chords = generateRandomProgression({ key: cleanKey, mode, length: 4, flavor, rng }).map((c) => ({
-    root: c.root,
-    type: c.type,
-  }));
-  const drums = buildGenreDrums(genre, rng);
-  const bass = generateBassLine({ chords, key: cleanKey, mode, genre, rng });
-  const lead = generateLeadLine({ chords, key: cleanKey, mode, genre, rng });
-  const bpm = gSpec.bpmRange ? randInt(gSpec.bpmRange[0], gSpec.bpmRange[1], rng) : gSpec.bpm;
+  const chords = locks.chords && existingGroove?.chords?.length === 4
+    ? existingGroove.chords.map((c) => ({ ...c }))
+    : generateRandomProgression({ key: cleanKey, mode, length: 4, flavor, rng }).map((c) => ({ root: c.root, type: c.type }));
+  const drums = locks.drums && existingGroove?.drums
+    ? Object.fromEntries(DRUM_ROWS.map((r) => [r, [...(existingGroove.drums[r] || new Array(TOTAL_STEPS).fill(0))]]))
+    : buildGenreDrums(genre, rng);
+  const bass = locks.bass && existingGroove?.bass
+    ? existingGroove.bass.map((n) => ({ ...n }))
+    : generateBassLine({ chords, key: cleanKey, mode, genre, rng });
+  const lead = locks.lead && existingGroove?.lead
+    ? existingGroove.lead.map((n) => ({ ...n }))
+    : generateLeadLine({ chords, key: cleanKey, mode, genre, rng });
+  const bpm = existingGroove && (locks.chords || locks.drums || locks.bass || locks.lead)
+    ? existingGroove.bpm
+    : (gSpec.bpmRange ? randInt(gSpec.bpmRange[0], gSpec.bpmRange[1], rng) : gSpec.bpm);
   const swing = gSpec.swingRange ? randInt(gSpec.swingRange[0], gSpec.swingRange[1], rng) : gSpec.swing;
   return {
     key: cleanKey,
@@ -593,10 +703,11 @@ export const generateRandomGroove = ({ key = 'C', mode = 'minor', genre = 'house
     genre,
     bpm,
     swing,
-    chordSound: gSpec.chordSounds ? pick(gSpec.chordSounds, rng) : gSpec.chordSound,
-    chordRhythm: gSpec.chordRhythms ? pick(gSpec.chordRhythms, rng) : gSpec.chordRhythm,
-    bassSound: gSpec.bassSounds ? pick(gSpec.bassSounds, rng) : gSpec.bassSound,
-    leadSound: gSpec.leadSounds ? pick(gSpec.leadSounds, rng) : gSpec.leadSound,
+    drumKit: locks.drums && existingGroove?.drumKit ? existingGroove.drumKit : (GENRE_DEFAULT_KIT[genre] ?? '909'),
+    chordSound: locks.chords && existingGroove?.chordSound ? existingGroove.chordSound : (gSpec.chordSounds ? pick(gSpec.chordSounds, rng) : gSpec.chordSound),
+    chordRhythm: locks.chords && existingGroove?.chordRhythm ? existingGroove.chordRhythm : (gSpec.chordRhythms ? pick(gSpec.chordRhythms, rng) : gSpec.chordRhythm),
+    bassSound: locks.bass && existingGroove?.bassSound ? existingGroove.bassSound : (gSpec.bassSounds ? pick(gSpec.bassSounds, rng) : gSpec.bassSound),
+    leadSound: locks.lead && existingGroove?.leadSound ? existingGroove.leadSound : (gSpec.leadSounds ? pick(gSpec.leadSounds, rng) : gSpec.leadSound),
     chords,
     drums,
     bass,
@@ -604,7 +715,78 @@ export const generateRandomGroove = ({ key = 'C', mode = 'minor', genre = 'house
   };
 };
 
-// ---- Offline Audio Renderer (Drums + Chords + Bass + Lead + Master FX) ----
+export const mutateGroove = (groove, mutation = {}, rng = Math.random) => {
+  const next = {
+    ...groove,
+    chords: groove.chords.map((c) => ({ ...c })),
+    drums: Object.fromEntries(DRUM_ROWS.map((r) => [r, [...(groove.drums?.[r] || new Array(TOTAL_STEPS).fill(0))]])),
+    bass: (groove.bass || []).map((n) => ({ ...n })),
+    lead: (groove.lead || []).map((n) => ({ ...n })),
+  };
+  if (mutation.drumKit && DRUM_KITS[mutation.drumKit]) next.drumKit = mutation.drumKit;
+  if (mutation.drumsDensity === 'busier') {
+    for (let s = 0; s < TOTAL_STEPS; s += 1) {
+      if (!next.drums.hat[s] && rng() < 0.35) next.drums.hat[s] = 1;
+      if (!next.drums.perc[s] && s % 2 === 1 && rng() < 0.14) next.drums.perc[s] = 1;
+    }
+  } else if (mutation.drumsDensity === 'sparser') {
+    for (let s = 0; s < TOTAL_STEPS; s += 1) {
+      if (s % 4 !== 0 && next.drums.hat[s] && rng() < 0.45) next.drums.hat[s] = 0;
+      if (next.drums.perc[s] && rng() < 0.55) next.drums.perc[s] = 0;
+    }
+  } else if (mutation.drumsDensity === 'new_fill') {
+    next.drums = applyBar4Fill(next.drums, rng);
+  }
+  if (mutation.transposeBass === 12) next.bass = transformNotes(next.bass, 'oct-up', { minMidi: 36, maxMidi: 59, rng });
+  if (mutation.transposeBass === -12) next.bass = transformNotes(next.bass, 'oct-down', { minMidi: 36, maxMidi: 59, rng });
+  if (mutation.transposeLead === 12) next.lead = transformNotes(next.lead, 'oct-up', { minMidi: 60, maxMidi: 83, rng });
+  if (mutation.transposeLead === -12) next.lead = transformNotes(next.lead, 'oct-down', { minMidi: 60, maxMidi: 83, rng });
+  if (mutation.humanize) {
+    next.bass = transformNotes(next.bass, 'humanize', { minMidi: 36, maxMidi: 59, rng });
+    next.lead = transformNotes(next.lead, 'humanize', { minMidi: 60, maxMidi: 83, rng });
+  }
+  if (mutation.variation === 'b_section') {
+    next.chords = [next.chords[2], next.chords[3], next.chords[0], next.chords[1]];
+    next.drums = applyBar4Fill(next.drums, rng);
+    next.lead = generateLeadLine({ chords: next.chords, key: next.key, mode: next.mode, genre: next.genre, rng });
+  }
+  return next;
+};
+
+// ---- Synth & Drum Profiles + Live Audition ----
+const CHORD_PROFILES = {
+  keys: { wave: 'triangle', cutoff: 3400, attack: 0.008, release: 0.35 },
+  piano: { wave: 'triangle', cutoff: 2900, attack: 0.004, release: 0.4 },
+  pad: { wave: 'sawtooth', cutoff: 1350, attack: 0.28, release: 0.7 },
+  synth: { wave: 'sawtooth', cutoff: 1900, attack: 0.012, release: 0.24 },
+  organ: { wave: 'sine', cutoff: 4200, attack: 0.02, release: 0.18 },
+  pluck: { wave: 'triangle', cutoff: 2600, attack: 0.004, release: 0.2 },
+};
+const BASS_PROFILES = {
+  sub: { wave: 'sine', cutoff: 420, attack: 0.006, release: 0.14 },
+  acid: { wave: 'sawtooth', cutoff: 1100, attack: 0.004, release: 0.12 },
+  'fm-pluck': { wave: 'triangle', cutoff: 1400, attack: 0.004, release: 0.15 },
+  'analog-saw': { wave: 'sawtooth', cutoff: 820, attack: 0.008, release: 0.14 },
+};
+const LEAD_PROFILES = {
+  'saw-lead': { wave: 'sawtooth', cutoff: 2400, attack: 0.01, release: 0.22 },
+  'square-chip': { wave: 'square', cutoff: 3600, attack: 0.003, release: 0.1 },
+  'bell-keys': { wave: 'sine', cutoff: 4200, attack: 0.006, release: 0.35 },
+  'warm-pluck': { wave: 'triangle', cutoff: 2200, attack: 0.005, release: 0.2 },
+};
+
+const applyTone = (base, toneSpec) => {
+  if (!toneSpec) return base;
+  const cutMult = toneSpec.cutoff != null ? Math.max(0.2, Math.min(2.5, Number(toneSpec.cutoff))) : 1;
+  const relMult = toneSpec.release != null ? Math.max(0.25, Math.min(2.5, Number(toneSpec.release))) : 1;
+  return {
+    ...base,
+    cutoff: Math.max(180, Math.min(9000, base.cutoff * cutMult)),
+    release: Math.max(0.04, Math.min(1.8, base.release * relMult)),
+  };
+};
+
+// ---- Offline Audio Renderer (Drums + Chords + Bass + Lead + Sidechain + Master FX) ----
 const scheduleSynthNote = (ctx, dest, { midi, start, duration, velocity = 0.8, wave = 'triangle', cutoff = 2400, attack = 0.008, release = 0.16, pan = 0, gainScale = 0.25 }) => {
   const osc = ctx.createOscillator();
   const flt = ctx.createBiquadFilter();
@@ -630,33 +812,34 @@ const scheduleSynthNote = (ctx, dest, { midi, start, duration, velocity = 0.8, w
   osc.stop(start + duration + release + 0.03);
 };
 
-const scheduleDrumHit = (ctx, dest, row, time, vel, sr) => {
+const scheduleDrumHit = (ctx, dest, row, time, vel, sr, kitId = '909') => {
+  const kit = DRUM_KITS[kitId] ?? DRUM_KITS['909'];
   if (row === 'kick') {
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
-    osc.frequency.setValueAtTime(145, time);
-    osc.frequency.exponentialRampToValueAtTime(42, time + 0.085);
+    osc.type = kitId === 'chip8' ? 'triangle' : 'sine';
+    osc.frequency.setValueAtTime(kit.kickStart, time);
+    osc.frequency.exponentialRampToValueAtTime(kit.kickEnd, time + 0.085);
     g.gain.setValueAtTime(0.55 * vel, time);
-    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.28);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + kit.kickDur);
     osc.connect(g).connect(dest);
     osc.start(time);
-    osc.stop(time + 0.3);
+    osc.stop(time + kit.kickDur + 0.02);
     return;
   }
   if (row === 'perc') {
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(240, time);
-    osc.frequency.exponentialRampToValueAtTime(110, time + 0.09);
-    g.gain.setValueAtTime(0.32 * vel, time);
+    osc.type = kitId === 'chip8' ? 'square' : 'triangle';
+    osc.frequency.setValueAtTime(kit.percStart, time);
+    osc.frequency.exponentialRampToValueAtTime(kit.percEnd, time + 0.09);
+    g.gain.setValueAtTime(0.3 * vel, time);
     g.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
     osc.connect(g).connect(dest);
     osc.start(time);
     osc.stop(time + 0.16);
     return;
   }
-  // Noise-based snare, clap, closed hat, open hat
   const dur = row === 'openhat' ? 0.26 : row === 'snare' ? 0.16 : row === 'clap' ? 0.14 : 0.05;
   const buf = ctx.createBuffer(1, Math.max(1, Math.floor(sr * dur)), sr);
   const d = buf.getChannelData(0);
@@ -665,7 +848,7 @@ const scheduleDrumHit = (ctx, dest, row, time, vel, sr) => {
   src.buffer = buf;
   const flt = ctx.createBiquadFilter();
   flt.type = row === 'clap' ? 'bandpass' : 'highpass';
-  flt.frequency.value = row === 'snare' ? 1200 : row === 'clap' ? 1400 : row === 'openhat' ? 6200 : 7600;
+  flt.frequency.value = row === 'snare' ? kit.snareFreq : row === 'clap' ? kit.clapFreq : row === 'openhat' ? kit.hatFreq * 0.8 : kit.hatFreq;
   const g = ctx.createGain();
   const amp = row === 'hat' ? 0.16 : row === 'openhat' ? 0.18 : 0.34;
   g.gain.setValueAtTime(amp * vel, time);
@@ -675,7 +858,8 @@ const scheduleDrumHit = (ctx, dest, row, time, vel, sr) => {
   if (row === 'snare') {
     const tone = ctx.createOscillator();
     const tg = ctx.createGain();
-    tone.frequency.setValueAtTime(185, time);
+    tone.type = kitId === 'chip8' ? 'square' : 'sine';
+    tone.frequency.setValueAtTime(kit.snareTone, time);
     tg.gain.setValueAtTime(0.24 * vel, time);
     tg.gain.exponentialRampToValueAtTime(0.0001, time + 0.1);
     tone.connect(tg).connect(dest);
@@ -684,7 +868,31 @@ const scheduleDrumHit = (ctx, dest, row, time, vel, sr) => {
   }
 };
 
-export const renderGrooveOffline = async ({ groove, mixer = {}, fx = {}, repeats = 2, sampleRate = SAMPLE_RATE }) => {
+export const auditionNote = (ctx, { midi = 60, role = 'lead', sound, tone } = {}) => {
+  if (!ctx) return;
+  const base = role === 'bass'
+    ? (BASS_PROFILES[sound] ?? BASS_PROFILES.sub)
+    : role === 'chords'
+      ? (CHORD_PROFILES[sound] ?? CHORD_PROFILES.keys)
+      : (LEAD_PROFILES[sound] ?? LEAD_PROFILES['saw-lead']);
+  const prof = applyTone(base, tone);
+  scheduleSynthNote(ctx, ctx.destination, { ...prof, midi, start: ctx.currentTime + 0.005, duration: 0.24, velocity: 0.82, gainScale: role === 'bass' ? 0.34 : 0.24 });
+};
+
+export const auditionChord = (ctx, { chord, sound = 'keys', tone } = {}) => {
+  if (!ctx || !chord) return;
+  const [notes] = buildVoicedProgression({ chords: [chord], voicing: 'voice-led', register: 0, includeBass: true });
+  const prof = applyTone(CHORD_PROFILES[sound] ?? CHORD_PROFILES.keys, tone);
+  const scale = 0.24 / Math.sqrt(Math.max(1, notes.length));
+  notes.forEach((m, i) => scheduleSynthNote(ctx, ctx.destination, { ...prof, midi: m, start: ctx.currentTime + 0.005 + i * 0.018, duration: 0.72, velocity: 0.85, gainScale: scale }));
+};
+
+export const auditionDrum = (ctx, row, kitId = '909') => {
+  if (!ctx) return;
+  scheduleDrumHit(ctx, ctx.destination, row, ctx.currentTime + 0.005, 0.9, ctx.sampleRate, kitId);
+};
+
+const renderTracks = async ({ groove, tracks = ['drums', 'chords', 'bass', 'lead'], mixer = {}, fx = {}, tone = {}, repeats = 2, sampleRate = SAMPLE_RATE, applyMasterFx = true }) => {
   const OfflineContext = globalThis.OfflineAudioContext ?? globalThis.webkitOfflineAudioContext;
   if (!OfflineContext) throw new Error('Offline audio rendering is not supported in this browser.');
   const bpm = Math.max(40, Math.min(240, Number(groove.bpm) || 120));
@@ -692,59 +900,65 @@ export const renderGrooveOffline = async ({ groove, mixer = {}, fx = {}, repeats
   const beatSec = 60 / bpm;
   const stepSec = beatSec / 4;
   const loopSec = TOTAL_STEPS * stepSec;
-  const tailSec = 0.8 + ((fx?.reverb || 0) > 0.05 ? 0.8 : 0);
+  const tailSec = applyMasterFx ? (0.8 + ((fx?.reverb || 0) > 0.05 || (fx?.delay || 0) > 0.05 ? 0.9 : 0)) : 0.45;
   const totalSec = loopSec * repeats + tailSec;
 
   const ctx = new OfflineContext(2, Math.ceil(totalSec * sampleRate), sampleRate);
   const master = ctx.createGain();
-  const comp = ctx.createDynamicsCompressor();
-  master.gain.value = 0.78;
-  comp.threshold.value = -12;
-  comp.ratio.value = 4;
-  master.connect(comp);
-  connectMasterFx(ctx, comp, ctx.destination, { ...fx, bpm });
+  master.gain.value = 0.8;
+  if (applyMasterFx) {
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -12;
+    comp.ratio.value = 4;
+    master.connect(comp);
+    connectMasterFx(ctx, comp, ctx.destination, { ...fx, bpm });
+  } else {
+    master.connect(ctx.destination);
+  }
 
-  const volD = mixer.muteDrums ? 0 : (mixer.volDrums ?? 0.85);
-  const volC = mixer.muteChords ? 0 : (mixer.volChords ?? 0.7);
-  const volB = mixer.muteBass ? 0 : (mixer.volBass ?? 0.8);
-  const volL = mixer.muteLead ? 0 : (mixer.volLead ?? 0.75);
+  // Sidechain ducking bus for Chords + Bass triggered by kick hits
+  const sidechainAmt = Math.max(0, Math.min(1, Number(fx?.sidechain) || 0));
+  const duckBus = ctx.createGain();
+  duckBus.gain.setValueAtTime(1, 0);
+  duckBus.connect(master);
+
+  const trackSet = new Set(tracks);
+  const soloAny = Boolean(mixer.soloDrums || mixer.soloChords || mixer.soloBass || mixer.soloLead);
+  const effVol = (mute, solo, vol) => (mute || (soloAny && !solo) ? 0 : vol);
+  const volD = trackSet.has('drums') ? effVol(mixer.muteDrums, mixer.soloDrums, mixer.volDrums ?? 0.85) : 0;
+  const volC = trackSet.has('chords') ? effVol(mixer.muteChords, mixer.soloChords, mixer.volChords ?? 0.7) : 0;
+  const volB = trackSet.has('bass') ? effVol(mixer.muteBass, mixer.soloBass, mixer.volBass ?? 0.8) : 0;
+  const volL = trackSet.has('lead') ? effVol(mixer.muteLead, mixer.soloLead, mixer.volLead ?? 0.75) : 0;
 
   const chordPlan = buildVoicedProgression({ chords: groove.chords.slice(0, 4), voicing: 'voice-led', register: 0, includeBass: false });
-  const chordProfiles = {
-    keys: { wave: 'triangle', cutoff: 3400, attack: 0.008, release: 0.35 },
-    piano: { wave: 'triangle', cutoff: 2900, attack: 0.004, release: 0.4 },
-    pad: { wave: 'sawtooth', cutoff: 1350, attack: 0.28, release: 0.7 },
-    synth: { wave: 'sawtooth', cutoff: 1900, attack: 0.012, release: 0.24 },
-    organ: { wave: 'sine', cutoff: 4200, attack: 0.02, release: 0.18 },
-    pluck: { wave: 'triangle', cutoff: 2600, attack: 0.004, release: 0.2 },
-  };
-  const bassProfiles = {
-    sub: { wave: 'sine', cutoff: 420, attack: 0.006, release: 0.14 },
-    acid: { wave: 'sawtooth', cutoff: 1100, attack: 0.004, release: 0.12 },
-    'fm-pluck': { wave: 'triangle', cutoff: 1400, attack: 0.004, release: 0.15 },
-    'analog-saw': { wave: 'sawtooth', cutoff: 820, attack: 0.008, release: 0.14 },
-  };
-  const leadProfiles = {
-    'saw-lead': { wave: 'sawtooth', cutoff: 2400, attack: 0.01, release: 0.22 },
-    'square-chip': { wave: 'square', cutoff: 3600, attack: 0.003, release: 0.1 },
-    'bell-keys': { wave: 'sine', cutoff: 4200, attack: 0.006, release: 0.35 },
-    'warm-pluck': { wave: 'triangle', cutoff: 2200, attack: 0.005, release: 0.2 },
-  };
-
-  const cProf = chordProfiles[groove.chordSound] ?? chordProfiles.keys;
-  const bProf = bassProfiles[groove.bassSound] ?? bassProfiles.sub;
-  const lProf = leadProfiles[groove.leadSound] ?? leadProfiles['saw-lead'];
+  const cProf = applyTone(CHORD_PROFILES[groove.chordSound] ?? CHORD_PROFILES.keys, tone.chords);
+  const bProf = applyTone(BASS_PROFILES[groove.bassSound] ?? BASS_PROFILES.sub, tone.bass);
+  const lProf = applyTone(LEAD_PROFILES[groove.leadSound] ?? LEAD_PROFILES['saw-lead'], tone.lead);
+  const kitId = groove.drumKit || GENRE_DEFAULT_KIT[groove.genre] || '909';
   const swingFor = (s) => (s % 2 === 1 && swing > 0 ? (swing / 100) * stepSec * 0.62 : 0);
 
   for (let rep = 0; rep < repeats; rep += 1) {
     const repOff = rep * loopSec;
+
+    if (sidechainAmt > 0.02 && (volC > 0 || volB > 0)) {
+      const duckMin = Math.max(0.12, 1 - sidechainAmt * 0.82);
+      const duckRel = Math.min(beatSec * 0.55, 0.24);
+      for (let s = 0; s < TOTAL_STEPS; s += 1) {
+        if (groove.drums?.kick?.[s]) {
+          const kt = repOff + s * stepSec + swingFor(s);
+          duckBus.gain.setValueAtTime(1, Math.max(0, kt - 0.004));
+          duckBus.gain.linearRampToValueAtTime(duckMin, kt + 0.012);
+          duckBus.gain.exponentialRampToValueAtTime(1, kt + duckRel);
+        }
+      }
+    }
 
     if (volD > 0) {
       for (let s = 0; s < TOTAL_STEPS; s += 1) {
         const t = repOff + s * stepSec + swingFor(s);
         for (const row of DRUM_ROWS) {
           const lvl = groove.drums?.[row]?.[s] || 0;
-          if (lvl) scheduleDrumHit(ctx, master, row, t, (lvl === 2 ? 1.0 : 0.72) * volD, sampleRate);
+          if (lvl) scheduleDrumHit(ctx, master, row, t, (lvl === 2 ? 1.0 : 0.72) * volD, sampleRate, kitId);
         }
       }
     }
@@ -757,16 +971,16 @@ export const renderGrooveOffline = async ({ groove, mixer = {}, fx = {}, repeats
         const rhythm = groove.chordRhythm || 'block';
         if (rhythm === 'pulse') {
           for (let b = 0; b < 4; b += 1) {
-            notes.forEach((m, i) => scheduleSynthNote(ctx, master, { ...cProf, midi: m, start: barStart + b * beatSec, duration: beatSec * 0.78, velocity: b === 0 ? 0.9 : 0.7, pan: ((i / Math.max(1, notes.length - 1)) * 0.4) - 0.2, gainScale: scale }));
+            notes.forEach((m, i) => scheduleSynthNote(ctx, duckBus, { ...cProf, midi: m, start: barStart + b * beatSec, duration: beatSec * 0.78, velocity: b === 0 ? 0.9 : 0.7, pan: ((i / Math.max(1, notes.length - 1)) * 0.4) - 0.2, gainScale: scale }));
           }
         } else if (rhythm === 'syncopated') {
           [0, 1.5, 2.5].forEach((bOff) => {
-            notes.forEach((m, i) => scheduleSynthNote(ctx, master, { ...cProf, midi: m, start: barStart + bOff * beatSec, duration: beatSec * 0.9, velocity: 0.82, pan: ((i / Math.max(1, notes.length - 1)) * 0.4) - 0.2, gainScale: scale }));
+            notes.forEach((m, i) => scheduleSynthNote(ctx, duckBus, { ...cProf, midi: m, start: barStart + bOff * beatSec, duration: beatSec * 0.9, velocity: 0.82, pan: ((i / Math.max(1, notes.length - 1)) * 0.4) - 0.2, gainScale: scale }));
           });
         } else if (rhythm === 'strum') {
-          notes.forEach((m, i) => scheduleSynthNote(ctx, master, { ...cProf, midi: m, start: barStart + i * 0.032, duration: barSec * 0.92, velocity: 0.85, pan: ((i / Math.max(1, notes.length - 1)) * 0.4) - 0.2, gainScale: scale }));
+          notes.forEach((m, i) => scheduleSynthNote(ctx, duckBus, { ...cProf, midi: m, start: barStart + i * 0.032, duration: barSec * 0.92, velocity: 0.85, pan: ((i / Math.max(1, notes.length - 1)) * 0.4) - 0.2, gainScale: scale }));
         } else {
-          notes.forEach((m, i) => scheduleSynthNote(ctx, master, { ...cProf, midi: m, start: barStart, duration: barSec * 0.95, velocity: 0.84, pan: ((i / Math.max(1, notes.length - 1)) * 0.4) - 0.2, gainScale: scale }));
+          notes.forEach((m, i) => scheduleSynthNote(ctx, duckBus, { ...cProf, midi: m, start: barStart, duration: barSec * 0.95, velocity: 0.84, pan: ((i / Math.max(1, notes.length - 1)) * 0.4) - 0.2, gainScale: scale }));
         }
       });
     }
@@ -775,7 +989,7 @@ export const renderGrooveOffline = async ({ groove, mixer = {}, fx = {}, repeats
       for (const n of groove.bass || []) {
         const start = repOff + n.step * stepSec + swingFor(n.step);
         const dur = Math.max(0.05, n.length * stepSec * 0.9);
-        scheduleSynthNote(ctx, master, { ...bProf, midi: n.pitch, start, duration: dur, velocity: n.velocity ?? 0.85, pan: 0, gainScale: 0.36 * volB });
+        scheduleSynthNote(ctx, duckBus, { ...bProf, midi: n.pitch, start, duration: dur, velocity: n.velocity ?? 0.85, pan: 0, gainScale: 0.36 * volB });
       }
     }
 
@@ -790,6 +1004,22 @@ export const renderGrooveOffline = async ({ groove, mixer = {}, fx = {}, repeats
 
   const buffer = await ctx.startRendering();
   return { channels: [buffer.getChannelData(0), buffer.getChannelData(1)], sampleRate: buffer.sampleRate, duration: buffer.duration, buffer };
+};
+
+export const renderGrooveOffline = async ({ groove, mixer = {}, fx = {}, tone = {}, repeats = 2, sampleRate = SAMPLE_RATE }) => (
+  renderTracks({ groove, tracks: ['drums', 'chords', 'bass', 'lead'], mixer, fx, tone, repeats, sampleRate, applyMasterFx: true })
+);
+
+export const renderGrooveStemOffline = async ({ groove, track, fx = {}, tone = {}, repeats = 2, sampleRate = SAMPLE_RATE }) => (
+  renderTracks({ groove, tracks: [track], mixer: { volDrums: 1, volChords: 1, volBass: 1, volLead: 1 }, fx, tone, repeats, sampleRate, applyMasterFx: true })
+);
+
+export const renderGrooveLiveStems = async ({ groove, fx = {}, tone = {}, sampleRate = SAMPLE_RATE }) => {
+  const names = ['drums', 'chords', 'bass', 'lead'];
+  const rendered = await Promise.all(names.map((track) => (
+    renderTracks({ groove, tracks: [track], mixer: { volDrums: 1, volChords: 1, volBass: 1, volLead: 1 }, fx: { sidechain: fx.sidechain || 0 }, tone, repeats: 1, sampleRate, applyMasterFx: false })
+  )));
+  return Object.fromEntries(names.map((n, i) => [n, rendered[i]]));
 };
 
 export const encodeGrooveMidi = ({ groove, repeats = 1 }) => {

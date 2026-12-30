@@ -585,7 +585,7 @@ for (const [componentPath, toolNames] of [
   ['src/components/HarmonyGenerator.astro', ['harmony_generator_build']],
   ['src/components/FreqTrainer.astro', ['freq_trainer_control']],
   ['src/components/ModulationMap.astro', ['modulation_map_explore']],
-  ['src/components/Groovebox.astro', ['groovebox_get_state', 'groovebox_randomize', 'groovebox_set_custom_groove', 'groovebox_control']],
+  ['src/components/Groovebox.astro', ['groovebox_get_state', 'groovebox_randomize', 'groovebox_mutate', 'groovebox_set_custom_groove', 'groovebox_control']],
 ]) {
   const componentSource = read(componentPath);
   for (const toolName of toolNames) assert.ok(componentSource.includes(`'${toolName}'`), `${componentPath} is missing WebMCP tool ${toolName}.`);
@@ -613,6 +613,14 @@ assert.ok(uniqueProgSet.size >= 12, `Expected rich chord progression variety, go
 assert.ok(uniqueDrumSet.size >= 10, `Expected rich drum pattern variety, got ${uniqueDrumSet.size}/20.`);
 assert.ok(uniqueBassSet.size >= 12, `Expected rich bassline variety, got ${uniqueBassSet.size}/20.`);
 assert.ok(uniqueLeadSet.size >= 12, `Expected rich lead variety, got ${uniqueLeadSet.size}/20.`);
+assert.equal(Object.keys(grooveAudio.DRUM_KITS).length, 6, 'Groovebox must define 6 drum kits.');
+const lockedGroove = grooveAudio.generateRandomGroove({ key: 'D', mode: 'dorian', genre: 'synthwave', existingGroove: sampleGroove, locks: { chords: true, drums: true } });
+assert.deepEqual(lockedGroove.chords, sampleGroove.chords, 'Track lock must preserve chords during randomization.');
+const mutated = grooveAudio.mutateGroove(sampleGroove, { drumKit: '808', drumsDensity: 'new_fill', transposeLead: 12, humanize: true, variation: 'b_section' }, () => 0.5);
+assert.equal(mutated.drumKit, '808');
+assert.equal(grooveAudio.sunoSeedRepeats(120), 4);
+const hashRoundTrip = grooveAudio.decodeGrooveHash(grooveAudio.encodeGrooveHash(sampleGroove));
+assert.deepEqual(hashRoundTrip?.chords, sampleGroove.chords, 'Shareable URL hash must round-trip groove chords.');
 const grooveMidi = grooveAudio.encodeGrooveMidi({ groove: sampleGroove, repeats: 1 });
 assert.ok(grooveMidi instanceof Uint8Array && grooveMidi[9] === 1 && grooveMidi[11] >= 4, 'Groovebox MIDI must be Format-1 multi-track.');
 const fxAudio = await import(new URL('../public/scripts/fx-audio.js', import.meta.url));

@@ -4,7 +4,7 @@ const chordTypes = [
   ['maj', 'Major'], ['min', 'Minor'], ['dim', 'Dim'], ['aug', 'Aug'],
   ['sus2', 'Sus2'], ['sus4', 'Sus4'], ['7', 'Dom 7'], ['maj7', 'Maj 7'],
   ['min7', 'Min 7'], ['m7b5', 'm7b5'], ['add9', 'Add9'], ['9', 'Dom 9'],
-  ['maj9', 'Maj 9'], ['min9', 'Min 9'],
+  ['maj9', 'Maj 9'], ['min9', 'Min 9'], ['6', 'Maj 6'], ['m6', 'Min 6'],
 ];
 const modes = [
   ['major', 'Major (Ionian)'], ['minor', 'Natural Minor'], ['dorian', 'Dorian'],
@@ -21,6 +21,14 @@ const genres = [
   ['rock', 'Indie / Pop Rock (122 BPM)'],
   ['chiptune', 'Chiptune 8-Bit (138 BPM)'],
 ];
+const drumKits = [
+  ['909', 'TR-909 Punch'],
+  ['808', 'TR-808 Sub'],
+  ['lofi', 'Dusty Lo-Fi'],
+  ['acoustic', 'Acoustic Studio'],
+  ['chip8', '8-Bit Chiptune'],
+  ['industrial', 'Industrial Crunch'],
+];
 const drumRows = [
   ['kick', 'Kick'], ['snare', 'Snare'], ['clap', 'Clap'],
   ['hat', 'Closed Hat'], ['openhat', 'Open Hat'], ['perc', 'Tom / Perc'],
@@ -31,19 +39,24 @@ const drumRows = [
   <div class="tool-bar">
     <button type="button" class="tool-primary" data-gb-action="play">Play groove</button>
     <button type="button" data-gb-action="stop" disabled>Stop</button>
+    <button type="button" data-gb-action="tap">Tap tempo</button>
     <label class="inline">BPM<input data-gb-bpm type="number" min="40" max="240" value="124" inputmode="numeric" /></label>
     <label class="inline">Swing <output data-gb-swing-out>8%</output><input data-gb-swing type="range" min="0" max="60" value="8" /></label>
     <label class="inline">Genre<select data-gb-genre>{genres.map(([id, label]) => <option value={id}>{label}</option>)}</select></label>
     <label class="inline">Key<select data-gb-key>{roots.map((r) => <option value={r}>{r}</option>)}</select></label>
     <label class="inline">Mode<select data-gb-mode>{modes.map(([id, label]) => <option value={id} selected={id === 'minor'}>{label}</option>)}</select></label>
     <button type="button" class="tool-primary" data-gb-action="randomize-all">Random groove</button>
+    <button type="button" data-gb-action="undo" disabled title="Undo (Ctrl+Z)">Undo</button>
+    <button type="button" data-gb-action="redo" disabled title="Redo (Ctrl+Shift+Z)">Redo</button>
+    <button type="button" data-gb-action="share-link">Share link</button>
     <button type="button" data-gb-action="install" hidden>Install app</button>
-    <span class="tool-status" data-gb-status aria-live="polite">Ready. Press Play groove or generate a random groove.</span>
+    <canvas class="vu-meter" data-gb-vu width="120" height="28" aria-label="Live stereo output meter"></canvas>
+    <span class="tool-status" data-gb-status aria-live="polite">Ready. Space to play, R to randomize, or edit any track below.</span>
   </div>
 
   <section class="rack" aria-labelledby="gb-mixer-title">
     <div class="rack-head">
-      <h2 id="gb-mixer-title">4-track mixer and master FX</h2>
+      <h2 id="gb-mixer-title">4-track live mixer, tone and master FX</h2>
       <div class="slot-transport">
         <button type="button" data-gb-action="midi-in">Connect MIDI keyboard</button>
         <label class="inline">MIDI target<select data-gb-midi-target><option value="lead" selected>Lead roll</option><option value="bass">Bass roll</option></select></label>
@@ -53,30 +66,86 @@ const drumRows = [
       <fieldset class="osc">
         <legend>Chords</legend>
         <label>Vol <output data-gb-vol-out="chords">70%</output><input type="range" min="0" max="100" value="70" data-gb-vol="chords" /></label>
-        <label class="check"><input type="checkbox" data-gb-mute="chords" /> Mute</label>
+        <div class="mix-flags">
+          <label class="check"><input type="checkbox" data-gb-mute="chords" /> Mute</label>
+          <label class="check"><input type="checkbox" data-gb-solo="chords" /> Solo</label>
+          <label class="check"><input type="checkbox" data-gb-lock="chords" /> Lock</label>
+        </div>
+        <div class="tone-row">
+          <label>Tone<input type="range" min="30" max="200" value="100" data-gb-cut="chords" /></label>
+          <label>Decay<input type="range" min="35" max="200" value="100" data-gb-rel="chords" /></label>
+        </div>
       </fieldset>
       <fieldset class="osc">
         <legend>Drums</legend>
         <label>Vol <output data-gb-vol-out="drums">85%</output><input type="range" min="0" max="100" value="85" data-gb-vol="drums" /></label>
-        <label class="check"><input type="checkbox" data-gb-mute="drums" /> Mute</label>
+        <div class="mix-flags">
+          <label class="check"><input type="checkbox" data-gb-mute="drums" /> Mute</label>
+          <label class="check"><input type="checkbox" data-gb-solo="drums" /> Solo</label>
+          <label class="check"><input type="checkbox" data-gb-lock="drums" /> Lock</label>
+        </div>
+        <label>Drum kit<select data-gb-kit>{drumKits.map(([id, label]) => <option value={id}>{label}</option>)}</select></label>
       </fieldset>
       <fieldset class="osc">
         <legend>Bass</legend>
         <label>Vol <output data-gb-vol-out="bass">80%</output><input type="range" min="0" max="100" value="80" data-gb-vol="bass" /></label>
-        <label class="check"><input type="checkbox" data-gb-mute="bass" /> Mute</label>
+        <div class="mix-flags">
+          <label class="check"><input type="checkbox" data-gb-mute="bass" /> Mute</label>
+          <label class="check"><input type="checkbox" data-gb-solo="bass" /> Solo</label>
+          <label class="check"><input type="checkbox" data-gb-lock="bass" /> Lock</label>
+        </div>
+        <div class="tone-row">
+          <label>Tone<input type="range" min="30" max="200" value="100" data-gb-cut="bass" /></label>
+          <label>Decay<input type="range" min="35" max="200" value="100" data-gb-rel="bass" /></label>
+        </div>
       </fieldset>
       <fieldset class="osc">
         <legend>Lead</legend>
         <label>Vol <output data-gb-vol-out="lead">75%</output><input type="range" min="0" max="100" value="75" data-gb-vol="lead" /></label>
-        <label class="check"><input type="checkbox" data-gb-mute="lead" /> Mute</label>
+        <div class="mix-flags">
+          <label class="check"><input type="checkbox" data-gb-mute="lead" /> Mute</label>
+          <label class="check"><input type="checkbox" data-gb-solo="lead" /> Solo</label>
+          <label class="check"><input type="checkbox" data-gb-lock="lead" /> Lock</label>
+        </div>
+        <div class="tone-row">
+          <label>Tone<input type="range" min="30" max="200" value="100" data-gb-cut="lead" /></label>
+          <label>Decay<input type="range" min="35" max="200" value="100" data-gb-rel="lead" /></label>
+        </div>
       </fieldset>
       <fieldset class="osc">
         <legend>Master FX</legend>
         <label>Reverb <input type="range" min="0" max="100" value="18" data-gb-fx="reverb" /></label>
+        <label>Delay <input type="range" min="0" max="100" value="14" data-gb-fx="delay" /></label>
         <label>Tape Sat <input type="range" min="0" max="100" value="14" data-gb-fx="tape" /></label>
+        <label>Sidechain <input type="range" min="0" max="100" value="25" data-gb-fx="sidechain" /></label>
       </fieldset>
     </div>
   </section>
+
+  <details class="pad-drawer">
+    <summary>Live performance pads (scale-locked touch keyboard and 6 drum pads)</summary>
+    <div class="pad-body">
+      <div class="pad-section">
+        <div class="pad-head">
+          <strong>Scale-locked keyboard</strong>
+          <label class="inline">Record to<select data-gb-pad-target><option value="lead" selected>Lead roll</option><option value="bass">Bass roll</option></select></label>
+          <label class="check"><input type="checkbox" data-gb-pad-rec checked /> Punch into roll</label>
+        </div>
+        <div class="pad-keys" data-gb-pad-keys></div>
+      </div>
+      <div class="pad-section">
+        <div class="pad-head">
+          <strong>Live drum pads (punches into active bar)</strong>
+          <label class="check"><input type="checkbox" data-gb-drum-rec checked /> Punch into drums</label>
+        </div>
+        <div class="pad-drums">
+          {drumRows.map(([rowId, label]) => (
+            <button type="button" class="drum-pad" data-gb-drum-pad={rowId}>{label}</button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </details>
 
   <section class="rack" aria-labelledby="gb-chords-title">
     <div class="rack-head">
@@ -91,7 +160,11 @@ const drumRows = [
       {[0, 1, 2, 3].map((idx) => (
         <fieldset class="chord-slot" data-gb-chord={idx}>
           <legend>Bar {idx + 1}</legend>
-          <div class="chord-head"><strong data-gb-chord-sym>Cm7</strong><span class="chord-notes" data-gb-chord-notes></span></div>
+          <div class="chord-head">
+            <strong data-gb-chord-sym>Cm7</strong>
+            <button type="button" class="mini-btn" data-gb-audition-chord={idx} aria-label={`Audition bar ${idx + 1} chord`}>Hear</button>
+          </div>
+          <span class="chord-notes" data-gb-chord-notes></span>
           <label>Root<select data-gb-chord-root={idx}>{roots.map((r) => <option value={r}>{r}</option>)}</select></label>
           <label>Type<select data-gb-chord-type={idx}>{chordTypes.map(([id, label]) => <option value={id}>{label}</option>)}</select></label>
         </fieldset>
@@ -106,8 +179,9 @@ const drumRows = [
         <div class="bar-tabs" role="tablist" aria-label="Drum bar view">
           {[0, 1, 2, 3].map((b) => <button type="button" role="tab" aria-selected={b === 0 ? 'true' : 'false'} data-gb-drum-bar={b} class:list={[b === 0 && 'is-active']}>Bar {b + 1}</button>)}
         </div>
+        <button type="button" data-gb-action="new-fill">New Bar-4 fill</button>
         <button type="button" data-gb-action="copy-drum-bar1">Copy Bar 1 to all</button>
-        <button type="button" data-gb-action="rand-drums">Load genre beat</button>
+        <button type="button" data-gb-action="rand-drums">Random genre beat</button>
         <button type="button" data-gb-action="clear-drums">Clear drums</button>
       </div>
     </div>
@@ -137,7 +211,15 @@ const drumRows = [
         <button type="button" data-gb-action="clear-bass">Clear bass</button>
       </div>
     </div>
-    <p class="roll-hint">Click or tap any cell to add a bass note, or tap an existing note to remove it. On touch screens, swipe horizontally to scroll all 4 bars. Highlighted rows match the active key and each bar's chord.</p>
+    <div class="xform-row">
+      <button type="button" class="mini-btn" data-gb-xform="bass:copy-bar1">Copy Bar 1 to all</button>
+      <button type="button" class="mini-btn" data-gb-xform="bass:oct-down">Oct -</button>
+      <button type="button" class="mini-btn" data-gb-xform="bass:oct-up">Oct +</button>
+      <button type="button" class="mini-btn" data-gb-xform="bass:shift-left">Shift left</button>
+      <button type="button" class="mini-btn" data-gb-xform="bass:shift-right">Shift right</button>
+      <button type="button" class="mini-btn" data-gb-xform="bass:humanize">Humanize</button>
+    </div>
+    <p class="roll-hint">Click or tap any cell to add and audition a bass note; click an existing note to remove it, drag a note to move it, or drag its right edge to resize length. On touch screens, swipe horizontally to scroll all 4 bars.</p>
     <div class="roll-wrap" tabindex="0" role="region" aria-label="Bass line piano roll">
       <canvas class="gb-roll" data-gb-roll="bass" width="960" height="240" aria-label="Bass piano roll"></canvas>
     </div>
@@ -153,7 +235,15 @@ const drumRows = [
         <button type="button" data-gb-action="clear-lead">Clear lead</button>
       </div>
     </div>
-    <p class="roll-hint">Click or tap any cell to add a lead note, or tap an existing note to remove it. On touch screens, swipe horizontally to scroll all 4 bars. Scale and chord tones are highlighted.</p>
+    <div class="xform-row">
+      <button type="button" class="mini-btn" data-gb-xform="lead:copy-bar1">Copy Bar 1 to all</button>
+      <button type="button" class="mini-btn" data-gb-xform="lead:oct-down">Oct -</button>
+      <button type="button" class="mini-btn" data-gb-xform="lead:oct-up">Oct +</button>
+      <button type="button" class="mini-btn" data-gb-xform="lead:shift-left">Shift left</button>
+      <button type="button" class="mini-btn" data-gb-xform="lead:shift-right">Shift right</button>
+      <button type="button" class="mini-btn" data-gb-xform="lead:humanize">Humanize</button>
+    </div>
+    <p class="roll-hint">Click or tap any cell to add and audition a lead note; click an existing note to remove it, drag a note to move it, or drag its right edge to resize length. Scale and chord tones are highlighted.</p>
     <div class="roll-wrap" tabindex="0" role="region" aria-label="Lead line piano roll">
       <canvas class="gb-roll" data-gb-roll="lead" width="960" height="260" aria-label="Lead piano roll"></canvas>
     </div>
@@ -161,8 +251,8 @@ const drumRows = [
 
   <section class="library" aria-labelledby="gb-lib-title">
     <div class="library-head">
-      <h2 id="gb-lib-title">My grooves</h2>
-      <p>Saved locally in your browser. Keeps all 4 bars of chords, drums, bass, lead and mixer settings.</p>
+      <h2 id="gb-lib-title">My grooves and workflow links</h2>
+      <p>Saved locally in your browser. Share any beat as a URL or send chords directly to Chord Progression Maker.</p>
     </div>
     <div class="library-row">
       <label class="inline grow">Name<input data-gb-name type="text" maxlength="60" placeholder="Untitled groove" autocomplete="off" /></label>
@@ -170,21 +260,24 @@ const drumRows = [
       <label class="inline grow">Saved grooves<select data-gb-library><option value="">No saved grooves yet</option></select></label>
       <button type="button" data-gb-action="load">Load</button>
       <button type="button" data-gb-action="remove">Delete</button>
+      <a class="tool-link" data-gb-send-chords href="/chord-progression-maker/">Open chords in Chord Maker</a>
+      <a class="tool-link" href="/seed-studio/">Open Seed Studio</a>
     </div>
     <p class="library-status" data-gb-lib-status aria-live="polite"></p>
   </section>
 
   <section class="export" aria-labelledby="gb-export-title">
     <div>
-      <h2 id="gb-export-title">Export groove</h2>
-      <p>Download the full 4-track groove as 192 kbps stereo MP3, 44.1 kHz WAV, or Format-1 multi-track MIDI (Drums Ch10, Chords Ch1, Bass Ch2, Lead Ch3).</p>
+      <h2 id="gb-export-title">Export groove and stems</h2>
+      <p>Download the full 4-track groove as 192 kbps stereo MP3, 44.1 kHz WAV, 4 separate stem WAVs, or Format-1 multi-track MIDI. Choose "Fit ~30s Suno seed" to auto-size loops for Suno Audio Input.</p>
     </div>
     <div class="export-row">
       <button type="button" class="tool-primary" data-gb-action="play">Play groove</button>
       <button type="button" data-gb-action="stop" disabled>Stop</button>
-      <label class="inline">Repeats<select data-gb-repeats><option value="1">1x (4 bars)</option><option value="2" selected>2x (8 bars)</option><option value="3">3x (12 bars)</option><option value="4">4x (16 bars)</option></select></label>
+      <label class="inline">Repeats<select data-gb-repeats><option value="auto-suno">Fit ~30s Suno seed</option><option value="1">1x (4 bars)</option><option value="2" selected>2x (8 bars)</option><option value="3">3x (12 bars)</option><option value="4">4x (16 bars)</option></select></label>
       <button type="button" class="tool-primary" data-gb-action="mp3">Download MP3</button>
       <button type="button" class="tool-primary" data-gb-action="wav">Download WAV</button>
+      <button type="button" data-gb-action="stems">Download 4 stems</button>
       <button type="button" data-gb-action="midi">Download MIDI</button>
     </div>
     <p class="export-result" data-gb-export aria-live="polite"></p>
@@ -206,6 +299,7 @@ const drumRows = [
     const nameInput = $('[data-gb-name]');
     const bassCanvas = $('[data-gb-roll="bass"]');
     const leadCanvas = $('[data-gb-roll="lead"]');
+    const vuCanvas = $('[data-gb-vu]');
 
     const ROLL_CFG = {
       bass: { canvas: bassCanvas, minMidi: 36, maxMidi: 59, color: '#4fc4b8', lenSel: '[data-gb-bass-len]' },
@@ -214,19 +308,37 @@ const drumRows = [
     const NOTE_NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
     const isBlack = (m) => [1, 3, 6, 8, 10].includes(m % 12);
     const labelMidi = (m) => `${NOTE_NAMES[m % 12]}${Math.floor(m / 12) - 1}`;
+    const clone = (v) => JSON.parse(JSON.stringify(v));
 
     let mod;
+    let fxMod;
     let groove;
     let drumBar = 0;
     let playing = false;
     let playStep = -1;
     let audioCtx;
-    let srcNode;
+    let liveSources = [];
+    let liveGains = {};
+    let analyserNode;
+    let vuRaf;
     let playTimer;
+    let undoStack = [];
+    let redoStack = [];
+    let tapTimes = [];
+    let padCursor = 0;
 
     const getMod = async () => {
       mod ??= await import('/scripts/groovebox-audio.js');
+      fxMod ??= await import('/scripts/fx-audio.js');
       return mod;
+    };
+
+    const ensureCtx = async () => {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx ||= new AC();
+      if (audioCtx.state !== 'running') await audioCtx.resume();
+      root.dataset.audioState = audioCtx.state;
+      return audioCtx;
     };
 
     const readMixer = () => ({
@@ -238,16 +350,96 @@ const drumRows = [
       muteChords: $('[data-gb-mute="chords"]').checked,
       muteBass: $('[data-gb-mute="bass"]').checked,
       muteLead: $('[data-gb-mute="lead"]').checked,
+      soloDrums: $('[data-gb-solo="drums"]').checked,
+      soloChords: $('[data-gb-solo="chords"]').checked,
+      soloBass: $('[data-gb-solo="bass"]').checked,
+      soloLead: $('[data-gb-solo="lead"]').checked,
+    });
+
+    const readLocks = () => ({
+      chords: $('[data-gb-lock="chords"]').checked,
+      drums: $('[data-gb-lock="drums"]').checked,
+      bass: $('[data-gb-lock="bass"]').checked,
+      lead: $('[data-gb-lock="lead"]').checked,
+    });
+
+    const readTone = () => ({
+      chords: { cutoff: Number($('[data-gb-cut="chords"]').value) / 100, release: Number($('[data-gb-rel="chords"]').value) / 100 },
+      bass: { cutoff: Number($('[data-gb-cut="bass"]').value) / 100, release: Number($('[data-gb-rel="bass"]').value) / 100 },
+      lead: { cutoff: Number($('[data-gb-cut="lead"]').value) / 100, release: Number($('[data-gb-rel="lead"]').value) / 100 },
     });
 
     const readFx = () => ({
       reverb: Number($('[data-gb-fx="reverb"]').value) / 100,
+      delay: Number($('[data-gb-fx="delay"]').value) / 100,
       tape: Number($('[data-gb-fx="tape"]').value) / 100,
+      sidechain: Number($('[data-gb-fx="sidechain"]').value) / 100,
     });
+
+    const applyLiveMix = () => {
+      if (!playing || !audioCtx) return;
+      const m = readMixer();
+      const soloAny = Boolean(m.soloDrums || m.soloChords || m.soloBass || m.soloLead);
+      const calc = (mute, solo, vol) => (mute || (soloAny && !solo) ? 0 : vol);
+      const targets = {
+        drums: calc(m.muteDrums, m.soloDrums, m.volDrums),
+        chords: calc(m.muteChords, m.soloChords, m.volChords),
+        bass: calc(m.muteBass, m.soloBass, m.volBass),
+        lead: calc(m.muteLead, m.soloLead, m.volLead),
+      };
+      const now = audioCtx.currentTime;
+      for (const [k, v] of Object.entries(targets)) {
+        if (liveGains[k]) liveGains[k].gain.setTargetAtTime(v, now, 0.015);
+      }
+    };
+
+    const pushUndo = () => {
+      if (!groove) return;
+      undoStack.push(clone(groove));
+      if (undoStack.length > 40) undoStack.shift();
+      redoStack = [];
+      $('[data-gb-action="undo"]').disabled = undoStack.length === 0;
+      $('[data-gb-action="redo"]').disabled = true;
+    };
+
+    const updateHistoryBtns = () => {
+      $('[data-gb-action="undo"]').disabled = undoStack.length === 0;
+      $('[data-gb-action="redo"]').disabled = redoStack.length === 0;
+    };
 
     const persist = () => {
       if (!groove) return;
-      try { localStorage.setItem(STORE, JSON.stringify({ groove, mixer: readMixer(), name: nameInput.value })); } catch {}
+      try { localStorage.setItem(STORE, JSON.stringify({ groove, mixer: readMixer(), fx: readFx(), tone: readTone(), name: nameInput.value })); } catch {}
+    };
+
+    const renderPadKeys = () => {
+      if (!mod || !groove) return;
+      const container = $('[data-gb-pad-keys]');
+      if (!container) return;
+      const target = $('[data-gb-pad-target]').value;
+      const minM = target === 'bass' ? 36 : 60;
+      const maxM = minM + 14;
+      const pitches = mod.scalePitchesInRange(groove.key, groove.mode, minM, maxM).slice(0, 8);
+      container.replaceChildren(...pitches.map((midi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pad-key';
+        btn.textContent = labelMidi(midi);
+        btn.addEventListener('pointerdown', async () => {
+          const ctx = await ensureCtx();
+          const snd = target === 'bass' ? groove.bassSound : groove.leadSound;
+          mod.auditionNote(ctx, { midi, role: target, sound: snd, tone: readTone()[target] });
+          if ($('[data-gb-pad-rec]').checked) {
+            pushUndo();
+            const step = playing && playStep >= 0 ? playStep : padCursor;
+            const len = Number($(ROLL_CFG[target].lenSel).value) || 2;
+            groove[target].push({ pitch: midi, step, length: Math.min(64 - step, len), velocity: 0.85 });
+            padCursor = (step + len) % 64;
+            syncUI();
+          }
+        });
+        return btn;
+      }));
     };
 
     const drawRoll = (which) => {
@@ -280,49 +472,85 @@ const drumRows = [
           ctx.fillStyle = 'rgba(79, 196, 184, 0.08)';
           ctx.fillRect(keyW, y, w - keyW, rowH);
         }
-        // Chord tone ghost highlight per bar
         for (let b = 0; b < 4; b += 1) {
           if (chordPcsByBar[b]?.has(pc)) {
             ctx.fillStyle = 'rgba(227, 169, 98, 0.1)';
             ctx.fillRect(keyW + b * 16 * colW, y + 1, 16 * colW, rowH - 2);
           }
         }
-        // Key label
         ctx.fillStyle = isBlack(midi) ? '#17202b' : '#243040';
         ctx.fillRect(0, y, keyW - 1, rowH - 0.5);
         ctx.fillStyle = pc === 0 ? '#e8edf3' : '#7f90a3';
         ctx.font = '600 9px monospace';
         ctx.fillText(labelMidi(midi), 6, y + rowH * 0.78);
-        // Horizontal line
         ctx.fillStyle = pc === 0 ? '#2f3d4f' : '#18212c';
         ctx.fillRect(keyW, y + rowH - 1, w - keyW, 1);
       }
 
-      // Vertical step lines
       for (let s = 0; s <= 64; s += 1) {
         const x = Math.round(keyW + s * colW) + 0.5;
         ctx.fillStyle = s % 16 === 0 ? '#3a4c63' : s % 4 === 0 ? '#222f3e' : 'rgba(255,255,255,0.03)';
         ctx.fillRect(x, 0, s % 16 === 0 ? 1.5 : 1, h);
       }
 
-      // Notes
-      const list = groove[which] || [];
-      for (const n of list) {
+      for (const n of groove[which] || []) {
         if (n.pitch < cfg.minMidi || n.pitch > cfg.maxMidi) continue;
         const r = cfg.maxMidi - n.pitch;
         const x = keyW + n.step * colW + 1;
         const y = r * rowH + 1;
         const nw = Math.max(4, n.length * colW - 2);
+        ctx.globalAlpha = Math.max(0.45, Math.min(1, n.velocity ?? 0.85));
         ctx.fillStyle = cfg.color;
         ctx.fillRect(x, y, nw, rowH - 2);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.fillRect(x + nw - 2, y, 2, rowH - 2);
       }
 
-      // Live playhead
       if (playStep >= 0) {
         const px = keyW + playStep * colW;
         ctx.fillStyle = 'rgba(227, 169, 98, 0.35)';
         ctx.fillRect(px, 0, Math.max(2, colW), h);
       }
+    };
+
+    const drawVuIdle = () => {
+      const ctx = vuCanvas?.getContext('2d');
+      if (!ctx) return;
+      ctx.fillStyle = '#080c11';
+      ctx.fillRect(0, 0, vuCanvas.width, vuCanvas.height);
+      ctx.fillStyle = '#1d2733';
+      ctx.fillRect(4, 5, vuCanvas.width - 8, 7);
+      ctx.fillRect(4, 16, vuCanvas.width - 8, 7);
+    };
+
+    const startVuLoop = () => {
+      if (!analyserNode || !vuCanvas) return;
+      const ctx = vuCanvas.getContext('2d');
+      const data = new Uint8Array(analyserNode.fftSize);
+      const tick = () => {
+        if (!playing || !analyserNode) { drawVuIdle(); return; }
+        analyserNode.getByteTimeDomainData(data);
+        let peak = 0;
+        for (let i = 0; i < data.length; i += 1) {
+          const v = Math.abs((data[i] - 128) / 128);
+          if (v > peak) peak = v;
+        }
+        const level = Math.min(1, peak * 1.65);
+        ctx.fillStyle = '#080c11';
+        ctx.fillRect(0, 0, vuCanvas.width, vuCanvas.height);
+        const w = vuCanvas.width - 8;
+        ctx.fillStyle = '#1d2733';
+        ctx.fillRect(4, 5, w, 7);
+        ctx.fillRect(4, 16, w, 7);
+        const fill = Math.round(w * level);
+        const color = level > 0.85 ? '#e06c75' : level > 0.6 ? '#e0a458' : '#4fc4b8';
+        ctx.fillStyle = color;
+        ctx.fillRect(4, 5, fill, 7);
+        ctx.fillRect(4, 16, Math.max(0, fill - 2), 7);
+        vuRaf = requestAnimationFrame(tick);
+      };
+      vuRaf = requestAnimationFrame(tick);
     };
 
     const syncUI = () => {
@@ -333,12 +561,12 @@ const drumRows = [
       $('[data-gb-genre]').value = groove.genre;
       $('[data-gb-key]').value = groove.key;
       $('[data-gb-mode]').value = groove.mode;
+      $('[data-gb-kit]').value = groove.drumKit || '909';
       $('[data-gb-chord-sound]').value = groove.chordSound;
       $('[data-gb-chord-rhythm]').value = groove.chordRhythm;
       $('[data-gb-bass-sound]').value = groove.bassSound;
       $('[data-gb-lead-sound]').value = groove.leadSound;
 
-      // Chords
       root.querySelectorAll('[data-gb-chord]').forEach((el, idx) => {
         const ch = groove.chords[idx];
         el.querySelector('[data-gb-chord-root]').value = ch.root;
@@ -348,7 +576,12 @@ const drumRows = [
         el.classList.toggle('is-now', playStep >= 0 && Math.floor(playStep / 16) === idx);
       });
 
-      // Drums for current bar
+      const sendLink = $('[data-gb-send-chords]');
+      if (sendLink) {
+        const q = groove.chords.map((c) => `${c.root}:${c.type}`).join(',');
+        sendLink.href = `/chord-progression-maker/?chords=${encodeURIComponent(q)}&bpm=${groove.bpm}`;
+      }
+
       root.querySelectorAll('[data-gb-drum-bar]').forEach((b) => {
         const active = Number(b.dataset.gbDrumBar) === drumBar;
         b.classList.toggle('is-active', active);
@@ -363,18 +596,25 @@ const drumRows = [
         btn.classList.toggle('is-now', playStep === absStep);
       });
 
+      renderPadKeys();
       drawRoll('bass');
       drawRoll('lead');
+      updateHistoryBtns();
       persist();
     };
 
     const stop = () => {
       if (playTimer) { clearInterval(playTimer); playTimer = undefined; }
-      if (srcNode) { try { srcNode.stop(); srcNode.disconnect(); } catch {} srcNode = undefined; }
+      if (vuRaf) { cancelAnimationFrame(vuRaf); vuRaf = undefined; }
+      liveSources.forEach((s) => { try { s.stop(); s.disconnect(); } catch {} });
+      liveSources = [];
+      liveGains = {};
+      analyserNode = undefined;
       playing = false;
       playStep = -1;
       root.querySelectorAll('[data-gb-action="play"]').forEach((b) => { b.disabled = false; });
       root.querySelectorAll('[data-gb-action="stop"]').forEach((b) => { b.disabled = true; });
+      drawVuIdle();
       syncUI();
       statusEl.textContent = 'Stopped.';
     };
@@ -382,33 +622,51 @@ const drumRows = [
     const play = async () => {
       stop();
       await getMod();
-      const AC = window.AudioContext || window.webkitAudioContext;
-      audioCtx ||= new AC();
-      if (audioCtx.state !== 'running') await audioCtx.resume();
-      root.dataset.audioState = audioCtx.state;
-      statusEl.textContent = 'Rendering 4-bar groove...';
-      const rendered = await mod.renderGrooveOffline({ groove, mixer: readMixer(), fx: readFx(), repeats: 1, sampleRate: audioCtx.sampleRate });
+      const ctx = await ensureCtx();
+      statusEl.textContent = 'Preparing 4-stem live loop...';
+      const stems = await mod.renderGrooveLiveStems({ groove, fx: readFx(), tone: readTone(), sampleRate: ctx.sampleRate });
       const stepSec = 60 / groove.bpm / 4;
-      const loopFrames = Math.round(64 * stepSec * audioCtx.sampleRate);
-      const buf = audioCtx.createBuffer(2, loopFrames, audioCtx.sampleRate);
-      rendered.channels.forEach((ch, idx) => {
-        const out = buf.getChannelData(idx);
-        out.set(ch.subarray(0, Math.min(loopFrames, ch.length)));
-        for (let i = loopFrames; i < ch.length; i += 1) out[(i - loopFrames) % loopFrames] += ch[i];
-      });
-      srcNode = audioCtx.createBufferSource();
-      srcNode.buffer = buf;
-      srcNode.loop = true;
-      srcNode.connect(audioCtx.destination);
-      const startedAt = audioCtx.currentTime + 0.04;
-      srcNode.start(startedAt);
+      const loopFrames = Math.round(64 * stepSec * ctx.sampleRate);
+
+      const sumBus = ctx.createGain();
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -12;
+      comp.ratio.value = 4;
+      analyserNode = ctx.createAnalyser();
+      analyserNode.fftSize = 256;
+      sumBus.connect(comp);
+      const fxOut = fxMod.connectMasterFx(ctx, comp, analyserNode, { ...readFx(), bpm: groove.bpm });
+      void fxOut;
+      analyserNode.connect(ctx.destination);
+
+      const startedAt = ctx.currentTime + 0.05;
+      for (const name of ['drums', 'chords', 'bass', 'lead']) {
+        const rendered = stems[name];
+        const buf = ctx.createBuffer(2, loopFrames, ctx.sampleRate);
+        rendered.channels.forEach((ch, idx) => {
+          const out = buf.getChannelData(idx);
+          out.set(ch.subarray(0, Math.min(loopFrames, ch.length)));
+          for (let i = loopFrames; i < ch.length; i += 1) out[(i - loopFrames) % loopFrames] += ch[i];
+        });
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        const g = ctx.createGain();
+        src.connect(g).connect(sumBus);
+        src.start(startedAt);
+        liveSources.push(src);
+        liveGains[name] = g;
+      }
+
       playing = true;
+      applyLiveMix();
+      startVuLoop();
       root.querySelectorAll('[data-gb-action="play"]').forEach((b) => { b.disabled = true; });
       root.querySelectorAll('[data-gb-action="stop"]').forEach((b) => { b.disabled = false; });
-      statusEl.textContent = `Playing ${groove.genre} groove in ${groove.key} ${groove.mode} at ${groove.bpm} BPM.`;
+      statusEl.textContent = `Playing ${groove.genre} groove (${groove.drumKit || '909'} kit) in ${groove.key} ${groove.mode} at ${groove.bpm} BPM.`;
       playTimer = window.setInterval(() => {
         if (!playing) return;
-        const elapsed = Math.max(0, audioCtx.currentTime - startedAt);
+        const elapsed = Math.max(0, ctx.currentTime - startedAt);
         const next = Math.floor(elapsed / stepSec) % 64;
         if (next !== playStep) {
           playStep = next;
@@ -418,78 +676,156 @@ const drumRows = [
           drawRoll('bass');
           drawRoll('lead');
         }
-      }, 45);
+      }, 30);
     };
 
-    const exportGroove = async (kind) => {
+    const resolveRepeats = () => {
+      const val = $('[data-gb-repeats]').value;
+      if (val === 'auto-suno') return mod.sunoSeedRepeats(groove.bpm);
+      return Number(val) || 2;
+    };
+
+    const exportGroove = async (format) => {
       await getMod();
-      const repeats = Number($('[data-gb-repeats]').value) || 2;
-      const slug = `groove-${groove.genre}-${groove.key.replace('#', 's')}-${groove.mode}-${groove.bpm}bpm`;
-      if (kind === 'midi') {
-        const midi = mod.encodeGrooveMidi({ groove, repeats: 1 });
-        const name = `${slug}.mid`;
+      const repeats = resolveRepeats();
+      const slug = `groove-${groove.genre}-${groove.key.toLowerCase()}-${groove.mode}-${groove.bpm}bpm`;
+      if (format === 'midi') {
+        const midi = mod.encodeGrooveMidi({ groove, repeats });
+        const name = `${slug}-${repeats}x.mid`;
         mod.downloadBytes(midi, name, 'audio/midi');
-        exportEl.textContent = `Saved ${name}: 4-track Format-1 MIDI (Drums Ch10, Chords Ch1, Bass Ch2, Lead Ch3).`;
+        exportEl.textContent = `Saved ${name}: ${repeats * 4} bars, Format-1 4-track MIDI (${midi.length} bytes).`;
         return { fileName: name, format: 'midi', bytes: midi.length };
       }
-      exportEl.textContent = kind === 'mp3' ? 'Rendering groove and encoding MP3...' : 'Rendering stereo WAV...';
-      const rendered = await mod.renderGrooveOffline({ groove, mixer: readMixer(), fx: readFx(), repeats });
-      if (kind === 'mp3') {
+      if (format === 'stems') {
+        exportEl.textContent = `Rendering 4 stems (${repeats * 4} bars)...`;
+        const files = [];
+        for (const track of ['drums', 'chords', 'bass', 'lead']) {
+          const rendered = await mod.renderGrooveStemOffline({ groove, track, fx: readFx(), tone: readTone(), repeats });
+          const wav = mod.encodeWavFromChannels(rendered.channels, rendered.sampleRate);
+          const name = `${slug}-${track}-${repeats}x.wav`;
+          mod.downloadBytes(wav, name, 'audio/wav');
+          files.push(name);
+        }
+        exportEl.textContent = `Downloaded 4 stereo WAV stems: ${files.join(', ')}.`;
+        return { files, format: 'stems', repeats };
+      }
+      exportEl.textContent = `Rendering ${repeats * 4} bars (${format.toUpperCase()})...`;
+      const rendered = await mod.renderGrooveOffline({ groove, mixer: readMixer(), fx: readFx(), tone: readTone(), repeats });
+      if (format === 'mp3') {
         const mp3 = await mod.encodeMp3FromChannels(rendered.channels, rendered.sampleRate, 192);
         const name = `${slug}-${repeats}x.mp3`;
         mod.downloadBytes(mp3, name, 'audio/mpeg');
-        exportEl.textContent = `Saved ${name}: ${repeats * 4} bars, 192 kbps stereo MP3 (${Math.round(mp3.length / 1024)} KB).`;
+        exportEl.textContent = `Saved ${name}: ${repeats * 4} bars (~${rendered.duration.toFixed(1)}s), 192 kbps stereo MP3 (${Math.round(mp3.length / 1024)} KB).`;
         return { fileName: name, format: 'mp3', bytes: mp3.length };
       }
       const wav = mod.encodeWavFromChannels(rendered.channels, rendered.sampleRate);
       const name = `${slug}-${repeats}x.wav`;
       mod.downloadBytes(wav, name, 'audio/wav');
-      exportEl.textContent = `Saved ${name}: ${repeats * 4} bars, 44.1 kHz stereo WAV (${Math.round(wav.length / 1024)} KB).`;
+      exportEl.textContent = `Saved ${name}: ${repeats * 4} bars (~${rendered.duration.toFixed(1)}s), 44.1 kHz stereo WAV (${Math.round(wav.length / 1024)} KB).`;
       return { fileName: name, format: 'wav', bytes: wav.length };
     };
 
-    // Piano roll pointer interaction (touch-safe: swiping to scroll does not toggle notes)
+    // Piano roll pointer interaction: audition, add/remove, drag to move, drag right edge to resize (touch-safe)
     const wireRoll = (which) => {
       const cfg = ROLL_CFG[which];
-      const toggleAt = (clientX, clientY) => {
-        if (!mod || !groove) return;
+      const coords = (clientX, clientY) => {
         const rect = cfg.canvas.getBoundingClientRect();
-        const scaleX = cfg.canvas.width / rect.width;
-        const scaleY = cfg.canvas.height / rect.height;
-        const x = (clientX - rect.left) * scaleX;
-        const y = (clientY - rect.top) * scaleY;
+        const x = (clientX - rect.left) * (cfg.canvas.width / rect.width);
+        const y = (clientY - rect.top) * (cfg.canvas.height / rect.height);
         const keyW = 46;
-        if (x < keyW) return;
         const rows = cfg.maxMidi - cfg.minMidi + 1;
         const rowH = cfg.canvas.height / rows;
         const colW = (cfg.canvas.width - keyW) / 64;
         const step = Math.max(0, Math.min(63, Math.floor((x - keyW) / colW)));
         const pitch = Math.max(cfg.minMidi, Math.min(cfg.maxMidi, cfg.maxMidi - Math.floor(y / rowH)));
-        const list = groove[which];
-        const hitIdx = list.findIndex((n) => n.pitch === pitch && step >= n.step && step < n.step + n.length);
-        if (hitIdx >= 0) {
-          list.splice(hitIdx, 1);
-        } else {
-          const len = Math.min(64 - step, Number($(cfg.lenSel).value) || 2);
-          list.push({ pitch, step, length: len, velocity: 0.85 });
-        }
-        syncUI();
+        return { x, keyW, colW, step, pitch };
       };
+      const auditionPitch = async (midi) => {
+        const ctx = await ensureCtx();
+        const snd = which === 'bass' ? groove.bassSound : groove.leadSound;
+        mod.auditionNote(ctx, { midi, role: which, sound: snd, tone: readTone()[which] });
+      };
+
+      let drag = null;
       let touchDown = null;
+
       cfg.canvas.addEventListener('pointerdown', (e) => {
+        if (!mod || !groove) return;
+        const c = coords(e.clientX, e.clientY);
+        if (c.x < c.keyW) { void auditionPitch(c.pitch); return; }
         if (e.pointerType === 'touch') {
           touchDown = { id: e.pointerId, x: e.clientX, y: e.clientY };
           return;
         }
-        toggleAt(e.clientX, e.clientY);
+        const list = groove[which];
+        const hitIdx = list.findIndex((n) => n.pitch === c.pitch && c.step >= n.step && c.step < n.step + n.length);
+        if (hitIdx >= 0) {
+          const note = list[hitIdx];
+          const rightEdgePx = c.keyW + (note.step + note.length) * c.colW;
+          const mode = (rightEdgePx - c.x) <= Math.max(7, c.colW * 0.45) ? 'resize' : 'move';
+          drag = { id: e.pointerId, idx: hitIdx, mode, startX: e.clientX, startY: e.clientY, origStep: note.step, origPitch: note.pitch, origLen: note.length, moved: false };
+          cfg.canvas.setPointerCapture?.(e.pointerId);
+        } else {
+          pushUndo();
+          const len = Math.min(64 - c.step, Number($(cfg.lenSel).value) || 2);
+          list.push({ pitch: c.pitch, step: c.step, length: len, velocity: 0.85 });
+          void auditionPitch(c.pitch);
+          syncUI();
+        }
       });
+
+      cfg.canvas.addEventListener('pointermove', (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (!drag.moved && Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 5) {
+          pushUndo();
+          drag.moved = true;
+        }
+        if (!drag.moved) return;
+        const c = coords(e.clientX, e.clientY);
+        const note = groove[which][drag.idx];
+        if (!note) return;
+        if (drag.mode === 'resize') {
+          note.length = Math.max(1, Math.min(64 - note.step, c.step - note.step + 1));
+        } else {
+          note.step = Math.max(0, Math.min(64 - note.length, c.step));
+          if (note.pitch !== c.pitch) { note.pitch = c.pitch; void auditionPitch(c.pitch); }
+        }
+        drawRoll(which);
+      });
+
       cfg.canvas.addEventListener('pointerup', (e) => {
-        if (!touchDown || e.pointerId !== touchDown.id) return;
-        const dist = Math.hypot(e.clientX - touchDown.x, e.clientY - touchDown.y);
-        touchDown = null;
-        if (dist < 10) toggleAt(e.clientX, e.clientY);
+        if (touchDown && e.pointerId === touchDown.id) {
+          const dist = Math.hypot(e.clientX - touchDown.x, e.clientY - touchDown.y);
+          touchDown = null;
+          if (dist < 10) {
+            const c = coords(e.clientX, e.clientY);
+            if (c.x >= c.keyW) {
+              pushUndo();
+              const list = groove[which];
+              const hitIdx = list.findIndex((n) => n.pitch === c.pitch && c.step >= n.step && c.step < n.step + n.length);
+              if (hitIdx >= 0) {
+                list.splice(hitIdx, 1);
+              } else {
+                const len = Math.min(64 - c.step, Number($(cfg.lenSel).value) || 2);
+                list.push({ pitch: c.pitch, step: c.step, length: len, velocity: 0.85 });
+                void auditionPitch(c.pitch);
+              }
+              syncUI();
+            }
+          }
+          return;
+        }
+        if (drag && e.pointerId === drag.id) {
+          if (!drag.moved) {
+            pushUndo();
+            groove[which].splice(drag.idx, 1);
+          }
+          drag = null;
+          syncUI();
+        }
       });
-      cfg.canvas.addEventListener('pointercancel', () => { touchDown = null; });
+
+      cfg.canvas.addEventListener('pointercancel', () => { touchDown = null; drag = null; });
     };
     wireRoll('bass');
     wireRoll('lead');
@@ -505,42 +841,140 @@ const drumRows = [
     };
 
     // Controls
-    $('[data-gb-bpm]').addEventListener('change', (e) => { groove.bpm = Math.max(40, Math.min(240, Number(e.target.value) || 120)); syncUI(); if (playing) void play(); });
+    $('[data-gb-bpm]').addEventListener('change', (e) => { pushUndo(); groove.bpm = Math.max(40, Math.min(240, Number(e.target.value) || 120)); syncUI(); if (playing) void play(); });
     $('[data-gb-swing]').addEventListener('input', (e) => { groove.swing = Number(e.target.value); syncUI(); });
     $('[data-gb-genre]').addEventListener('change', (e) => { groove.genre = e.target.value; });
     $('[data-gb-key]').addEventListener('change', (e) => { groove.key = e.target.value; syncUI(); });
     $('[data-gb-mode]').addEventListener('change', (e) => { groove.mode = e.target.value; syncUI(); });
+    $('[data-gb-kit]').addEventListener('change', (e) => { pushUndo(); groove.drumKit = e.target.value; syncUI(); if (playing) void play(); });
     $('[data-gb-chord-sound]').addEventListener('change', (e) => { groove.chordSound = e.target.value; persist(); if (playing) void play(); });
     $('[data-gb-chord-rhythm]').addEventListener('change', (e) => { groove.chordRhythm = e.target.value; persist(); if (playing) void play(); });
     $('[data-gb-bass-sound]').addEventListener('change', (e) => { groove.bassSound = e.target.value; persist(); if (playing) void play(); });
     $('[data-gb-lead-sound]').addEventListener('change', (e) => { groove.leadSound = e.target.value; persist(); if (playing) void play(); });
+    $('[data-gb-pad-target]').addEventListener('change', () => renderPadKeys());
+
+    // Live mixer controls (instant during playback)
     root.querySelectorAll('[data-gb-vol]').forEach((el) => el.addEventListener('input', () => {
       root.querySelector(`[data-gb-vol-out="${el.dataset.gbVol}"]`).textContent = `${el.value}%`;
+      applyLiveMix();
       persist();
     }));
-    root.querySelectorAll('[data-gb-chord-root]').forEach((el) => el.addEventListener('change', () => { groove.chords[Number(el.dataset.gbChordRoot)].root = el.value; syncUI(); }));
-    root.querySelectorAll('[data-gb-chord-type]').forEach((el) => el.addEventListener('change', () => { groove.chords[Number(el.dataset.gbChordType)].type = el.value; syncUI(); }));
+    root.querySelectorAll('[data-gb-mute], [data-gb-solo]').forEach((el) => el.addEventListener('change', () => {
+      applyLiveMix();
+      persist();
+    }));
+    root.querySelectorAll('[data-gb-fx], [data-gb-cut], [data-gb-rel]').forEach((el) => el.addEventListener('change', () => {
+      persist();
+      if (playing) void play();
+    }));
+
+    root.querySelectorAll('[data-gb-chord-root]').forEach((el) => el.addEventListener('change', () => { pushUndo(); groove.chords[Number(el.dataset.gbChordRoot)].root = el.value; syncUI(); }));
+    root.querySelectorAll('[data-gb-chord-type]').forEach((el) => el.addEventListener('change', () => { pushUndo(); groove.chords[Number(el.dataset.gbChordType)].type = el.value; syncUI(); }));
+    root.querySelectorAll('[data-gb-audition-chord]').forEach((btn) => btn.addEventListener('click', async () => {
+      await getMod();
+      const ctx = await ensureCtx();
+      const idx = Number(btn.dataset.gbAuditionChord);
+      mod.auditionChord(ctx, { chord: groove.chords[idx], sound: groove.chordSound, tone: readTone().chords });
+    }));
     root.querySelectorAll('[data-gb-drum-bar]').forEach((b) => b.addEventListener('click', () => { drumBar = Number(b.dataset.gbDrumBar); syncUI(); }));
-    root.querySelectorAll('.dstep').forEach((btn) => btn.addEventListener('click', () => {
+    root.querySelectorAll('.dstep').forEach((btn) => btn.addEventListener('click', async () => {
+      pushUndo();
       const row = btn.dataset.row;
       const abs = drumBar * 16 + Number(btn.dataset.substep);
-      groove.drums[row][abs] = (groove.drums[row][abs] + 1) % 3;
+      const nextVal = (groove.drums[row][abs] + 1) % 3;
+      groove.drums[row][abs] = nextVal;
+      if (nextVal > 0 && !playing) {
+        const ctx = await ensureCtx();
+        mod.auditionDrum(ctx, row, groove.drumKit || '909');
+      }
       syncUI();
+    }));
+    root.querySelectorAll('[data-gb-drum-pad]').forEach((btn) => btn.addEventListener('pointerdown', async () => {
+      await getMod();
+      const row = btn.dataset.gbDrumPad;
+      const ctx = await ensureCtx();
+      mod.auditionDrum(ctx, row, groove.drumKit || '909');
+      if ($('[data-gb-drum-rec]').checked) {
+        pushUndo();
+        const step = playing && playStep >= 0 ? playStep : (drumBar * 16 + (padCursor % 16));
+        groove.drums[row][step] = 2;
+        syncUI();
+      }
+    }));
+    root.querySelectorAll('[data-gb-xform]').forEach((btn) => btn.addEventListener('click', async () => {
+      await getMod();
+      const [track, action] = btn.dataset.gbXform.split(':');
+      pushUndo();
+      const cfg = ROLL_CFG[track];
+      groove[track] = mod.transformNotes(groove[track], action, { minMidi: cfg.minMidi, maxMidi: cfg.maxMidi });
+      syncUI();
+      statusEl.textContent = `Applied ${action} to ${track}.`;
     }));
 
     const actions = {
       play,
       stop,
+      tap: () => {
+        const now = performance.now();
+        if (tapTimes.length && now - tapTimes.at(-1) > 2200) tapTimes = [];
+        tapTimes.push(now);
+        if (tapTimes.length > 6) tapTimes.shift();
+        if (tapTimes.length >= 2) {
+          const avg = (tapTimes.at(-1) - tapTimes[0]) / (tapTimes.length - 1);
+          groove.bpm = Math.max(40, Math.min(240, Math.round(60000 / avg)));
+          syncUI();
+          statusEl.textContent = `Tapped tempo: ${groove.bpm} BPM.`;
+        } else {
+          statusEl.textContent = 'Keep tapping to set BPM...';
+        }
+      },
+      undo: () => {
+        if (!undoStack.length) return;
+        redoStack.push(clone(groove));
+        groove = undoStack.pop();
+        syncUI();
+        statusEl.textContent = 'Undid last change.';
+      },
+      redo: () => {
+        if (!redoStack.length) return;
+        undoStack.push(clone(groove));
+        groove = redoStack.pop();
+        syncUI();
+        statusEl.textContent = 'Redid change.';
+      },
+      'share-link': async () => {
+        await getMod();
+        const encoded = mod.encodeGrooveHash(groove);
+        const url = `${window.location.origin}${window.location.pathname}#gb=${encoded}`;
+        window.history.replaceState(null, '', `#gb=${encoded}`);
+        try {
+          await navigator.clipboard.writeText(url);
+          statusEl.textContent = 'Shareable groove link copied to clipboard.';
+        } catch {
+          statusEl.textContent = 'Shareable link updated in browser address bar.';
+        }
+        return { url };
+      },
       'randomize-all': async () => {
         await getMod();
+        pushUndo();
         if (playing) stop();
-        groove = mod.generateRandomGroove({ key: $('[data-gb-key]').value, mode: $('[data-gb-mode]').value, genre: $('[data-gb-genre]').value });
+        const locks = readLocks();
+        groove = mod.generateRandomGroove({
+          key: $('[data-gb-key]').value,
+          mode: $('[data-gb-mode]').value,
+          genre: $('[data-gb-genre]').value,
+          existingGroove: groove,
+          locks,
+        });
         syncUI();
-        statusEl.textContent = `Generated ${groove.genre} groove in ${groove.key} ${groove.mode} at ${groove.bpm} BPM.`;
+        const lockedNames = Object.entries(locks).filter(([, v]) => v).map(([k]) => k);
+        statusEl.textContent = `Generated ${groove.genre} groove in ${groove.key} ${groove.mode} at ${groove.bpm} BPM${lockedNames.length ? ` (kept locked: ${lockedNames.join(', ')})` : ''}.`;
         return groove;
       },
       'rand-chords': async () => {
         await getMod();
+        pushUndo();
         const gSpec = mod.GENRES[groove.genre] ?? mod.GENRES.house;
         groove.chords = mod.generateRandomProgression({ key: groove.key, mode: groove.mode, length: 4, flavor: gSpec.flavor }).map((c) => ({ root: c.root, type: c.type }));
         syncUI();
@@ -548,11 +982,21 @@ const drumRows = [
       },
       'rand-drums': async () => {
         await getMod();
+        pushUndo();
         groove.drums = mod.buildGenreDrums($('[data-gb-genre]').value);
         syncUI();
-        statusEl.textContent = `Loaded ${$('[data-gb-genre]').value} drum beat.`;
+        statusEl.textContent = `Generated new ${$('[data-gb-genre]').value} drum beat.`;
+      },
+      'new-fill': async () => {
+        await getMod();
+        pushUndo();
+        groove.drums = mod.applyBar4Fill(groove.drums);
+        drumBar = 3;
+        syncUI();
+        statusEl.textContent = 'Generated new Bar-4 drum fill.';
       },
       'copy-drum-bar1': () => {
+        pushUndo();
         for (const row of mod.DRUM_ROWS) {
           for (let b = 1; b < 4; b += 1) {
             for (let s = 0; s < 16; s += 1) groove.drums[row][b * 16 + s] = groove.drums[row][s];
@@ -562,23 +1006,26 @@ const drumRows = [
         statusEl.textContent = 'Copied Bar 1 drum pattern to Bars 2, 3 and 4.';
       },
       'clear-drums': () => {
+        pushUndo();
         for (const row of mod.DRUM_ROWS) groove.drums[row].fill(0);
         syncUI();
       },
       'rand-bass': async () => {
         await getMod();
+        pushUndo();
         groove.bass = mod.generateBassLine({ chords: groove.chords, key: groove.key, mode: groove.mode, genre: groove.genre });
         syncUI();
         statusEl.textContent = `Randomized bassline in ${groove.key} ${groove.mode}.`;
       },
-      'clear-bass': () => { groove.bass = []; syncUI(); },
+      'clear-bass': () => { pushUndo(); groove.bass = []; syncUI(); },
       'rand-lead': async () => {
         await getMod();
+        pushUndo();
         groove.lead = mod.generateLeadLine({ chords: groove.chords, key: groove.key, mode: groove.mode, genre: groove.genre });
         syncUI();
         statusEl.textContent = `Randomized lead melody in ${groove.key} ${groove.mode}.`;
       },
-      'clear-lead': () => { groove.lead = []; syncUI(); },
+      'clear-lead': () => { pushUndo(); groove.lead = []; syncUI(); },
       'midi-in': async () => {
         const { connectMidiInput } = await import('/scripts/midi-input.js');
         let cursor = 0;
@@ -588,6 +1035,7 @@ const drumRows = [
             const target = $('[data-gb-midi-target]').value;
             const cfg = ROLL_CFG[target];
             const clamped = Math.max(cfg.minMidi, Math.min(cfg.maxMidi, midi));
+            pushUndo();
             groove[target].push({ pitch: clamped, step: cursor, length: 2, velocity: Math.max(0.25, vel) });
             cursor = (cursor + 2) % 64;
             syncUI();
@@ -605,6 +1053,7 @@ const drumRows = [
         const found = readLib().find((i) => i.id === libSelect.value);
         if (!found) return;
         stop();
+        pushUndo();
         groove = found.groove;
         nameInput.value = found.name;
         syncUI();
@@ -617,6 +1066,7 @@ const drumRows = [
       },
       mp3: () => exportGroove('mp3'),
       wav: () => exportGroove('wav'),
+      stems: () => exportGroove('stems'),
       midi: () => exportGroove('midi'),
       install: async () => {
         if (!deferredInstall) return;
@@ -626,6 +1076,7 @@ const drumRows = [
         $('[data-gb-action="install"]').hidden = true;
       },
     };
+
     let deferredInstall = null;
     window.addEventListener('beforeinstallprompt', (event) => {
       event.preventDefault();
@@ -634,20 +1085,39 @@ const drumRows = [
       if (btn) btn.hidden = false;
     });
 
+    // Desktop keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (e.code === 'Space') { e.preventDefault(); void (playing ? actions.stop() : actions.play()); }
+      else if (e.key === 'r' || e.key === 'R') { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); void actions['randomize-all'](); } }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) actions.redo(); else actions.undo();
+      }
+    });
+
     root.querySelectorAll('[data-gb-action]').forEach((btn) => btn.addEventListener('click', () => {
       void Promise.resolve(actions[btn.dataset.gbAction]?.()).catch((err) => { statusEl.textContent = `Error: ${err instanceof Error ? err.message : String(err)}`; });
     }));
 
     const init = async () => {
       await getMod();
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
-        if (saved?.groove?.chords?.length === 4) {
-          groove = saved.groove;
-          if (saved.name) nameInput.value = saved.name;
-        }
-      } catch {}
+      if (window.location.hash.startsWith('#gb=')) {
+        const shared = mod.decodeGrooveHash(window.location.hash);
+        if (shared) { groove = shared; statusEl.textContent = 'Loaded shared groove from URL.'; }
+      }
+      if (!groove) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+          if (saved?.groove?.chords?.length === 4) {
+            groove = saved.groove;
+            if (saved.name) nameInput.value = saved.name;
+          }
+        } catch {}
+      }
       groove ||= mod.generateRandomGroove({ key: 'C', mode: 'minor', genre: 'house' });
+      drawVuIdle();
       renderLib();
       syncUI();
 
@@ -655,26 +1125,37 @@ const drumRows = [
       registerPageWebMcpTools([
         {
           name: 'groovebox_get_state',
-          description: 'Read the active 4-bar Groovebox state: genre, key, mode, BPM, swing, chords, drum hit counts, bass notes, lead notes and mixer settings.',
+          description: 'Read the active 4-bar Groovebox state: genre, drum kit, key, mode, BPM, swing, chords, drum hit counts, bass notes, lead notes, track locks, tone and mixer/FX settings.',
           inputSchema: { type: 'object', properties: {}, additionalProperties: false },
           annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
           execute: async () => ({
-            genre: groove.genre, key: groove.key, mode: groove.mode, bpm: groove.bpm, swing: groove.swing,
+            genre: groove.genre, drumKit: groove.drumKit || '909', key: groove.key, mode: groove.mode, bpm: groove.bpm, swing: groove.swing,
             chords: groove.chords.map((c, i) => ({ bar: i + 1, root: c.root, type: c.type, symbol: mod.chordSymbol(c.root, c.type) })),
             bassNoteCount: groove.bass.length,
             leadNoteCount: groove.lead.length,
+            drumHits: Object.fromEntries(mod.DRUM_ROWS.map((r) => [r, groove.drums[r].filter(Boolean).length])),
+            sounds: { chord: groove.chordSound, chordRhythm: groove.chordRhythm, bass: groove.bassSound, lead: groove.leadSound },
+            locks: readLocks(),
             mixer: readMixer(),
+            fx: readFx(),
+            tone: readTone(),
+            playing,
           }),
         },
         {
           name: 'groovebox_randomize',
-          description: 'Generate a random 4-bar groove (genre drum beat + key-locked chords, bassline and lead melody) in a chosen genre, key and mode.',
+          description: 'Generate a full randomized 4-bar groove in a desired genre, musical key and mode while respecting optional track locks (chords, drums, bass, lead).',
           inputSchema: {
             type: 'object',
             properties: {
               genre: { type: 'string', enum: ['house', 'hiphop', 'synthwave', 'dnb', 'funk', 'lofi', 'rock', 'chiptune'] },
               key: { type: 'string', enum: ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'] },
               mode: { type: 'string', enum: ['major', 'minor', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'harmonic-minor'] },
+              locks: {
+                type: 'object',
+                properties: { chords: { type: 'boolean' }, drums: { type: 'boolean' }, bass: { type: 'boolean' }, lead: { type: 'boolean' } },
+                additionalProperties: false,
+              },
             },
             additionalProperties: false,
           },
@@ -682,18 +1163,60 @@ const drumRows = [
             if (input.genre) $('[data-gb-genre]').value = input.genre;
             if (input.key) $('[data-gb-key]').value = input.key;
             if (input.mode) $('[data-gb-mode]').value = input.mode;
+            if (input.locks) {
+              for (const k of ['chords', 'drums', 'bass', 'lead']) {
+                if (typeof input.locks[k] === 'boolean') $(`[data-gb-lock="${k}"]`).checked = input.locks[k];
+              }
+            }
             await actions['randomize-all']();
             return {
-              genre: groove.genre, key: groove.key, mode: groove.mode, bpm: groove.bpm,
+              genre: groove.genre, drumKit: groove.drumKit, key: groove.key, mode: groove.mode, bpm: groove.bpm,
               chords: groove.chords.map((c) => mod.chordSymbol(c.root, c.type)),
               bassNotes: groove.bass.length,
               leadNotes: groove.lead.length,
+              locks: readLocks(),
+            };
+          },
+        },
+        {
+          name: 'groovebox_mutate',
+          description: 'Iteratively refine the active 4-bar groove without overwriting everything: adjust drum density or Bar-4 fill, switch drum kit, transpose bass/lead octaves, humanize velocities, create a B-section variation, or tweak FX (reverb, delay, tape, sidechain).',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              drumKit: { type: 'string', enum: ['808', '909', 'lofi', 'acoustic', 'chip8', 'industrial'] },
+              drumsDensity: { type: 'string', enum: ['busier', 'sparser', 'new_fill'] },
+              transposeBass: { type: 'integer', enum: [-12, 0, 12] },
+              transposeLead: { type: 'integer', enum: [-12, 0, 12] },
+              humanize: { type: 'boolean' },
+              variation: { type: 'string', enum: ['b_section'] },
+              reverb: { type: 'integer', minimum: 0, maximum: 100 },
+              delay: { type: 'integer', minimum: 0, maximum: 100 },
+              tape: { type: 'integer', minimum: 0, maximum: 100 },
+              sidechain: { type: 'integer', minimum: 0, maximum: 100 },
+            },
+            additionalProperties: false,
+          },
+          execute: async (input) => {
+            pushUndo();
+            groove = mod.mutateGroove(groove, input);
+            for (const k of ['reverb', 'delay', 'tape', 'sidechain']) {
+              if (input[k] !== undefined) $(`[data-gb-fx="${k}"]`).value = String(input[k]);
+            }
+            syncUI();
+            if (playing) void play();
+            return {
+              drumKit: groove.drumKit,
+              chords: groove.chords.map((c) => mod.chordSymbol(c.root, c.type)),
+              bassNotes: groove.bass.length,
+              leadNotes: groove.lead.length,
+              fx: readFx(),
             };
           },
         },
         {
           name: 'groovebox_set_custom_groove',
-          description: 'Compose or modify a custom 4-bar groove: set BPM, swing, key, mode, sounds, 4-bar chords, 6-track drum pattern (0 off, 1 on, 2 accent), bass piano roll notes and lead piano roll notes.',
+          description: 'Compose or modify a custom 4-bar groove: set BPM, swing, key, mode, drumKit, sounds, 4-bar chords, 6-track drum pattern (0 off, 1 on, 2 accent), bass piano roll notes and lead piano roll notes.',
           inputSchema: {
             type: 'object',
             properties: {
@@ -701,6 +1224,7 @@ const drumRows = [
               swing: { type: 'integer', minimum: 0, maximum: 60 },
               key: { type: 'string', enum: ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'] },
               mode: { type: 'string', enum: ['major', 'minor', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'harmonic-minor'] },
+              drumKit: { type: 'string', enum: ['808', '909', 'lofi', 'acoustic', 'chip8', 'industrial'] },
               chordSound: { type: 'string', enum: ['keys', 'piano', 'pad', 'synth', 'organ', 'pluck'] },
               chordRhythm: { type: 'string', enum: ['block', 'strum', 'pulse', 'syncopated'] },
               bassSound: { type: 'string', enum: ['sub', 'analog-saw', 'fm-pluck', 'acid'] },
@@ -747,11 +1271,13 @@ const drumRows = [
             additionalProperties: false,
           },
           execute: async (input) => {
+            pushUndo();
             if (playing) stop();
             if (input.bpm) groove.bpm = Math.max(40, Math.min(240, Number(input.bpm)));
             if (input.swing !== undefined) groove.swing = Math.max(0, Math.min(60, Number(input.swing)));
             if (input.key) groove.key = mod.normalizeRoot(input.key);
             if (input.mode) groove.mode = input.mode;
+            if (input.drumKit) groove.drumKit = input.drumKit;
             if (input.chordSound) groove.chordSound = input.chordSound;
             if (input.chordRhythm) groove.chordRhythm = input.chordRhythm;
             if (input.bassSound) groove.bassSound = input.bassSound;
@@ -759,54 +1285,50 @@ const drumRows = [
             if (Array.isArray(input.chords) && input.chords.length === 4) {
               groove.chords = input.chords.map((c) => ({ root: mod.normalizeRoot(c.root), type: mod.normalizeChordType(c.type) }));
             }
-            if (input.drums && typeof input.drums === 'object') {
+            if (input.drums) {
               for (const row of mod.DRUM_ROWS) {
                 if (Array.isArray(input.drums[row])) {
-                  groove.drums[row] = new Array(64).fill(0);
-                  input.drums[row].slice(0, 64).forEach((v, idx) => { groove.drums[row][idx] = [0, 1, 2].includes(v) ? v : 0; });
+                  const arr = new Array(64).fill(0);
+                  input.drums[row].slice(0, 64).forEach((v, i) => { arr[i] = v ? (v >= 2 ? 2 : 1) : 0; });
+                  groove.drums[row] = arr;
                 }
               }
             }
             if (Array.isArray(input.bass)) {
-              groove.bass = input.bass.map((n) => ({ pitch: Math.max(36, Math.min(59, Math.round(n.pitch))), step: Math.max(0, Math.min(63, Math.round(n.step))), length: Math.max(1, Math.min(16, Math.round(n.length))), velocity: n.velocity ?? 0.85 }));
+              groove.bass = input.bass.map((n) => ({ pitch: Math.max(36, Math.min(59, Number(n.pitch))), step: Math.max(0, Math.min(63, Number(n.step))), length: Math.max(1, Math.min(16, Number(n.length))), velocity: n.velocity ?? 0.85 }));
             }
             if (Array.isArray(input.lead)) {
-              groove.lead = input.lead.map((n) => ({ pitch: Math.max(60, Math.min(83, Math.round(n.pitch))), step: Math.max(0, Math.min(63, Math.round(n.step))), length: Math.max(1, Math.min(16, Math.round(n.length))), velocity: n.velocity ?? 0.8 }));
+              groove.lead = input.lead.map((n) => ({ pitch: Math.max(60, Math.min(83, Number(n.pitch))), step: Math.max(0, Math.min(63, Number(n.step))), length: Math.max(1, Math.min(16, Number(n.length))), velocity: n.velocity ?? 0.8 }));
             }
             syncUI();
-            statusEl.textContent = `Loaded custom groove (${groove.bpm} BPM, ${groove.chords.map((c) => mod.chordSymbol(c.root, c.type)).join(' - ')}).`;
-            return {
-              updated: true,
-              bpm: groove.bpm,
-              chords: groove.chords.map((c) => mod.chordSymbol(c.root, c.type)),
-              bassNotes: groove.bass.length,
-              leadNotes: groove.lead.length,
-            };
+            statusEl.textContent = `Applied custom groove in ${groove.key} ${groove.mode} at ${groove.bpm} BPM.`;
+            return { ok: true, bpm: groove.bpm, chords: groove.chords.map((c) => mod.chordSymbol(c.root, c.type)), bassNotes: groove.bass.length, leadNotes: groove.lead.length };
           },
         },
         {
           name: 'groovebox_control',
-          description: 'Control Groovebox playback, individual track randomization, saving, or MP3, WAV and 4-track MIDI exports.',
+          description: 'Control the 4-bar Groovebox: play, stop, undo, redo, new_fill, share_link, randomize individual tracks (chords, drums, bass, lead), save, or export MP3, WAV, 4 stems, or multi-track MIDI.',
           inputSchema: {
             type: 'object',
             properties: {
-              action: { type: 'string', enum: ['play', 'stop', 'rand_chords', 'rand_drums', 'rand_bass', 'rand_lead', 'export_mp3', 'export_wav', 'export_midi', 'save'] },
-              repeats: { type: 'integer', enum: [1, 2, 3, 4] },
+              action: { type: 'string', enum: ['play', 'stop', 'undo', 'redo', 'new_fill', 'share_link', 'rand_chords', 'rand_drums', 'rand_bass', 'rand_lead', 'export_mp3', 'export_wav', 'export_stems', 'export_midi', 'save'] },
             },
             required: ['action'],
             additionalProperties: false,
           },
-          execute: async (input) => {
-            if (input.repeats) $('[data-gb-repeats]').value = String(input.repeats);
-            const map = { play: 'play', stop: 'stop', rand_chords: 'rand-chords', rand_drums: 'rand-drums', rand_bass: 'rand-bass', rand_lead: 'rand-lead', export_mp3: 'mp3', export_wav: 'wav', export_midi: 'midi', save: 'save' };
-            const res = await actions[map[input.action]]();
-            return res ?? { ok: true, action: input.action };
+          execute: async ({ action }) => {
+            const map = {
+              play: 'play', stop: 'stop', undo: 'undo', redo: 'redo', new_fill: 'new-fill', share_link: 'share-link',
+              rand_chords: 'rand-chords', rand_drums: 'rand-drums', rand_bass: 'rand-bass', rand_lead: 'rand-lead',
+              export_mp3: 'mp3', export_wav: 'wav', export_stems: 'stems', export_midi: 'midi', save: 'save',
+            };
+            const result = await actions[map[action]]?.();
+            return { action, status: statusEl.textContent, result: result ?? null };
           },
         },
       ]);
     };
 
-    document.addEventListener('astro:before-swap', stop, { once: true });
     void init();
   })();
 </script>
@@ -815,32 +1337,46 @@ const drumRows = [
   .sample-tool { border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-800); overflow:hidden; }
   .tool-bar { display:flex; flex-wrap:wrap; align-items:end; gap:.55rem; padding:1rem 1.25rem; background:var(--night-700); border-bottom:1px solid var(--rule); }
   .tool-status { flex:1 1 13rem; color:var(--electronic); font:650 .72rem/1.4 var(--mono); text-align:right; align-self:center; }
-  button { border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.48rem .85rem; font:650 .76rem/1.1 var(--sans); cursor:pointer; min-height:2.3rem; }
-  button:hover:not(:disabled) { border-color:var(--electronic); color:var(--electronic); }
+  .vu-meter { width:120px; height:28px; border:1px solid var(--rule); border-radius:.3rem; background:#080c11; align-self:center; }
+  button, .tool-link { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--rule); border-radius:999px; background:var(--night-800); color:var(--ink); padding:.48rem .85rem; font:650 .76rem/1.1 var(--sans); text-decoration:none; cursor:pointer; min-height:2.3rem; }
+  button:hover:not(:disabled), .tool-link:hover { border-color:var(--electronic); color:var(--electronic); }
   button:disabled { opacity:.45; cursor:not-allowed; }
   .tool-primary { background:var(--electronic); border-color:var(--electronic); color:var(--night-900); }
+  .tool-primary:hover:not(:disabled) { color:var(--night-900); filter:brightness(1.08); }
+  .mini-btn { padding:.3rem .65rem; min-height:1.95rem; font-size:.7rem; }
   label { display:grid; gap:.3rem; color:var(--ink-faint); font:650 .66rem/1.2 var(--mono); }
   label output { color:var(--ink-soft); float:right; }
   select, input[type="number"], input[type="text"] { border:1px solid var(--rule); border-radius:.35rem; background:var(--night-900); color:var(--ink); padding:.45rem .5rem; font:500 .82rem/1.2 var(--sans); min-height:2.3rem; }
   input[type="number"] { width:4.8rem; }
   input[type="range"] { width:100%; accent-color:var(--electronic); }
-  .check { display:flex; align-items:center; gap:.45rem; color:var(--ink-soft); font-family:var(--sans); font-size:.8rem; }
+  .check { display:flex; align-items:center; gap:.35rem; color:var(--ink-soft); font-family:var(--sans); font-size:.76rem; }
+  .mix-flags { display:flex; flex-wrap:wrap; gap:.4rem .75rem; }
+  .tone-row { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; }
   .rack, .library, .export { padding:1.2rem; border-bottom:1px solid var(--rule); }
   .rack-head, .library-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem 1rem; margin-bottom:.85rem; }
   .rack-head h2, .library-head h2, .export h2 { margin:0; font-size:1.1rem; color:var(--ink); }
   .library-head p, .roll-hint { margin:0 0 .6rem; color:var(--ink-soft); font-size:.84rem; }
-  .slot-transport, .library-row, .export-row { display:flex; flex-wrap:wrap; align-items:end; gap:.55rem; }
+  .slot-transport, .library-row, .export-row, .xform-row { display:flex; flex-wrap:wrap; align-items:end; gap:.5rem; }
+  .xform-row { margin-bottom:.55rem; }
   .library-row .grow { flex:1 1 12rem; }
   .library-row input, .library-row select { width:100%; }
   .library-status { margin:.5rem 0 0; color:var(--electronic); font:600 .74rem/1.4 var(--mono); }
+  .pad-drawer { border-bottom:1px solid var(--rule); background:var(--night-900); }
+  .pad-drawer summary { padding:.85rem 1.2rem; cursor:pointer; color:var(--electronic); font:700 .78rem/1.2 var(--mono); text-transform:uppercase; letter-spacing:.05em; }
+  .pad-body { display:grid; grid-template-columns:1.2fr 1fr; gap:1rem; padding:0 1.2rem 1.1rem; }
+  .pad-head { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .8rem; margin-bottom:.6rem; font-size:.82rem; color:var(--ink-soft); }
+  .pad-keys { display:grid; grid-template-columns:repeat(8, minmax(0, 1fr)); gap:.35rem; }
+  .pad-key { border-radius:.35rem; min-height:3.4rem; padding:.4rem .2rem; font:700 .74rem/1 var(--mono); background:var(--night-700); }
+  .pad-drums { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.4rem; }
+  .drum-pad { border-radius:.35rem; min-height:3.1rem; background:var(--night-800); font:700 .74rem/1.1 var(--mono); }
   .mix-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:.7rem; }
-  .osc { display:grid; gap:.55rem; margin:0; padding:.8rem; border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-900); }
+  .osc { display:grid; gap:.55rem; align-content:start; margin:0; padding:.8rem; border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-900); }
   .osc legend { padding:0 .3rem; color:var(--electronic); font:700 .68rem/1 var(--mono); text-transform:uppercase; }
   .chord-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:.75rem; }
-  .chord-slot { display:grid; gap:.5rem; margin:0; padding:.85rem; border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-900); }
+  .chord-slot { display:grid; gap:.45rem; margin:0; padding:.85rem; border:1px solid var(--rule); border-radius:var(--radius); background:var(--night-900); }
   .chord-slot.is-now { border-color:var(--acoustic); box-shadow:0 0 0 2px color-mix(in srgb, var(--acoustic) 30%, transparent); }
   .chord-slot legend { padding:0 .3rem; color:var(--ink-faint); font:700 .66rem/1 var(--mono); text-transform:uppercase; }
-  .chord-head { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; }
+  .chord-head { display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
   .chord-head strong { font-size:1.25rem; color:var(--ink); }
   .chord-notes { color:var(--electronic); font:600 .7rem/1.2 var(--mono); }
   .bar-tabs { display:flex; flex-wrap:wrap; gap:.25rem; }
@@ -859,9 +1395,12 @@ const drumRows = [
   .export { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:1rem 2rem; align-items:end; border-bottom:0; }
   .export p { margin:.35rem 0 0; color:var(--ink-soft); font-size:.86rem; }
   .export .export-result { grid-column:1 / -1; color:var(--electronic); font:600 .78rem/1.4 var(--mono); min-height:1.2em; margin:0; }
-  @media (max-width:960px) { .mix-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .chord-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .export { grid-template-columns:1fr; } }
+  @media (max-width:960px) { .mix-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .chord-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .pad-body { grid-template-columns:1fr; } .export { grid-template-columns:1fr; } }
   @media (max-width:640px) {
     .rack, .library, .export, .tool-bar { padding:.9rem; }
+    .pad-drawer summary { padding:.85rem .9rem; }
+    .pad-body { padding:0 .9rem .9rem; }
+    .pad-keys { grid-template-columns:repeat(4, minmax(0, 1fr)); }
     .tool-bar > label, .slot-transport > label { flex:1 1 7.5rem; min-width:0; }
     .tool-bar select, .tool-bar input[type="number"], .slot-transport select { width:100%; }
     .tool-status { text-align:left; flex-basis:100%; }
