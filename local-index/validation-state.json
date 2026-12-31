@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "validatedAt": "2026-12-30T01:52:32.592Z",
-  "sourceSha256": "8feb00f12cef8f6e2124603a8e5915080ff61ecbf39217be9653d10c26e5b4d3",
-  "catalogSha256": "14bed1c94e00168cb21489cc2a32b5855775fb1f8e28de2d911db01cce991030",
+  "validatedAt": "2026-12-31T15:08:22.755Z",
+  "sourceSha256": "747307ec46eedc6de2c11d09ba5cf21d83abb052f6d153f96043c254ae01dbd0",
+  "catalogSha256": "7dce226d29dcb049778c31e5d403d7c3743abb8d62de1b24ab51755b65f4eb66",
   "counts": {
-    "songs": 5184,
+    "songs": 5300,
     "acoustic": 50,
     "electronic": 274,
     "reimagined": 30,
-    "generated": 4830,
+    "generated": 4946,
     "albums": 7,
-    "sunoPublished": 4922,
-    "sunoAlbums": 223,
-    "videos": 825,
-    "shorts": 253,
-    "longFormVideos": 572,
-    "mp3Files": 435,
-    "songsWithMp3": 407
+    "sunoPublished": 5038,
+    "sunoAlbums": 226,
+    "videos": 898,
+    "shorts": 259,
+    "longFormVideos": 639,
+    "mp3Files": 436,
+    "songsWithMp3": 408
   },
   "checks": "npm run validate"
 }

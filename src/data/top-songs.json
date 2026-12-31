@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "windowDays": 90,
-  "asOf": "2026-12-30T01:50:43.401Z",
+  "asOf": "2026-12-31T15:07:45.341Z",
   "items": [
     {
       "song": "i-choose-you-in-the-ordinary",
@@ -44,6 +44,14 @@
       "downloads": 0
     },
     {
+      "song": "three-crooked-lines",
+      "total": 8,
+      "views": 6,
+      "plays": 1,
+      "listens": 1,
+      "downloads": 0
+    },
+    {
       "song": "the-universe-won-t-mind",
       "total": 7,
       "views": 4,
@@ -60,19 +68,19 @@
       "downloads": 0
     },
     {
-      "song": "three-crooked-lines",
-      "total": 7,
-      "views": 5,
-      "plays": 1,
-      "listens": 1,
-      "downloads": 0
-    },
-    {
       "song": "counting-my-blessings",
       "total": 7,
       "views": 6,
       "plays": 0,
       "listens": 1,
+      "downloads": 0
+    },
+    {
+      "song": "dig",
+      "total": 7,
+      "views": 7,
+      "plays": 0,
+      "listens": 0,
       "downloads": 0
     },
     {
@@ -124,14 +132,6 @@
       "downloads": 0
     },
     {
-      "song": "dig",
-      "total": 5,
-      "views": 5,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
       "song": "golden-arches",
       "total": 5,
       "views": 5,
@@ -141,6 +141,14 @@
     },
     {
       "song": "here-and-now",
+      "total": 5,
+      "views": 5,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "mfmf",
       "total": 5,
       "views": 5,
       "plays": 0,
@@ -308,14 +316,6 @@
       "downloads": 0
     },
     {
-      "song": "mfmf",
-      "total": 4,
-      "views": 4,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
       "song": "minefields-in-the-rooms-we",
       "total": 4,
       "views": 4,
@@ -357,6 +357,14 @@
     },
     {
       "song": "paris-in-my-mouth",
+      "total": 4,
+      "views": 4,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "playing-through-your-rests",
       "total": 4,
       "views": 4,
       "plays": 0,
@@ -429,6 +437,14 @@
     },
     {
       "song": "the-platform-empties",
+      "total": 4,
+      "views": 4,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
+      "song": "this-house-is-mine",
       "total": 4,
       "views": 4,
       "plays": 0,
@@ -596,6 +612,14 @@
       "downloads": 0
     },
     {
+      "song": "alex-merced-intro-adlibbing-then-i-will-never-hold",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "alex-merced-power-ballad-of-love-and-frustration",
       "total": 3,
       "views": 3,
@@ -700,6 +724,14 @@
       "downloads": 0
     },
     {
+      "song": "borrowed-courage",
+      "total": 3,
+      "views": 3,
+      "plays": 0,
+      "listens": 0,
+      "downloads": 0
+    },
+    {
       "song": "both-notes-of-home",
       "total": 3,
       "views": 3,
@@ -765,38 +797,6 @@
     },
     {
       "song": "characters-on-the-4-train",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "count-the-good-count-the-cost",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "don-t-give-me-a-key",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "epic-days-of-modulated-melodies",
-      "total": 3,
-      "views": 3,
-      "plays": 0,
-      "listens": 0,
-      "downloads": 0
-    },
-    {
-      "song": "epic-hip-hop-orchestra",
       "total": 3,
       "views": 3,
       "plays": 0,
