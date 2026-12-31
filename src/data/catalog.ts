@@ -11,7 +11,10 @@
 import albumsData from './albums.json';
 import electronicTracksData from './electronic-tracks.json';
 import { sounaProfile } from './souna';
-import sunoSongsData from './suno-songs.json';
+import rawSongs from './suno-songs.json';
+import titleOverrides from './song-title-overrides.json';
+const titles = new Map<string, string>(Object.entries(titleOverrides));
+const sunoSongsData = rawSongs.map(song => ({ ...song, title: titles.get(song.id) ?? song.title }));
 import sunoCoversData from './suno-covers.json';
 import sunoPlaylistsData from './suno-playlists.json';
 import youtubeMetadataData from './youtube-metadata.json';
@@ -154,6 +157,7 @@ const sunoPlaylistEditorial: Record<string, Pick<SunoPlaylist, 'description' | '
 export const sunoCollections: SunoPlaylist[] = (sunoPlaylistsData as Omit<SunoPlaylist, 'collectionType' | 'collectionLabel' | 'slug' | 'pageUrl'>[])
   .map((playlist) => ({
     ...playlist,
+    tracks: playlist.tracks.map(track => ({ ...track, title: titles.get(track.id) ?? track.title })),
     slug: playlistSlug(playlist.name),
     pageUrl: `/suno/${playlist.resourceType === 'album' ? 'albums' : 'playlists'}/${playlistSlug(playlist.name)}/`,
     ...(sunoPlaylistEditorial[playlist.id] ?? {

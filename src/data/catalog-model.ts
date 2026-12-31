@@ -329,6 +329,70 @@ const seeds: SongSeed[] = [
 const slugCounts = new Map<string, number>();
 for (const seed of seeds) slugCounts.set(slugify(seed.title), (slugCounts.get(slugify(seed.title)) ?? 0) + 1);
 const preservedSongSlugs: Record<string, string> = {
+  'song:generated:1hl743t': 'a-little-warmth-generated-1hl743',
+  'song:generated:1mwajza': 'a-little-warmth-generated-1mwajz',
+  'song:generated:1ifur4s': 'a-softer-answer-generated-1ifur4',
+  'song:generated:15x8ert': 'a-softer-answer-generated-15x8er',
+  'song:generated:13txi8w': 'better-days-are-coming-generated-13txi8',
+  'song:generated:kv7zwi': 'better-days-are-coming-generated-kv7zwi',
+  'song:generated:1i1ew88': 'borrowed-hour-generated-1i1ew8',
+  'song:generated:1at6ufk': 'borrowed-hour-generated-1at6uf',
+  'song:generated:1xmlnsh': 'borrowed-parts-generated-1xmlns',
+  'song:generated:ox05r1': 'borrowed-parts-generated-ox05r1',
+  'song:generated:1plqbtb': 'carry-the-seed-generated-1plqbt',
+  'song:generated:15fljy7': 'carry-the-seed-generated-15fljy',
+  'song:generated:th3yf7': 'exhibit-of-the-unfortunate-generated-th3yf7',
+  'song:generated:1rr7z9d': 'exhibit-of-the-unfortunate-generated-1rr7z9',
+  'song:generated:1fob2d2': 'give-and-take-generated-1fob2d',
+  'song:generated:1dkm440': 'give-and-take-generated-1dkm44',
+  'song:generated:n684hk': 'house-of-cards-generated-n684hk',
+  'song:generated:1xofchb': 'house-of-cards-generated-1xofch',
+  'song:generated:wr1yev': 'how-could-i-deserve-you-generated-wr1yev',
+  'song:generated:1hx3e0j': 'how-could-i-deserve-you-generated-1hx3e0',
+  'song:generated:1gthgfu': 'how-could-i-deserve-you-generated-1gthgf',
+  'song:generated:1o5lpya': 'i-want-to-be-gentle-generated-1o5lpy',
+  'song:generated:1vpz1nm': 'i-want-to-be-gentle-generated-1vpz1n',
+  'song:generated:1tyr4im': 'keep-a-place-for-me-generated-1tyr4i',
+  'song:generated:dhq6tc': 'keep-a-place-for-me-generated-dhq6tc',
+  'song:generated:10cb8ua': 'mercy-hand-to-hand-generated-10cb8u',
+  'song:generated:131vfsy': 'mercy-hand-to-hand-generated-131vfs',
+  'song:generated:wytwje': 'more-than-i-earned-generated-wytwje',
+  'song:generated:7jmfg2': 'more-than-i-earned-generated-7jmfg2',
+  'song:generated:1bdj4ae': 'one-more-name-generated-1bdj4a',
+  'song:generated:1rhnkm2': 'one-more-name-generated-1rhnkm',
+  'song:generated:14jz6gl': 'one-name-two-hungers-generated-14jz6g',
+  'song:generated:uusui9': 'one-name-two-hungers-generated-uusui9',
+  'song:generated:szmrtz': 'one-small-mercy-generated-szmrtz',
+  'song:generated:r26b63': 'one-small-mercy-generated-r26b63',
+  'song:generated:rxlv5i': 'pull-the-pin-generated-rxlv5i',
+  'song:generated:1tzym42': 'pull-the-pin-generated-1tzym4',
+  'song:generated:v2173k': 'rest-beside-me-generated-v2173k',
+  'song:generated:1r8iua5': 'rest-beside-me-generated-1r8iua',
+  'song:generated:xelvbn': 'rough-seams-generated-xelvbn',
+  'song:generated:108tvkw': 'rough-seams-generated-108tvk',
+  'song:generated:1losk0c': 'small-mercies-generated-1losk0',
+  'song:generated:8iur8b': 'small-mercies-generated-8iur8b',
+  'song:generated:6w8ar5': 'stay-on-the-line-generated-6w8ar5',
+  'song:generated:1w6qrkg': 'stay-on-the-line-generated-1w6qrk',
+  'song:generated:151s5ox': 'still-becoming-generated-151s5o',
+  'song:generated:vewlcc': 'still-becoming-generated-vewlcc',
+  'song:generated:ikyhcb': 'tend-the-wound-generated-ikyhcb',
+  'song:generated:wmmfmg': 'tend-the-wound-generated-wmmfmg',
+  'song:generated:1eheobc': 'the-next-small-step-generated-1eheob',
+  'song:generated:v0zltq': 'the-next-small-step-generated-v0zltq',
+  'song:generated:q9o7zs': 'this-life-is-mine-generated-q9o7zs',
+  'song:generated:1ahgg6o': 'this-life-is-mine-generated-1ahgg6',
+  'song:generated:zqkens': 'this-little-hour-generated-zqkens',
+  'song:generated:fxjysl': 'this-little-hour-generated-fxjysl',
+  'song:generated:2txyqq': 'this-one-is-mine-generated-2txyqq',
+  'song:generated:nhuoym': 'this-one-is-mine-generated-nhuoym',
+  'song:generated:rbnll3': 'too-many-hearts-generated-rbnll3',
+  'song:generated:5bv3fc': 'too-many-hearts-generated-5bv3fc',
+  'song:generated:hbsmj': 'two-rooms-in-one-house-generated-hbsmj',
+  'song:generated:1qzlgql': 'two-rooms-in-one-house-generated-1qzlgq',
+  'song:generated:1rliiil': 'when-the-road-runs-out-of-generated-1rliii',
+  'song:generated:19025mi': 'when-the-road-runs-out-of-generated-19025m',
+
   // Keep established URLs when newly published songs reuse these titles.
   'song:generated:hpmovg': 'goodbye-to-the-almost',
   'song:generated:1ghvtok': 'another-life',
@@ -368,6 +432,7 @@ for (const song of reimaginedWithOriginals) {
 }
 
 const baseSongs = reimaginedWithOriginals.map(({ key: _key, originalTitle: _originalTitle, originalEra: _originalEra, ...song }) => {
+  if (song.id === "song:archive:8abvo5") song.title = "Alex Merced - The One Who Can't Be Loved (3:04 Recording)";
   const rebuilds = rebuildsByOriginal.get(song.id) ?? [];
   return {
     ...song,
@@ -544,9 +609,13 @@ const verifiedCatalogVideoMatches: Record<string, string> = {
   'o1RpdmegPwU': 'song:archive:cf7s5a',
   'fxyrrNnGYVE': 'song:archive:2td6he',
 };
+const previousVideoTitles = new Map([
+  ["song:generated:1hl743t", "A Little Warmth"],
+  ["song:archive:8abvo5", "Alex Merced - The One Who Can't Be Loved"],
+]);
 const songsByNormalizedTitle = new Map<string, typeof baseSongs>();
 for (const song of baseSongs) {
-  const title = normalizeVideoTitle(song.title);
+  const title = normalizeVideoTitle(previousVideoTitles.get(song.id) ?? song.title);
   const matches = songsByNormalizedTitle.get(title) ?? [];
   matches.push(song);
   songsByNormalizedTitle.set(title, matches);
